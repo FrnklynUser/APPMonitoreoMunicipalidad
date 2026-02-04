@@ -1,0 +1,212 @@
+@extends('layouts.app_auth')
+
+@section('content')
+<div class="max-w-4xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
+    <div class="mb-8">
+        <div class="flex justify-between items-start">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-900">Detalle del Incidente</h1>
+                <p class="mt-2 text-gray-600">Código: {{ $incidencia->codigo_incidencia }}</p>
+            </div>
+            <div class="flex space-x-3">
+                <a href="{{ route('incidencias.edit', $incidencia->id) }}" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                    Editar
+                </a>
+                <a href="{{ route('incidencias.index') }}" class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                    Volver
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Incident Details -->
+    <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8">
+        <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
+            <h3 class="text-lg leading-6 font-medium text-gray-900">Detalles del Incidente</h3>
+        </div>
+        <div class="px-4 py-5 sm:p-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <h4 class="text-sm font-medium text-gray-500">Código de Incidencia</h4>
+                    <p class="mt-1 text-sm text-gray-900">{{ $incidencia->codigo_incidencia }}</p>
+                </div>
+                <div>
+                    <h4 class="text-sm font-medium text-gray-500">Fecha y Hora de Registro</h4>
+                    <p class="mt-1 text-sm text-gray-900">{{ $incidencia->fecha_registro->format('d/m/Y H:i') }}</p>
+                </div>
+                <div>
+                    <h4 class="text-sm font-medium text-gray-500">Tipo de Usuario</h4>
+                    <p class="mt-1 text-sm text-gray-900">
+                        @if($incidencia->tipo_usuario == 'miembro_serenazgo')
+                            Miembro del Serenazgo
+                        @elseif($incidencia->tipo_usuario == 'operador_centro')
+                            Operador del Centro de Monitoreo
+                        @else
+                            {{ $incidencia->tipo_usuario }}
+                        @endif
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-sm font-medium text-gray-500">Código/ID del Usuario</h4>
+                    <p class="mt-1 text-sm text-gray-900">{{ $incidencia->codigo_usuario }}</p>
+                </div>
+                <div>
+                    <h4 class="text-sm font-medium text-gray-500">Tipo de Incidencia</h4>
+                    <p class="mt-1 text-sm text-gray-900">{{ $incidencia->tipoIncidencia->nombre ?? 'N/A' }}</p>
+                </div>
+                <div>
+                    <h4 class="text-sm font-medium text-gray-500">Estado</h4>
+                    <p class="mt-1 text-sm">
+                        @if($incidencia->estado == 'pendiente')
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Pendiente</span>
+                        @elseif($incidencia->estado == 'asignado')
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">Asignado</span>
+                        @elseif($incidencia->estado == 'en_proceso')
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-purple-100 text-purple-800">En Proceso</span>
+                        @elseif($incidencia->estado == 'atendido')
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Atendido</span>
+                        @elseif($incidencia->estado == 'no_procede')
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">No Procede</span>
+                        @elseif($incidencia->estado == 'cerrado')
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">Cerrado</span>
+                        @else
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">{{ ucfirst($incidencia->estado) }}</span>
+                        @endif
+                    </p>
+                </div>
+                <div class="md:col-span-2">
+                    <h4 class="text-sm font-medium text-gray-500">Descripción</h4>
+                    <p class="mt-1 text-sm text-gray-900">{{ $incidencia->descripcion }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GPS Location -->
+    <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8">
+        <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
+            <h3 class="text-lg leading-6 font-medium text-gray-900">Ubicación GPS</h3>
+        </div>
+        <div class="px-4 py-5 sm:p-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div>
+                    <h4 class="text-sm font-medium text-gray-500">Latitud</h4>
+                    <p class="mt-1 text-sm text-gray-900">{{ $incidencia->latitud }}</p>
+                </div>
+                <div>
+                    <h4 class="text-sm font-medium text-gray-500">Longitud</h4>
+                    <p class="mt-1 text-sm text-gray-900">{{ $incidencia->longitud }}</p>
+                </div>
+                <div>
+                    <h4 class="text-sm font-medium text-gray-500">Precisión GPS</h4>
+                    <p class="mt-1 text-sm text-gray-900">
+                        @if($incidencia->precision_gps == 'alta')
+                            Alta (1-10 mts)
+                        @elseif($incidencia->precision_gps == 'media')
+                            Media (11-50 mts)
+                        @elseif($incidencia->precision_gps == 'baja')
+                            Baja (>50 mts)
+                        @else
+                            {{ $incidencia->precision_gps }}
+                        @endif
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Assignment Section -->
+    <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8">
+        <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
+            <div class="flex justify-between items-center">
+                <h3 class="text-lg leading-6 font-medium text-gray-900">Asignación</h3>
+                <a href="{{ route('asignaciones.create') }}?incidencia_id={{ $incidencia->id }}" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                    Asignar Unidad
+                </a>
+            </div>
+        </div>
+        <div class="px-4 py-5 sm:p-6">
+            @if($incidencia->asignaciones->count() > 0)
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Unidad Asignada</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Fecha Asignación</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Estado Actual</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            @foreach($incidencia->asignaciones as $asignacion)
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $asignacion->unidad->nombre ?? 'N/A' }}</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $asignacion->fecha_asignacion->format('d/m/Y H:i') }}</td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">{{ $asignacion->estado_actual }}</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                    <a href="{{ route('asignaciones.show', $asignacion->id) }}" class="text-indigo-600 hover:text-indigo-900">Ver Detalles</a>
+                                </td>
+                            </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            @else
+                <p class="text-gray-500">No hay unidades asignadas a este incidente.</p>
+            @endif
+        </div>
+    </div>
+
+    <!-- Evidence Section -->
+    <div class="bg-white shadow overflow-hidden sm:rounded-lg">
+        <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
+            <div class="flex justify-between items-center">
+                <h3 class="text-lg leading-6 font-medium text-gray-900">Evidencias</h3>
+                <a href="{{ route('evidencias.create') }}?incidencia_id={{ $incidencia->id }}" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                    Agregar Evidencia
+                </a>
+            </div>
+        </div>
+        <div class="px-4 py-5 sm:p-6">
+            @if($incidencia->evidencias->count() > 0)
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                    @foreach($incidencia->evidencias as $evidencia)
+                    <div class="border rounded-lg p-4">
+                        <div class="flex items-center">
+                            @if(in_array($evidencia->tipo, ['foto']))
+                                <svg class="h-6 w-6 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                            @elseif($evidencia->tipo == 'video')
+                                <svg class="h-6 w-6 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                </svg>
+                            @elseif($evidencia->tipo == 'audio')
+                                <svg class="h-6 w-6 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+                                </svg>
+                            @else
+                                <svg class="h-6 w-6 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                </svg>
+                            @endif
+                            <span class="ml-2 text-sm font-medium text-gray-900 capitalize">{{ $evidencia->tipo }}</span>
+                        </div>
+                        <p class="mt-2 text-sm text-gray-500">{{ $evidencia->descripcion }}</p>
+                        <div class="mt-2">
+                            @if($evidencia->ruta_archivo)
+                                <a href="{{ asset('storage/' . $evidencia->ruta_archivo) }}" target="_blank" class="text-blue-600 hover:text-blue-900 text-sm">Ver archivo</a>
+                            @endif
+                        </div>
+                    </div>
+                    @endforeach
+                </div>
+            @else
+                <p class="text-gray-500">No hay evidencias registradas para este incidente.</p>
+            @endif
+        </div>
+    </div>
+</div>
+@endsection

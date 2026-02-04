@@ -12,17 +12,23 @@ class Asignacion extends Model
     protected $fillable = [
         'incidencia_id',
         'unidad_id',
-        'operador_id',
+        'usuario_registro_id',
         'mensaje',
         'apoyo_policial',
         'apoyo_bomberos',
         'fecha_asignacion',
+        'hora_asignacion',
+        'ubicacion_gps',
+        'estado_actual',
+        'linea_tiempo',
     ];
 
     protected $casts = [
         'apoyo_policial' => 'boolean',
         'apoyo_bomberos' => 'boolean',
         'fecha_asignacion' => 'datetime',
+        'hora_asignacion' => 'datetime',
+        'linea_tiempo' => 'array',
     ];
 
     public function incidencia(): BelongsTo
@@ -37,6 +43,11 @@ class Asignacion extends Model
 
     public function operador(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'operador_id');
+        return $this->belongsTo(User::class, 'usuario_registro_id');
+    }
+
+    public function usuarioRegistro(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'usuario_registro_id');
     }
 }

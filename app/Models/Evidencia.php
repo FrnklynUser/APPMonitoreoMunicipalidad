@@ -12,8 +12,9 @@ class Evidencia extends Model
     protected $fillable = [
         'incidencia_id',
         'tipo',
-        'ruta',
-        'notas',
+        'ruta_archivo',
+        'descripcion',
+        'fecha_registro',
     ];
 
     public function incidencia(): BelongsTo

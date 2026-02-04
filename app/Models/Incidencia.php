@@ -11,18 +11,21 @@ class Incidencia extends Model
     protected $table = 'incidencias';
 
     protected $fillable = [
-        'codigo',
-        'usuario_id',
-        'tipo_incidencia_id',
-        'estado',
-        'descripcion',
+        'codigo_incidencia',
+        'fecha_registro',
+        'hora_registro',
+        'tipo_usuario',
+        'codigo_usuario',
         'latitud',
         'longitud',
         'precision_gps',
-        'fecha_registro',
+        'tipo_incidencia_id',
+        'estado',
+        'descripcion',
         'fecha_asignacion',
         'fecha_llegada',
         'fecha_cierre',
+        'usuario_id',
     ];
 
     protected $casts = [
@@ -52,5 +55,10 @@ class Incidencia extends Model
     public function evidencias(): HasMany
     {
         return $this->hasMany(Evidencia::class, 'incidencia_id');
+    }
+
+    public function getHoraRegistroAttribute()
+    {
+        return $this->fecha_registro ? $this->fecha_registro->format('H:i') : null;
     }
 }

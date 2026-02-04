@@ -24,7 +24,7 @@ class UnidadesSeeder extends Seeder
         foreach ($unidades as $unidad) {
             DB::table('unidades')->insert([
                 'nombre' => $unidad['nombre'],
-                'tipo' => $unidad['tipo'],
+                'tipo_unidad' => $unidad['tipo'],
                 'disponible' => $unidad['disponible'],
                 'created_at' => now(),
                 'updated_at' => now(),

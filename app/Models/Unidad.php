@@ -11,9 +11,11 @@ class Unidad extends Model
 
     protected $fillable = [
         'nombre',
-        'tipo',
+        'tipo_unidad',
         'latitud',
         'longitud',
+        'estado_actual',
+        'ubicacion_actual',
         'disponible',
     ];
 
@@ -21,6 +23,7 @@ class Unidad extends Model
         'latitud' => 'decimal:8',
         'longitud' => 'decimal:8',
         'disponible' => 'boolean',
+        'ubicacion_actual' => 'array',
     ];
 
     public function asignaciones(): HasMany

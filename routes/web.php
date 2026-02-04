@@ -17,7 +17,10 @@ Route::get('/register', function () {
 
 // Rutas protegidas
 Route::middleware(['auth'])->group(function () {
-    Route::get('/dashboard', function () {
-        return view('paginas.dashboard.index');
-    })->name('dashboard');
+    Route::get('/dashboard', [App\Http\Controllers\DashboardController::class, 'index'])->name('dashboard');
+    
+    // Incident management routes
+    Route::resource('incidencias', App\Http\Controllers\IncidenciaController::class);
+    Route::resource('asignaciones', App\Http\Controllers\AsignacionController::class);
+    Route::resource('evidencias', App\Http\Controllers\EvidenciaController::class);
 });
