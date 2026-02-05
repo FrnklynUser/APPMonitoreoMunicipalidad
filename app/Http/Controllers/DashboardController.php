@@ -15,7 +15,7 @@ class DashboardController extends Controller
         // Get statistics for the dashboard
         $totalIncidencias = Incidencia::count();
         $incidenciasActivas = Incidencia::whereIn('estado', ['pendiente', 'en_proceso'])->count();
-        $incidenciasAsignadas = Incidencia::whereNotNull('unidad_asignada_id')->count();
+        $incidenciasAsignadas = Incidencia::whereHas('asignaciones')->count();
         $incidenciasCerradas = Incidencia::where('estado', 'cerrado')->count();
         
         // Get recent incidents
