@@ -88,7 +88,7 @@
             <h3 class="text-lg leading-6 font-medium text-gray-900">Ubicación GPS</h3>
         </div>
         <div class="px-4 py-5 sm:p-6">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">Latitud</h4>
                     <p class="mt-1 text-sm text-gray-900">{{ $incidencia->latitud }}</p>
@@ -111,6 +111,12 @@
                         @endif
                     </p>
                 </div>
+            </div>
+            
+            <!-- Map Visualization -->
+            <div class="mt-6">
+                <h4 class="text-sm font-medium text-gray-500 mb-3">Visualización en Mapa</h4>
+                <div id="map" style="height: 300px; width: 100%; border-radius: 0.5rem; border: 1px solid #e5e7eb;" data-lat="{{ $incidencia->latitud }}" data-lng="{{ $incidencia->longitud }}" data-codigo="{{ $incidencia->codigo_incidencia }}" data-tipo="{{ $incidencia->tipoIncidencia->nombre ?? 'N/A' }}" data-estado="{{ $incidencia->estado }}"></div>
             </div>
         </div>
     </div>
@@ -209,4 +215,38 @@
         </div>
     </div>
 </div>
+
+<!-- Leaflet CSS and JS for maps -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Get the coordinates from data attributes
+        const mapElement = document.getElementById('map');
+        const lat = parseFloat(mapElement.getAttribute('data-lat'));
+        const lng = parseFloat(mapElement.getAttribute('data-lng'));
+        const codigo = mapElement.getAttribute('data-codigo');
+        const tipo = mapElement.getAttribute('data-tipo');
+        const estado = mapElement.getAttribute('data-estado');
+        
+        // Initialize the map
+        const map = L.map('map').setView([lat, lng], 15);
+        
+        // Add OpenStreetMap tiles
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+            maxZoom: 19,
+        }).addTo(map);
+        
+        // Add marker for the incident location
+        const marker = L.marker([lat, lng]).addTo(map);
+        
+        // Add popup with incident information
+        marker.bindPopup(`<b>Incidencia:</b> \${codigo}<br>` + 
+                      `<b>Tipo:</b> \${tipo}<br>` +
+                      `<b>Estado:</b> \${estado}`).openPopup();
+    });
+</script>
+
 @endsection

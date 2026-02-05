@@ -42,7 +42,7 @@
                 <!-- User ID -->
                 <div>
                     <label for="codigo_usuario" class="block text-sm font-medium text-gray-700">Código/ID del Usuario</label>
-                    <input type="text" name="codigo_usuario" id="codigo_usuario" required value="{{ old('codigo_usuario') }}" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                    <input type="text" name="codigo_usuario" id="codigo_usuario" required value="{{ old('codigo_usuario') }}" placeholder="Ingrese su código de identificación, ej: SER001" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4">
                     @error('codigo_usuario')
                         <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
                     @enderror
@@ -64,8 +64,14 @@
 
                 <!-- Latitude -->
                 <div>
-                    <label for="latitud" class="block text-sm font-medium text-gray-700">Latitud</label>
-                    <input type="number" name="latitud" id="latitud" required step="any" value="{{ old('latitud') }}" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                    <div class="flex items-center justify-between">
+                        <label for="latitud" class="block text-sm font-medium text-gray-700">Latitud</label>
+                        <button type="button" id="getLocationBtn" class="text-sm font-medium text-blue-600 hover:text-blue-500">
+                            Usar mi ubicación actual
+                        </button>
+                    </div>
+                    <input type="number" name="latitud" id="latitud" required step="any" value="{{ old('latitud') }}" placeholder="Ej: -6.7702, use el botón para auto-obtener" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4">
+                    <div id="locationStatus" class="mt-1 text-sm text-gray-500 hidden"></div>
                     @error('latitud')
                         <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
                     @enderror
@@ -74,7 +80,7 @@
                 <!-- Longitude -->
                 <div>
                     <label for="longitud" class="block text-sm font-medium text-gray-700">Longitud</label>
-                    <input type="number" name="longitud" id="longitud" required step="any" value="{{ old('longitud') }}" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                    <input type="number" name="longitud" id="longitud" required step="any" value="{{ old('longitud') }}" placeholder="Ej: -79.8457, use el botón para auto-obtener" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4">
                     @error('longitud')
                         <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
                     @enderror
@@ -84,7 +90,7 @@
             <!-- Description -->
             <div class="mb-6">
                 <label for="descripcion" class="block text-sm font-medium text-gray-700">Descripción del Incidente</label>
-                <textarea name="descripcion" id="descripcion" rows="4" required class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">{{ old('descripcion') }}</textarea>
+                <textarea name="descripcion" id="descripcion" rows="6" required placeholder="Describa detalladamente el incidente ocurrido, incluyendo información relevante como personas involucradas, objetos, circunstancias, etc." class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4">{{ old('descripcion') }}</textarea>
                 @error('descripcion')
                     <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
                 @enderror
@@ -102,4 +108,79 @@
         </form>
     </div>
 </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const getLocationBtn = document.getElementById('getLocationBtn');
+        const latInput = document.getElementById('latitud');
+        const lngInput = document.getElementById('longitud');
+        const statusDiv = document.getElementById('locationStatus');
+        
+        getLocationBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            if (!navigator.geolocation) {
+                statusDiv.textContent = 'La geolocalización no es compatible con su navegador.';
+                statusDiv.classList.remove('hidden');
+                return;
+            }
+            
+            statusDiv.textContent = 'Obteniendo ubicación...';
+            statusDiv.classList.remove('hidden');
+            
+            navigator.geolocation.getCurrentPosition(
+                function(position) {
+                    // Set the latitude and longitude values
+                    latInput.value = position.coords.latitude.toFixed(8);
+                    lngInput.value = position.coords.longitude.toFixed(8);
+                    
+                    // Calculate GPS precision based on accuracy
+                    const accuracy = position.coords.accuracy;
+                    let precision = 'media';
+                    if (accuracy <= 10) {
+                        precision = 'alta';
+                    } else if (accuracy <= 50) {
+                        precision = 'media';
+                    } else {
+                        precision = 'baja';
+                    }
+                    
+                    // Set the precision dropdown
+                    document.getElementById('precision_gps').value = precision;
+                    
+                    statusDiv.innerHTML = `Ubicación obtenida: ${position.coords.latitude.toFixed(6)}, ${position.coords.longitude.toFixed(6)} | Precisión: ${Math.round(accuracy)}m`;
+                    statusDiv.className = 'mt-1 text-sm text-green-600';
+                },
+                function(error) {
+                    statusDiv.classList.remove('hidden');
+                    
+                    switch(error.code) {
+                        case error.PERMISSION_DENIED:
+                            statusDiv.textContent = 'Permiso denegado para acceder a la ubicación.';
+                            statusDiv.className = 'mt-1 text-sm text-red-600';
+                            break;
+                        case error.POSITION_UNAVAILABLE:
+                            statusDiv.textContent = 'La información de ubicación no está disponible.';
+                            statusDiv.className = 'mt-1 text-sm text-red-600';
+                            break;
+                        case error.TIMEOUT:
+                            statusDiv.textContent = 'Tiempo de espera agotado para obtener la ubicación.';
+                            statusDiv.className = 'mt-1 text-sm text-red-600';
+                            break;
+                        default:
+                            statusDiv.textContent = 'Error desconocido al obtener la ubicación.';
+                            statusDiv.className = 'mt-1 text-sm text-red-600';
+                            break;
+                    }
+                },
+                {
+                    enableHighAccuracy: true,
+                    timeout: 10000,
+                    maximumAge: 60000
+                }
+            );
+        });
+    });
+</script>
+
 @endsection

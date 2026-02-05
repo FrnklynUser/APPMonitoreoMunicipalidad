@@ -15,7 +15,7 @@
                 <!-- Incident -->
                 <div>
                     <label for="incidencia_id" class="block text-sm font-medium text-gray-700">Incidente</label>
-                    <select name="incidencia_id" id="incidencia_id" required class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md">
+                    <select name="incidencia_id" id="incidencia_id" required class="mt-1 block w-full pl-3 pr-10 py-3 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 rounded-md">
                         <option value="">Seleccione un incidente...</option>
                         @foreach($incidencias as $incidencia)
                             <option value="{{ $incidencia->id }}" {{ request('incidencia_id') == $incidencia->id ? 'selected' : '' }}>
@@ -31,7 +31,7 @@
                 <!-- Unit -->
                 <div>
                     <label for="unidad_id" class="block text-sm font-medium text-gray-700">Unidad Asignada</label>
-                    <select name="unidad_id" id="unidad_id" required class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md">
+                    <select name="unidad_id" id="unidad_id" required class="mt-1 block w-full pl-3 pr-10 py-3 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 rounded-md">
                         <option value="">Seleccione una unidad...</option>
                         @foreach($unidades as $unidad)
                             <option value="{{ $unidad->id }}">
@@ -47,7 +47,7 @@
                 <!-- Message -->
                 <div class="md:col-span-2">
                     <label for="mensaje" class="block text-sm font-medium text-gray-700">Mensaje para la Unidad</label>
-                    <textarea name="mensaje" id="mensaje" rows="3" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">{{ old('mensaje') }}</textarea>
+                    <textarea name="mensaje" id="mensaje" rows="4" placeholder="Describa las instrucciones específicas para la unidad asignada, detalles del incidente, o cualquier información adicional necesaria para el manejo del caso" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4">{{ old('mensaje') }}</textarea>
                     @error('mensaje')
                         <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
                     @enderror

@@ -15,7 +15,7 @@
                 <!-- Incident -->
                 <div>
                     <label for="incidencia_id" class="block text-sm font-medium text-gray-700">Incidente</label>
-                    <select name="incidencia_id" id="incidencia_id" required class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md">
+                    <select name="incidencia_id" id="incidencia_id" required class="mt-1 block w-full pl-3 pr-10 py-3 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 rounded-md">
                         <option value="">Seleccione un incidente...</option>
                         @foreach($incidencias as $incidencia)
                             <option value="{{ $incidencia->id }}" {{ request('incidencia_id') == $incidencia->id ? 'selected' : '' }}>
@@ -31,7 +31,7 @@
                 <!-- Type -->
                 <div>
                     <label for="tipo" class="block text-sm font-medium text-gray-700">Tipo de Evidencia</label>
-                    <select name="tipo" id="tipo" required class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md">
+                    <select name="tipo" id="tipo" required class="mt-1 block w-full pl-3 pr-10 py-3 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 rounded-md">
                         <option value="">Seleccione...</option>
                         <option value="foto">Foto</option>
                         <option value="video">Video</option>
@@ -46,7 +46,7 @@
                 <!-- Description -->
                 <div class="md:col-span-2">
                     <label for="descripcion" class="block text-sm font-medium text-gray-700">Descripción</label>
-                    <textarea name="descripcion" id="descripcion" rows="3" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">{{ old('descripcion') }}</textarea>
+                    <textarea name="descripcion" id="descripcion" rows="4" placeholder="Describa brevemente la evidencia, incluya detalles relevantes sobre lo que se observa o escucha en el contenido multimedia" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4">{{ old('descripcion') }}</textarea>
                     @error('descripcion')
                         <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
                     @enderror
