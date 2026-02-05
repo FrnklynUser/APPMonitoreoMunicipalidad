@@ -8,7 +8,7 @@
     </div>
 
     <div class="bg-white shadow overflow-hidden sm:rounded-lg p-6">
-        <form action="{{ route('evidencias.store') }}" method="POST" enctype="multipart/form-data">
+        <form action="{{ route('serenazgo.evidencias.store') }}" method="POST" enctype="multipart/form-data">
             @csrf
             
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
@@ -17,11 +17,13 @@
                     <label for="incidencia_id" class="block text-sm font-medium text-gray-700">Incidente</label>
                     <select name="incidencia_id" id="incidencia_id" required class="mt-1 block w-full pl-3 pr-10 py-3 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 rounded-md">
                         <option value="">Seleccione un incidente...</option>
-                        @foreach($incidencias as $incidencia)
+                        @forelse($incidencias as $incidencia)
                             <option value="{{ $incidencia->id }}" {{ request('incidencia_id') == $incidencia->id ? 'selected' : '' }}>
                                 {{ $incidencia->codigo_incidencia }} - {{ $incidencia->tipoIncidencia->nombre ?? 'N/A' }}
                             </option>
-                        @endforeach
+                        @empty
+                            <option value="">No hay incidencias disponibles</option>
+                        @endforelse
                     </select>
                     @error('incidencia_id')
                         <p class="mt-2 text-sm text-red-600">{{ $message }}</p>

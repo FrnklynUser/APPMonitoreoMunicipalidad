@@ -34,7 +34,7 @@
                 </div>
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">Fecha y Hora de Registro</h4>
-                    <p class="mt-1 text-sm text-gray-900">{{ $incidencia->fecha_registro->format('d/m/Y H:i') }}</p>
+                    <p class="mt-1 text-sm text-gray-900">{{ $incidencia->fecha_registro ? $incidencia->fecha_registro->format('d/m/Y H:i') : '—' }}</p>
                 </div>
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">Tipo de Usuario</h4>

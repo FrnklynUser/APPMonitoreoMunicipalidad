@@ -36,11 +36,11 @@
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $evidencia->incidencia->codigo_incidencia ?? 'N/A' }}</td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 capitalize">{{ $evidencia->tipo }}</td>
                             <td class="px-6 py-4 text-sm text-gray-500 max-w-xs truncate">{{ $evidencia->descripcion }}</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $evidencia->fecha_registro->format('d/m/Y H:i') }}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $evidencia->fecha_registro ? $evidencia->fecha_registro->format('d/m/Y H:i') : '—' }}</td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                                <a href="{{ route('evidencias.show', $evidencia->id) }}" class="text-indigo-600 hover:text-indigo-900 mr-3">Ver</a>
-                                <a href="{{ route('evidencias.edit', $evidencia->id) }}" class="text-blue-600 hover:text-blue-900 mr-3">Editar</a>
-                                <form action="{{ route('evidencias.destroy', $evidencia->id) }}" method="POST" class="inline-block" onsubmit="return confirm('¿Está seguro de eliminar esta evidencia?')">
+                                <a href="{{ route('serenazgo.evidencias.show', $evidencia->id) }}" class="text-indigo-600 hover:text-indigo-900 mr-3">Ver</a>
+                                <a href="{{ route('serenazgo.evidencias.edit', $evidencia->id) }}" class="text-blue-600 hover:text-blue-900 mr-3">Editar</a>
+                                <form action="{{ route('serenazgo.evidencias.destroy', $evidencia->id) }}" method="POST" class="inline-block" onsubmit="return confirm('¿Está seguro de eliminar esta evidencia?')">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="text-red-600 hover:text-red-900">Eliminar</button>

@@ -9,10 +9,10 @@
                 <p class="mt-2 text-gray-600">Evidencia registrada para el incidente</p>
             </div>
             <div class="flex space-x-3">
-                <a href="{{ route('evidencias.edit', $evidencia->id) }}" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                <a href="{{ route('serenazgo.evidencias.edit', $evidencia->id) }}" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
                     Editar
                 </a>
-                <a href="{{ route('evidencias.index') }}" class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                <a href="{{ route('serenazgo.evidencias.index') }}" class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
                     Volver
                 </a>
             </div>
@@ -40,7 +40,7 @@
                 </div>
                 <div class="md:col-span-2">
                     <h4 class="text-sm font-medium text-gray-500">Fecha de Registro</h4>
-                    <p class="mt-1 text-sm text-gray-900">{{ $evidencia->fecha_registro->format('d/m/Y H:i') }}</p>
+                    <p class="mt-1 text-sm text-gray-900">{{ $evidencia->fecha_registro ? $evidencia->fecha_registro->format('d/m/Y H:i') : '—' }}</p>
                 </div>
                 @if($evidencia->ruta_archivo)
                 <div class="md:col-span-2">

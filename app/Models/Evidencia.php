@@ -17,6 +17,10 @@ class Evidencia extends Model
         'fecha_registro',
     ];
 
+    protected $casts = [
+        'fecha_registro' => 'datetime',
+    ];
+
     public function incidencia(): BelongsTo
     {
         return $this->belongsTo(Incidencia::class, 'incidencia_id');

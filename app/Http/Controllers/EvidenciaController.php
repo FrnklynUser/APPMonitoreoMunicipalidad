@@ -24,7 +24,10 @@ class EvidenciaController extends Controller
             abort(403, 'Acceso no autorizado');
         }
         
-        $evidencias = Evidencia::with(['incidencia.tipoIncidencia', 'unidad'])->latest()->paginate(10);
+        $unidadIds = Unidad::where('usuario_id', $user->id)->pluck('id');
+        $evidencias = Evidencia::whereHas('incidencia.asignaciones', function($query) use ($unidadIds) {
+            $query->whereIn('unidad_id', $unidadIds);
+        })->with(['incidencia.tipoIncidencia'])->latest()->paginate(10);
         return view('paginas.evidencias.index', compact('evidencias'));
     }
 
@@ -41,11 +44,18 @@ class EvidenciaController extends Controller
             abort(403, 'Acceso no autorizado');
         }
         
-        // Only show incidents assigned to user's units
+        // Only show incidents assigned to user's units (distinct, ordered)
         $unidadIds = Unidad::where('usuario_id', $user->id)->pluck('id');
-        $incidencias = Incidencia::whereHas('asignaciones', function($query) use ($unidadIds) {
-            $query->whereIn('unidad_id', $unidadIds);
-        })->get();
+        $incidencias = Incidencia::select('incidencias.*')
+            ->whereHas('asignaciones', function($query) use ($unidadIds) {
+                $query->whereIn('unidad_id', $unidadIds);
+            })
+            ->with('tipoIncidencia')
+            ->orderBy('fecha_registro', 'desc')
+            ->distinct()
+            ->get();
+        
+        // ...existing code...
         
         return view('paginas.evidencias.create', compact('incidencias'));
     }
@@ -83,7 +93,7 @@ class EvidenciaController extends Controller
             'fecha_registro' => now(),
         ]);
 
-        return redirect()->route('evidencias.show', $evidencia->id)->with('success', 'Evidencia registrada correctamente.');
+        return redirect()->route('serenazgo.evidencias.show', $evidencia->id)->with('success', 'Evidencia registrada correctamente.');
     }
 
     /**
@@ -179,7 +189,7 @@ class EvidenciaController extends Controller
             'descripcion' => $request->descripcion,
         ]);
 
-        return redirect()->route('evidencias.show', $evidencia->id)->with('success', 'Evidencia actualizada correctamente.');
+        return redirect()->route('serenazgo.evidencias.show', $evidencia->id)->with('success', 'Evidencia actualizada correctamente.');
     }
 
     /**

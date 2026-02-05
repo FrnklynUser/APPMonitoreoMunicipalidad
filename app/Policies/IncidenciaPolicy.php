@@ -14,7 +14,16 @@ class IncidenciaPolicy
     public function viewAny(User $user): bool
     {
         // Control Municipal can view all incidents
-        return $user->rol === 'control_municipal';
+        if ($user->rol === 'control_municipal') {
+            return true;
+        }
+
+        // Serenazgo can view incidents assigned to their units
+        if ($user->rol === 'serenazgo') {
+            return true;
+        }
+
+        return false;
     }
 
     /**
