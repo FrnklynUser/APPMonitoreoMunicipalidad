@@ -18,11 +18,6 @@ class AsignacionController extends Controller
         $this->authorize('viewAny', Asignacion::class);
         $user = Auth::user();
         
-        // Only control municipal users can access assignments
-        if ($user->rol !== 'control_municipal') {
-            abort(403, 'Acceso no autorizado');
-        }
-        
         $asignaciones = Asignacion::with(['incidencia.tipoIncidencia', 'unidad', 'usuarioRegistro'])->latest()->paginate(10);
         return view('paginas.asignaciones.index', compact('asignaciones'));
     }
@@ -33,7 +28,7 @@ class AsignacionController extends Controller
     public function create()
     {
         $this->authorize('create', Asignacion::class);
-        $incidencias = Incidencia::where('estado', 'pendiente')->get();
+        $incidencias = Incidencia::all();
         $unidades = Unidad::where('disponible', true)->get();
         return view('paginas.asignaciones.create', compact('incidencias', 'unidades'));
     }
@@ -45,11 +40,6 @@ class AsignacionController extends Controller
     {
         $this->authorize('create', Asignacion::class);
         $user = Auth::user();
-        
-        // Only control municipal users can create assignments
-        if ($user->rol !== 'control_municipal') {
-            abort(403, 'Acceso no autorizado');
-        }
         
         $request->validate([
             'incidencia_id' => 'required|exists:incidencias,id',
@@ -75,7 +65,7 @@ class AsignacionController extends Controller
         $incidencia = Incidencia::find($request->incidencia_id);
         $incidencia->update(['estado' => 'asignado']);
 
-        return redirect()->route('asignaciones.show', $asignacion->id)->with('success', 'Asignación creada correctamente.');
+        return redirect()->route('control-municipal.asignaciones.show', $asignacion->id)->with('success', 'Asignación creada correctamente.');
     }
 
     /**
@@ -85,11 +75,6 @@ class AsignacionController extends Controller
     {
         $this->authorize('view', $asignacion);
         $user = Auth::user();
-        
-        // Only control municipal users can access assignments
-        if ($user->rol !== 'control_municipal') {
-            abort(403, 'Acceso no autorizado');
-        }
         
         $asignacion->load(['incidencia.tipoIncidencia', 'unidad', 'usuarioRegistro']);
         return view('paginas.asignaciones.show', compact('asignacion'));
@@ -126,7 +111,7 @@ class AsignacionController extends Controller
         // Update the incident status as well
         $asignacion->incidencia->update(['estado' => $request->estado_actual]);
 
-        return redirect()->route('asignaciones.show', $asignacion->id)->with('success', 'Asignación actualizada correctamente.');
+        return redirect()->route('control-municipal.asignaciones.show', $asignacion->id)->with('success', 'Asignación actualizada correctamente.');
     }
 
     /**

@@ -25,7 +25,7 @@ class RoleMiddleware
 
         $user = Auth::user();
         
-        if (!$user->hasRole($role)) {
+        if (!$user->roles->contains($role)) {
             abort(403, 'Unauthorized access. You do not have the required role.');
         }
 

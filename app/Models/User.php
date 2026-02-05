@@ -93,4 +93,12 @@ class User extends Authenticatable
     {
         return $this->rol === $role;
     }
+
+    /**
+     * Relación con el modelo Unidad.
+     */
+    public function unidades()
+    {
+        return $this->hasMany(Unidad::class, 'usuario_id');
+    }
 }

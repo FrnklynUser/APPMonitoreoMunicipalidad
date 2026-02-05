@@ -45,6 +45,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/incidencias/{incidencia}', [App\Http\Controllers\IncidenciaController::class, 'show'])->name('control-municipal.incidencias.show');
         Route::get('/incidencias/{incidencia}/edit', [App\Http\Controllers\IncidenciaController::class, 'edit'])->name('control-municipal.incidencias.edit');
         Route::put('/incidencias/{incidencia}', [App\Http\Controllers\IncidenciaController::class, 'update'])->name('control-municipal.incidencias.update');
+        Route::delete('/incidencias/{incidencia}', [App\Http\Controllers\IncidenciaController::class, 'destroy'])->name('control-municipal.incidencias.destroy');
     });
     
     // Serenazgo routes - can view assigned incidents and update status

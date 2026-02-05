@@ -8,7 +8,7 @@
     </div>
 
     <div class="bg-white shadow overflow-hidden sm:rounded-lg p-6">
-        <form action="{{ route('asignaciones.store') }}" method="POST">
+        <form action="{{ route('control-municipal.asignaciones.store') }}" method="POST">
             @csrf
             
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">

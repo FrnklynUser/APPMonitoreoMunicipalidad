@@ -154,7 +154,7 @@
                                     <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">{{ $asignacion->estado_actual }}</span>
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                                    <a href="{{ route('asignaciones.show', $asignacion->id) }}" class="text-indigo-600 hover:text-indigo-900">Ver Detalles</a>
+                                    <a href="{{ route('control-municipal.asignaciones.show', $asignacion) }}" class="text-indigo-600 hover:text-indigo-900">Ver Detalles</a>
                                 </td>
                             </tr>
                             @endforeach

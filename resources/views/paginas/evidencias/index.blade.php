@@ -8,7 +8,7 @@
                 <h1 class="text-3xl font-bold text-gray-900">Gestión de Evidencias</h1>
                 <p class="mt-2 text-gray-600">Listado de todas las evidencias registradas</p>
             </div>
-            <a href="{{ route('evidencias.create') }}" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+            <a href="{{ route('serenazgo.evidencias.create') }}" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
                 Nueva Evidencia
             </a>
         </div>
