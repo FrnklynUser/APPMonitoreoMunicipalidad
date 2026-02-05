@@ -14,26 +14,29 @@ class UserSeeder extends Seeder
     {
         // Usuario Ciudadano
         \App\Models\User::create([
-            'name' => 'Usuario Demo',
-            'email' => 'usuario@ejemplo.com',
-            'password' => \Illuminate\Support\Facades\Hash::make('password'),
+            'name' => 'Usuario Ciudadano',
+            'email' => 'ciudadano@ejemplo.com',
+            'password' => \Illuminate\Support\Facades\Hash::make('ciudadano123'),
             'email_verified_at' => now(),
+            'rol' => 'ciudadano',
         ]);
 
-        // Usuario Admin
+        // Usuario Control Municipal
         \App\Models\User::create([
-            'name' => 'Administrador',
-            'email' => 'admin@gestordereportes.com',
-            'password' => \Illuminate\Support\Facades\Hash::make('admin123'),
+            'name' => 'Personal Control Municipal',
+            'email' => 'control@municipalidad.gob.pe',
+            'password' => \Illuminate\Support\Facades\Hash::make('control123'),
             'email_verified_at' => now(),
+            'rol' => 'control_municipal',
         ]);
 
-        // Usuario Operador
+        // Usuario Serenazgo
         \App\Models\User::create([
-            'name' => 'Operador Serenazgo',
-            'email' => 'operador@serenazgo.gob.pe',
-            'password' => \Illuminate\Support\Facades\Hash::make('operador123'),
+            'name' => 'Personal Serenazgo',
+            'email' => 'serenazgo@serenazgo.gob.pe',
+            'password' => \Illuminate\Support\Facades\Hash::make('serenazgo123'),
             'email_verified_at' => now(),
+            'rol' => 'serenazgo',
         ]);
     }
 }

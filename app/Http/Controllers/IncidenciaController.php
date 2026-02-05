@@ -16,7 +16,52 @@ class IncidenciaController extends Controller
      */
     public function index()
     {
-        $incidencias = Incidencia::with(['tipoIncidencia', 'usuario'])->latest()->paginate(10);
+        $user = Auth::user();
+        
+        if ($user->rol === 'ciudadano') {
+            // Ciudadanos can only see their own incidents
+            $incidencias = Incidencia::where('usuario_id', $user->id)
+                ->with(['tipoIncidencia', 'usuario', 'asignaciones.unidad'])
+                ->latest()
+                ->paginate(10);
+        } elseif ($user->rol === 'control_municipal') {
+            // Control municipal can see all incidents
+            $incidencias = Incidencia::with(['tipoIncidencia', 'usuario', 'asignaciones.unidad'])
+                ->latest()
+                ->paginate(10);
+        } elseif ($user->rol === 'serenazgo') {
+            // Serenazgo can see incidents assigned to their units
+            $unidadIds = Unidad::where('usuario_id', $user->id)->pluck('id');
+            $incidencias = Incidencia::whereHas('asignaciones', function($query) use ($unidadIds) {
+                $query->whereIn('unidad_id', $unidadIds);
+            })
+            ->with(['tipoIncidencia', 'usuario', 'asignaciones.unidad'])
+            ->latest()
+            ->paginate(10);
+        } else {
+            $incidencias = Incidencia::with(['tipoIncidencia', 'usuario', 'asignaciones.unidad'])
+                ->latest()
+                ->paginate(10);
+        }
+        return view('paginas.incidencias.index', compact('incidencias'));
+    }
+
+    /**
+     * Display incidents for the authenticated user (ciudadano)
+     */
+    public function misIncidencias()
+    {
+        $user = Auth::user();
+        
+        if ($user->rol === 'ciudadano') {
+            $incidencias = Incidencia::where('usuario_id', $user->id)
+                ->with(['tipoIncidencia', 'usuario', 'asignaciones.unidad'])
+                ->latest()
+                ->paginate(10);
+        } else {
+            abort(403, 'Acceso no autorizado');
+        }
+        
         return view('paginas.incidencias.index', compact('incidencias'));
     }
 
@@ -107,6 +152,52 @@ class IncidenciaController extends Controller
         ]);
 
         return redirect()->route('incidencias.show', $incidencia->id)->with('success', 'Incidente actualizado correctamente.');
+    }
+
+    /**
+     * Update the status of an incident (for serenazgo users)
+     */
+    public function actualizarEstado(Request $request, Incidencia $incidencia)
+    {
+        $user = Auth::user();
+        
+        // Check if the user is serenazgo and the incident is assigned to their unit
+        if ($user->rol !== 'serenazgo') {
+            abort(403, 'Acceso no autorizado');
+        }
+        
+        // Verify that the incident is assigned to a unit that belongs to this user
+        $unidadIds = Unidad::where('usuario_id', $user->id)->pluck('id');
+        $isAssignedToUserUnit = $incidencia->asignaciones()->whereIn('unidad_id', $unidadIds)->exists();
+        
+        if (!$isAssignedToUserUnit) {
+            abort(403, 'Este incidente no está asignado a ninguna de sus unidades');
+        }
+        
+        $request->validate([
+            'estado' => 'required|in:pendiente,asignado,en_proceso,atendido,no_procede,cerrado',
+            'comentarios_actualizacion' => 'nullable|string',
+        ]);
+        
+        $incidencia->estado = $request->estado;
+        
+        // Update the appropriate timestamp based on the status
+        switch($request->estado) {
+            case 'asignado':
+                $incidencia->fecha_asignacion = now();
+                break;
+            case 'en_proceso':
+                $incidencia->fecha_inicio = now();
+                break;
+            case 'atendido':
+            case 'cerrado':
+                $incidencia->fecha_cierre = now();
+                break;
+        }
+        
+        $incidencia->save();
+        
+        return redirect()->back()->with('success', 'Estado del incidente actualizado correctamente.');
     }
 
     /**

@@ -20,6 +20,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'rol',
     ];
 
     /**
@@ -32,6 +33,12 @@ class User extends Authenticatable
         'remember_token',
     ];
 
+    protected $casts = [
+        'email_verified_at' => 'datetime',
+        'password' => 'hashed',
+        'rol' => 'string',
+    ];
+
     /**
      * Get the attributes that should be cast.
      *
@@ -42,6 +49,48 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'rol' => 'string',
         ];
+    }
+
+    /**
+     * Check if the user is a citizen
+     *
+     * @return bool
+     */
+    public function isCiudadano(): bool
+    {
+        return $this->rol === 'ciudadano';
+    }
+
+    /**
+     * Check if the user is municipal control staff
+     *
+     * @return bool
+     */
+    public function isControlMunicipal(): bool
+    {
+        return $this->rol === 'control_municipal';
+    }
+
+    /**
+     * Check if the user is serenazgo personnel
+     *
+     * @return bool
+     */
+    public function isSerenazgo(): bool
+    {
+        return $this->rol === 'serenazgo';
+    }
+
+    /**
+     * Check if the user has a specific role
+     *
+     * @param string $role
+     * @return bool
+     */
+    public function hasRole(string $role): bool
+    {
+        return $this->rol === $role;
     }
 }

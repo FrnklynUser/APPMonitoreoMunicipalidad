@@ -19,16 +19,28 @@
                             <div class="hidden md:block">
                                 <div class="ml-10 flex items-baseline space-x-4">
                                     <!-- Navigation Links -->
-                                    <a href="/" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Inicio</a>
                                     <a href="{{ route('dashboard') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Panel</a>
-                                    <a href="{{ route('incidencias.index') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Incidentes</a>
+                                    
+                                    @if(auth()->user()->rol === 'ciudadano')
+                                    <a href="{{ route('incidencias.create') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Registrar Incidencia</a>
+                                    <a href="{{ route('incidencias.mis') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Mis Incidencias</a>
+                                    @endif
+                                    
+                                    @if(auth()->user()->rol === 'control_municipal')
+                                    <a href="{{ route('incidencias.index') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Ver Incidencias</a>
                                     <a href="{{ route('asignaciones.index') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Asignaciones</a>
+                                    @endif
+                                    
+                                    @if(auth()->user()->rol === 'serenazgo')
+                                    <a href="{{ route('serenazgo.incidencias.index') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Mis Incidencias</a>
                                     <a href="{{ route('evidencias.index') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Evidencias</a>
+                                    @endif
                                 </div>
                             </div>
                         </div>
                         <div class="hidden md:block">
                             <div class="ml-4 flex items-center md:ml-6">
+                                <span class="text-white text-sm mr-4">Rol: {{ Str::title(str_replace('_', ' ', auth()->user()->rol)) }}</span>
                                 <span class="text-white text-sm mr-4">Hola, {{ Auth::user()->name }}</span>
                                 <form method="POST" action="{{ route('logout') }}" class="ml-3">
                                     @csrf
@@ -50,11 +62,24 @@
                 <!-- Mobile menu -->
                 <div :class="{'block': open, 'hidden': !open}" class="hidden md:hidden">
                     <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-                        <a href="/" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Inicio</a>
                         <a href="{{ route('dashboard') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Panel</a>
-                        <a href="{{ route('incidencias.index') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Incidentes</a>
+                        
+                        @if(auth()->user()->rol === 'ciudadano')
+                        <a href="{{ route('incidencias.create') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Registrar Incidencia</a>
+                        <a href="{{ route('incidencias.mis') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Mis Incidencias</a>
+                        @endif
+                        
+                        @if(auth()->user()->rol === 'control_municipal')
+                        <a href="{{ route('incidencias.index') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Ver Incidencias</a>
                         <a href="{{ route('asignaciones.index') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Asignaciones</a>
+                        @endif
+                        
+                        @if(auth()->user()->rol === 'serenazgo')
+                        <a href="{{ route('serenazgo.incidencias.index') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Mis Incidencias</a>
                         <a href="{{ route('evidencias.index') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Evidencias</a>
+                        @endif
+                        
+                        <span class="text-gray-300 block px-3 py-2 rounded-md text-base font-medium">Rol: {{ Str::title(str_replace('_', ' ', auth()->user()->rol)) }}</span>
                         <span class="text-gray-300 block px-3 py-2 rounded-md text-base font-medium">Hola, {{ Auth::user()->name }}</span>
                         <form method="POST" action="{{ route('logout') }}" class="mt-1">
                             @csrf
@@ -78,5 +103,7 @@
     
     <!-- AlpineJS for mobile menu -->
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <!-- Font Awesome for icons -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
 </body>
 </html>

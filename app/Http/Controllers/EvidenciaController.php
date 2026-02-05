@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\Evidencia;
 use App\Models\Incidencia;
+use App\Models\Unidad;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 
 class EvidenciaController extends Controller
@@ -14,7 +16,14 @@ class EvidenciaController extends Controller
      */
     public function index()
     {
-        $evidencias = Evidencia::with(['incidencia'])->latest()->paginate(10);
+        $user = Auth::user();
+        
+        // Only serenazgo users can access evidence
+        if ($user->rol !== 'serenazgo') {
+            abort(403, 'Acceso no autorizado');
+        }
+        
+        $evidencias = Evidencia::with(['incidencia.tipoIncidencia', 'unidad'])->latest()->paginate(10);
         return view('paginas.evidencias.index', compact('evidencias'));
     }
 
@@ -23,7 +32,19 @@ class EvidenciaController extends Controller
      */
     public function create()
     {
-        $incidencias = Incidencia::all();
+        $user = Auth::user();
+        
+        // Only serenazgo users can create evidence
+        if ($user->rol !== 'serenazgo') {
+            abort(403, 'Acceso no autorizado');
+        }
+        
+        // Only show incidents assigned to user's units
+        $unidadIds = Unidad::where('usuario_id', $user->id)->pluck('id');
+        $incidencias = Incidencia::whereHas('asignaciones', function($query) use ($unidadIds) {
+            $query->whereIn('unidad_id', $unidadIds);
+        })->get();
+        
         return view('paginas.evidencias.create', compact('incidencias'));
     }
 
@@ -32,6 +53,13 @@ class EvidenciaController extends Controller
      */
     public function store(Request $request)
     {
+        $user = Auth::user();
+        
+        // Only serenazgo users can create evidence
+        if ($user->rol !== 'serenazgo') {
+            abort(403, 'Acceso no autorizado');
+        }
+        
         $request->validate([
             'incidencia_id' => 'required|exists:incidencias,id',
             'tipo' => 'required|in:foto,video,audio,nota',

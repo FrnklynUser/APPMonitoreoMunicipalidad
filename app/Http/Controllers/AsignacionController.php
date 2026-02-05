@@ -15,7 +15,14 @@ class AsignacionController extends Controller
      */
     public function index()
     {
-        $asignaciones = Asignacion::with(['incidencia', 'unidad', 'usuarioRegistro'])->latest()->paginate(10);
+        $user = Auth::user();
+        
+        // Only control municipal users can access assignments
+        if ($user->rol !== 'control_municipal') {
+            abort(403, 'Acceso no autorizado');
+        }
+        
+        $asignaciones = Asignacion::with(['incidencia.tipoIncidencia', 'unidad', 'usuarioRegistro'])->latest()->paginate(10);
         return view('paginas.asignaciones.index', compact('asignaciones'));
     }
 
@@ -34,6 +41,13 @@ class AsignacionController extends Controller
      */
     public function store(Request $request)
     {
+        $user = Auth::user();
+        
+        // Only control municipal users can create assignments
+        if ($user->rol !== 'control_municipal') {
+            abort(403, 'Acceso no autorizado');
+        }
+        
         $request->validate([
             'incidencia_id' => 'required|exists:incidencias,id',
             'unidad_id' => 'required|exists:unidades,id',
