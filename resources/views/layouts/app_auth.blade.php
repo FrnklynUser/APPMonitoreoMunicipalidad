@@ -22,18 +22,24 @@
                                     <a href="{{ route('dashboard') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Panel</a>
                                     
                                     @if(auth()->user()->rol === 'ciudadano')
-                                    <a href="{{ route('incidencias.create') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Registrar Incidencia</a>
-                                    <a href="{{ route('incidencias.mis') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Mis Incidencias</a>
+                                    @can('create', App\Models\Incidencia::class)
+                                    <a href="{{ route('ciudadano.incidencias.create') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Registrar Incidencia</a>
+                                    @endcan
+                                    <a href="{{ route('ciudadano.incidencias.index') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Mis Incidencias</a>
                                     @endif
                                     
                                     @if(auth()->user()->rol === 'control_municipal')
-                                    <a href="{{ route('incidencias.index') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Ver Incidencias</a>
-                                    <a href="{{ route('asignaciones.index') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Asignaciones</a>
+                                    <a href="{{ route('control-municipal.incidencias.index') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Ver Incidencias</a>
+                                    @can('viewAny', App\Models\Asignacion::class)
+                                    <a href="{{ route('control-municipal.asignaciones.index') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Asignaciones</a>
+                                    @endcan
                                     @endif
                                     
                                     @if(auth()->user()->rol === 'serenazgo')
                                     <a href="{{ route('serenazgo.incidencias.index') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Mis Incidencias</a>
-                                    <a href="{{ route('evidencias.index') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Evidencias</a>
+                                    @can('viewAny', App\Models\Evidencia::class)
+                                    <a href="{{ route('serenazgo.evidencias.index') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Evidencias</a>
+                                    @endcan
                                     @endif
                                 </div>
                             </div>
@@ -65,18 +71,24 @@
                         <a href="{{ route('dashboard') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Panel</a>
                         
                         @if(auth()->user()->rol === 'ciudadano')
-                        <a href="{{ route('incidencias.create') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Registrar Incidencia</a>
-                        <a href="{{ route('incidencias.mis') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Mis Incidencias</a>
+                        @can('create', App\Models\Incidencia::class)
+                        <a href="{{ route('ciudadano.incidencias.create') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Registrar Incidencia</a>
+                        @endcan
+                        <a href="{{ route('ciudadano.incidencias.index') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Mis Incidencias</a>
                         @endif
                         
                         @if(auth()->user()->rol === 'control_municipal')
-                        <a href="{{ route('incidencias.index') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Ver Incidencias</a>
-                        <a href="{{ route('asignaciones.index') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Asignaciones</a>
+                        <a href="{{ route('control-municipal.incidencias.index') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Ver Incidencias</a>
+                        @can('viewAny', App\Models\Asignacion::class)
+                        <a href="{{ route('control-municipal.asignaciones.index') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Asignaciones</a>
+                        @endcan
                         @endif
                         
                         @if(auth()->user()->rol === 'serenazgo')
                         <a href="{{ route('serenazgo.incidencias.index') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Mis Incidencias</a>
-                        <a href="{{ route('evidencias.index') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Evidencias</a>
+                        @can('viewAny', App\Models\Evidencia::class)
+                        <a href="{{ route('serenazgo.evidencias.index') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Evidencias</a>
+                        @endcan
                         @endif
                         
                         <span class="text-gray-300 block px-3 py-2 rounded-md text-base font-medium">Rol: {{ Str::title(str_replace('_', ' ', auth()->user()->rol)) }}</span>

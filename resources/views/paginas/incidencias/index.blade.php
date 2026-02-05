@@ -8,9 +8,21 @@
                 <h1 class="text-3xl font-bold text-gray-900">Gestión de Incidentes</h1>
                 <p class="mt-2 text-gray-600">Listado de todos los incidentes registrados</p>
             </div>
-            <a href="{{ route('incidencias.create') }}" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
-                Nuevo Incidente
+            @can('create', App\Models\Incidencia::class)
+            <a href="{{ route('ciudadano.incidencias.create') }}" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                Registrar Incidente
             </a>
+            @endcan
+            @can('create', App\Models\Asignacion::class)
+            <a href="{{ route('control-municipal.asignaciones.create') }}" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                Asignar Unidad
+            </a>
+            @endcan
+            @can('create', App\Models\Evidencia::class)
+            <a href="{{ route('serenazgo.evidencias.create') }}" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                Agregar Evidencia
+            </a>
+            @endcan
         </div>
     </div>
 
@@ -56,9 +68,9 @@
                                 @endif
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                                <a href="{{ route('incidencias.show', $incidencia->id) }}" class="text-indigo-600 hover:text-indigo-900 mr-3">Ver</a>
-                                <a href="{{ route('incidencias.edit', $incidencia->id) }}" class="text-blue-600 hover:text-blue-900 mr-3">Editar</a>
-                                <form action="{{ route('incidencias.destroy', $incidencia->id) }}" method="POST" class="inline-block" onsubmit="return confirm('¿Está seguro de eliminar este incidente?')">
+                                <a href="{{ auth()->user()->rol === 'control_municipal' ? route('control-municipal.incidencias.show', $incidencia->id) : (auth()->user()->rol === 'ciudadano' ? route('ciudadano.incidencias.show', $incidencia->id) : (auth()->user()->rol === 'serenazgo' ? route('serenazgo.incidencias.show', $incidencia->id) : '#')) }}" class="text-indigo-600 hover:text-indigo-900 mr-3">Ver</a>
+                                @can('update', $incidencia)<a href="{{ auth()->user()->rol === 'control_municipal' ? route('control-municipal.incidencias.edit', $incidencia->id) : (auth()->user()->rol === 'ciudadano' ? route('ciudadano.incidencias.edit', $incidencia->id) : '#') }}" class="text-blue-600 hover:text-blue-900 mr-3">Editar</a>@endcan
+                                <form action="{{ auth()->user()->rol === 'control_municipal' ? route('control-municipal.incidencias.destroy', $incidencia->id) : (auth()->user()->rol === 'ciudadano' ? route('ciudadano.incidencias.destroy', $incidencia->id) : '#') }}" method="POST" class="inline-block" onsubmit="return confirm('¿Está seguro de eliminar este incidente?')">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="text-red-600 hover:text-red-900">Eliminar</button>

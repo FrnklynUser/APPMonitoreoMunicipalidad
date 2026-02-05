@@ -17,6 +17,7 @@ class Unidad extends Model
         'estado_actual',
         'ubicacion_actual',
         'disponible',
+        'usuario_id',
     ];
 
     protected $casts = [
@@ -29,5 +30,10 @@ class Unidad extends Model
     public function asignaciones(): HasMany
     {
         return $this->hasMany(Asignacion::class, 'unidad_id');
+    }
+
+    public function usuario()
+    {
+        return $this->belongsTo(User::class, 'usuario_id');
     }
 }

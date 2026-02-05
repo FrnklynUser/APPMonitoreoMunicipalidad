@@ -16,6 +16,7 @@ class EvidenciaController extends Controller
      */
     public function index()
     {
+        $this->authorize('viewAny', Evidencia::class);
         $user = Auth::user();
         
         // Only serenazgo users can access evidence
@@ -32,6 +33,7 @@ class EvidenciaController extends Controller
      */
     public function create()
     {
+        $this->authorize('create', Evidencia::class);
         $user = Auth::user();
         
         // Only serenazgo users can create evidence
@@ -53,6 +55,7 @@ class EvidenciaController extends Controller
      */
     public function store(Request $request)
     {
+        $this->authorize('create', Evidencia::class);
         $user = Auth::user();
         
         // Only serenazgo users can create evidence
@@ -88,6 +91,22 @@ class EvidenciaController extends Controller
      */
     public function show(Evidencia $evidencia)
     {
+        $this->authorize('view', $evidencia);
+        $user = Auth::user();
+        
+        // Only serenazgo users can access evidence
+        if ($user->rol !== 'serenazgo') {
+            abort(403, 'Acceso no autorizado');
+        }
+        
+        // Ensure the evidence is related to an incident assigned to the user's unit
+        $unidadIds = Unidad::where('usuario_id', $user->id)->pluck('id');
+        $isRelatedToUserUnit = $evidencia->incidencia->asignaciones()->whereIn('unidad_id', $unidadIds)->exists();
+        
+        if (!$isRelatedToUserUnit) {
+            abort(403, 'Esta evidencia no está relacionada con incidentes asignados a sus unidades');
+        }
+        
         $evidencia->load(['incidencia.tipoIncidencia']);
         return view('paginas.evidencias.show', compact('evidencia'));
     }
@@ -97,6 +116,22 @@ class EvidenciaController extends Controller
      */
     public function edit(Evidencia $evidencia)
     {
+        $this->authorize('update', $evidencia);
+        $user = Auth::user();
+        
+        // Only serenazgo users can access evidence
+        if ($user->rol !== 'serenazgo') {
+            abort(403, 'Acceso no autorizado');
+        }
+        
+        // Ensure the evidence is related to an incident assigned to the user's unit
+        $unidadIds = Unidad::where('usuario_id', $user->id)->pluck('id');
+        $isRelatedToUserUnit = $evidencia->incidencia->asignaciones()->whereIn('unidad_id', $unidadIds)->exists();
+        
+        if (!$isRelatedToUserUnit) {
+            abort(403, 'Esta evidencia no está relacionada con incidentes asignados a sus unidades');
+        }
+        
         $incidencias = Incidencia::all();
         return view('paginas.evidencias.edit', compact('evidencia', 'incidencias'));
     }
@@ -106,6 +141,22 @@ class EvidenciaController extends Controller
      */
     public function update(Request $request, Evidencia $evidencia)
     {
+        $this->authorize('update', $evidencia);
+        $user = Auth::user();
+        
+        // Only serenazgo users can access evidence
+        if ($user->rol !== 'serenazgo') {
+            abort(403, 'Acceso no autorizado');
+        }
+        
+        // Ensure the evidence is related to an incident assigned to the user's unit
+        $unidadIds = Unidad::where('usuario_id', $user->id)->pluck('id');
+        $isRelatedToUserUnit = $evidencia->incidencia->asignaciones()->whereIn('unidad_id', $unidadIds)->exists();
+        
+        if (!$isRelatedToUserUnit) {
+            abort(403, 'Esta evidencia no está relacionada con incidentes asignados a sus unidades');
+        }
+        
         $request->validate([
             'incidencia_id' => 'required|exists:incidencias,id',
             'tipo' => 'required|in:foto,video,audio,nota',
@@ -136,12 +187,28 @@ class EvidenciaController extends Controller
      */
     public function destroy(Evidencia $evidencia)
     {
+        $this->authorize('delete', $evidencia);
+        $user = Auth::user();
+        
+        // Only serenazgo users can access evidence
+        if ($user->rol !== 'serenazgo') {
+            abort(403, 'Acceso no autorizado');
+        }
+        
+        // Ensure the evidence is related to an incident assigned to the user's unit
+        $unidadIds = Unidad::where('usuario_id', $user->id)->pluck('id');
+        $isRelatedToUserUnit = $evidencia->incidencia->asignaciones()->whereIn('unidad_id', $unidadIds)->exists();
+        
+        if (!$isRelatedToUserUnit) {
+            abort(403, 'Esta evidencia no está relacionada con incidentes asignados a sus unidades');
+        }
+        
         // Delete file if exists
         if ($evidencia->ruta_archivo) {
             Storage::disk('public')->delete($evidencia->ruta_archivo);
         }
         
         $evidencia->delete();
-        return redirect()->route('evidencias.index')->with('success', 'Evidencia eliminada correctamente.');
+        return redirect()->route('serenazgo.evidencias.index')->with('success', 'Evidencia eliminada correctamente.');
     }
 }

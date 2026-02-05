@@ -15,6 +15,7 @@ class AsignacionController extends Controller
      */
     public function index()
     {
+        $this->authorize('viewAny', Asignacion::class);
         $user = Auth::user();
         
         // Only control municipal users can access assignments
@@ -31,6 +32,7 @@ class AsignacionController extends Controller
      */
     public function create()
     {
+        $this->authorize('create', Asignacion::class);
         $incidencias = Incidencia::where('estado', 'pendiente')->get();
         $unidades = Unidad::where('disponible', true)->get();
         return view('paginas.asignaciones.create', compact('incidencias', 'unidades'));
@@ -41,6 +43,7 @@ class AsignacionController extends Controller
      */
     public function store(Request $request)
     {
+        $this->authorize('create', Asignacion::class);
         $user = Auth::user();
         
         // Only control municipal users can create assignments
@@ -80,6 +83,14 @@ class AsignacionController extends Controller
      */
     public function show(Asignacion $asignacion)
     {
+        $this->authorize('view', $asignacion);
+        $user = Auth::user();
+        
+        // Only control municipal users can access assignments
+        if ($user->rol !== 'control_municipal') {
+            abort(403, 'Acceso no autorizado');
+        }
+        
         $asignacion->load(['incidencia.tipoIncidencia', 'unidad', 'usuarioRegistro']);
         return view('paginas.asignaciones.show', compact('asignacion'));
     }
@@ -89,6 +100,7 @@ class AsignacionController extends Controller
      */
     public function edit(Asignacion $asignacion)
     {
+        $this->authorize('update', $asignacion);
         $incidencias = Incidencia::all();
         $unidades = Unidad::all();
         return view('paginas.asignaciones.edit', compact('asignacion', 'incidencias', 'unidades'));
@@ -99,6 +111,7 @@ class AsignacionController extends Controller
      */
     public function update(Request $request, Asignacion $asignacion)
     {
+        $this->authorize('update', $asignacion);
         $request->validate([
             'unidad_id' => 'required|exists:unidades,id',
             'estado_actual' => 'required|in:asignado,en_proceso,atendido,no_procede,cerrado',
@@ -121,6 +134,7 @@ class AsignacionController extends Controller
      */
     public function destroy(Asignacion $asignacion)
     {
+        $this->authorize('delete', $asignacion);
         $asignacion->delete();
         return redirect()->route('asignaciones.index')->with('success', 'Asignación eliminada correctamente.');
     }
