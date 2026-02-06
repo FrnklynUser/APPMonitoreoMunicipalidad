@@ -241,9 +241,208 @@
             </div>
         </div>
     </div>
+
+    <!-- Pending Incidents Section with Filters -->
+    <div class="mt-8">
+        <div class="bg-white shadow overflow-hidden sm:rounded-lg">
+            <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
+                <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center">
+                    <div>
+                        <h3 class="text-lg leading-6 font-medium text-gray-900">Incidencias Pendientes de Asignación</h3>
+                        <p class="mt-1 text-sm text-gray-500">Incidencias que requieren asignación de unidad</p>
+                    </div>
+                    <div class="mt-4 sm:mt-0 flex flex-wrap gap-3">
+                        <!-- Filter by Type -->
+                        <select id="filterTipo" class="block w-full sm:w-auto pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md">
+                            <option value="">Todos los tipos</option>
+                            @foreach($tiposIncidencia ?? [] as $tipo)
+                                <option value="{{ $tipo->id }}">{{ $tipo->nombre }}</option>
+                            @endforeach
+                        </select>
+                        
+                        <!-- Filter by Date -->
+                        <select id="filterFecha" class="block w-full sm:w-auto pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md">
+                            <option value="">Todas las fechas</option>
+                            <option value="hoy">Hoy</option>
+                            <option value="semana">Esta semana</option>
+                            <option value="mes">Este mes</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pending Incidents Table -->
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Código</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tipo</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Ciudadano</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Ubicación</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Evidencia</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Fecha</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200" id="tablaIncidencias">
+                        @forelse($incidencias->where('estado', 'pendiente') as $incidencia)
+                        <tr class="hover:bg-gray-50" data-tipo="{{ $incidencia->tipo_incidencia_id }}">
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm font-medium text-gray-900">{{ $incidencia->codigo_incidencia }}</div>
+                                <div class="text-xs text-gray-500">Precisión: {{ $incidencia->precision_gps }}</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">
+                                    {{ $incidencia->tipoIncidencia->nombre ?? 'N/A' }}
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="flex items-center">
+                                    <div class="flex-shrink-0 h-8 w-8 bg-gray-200 rounded-full flex items-center justify-center">
+                                        <span class="text-xs font-medium text-gray-600">{{ substr($incidencia->usuario->name ?? 'N', 0, 1) }}</span>
+                                    </div>
+                                    <div class="ml-4">
+                                        <div class="text-sm font-medium text-gray-900">{{ $incidencia->usuario->name ?? 'N/A' }}</div>
+                                        <div class="text-xs text-gray-500">{{ $incidencia->usuario->email ?? 'N/A' }}</div>
+                                        <div class="text-xs text-gray-400">DNI: {{ $incidencia->usuario->dni ?? 'Pendiente' }}</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm text-gray-900">
+                                    <a href="https://www.google.com/maps?q={{ $incidencia->latitud }},{{ $incidencia->longitud }}" 
+                                       target="_blank" 
+                                       class="text-blue-600 hover:text-blue-900 flex items-center">
+                                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                        </svg>
+                                        Ver en Mapa
+                                    </a>
+                                    <div class="text-xs text-gray-500 mt-1">
+                                        {{ number_format($incidencia->latitud, 6) }}, {{ number_format($incidencia->longitud, 6) }}
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                @php
+                                    $fotosCount = 0; // Aquí contar fotos reales
+                                    $videosCount = 0; // Aquí contar videos reales
+                                @endphp
+                                <div class="flex items-center space-x-2">
+                                    @if($fotosCount > 0)
+                                        <span class="inline-flex items-center px-2 py-1 text-xs font-medium bg-blue-100 text-blue-800 rounded">
+                                            <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                            </svg>
+                                            {{ $fotosCount }} fotos
+                                        </span>
+                                    @endif
+                                    @if($videosCount > 0)
+                                        <span class="inline-flex items-center px-2 py-1 text-xs font-medium bg-purple-100 text-purple-800 rounded">
+                                            <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                                            </svg>
+                                            {{ $videosCount }} videos
+                                        </span>
+                                    @endif
+                                    @if($fotosCount == 0 && $videosCount == 0)
+                                        <span class="text-xs text-gray-400">Sin archivos</span>
+                                    @endif
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                {{ $incidencia->fecha_registro ? $incidencia->fecha_registro->format('d/m/Y H:i') : '—' }}
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                <div class="flex items-center space-x-2">
+                                    <button onclick="mostrarModalAsignacion({{ $incidencia->id }}, '{{ $incidencia->codigo_incidencia }}')" 
+                                            class="inline-flex items-center px-3 py-1 border border-transparent text-xs font-medium rounded text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                                        Asignar
+                                    </button>
+                                    <a href="{{ route('control-municipal.incidencias.show', $incidencia->id) }}" 
+                                       class="text-blue-600 hover:text-blue-900">
+                                        Ver
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        @empty
+                        <tr>
+                            <td colspan="7" class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 text-center">
+                                No hay incidencias pendientes de asignación.
+                            </td>
+                        </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Asignación -->
+    <div id="modalAsignacion" class="fixed inset-0 z-10 overflow-y-auto hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <!-- Background overlay -->
+            <div class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" aria-hidden="true" onclick="cerrarModal()"></div>
+
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+
+            <div class="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full">
+                <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                    <div class="sm:flex sm:items-start">
+                        <div class="mx-auto flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-blue-100 sm:mx-0 sm:h-10 sm:w-10">
+                            <svg class="h-6 w-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                            </svg>
+                        </div>
+                        <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left">
+                            <h3 class="text-lg leading-6 font-medium text-gray-900" id="modal-title">
+                                Asignar Unidad
+                            </h3>
+                            <div class="mt-2">
+                                <p class="text-sm text-gray-500">
+                                    ¿Está seguro de asignar una unidad a la incidencia <span id="codigoIncidenciaModal" class="font-medium"></span>?
+                                </p>
+                                <form id="formAsignacion" action="" method="POST" class="mt-4">
+                                    @csrf
+                                    <div class="mb-4">
+                                        <label for="unidad_id" class="block text-sm font-medium text-gray-700">Seleccionar Unidad Disponible</label>
+                                        <select name="unidad_id" id="unidad_id" required class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md">
+                                            <option value="">Seleccione una unidad...</option>
+                                            @foreach($unidades ?? [] as $unidad)
+                                                @if($unidad->disponible)
+                                                    <option value="{{ $unidad->id }}">{{ $unidad->nombre }} ({{ $unidad->tipo_unidad }})</option>
+                                                @endif
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                    <div class="mb-4">
+                                        <label for="mensaje" class="block text-sm font-medium text-gray-700">Mensaje para la unidad (opcional)</label>
+                                        <textarea name="mensaje" id="mensaje" rows="2" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm" placeholder="Instrucciones o detalles adicionales..."></textarea>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
+                    <button type="button" onclick="confirmarAsignacion()" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-blue-600 text-base font-medium text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 sm:ml-3 sm:w-auto sm:text-sm">
+                        Confirmar Asignación
+                    </button>
+                    <button type="button" onclick="cerrarModal()" class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm">
+                        Cancelar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 
 <script>
+let incidenciaIdActual = null;
+
 document.addEventListener('DOMContentLoaded', function() {
     // Initialize map (placeholder for real map implementation)
     function initializeMap() {
@@ -273,6 +472,60 @@ document.addEventListener('DOMContentLoaded', function() {
         `;
     }
     
+    // Filter functionality
+    const filterTipo = document.getElementById('filterTipo');
+    const filterFecha = document.getElementById('filterFecha');
+    const tablaIncidencias = document.getElementById('tablaIncidencias');
+    
+    function aplicarFiltros() {
+        const tipoSeleccionado = filterTipo.value;
+        const fechaSeleccionada = filterFecha.value;
+        const filas = tablaIncidencias.querySelectorAll('tr[data-tipo]');
+        
+        filas.forEach(fila => {
+            const tipoIncidencia = fila.getAttribute('data-tipo');
+            const fechaTexto = fila.querySelector('td:nth-child(6)').textContent;
+            let mostrar = true;
+            
+            // Filter by type
+            if (tipoSeleccionado && tipoIncidencia !== tipoSeleccionado) {
+                mostrar = false;
+            }
+            
+            // Filter by date
+            if (fechaSeleccionada && mostrar) {
+                const fechaParts = fechaTexto.split(' ')[0].split('/');
+                const fechaIncidencia = new Date(fechaParts[2], fechaParts[1] - 1, fechaParts[0]);
+                const hoy = new Date();
+                
+                switch(fechaSeleccionada) {
+                    case 'hoy':
+                        if (fechaIncidencia.toDateString() !== hoy.toDateString()) {
+                            mostrar = false;
+                        }
+                        break;
+                    case 'semana':
+                        const unaSemana = new Date(hoy.getTime() - 7 * 24 * 60 * 60 * 1000);
+                        if (fechaIncidencia < unaSemana) {
+                            mostrar = false;
+                        }
+                        break;
+                    case 'mes':
+                        const unMes = new Date(hoy.getTime() - 30 * 24 * 60 * 60 * 1000);
+                        if (fechaIncidencia < unMes) {
+                            mostrar = false;
+                        }
+                        break;
+                }
+            }
+            
+            fila.style.display = mostrar ? '' : 'none';
+        });
+    }
+    
+    filterTipo.addEventListener('change', aplicarFiltros);
+    filterFecha.addEventListener('change', aplicarFiltros);
+    
     // Auto-refresh data every 30 seconds
     function refreshData() {
         // In real implementation, this would fetch fresh data via AJAX
@@ -285,6 +538,54 @@ document.addEventListener('DOMContentLoaded', function() {
     
     initializeMap();
     setInterval(refreshData, 30000); // Refresh every 30 seconds
+});
+
+// Modal functions
+function mostrarModalAsignacion(incidenciaId, codigoIncidencia) {
+    incidenciaIdActual = incidenciaId;
+    document.getElementById('codigoIncidenciaModal').textContent = codigoIncidencia;
+    document.getElementById('formAsignacion').action = `/control-municipal/asignaciones`;
+    
+    // Add hidden input for incidencia_id
+    let inputIncidencia = document.getElementById('incidencia_id_modal');
+    if (!inputIncidencia) {
+        inputIncidencia = document.createElement('input');
+        inputIncidencia.type = 'hidden';
+        inputIncidencia.id = 'incidencia_id_modal';
+        inputIncidencia.name = 'incidencia_id';
+        document.getElementById('formAsignacion').appendChild(inputIncidencia);
+    }
+    inputIncidencia.value = incidenciaId;
+    
+    document.getElementById('modalAsignacion').classList.remove('hidden');
+}
+
+function cerrarModal() {
+    document.getElementById('modalAsignacion').classList.add('hidden');
+    incidenciaIdActual = null;
+    document.getElementById('formAsignacion').reset();
+}
+
+function confirmarAsignacion() {
+    const unidadId = document.getElementById('unidad_id').value;
+    
+    if (!unidadId) {
+        alert('Por favor seleccione una unidad disponible');
+        return;
+    }
+    
+    if (!confirm('¿Está seguro de asignar esta unidad? La incidencia cambiará a estado "Asignado".')) {
+        return;
+    }
+    
+    document.getElementById('formAsignacion').submit();
+}
+
+// Close modal on Escape key
+document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+        cerrarModal();
+    }
 });
 </script>
 @endsection

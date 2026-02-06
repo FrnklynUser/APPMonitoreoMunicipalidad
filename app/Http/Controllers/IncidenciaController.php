@@ -37,11 +37,19 @@ class IncidenciaController extends Controller
             $unidadesOcupadas = Unidad::where('disponible', false)->count();
             $unidadesFueraServicio = Unidad::where('estado_actual', 'fuera_servicio')->count();
             
+            // Get all incident types for filters
+            $tiposIncidencia = TipoIncidencia::all();
+            
+            // Get all available units for assignment
+            $unidades = Unidad::where('disponible', true)->get();
+            
             return view('paginas.control-municipal.index', compact(
                 'incidencias', 
                 'unidadesDisponibles', 
                 'unidadesOcupadas', 
-                'unidadesFueraServicio'
+                'unidadesFueraServicio',
+                'tiposIncidencia',
+                'unidades'
             ));
         } elseif ($user->rol === 'serenazgo') {
             // Serenazgo can see incidents assigned to their units
@@ -113,13 +121,27 @@ class IncidenciaController extends Controller
         
         $request->validate([
             'tipo_incidencia_id' => 'required|exists:tipos_incidencias,id',
-            'descripcion' => 'required|string',
-            'latitud' => 'required|numeric',
-            'longitud' => 'required|numeric',
+            'descripcion' => 'required|string|min:10',
+            'latitud' => 'required|numeric|between:-90,90',
+            'longitud' => 'required|numeric|between:-180,180',
             'precision_gps' => 'required|in:alta,media,baja',
             'fotos.*' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:10240', // Max 10MB per photo
-            'videos.*' => 'nullable|file|mimes:mp4,avi,mov,wmv|max:51200', // Max 50MB per video
+            'videos.*' => 'nullable|file|mimes:mp4,avi,mov,wmv,webm|max:51200', // Max 50MB per video
         ]);
+
+        // Validate that at least one file is uploaded
+        if (!$request->hasFile('fotos') && !$request->hasFile('videos')) {
+            return redirect()->back()
+                ->withErrors(['archivos' => 'Debe subir al menos una foto o un video como evidencia'])
+                ->withInput();
+        }
+
+        // Validate GPS coordinates
+        if (!$request->latitud || !$request->longitud) {
+            return redirect()->back()
+                ->withErrors(['gps' => 'Debe obtener la ubicación GPS para reportar la incidencia'])
+                ->withInput();
+        }
 
         // Generate unique incident code
         $codigoIncidencia = 'INC-' . date('Ymd') . '-' . str_pad(Incidencia::whereDate('created_at', today())->count() + 1, 4, '0', STR_PAD_LEFT);

@@ -47,8 +47,12 @@
 
                 <!-- Description -->
                 <div class="md:col-span-2">
-                    <label for="descripcion" class="block text-sm font-medium text-gray-700">Descripción</label>
-                    <textarea name="descripcion" id="descripcion" rows="4" placeholder="Describa brevemente la evidencia, incluya detalles relevantes sobre lo que se observa o escucha en el contenido multimedia" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4">{{ old('descripcion') }}</textarea>
+                    <label for="descripcion" class="block text-sm font-medium text-gray-700">
+                        Descripción 
+                        <span class="text-xs text-gray-500 font-normal">(mínimo 10 caracteres)</span>
+                    </label>
+                    <textarea name="descripcion" id="descripcion" rows="4" required minlength="10" placeholder="Describa brevemente la evidencia, incluya detalles relevantes sobre lo que se observa o escucha en el contenido multimedia" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4">{{ old('descripcion') }}</textarea>
+                    <p class="mt-1 text-xs text-gray-500" id="descripcion-contador">0 caracteres (mínimo 10)</p>
                     @error('descripcion')
                         <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
                     @enderror
@@ -56,80 +60,34 @@
 
                 <!-- File Upload Section -->
                 <div class="md:col-span-2 space-y-6">
-                    <!-- Photo Upload (Required) -->
-                    <div>
-                        <label for="foto" class="block text-sm font-medium text-gray-700">Foto <span class="text-red-500">*</span></label>
+                    
+                    <!-- File Preview Section -->
+                    <div id="file-preview-container" class="hidden">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Vista Previa del Archivo</label>
+                        <div id="file-preview" class="border-2 border-gray-200 rounded-lg p-4 bg-gray-50">
+                            <!-- Preview content will be inserted here -->
+                        </div>
+                    </div>
+
+                    <!-- File Upload (Required except for nota type) -->
+                    <div id="archivo-section">
+                        <label for="archivo" class="block text-sm font-medium text-gray-700">Archivo de Evidencia</label>
                         <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md">
                             <div class="space-y-1 text-center">
                                 <svg class="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48">
                                     <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                                 </svg>
                                 <div class="flex text-sm text-gray-600">
-                                    <label for="foto" class="relative cursor-pointer bg-white rounded-md font-medium text-blue-600 hover:text-blue-500 focus-within:outline-none">
-                                        <span>Subir foto</span>
-                                        <input id="foto" name="foto" type="file" accept="image/*" class="sr-only" required>
+                                    <label for="archivo" class="relative cursor-pointer bg-white rounded-md font-medium text-blue-600 hover:text-blue-500 focus-within:outline-none">
+                                        <span id="archivo-label-text">Seleccionar archivo</span>
+                                        <input id="archivo" name="archivo" type="file" class="sr-only" onchange="handleFileSelect(this)">
                                     </label>
                                     <p class="pl-1">o arrastre y suelte aquí</p>
                                 </div>
-                                <p class="text-xs text-gray-500">PNG, JPG, GIF hasta 10MB (obligatorio)</p>
+                                <p class="text-xs text-gray-500" id="archivo-hint">Seleccione el tipo de evidencia primero</p>
                             </div>
                         </div>
-                        @error('foto')
-                            <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                        @enderror
-                    </div>
-
-                    <!-- Video Upload (Optional) -->
-                    <div>
-                        <label for="video" class="block text-sm font-medium text-gray-700">Video (opcional)</label>
-                        <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md">
-                            <div class="space-y-1 text-center">
-                                <svg class="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48">
-                                    <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                                </svg>
-                                <div class="flex text-sm text-gray-600">
-                                    <label for="video" class="relative cursor-pointer bg-white rounded-md font-medium text-blue-600 hover:text-blue-500 focus-within:outline-none">
-                                        <span>Subir video</span>
-                                        <input id="video" name="video" type="file" accept="video/*" class="sr-only">
-                                    </label>
-                                    <p class="pl-1">o arrastre y suelte aquí</p>
-                                </div>
-                                <p class="text-xs text-gray-500">MP4, AVI, MOV hasta 50MB (opcional)</p>
-                            </div>
-                        </div>
-                        @error('video')
-                            <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                        @enderror
-                    </div>
-
-                    <!-- Audio Upload (Optional) -->
-                    <div>
-                        <label for="audio" class="block text-sm font-medium text-gray-700">Audio (opcional)</label>
-                        <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md">
-                            <div class="space-y-1 text-center">
-                                <svg class="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48">
-                                    <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                                </svg>
-                                <div class="flex text-sm text-gray-600">
-                                    <label for="audio" class="relative cursor-pointer bg-white rounded-md font-medium text-blue-600 hover:text-blue-500 focus-within:outline-none">
-                                        <span>Subir audio</span>
-                                        <input id="audio" name="audio" type="file" accept="audio/*" class="sr-only">
-                                    </label>
-                                    <p class="pl-1">o arrastre y suelte aquí</p>
-                                </div>
-                                <p class="text-xs text-gray-500">MP3, WAV, M4A hasta 20MB (opcional)</p>
-                            </div>
-                        </div>
-                        @error('audio')
-                            <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                        @enderror
-                    </div>
-
-                    <!-- Note (Optional) -->
-                    <div>
-                        <label for="nota" class="block text-sm font-medium text-gray-700">Nota (opcional)</label>
-                        <textarea name="nota" id="nota" rows="3" placeholder="Agregue notas adicionales sobre la evidencia recolectada" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4">{{ old('nota') }}</textarea>
-                        @error('nota')
+                        @error('archivo')
                             <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
                         @enderror
                     </div>
@@ -187,16 +145,73 @@
 document.addEventListener('DOMContentLoaded', function() {
     const incidenciaSelect = document.getElementById('incidencia_id');
     const datosCiudadanoSection = document.getElementById('datos-ciudadano');
+    const tipoSelect = document.getElementById('tipo');
+    const archivoSection = document.getElementById('archivo-section');
+    const archivoInput = document.getElementById('archivo');
+    const descripcionTextarea = document.getElementById('descripcion');
+    const descripcionContador = document.getElementById('descripcion-contador');
     
+    // Handle tipo change to show/hide file upload
+    tipoSelect.addEventListener('change', function() {
+        const tipo = this.value;
+        const archivoLabel = document.getElementById('archivo-label-text');
+        const archivoHint = document.getElementById('archivo-hint');
+        
+        if (tipo === 'nota') {
+            archivoSection.classList.add('hidden');
+            archivoInput.removeAttribute('required');
+        } else {
+            archivoSection.classList.remove('hidden');
+            archivoInput.setAttribute('required', 'required');
+            
+            // Update label and accept based on type
+            switch(tipo) {
+                case 'foto':
+                    archivoLabel.textContent = 'Seleccionar foto';
+                    archivoHint.textContent = 'PNG, JPG, GIF hasta 10MB';
+                    archivoInput.accept = 'image/*';
+                    break;
+                case 'video':
+                    archivoLabel.textContent = 'Seleccionar video';
+                    archivoHint.textContent = 'MP4, AVI, MOV hasta 50MB';
+                    archivoInput.accept = 'video/*';
+                    break;
+                case 'audio':
+                    archivoLabel.textContent = 'Seleccionar audio';
+                    archivoHint.textContent = 'MP3, WAV, M4A hasta 20MB';
+                    archivoInput.accept = 'audio/*';
+                    break;
+                default:
+                    archivoLabel.textContent = 'Seleccionar archivo';
+                    archivoHint.textContent = 'Seleccione el tipo de evidencia primero';
+                    archivoInput.accept = '';
+            }
+        }
+    });
+    
+    // Handle description character counter
+    descripcionTextarea.addEventListener('input', function() {
+        const length = this.value.length;
+        const minLength = 10;
+        descripcionContador.textContent = `${length} caracteres (mínimo ${minLength})`;
+        
+        if (length >= minLength) {
+            descripcionContador.classList.remove('text-red-500');
+            descripcionContador.classList.add('text-green-600');
+        } else {
+            descripcionContador.classList.remove('text-green-600');
+            descripcionContador.classList.add('text-red-500');
+        }
+    });
+    
+    // Handle incident selection to show citizen data
     incidenciaSelect.addEventListener('change', function() {
         const incidenciaId = this.value;
         
         if (incidenciaId) {
-            // Show loading state
             datosCiudadanoSection.classList.remove('hidden');
             resetCitizenData();
             
-            // Fetch incident data
             fetch(`/serenazgo/incidencias/${incidenciaId}/datos`)
                 .then(response => {
                     if (!response.ok) {
@@ -232,12 +247,10 @@ document.addEventListener('DOMContentLoaded', function() {
         document.getElementById('email-ciudadano').textContent = data.ciudadano?.email || '-';
         document.getElementById('descripcion-incidencia').textContent = data.descripcion || '-';
         
-        // Display GPS location
         if (data.latitud && data.longitud) {
             const ubicacionText = `Lat: ${data.latitud}, Lng: ${data.longitud} (Precisión: ${data.precision_gps || 'N/A'})`;
             document.getElementById('ubicacion-gps').textContent = ubicacionText;
             
-            // Create a simple map link
             const mapLink = document.createElement('a');
             mapLink.href = `https://www.google.com/maps?q=${data.latitud},${data.longitud}`;
             mapLink.target = '_blank';
@@ -245,7 +258,6 @@ document.addEventListener('DOMContentLoaded', function() {
             mapLink.innerHTML = 'Ver en Google Maps';
             
             const gpsContainer = document.getElementById('ubicacion-gps').parentElement;
-            // Remove existing map link if any
             const existingLink = gpsContainer.querySelector('a');
             if (existingLink) {
                 existingLink.remove();
@@ -256,10 +268,52 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
     
-    // If there's a selected incident on page load, load its data
+    // Handle file preview
+    window.handleFileSelect = function(input) {
+        const file = input.files[0];
+        if (!file) return;
+        
+        const previewContainer = document.getElementById('file-preview-container');
+        const preview = document.getElementById('file-preview');
+        const tipo = tipoSelect.value;
+        
+        previewContainer.classList.remove('hidden');
+        
+        if (tipo === 'foto' && file.type.startsWith('image/')) {
+            const img = document.createElement('img');
+            img.src = URL.createObjectURL(file);
+            img.className = 'max-h-64 mx-auto rounded-lg';
+            img.onload = function() {
+                URL.revokeObjectURL(this.src);
+            };
+            preview.innerHTML = '';
+            preview.appendChild(img);
+        } else if (tipo === 'video' && file.type.startsWith('video/')) {
+            const video = document.createElement('video');
+            video.src = URL.createObjectURL(file);
+            video.controls = true;
+            video.className = 'max-h-64 mx-auto rounded-lg';
+            preview.innerHTML = '';
+            preview.appendChild(video);
+        } else if (tipo === 'audio' && file.type.startsWith('audio/')) {
+            const audio = document.createElement('audio');
+            audio.src = URL.createObjectURL(file);
+            audio.controls = true;
+            audio.className = 'w-full';
+            preview.innerHTML = '';
+            preview.appendChild(audio);
+        } else {
+            preview.innerHTML = `<p class="text-gray-600">Archivo seleccionado: ${file.name}</p><p class="text-xs text-gray-500">${(file.size / 1024 / 1024).toFixed(2)} MB</p>`;
+        }
+    };
+    
+    // Load initial data if incident is pre-selected
     if (incidenciaSelect.value) {
         incidenciaSelect.dispatchEvent(new Event('change'));
     }
+    
+    // Initialize description counter
+    descripcionTextarea.dispatchEvent(new Event('input'));
 });
 </script>
 @endsection

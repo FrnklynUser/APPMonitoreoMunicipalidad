@@ -76,9 +76,26 @@ class EvidenciaController extends Controller
         $request->validate([
             'incidencia_id' => 'required|exists:incidencias,id',
             'tipo' => 'required|in:foto,video,audio,nota',
-            'descripcion' => 'nullable|string',
+            'descripcion' => 'required|string|min:10',
             'archivo' => 'nullable|file|max:10240', // Max 10MB
         ]);
+
+        // Validar que la incidencia esté asignada a una unidad del usuario serenazgo
+        $incidencia = Incidencia::find($request->incidencia_id);
+        $user = Auth::user();
+        $unidadIds = Unidad::where('usuario_id', $user->id)->pluck('id');
+        
+        // Verificar que la incidencia esté asignada a una de las unidades del serenazgo
+        $asignacion = $incidencia->asignaciones()
+            ->whereIn('unidad_id', $unidadIds)
+            ->where('estado_actual', 'asignado')
+            ->first();
+            
+        if (!$asignacion) {
+            return redirect()->back()
+                ->withErrors(['incidencia_id' => 'No puede registrar evidencia para esta incidencia. Solo puede agregar evidencia a incidencias asignadas a su unidad en estado "Asignado".'])
+                ->withInput();
+        }
 
         $rutaArchivo = null;
         if ($request->hasFile('archivo')) {
@@ -87,13 +104,21 @@ class EvidenciaController extends Controller
 
         $evidencia = Evidencia::create([
             'incidencia_id' => $request->incidencia_id,
+            'usuario_id' => Auth::id(),
+            'unidad_id' => $asignacion->unidad_id,
             'tipo' => $request->tipo,
             'ruta_archivo' => $rutaArchivo,
             'descripcion' => $request->descripcion,
             'fecha_registro' => now(),
         ]);
 
-        return redirect()->route('serenazgo.evidencias.show', $evidencia->id)->with('success', 'Evidencia registrada correctamente.');
+        // Cambiar estado de la incidencia a "en_proceso" si es la primera evidencia
+        if ($incidencia->estado === 'asignado') {
+            $incidencia->update(['estado' => 'en_proceso']);
+            $asignacion->update(['estado_actual' => 'en_proceso']);
+        }
+
+        return redirect()->route('serenazgo.evidencias.show', $evidencia->id)->with('success', 'Evidencia registrada correctamente. La incidencia ha cambiado a estado "En Proceso".');
     }
 
     /**

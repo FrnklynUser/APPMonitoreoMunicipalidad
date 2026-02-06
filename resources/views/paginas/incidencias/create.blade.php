@@ -27,8 +27,31 @@
     </div>
 
     <div class="bg-white shadow overflow-hidden sm:rounded-lg p-6">
-        <form action="{{ route('ciudadano.incidencias.store') }}" method="POST" enctype="multipart/form-data">
+        <form action="{{ route('ciudadano.incidencias.store') }}" method="POST" enctype="multipart/form-data" id="incidentForm">
             @csrf
+            
+            <!-- Error Messages -->
+            @if ($errors->any())
+                <div class="mb-4 bg-red-50 border border-red-200 rounded-lg p-4">
+                    <div class="flex">
+                        <div class="flex-shrink-0">
+                            <svg class="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-8 0v3M8 5a2 2 0 100-2 0v14a2 2 0 100-2 0v3a2 2 0 100-2 0v6a1 1 0 100-2 0v-3a1 1 0 100-2 0-1.5z" clip-rule="evenodd"/>
+                            </svg>
+                        </div>
+                        <div class="ml-3">
+                            <h3 class="text-sm font-medium text-red-800">Hay errores en el formulario</h3>
+                            <div class="mt-2 text-sm text-red-700">
+                                <ul class="list-disc list-inside space-y-1">
+                                    @foreach ($errors->all() as $error)
+                                        <li>{{ $error }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            @endif
             
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                 <!-- Incident Type -->
@@ -98,9 +121,25 @@
             <div class="mb-6">
                 <h3 class="text-lg font-medium text-gray-900 mb-4">Evidencia del Incidente</h3>
                 
+                <!-- Photos Preview -->
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Vista Previa de Fotos</label>
+                    <div id="fotos-preview" class="grid grid-cols-2 md:grid-cols-3 gap-2 mb-2">
+                        <!-- Las miniaturas se agregarán aquí dinámicamente -->
+                    </div>
+                </div>
+
+                <!-- Videos Preview -->
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Vista Previa de Videos</label>
+                    <div id="videos-preview" class="grid grid-cols-1 md:grid-cols-2 gap-2 mb-2">
+                        <!-- Las miniaturas de videos se agregarán aquí dinámicamente -->
+                    </div>
+                </div>
+
                 <!-- Photos -->
                 <div class="mb-4">
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Fotografías</label>
+                    <label for="fotos" class="block text-sm font-medium text-gray-700 mb-2">Fotografías</label>
                     <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md">
                         <div class="space-y-1 text-center">
                             <svg class="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48">
@@ -124,7 +163,7 @@
 
                 <!-- Videos -->
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Videos</label>
+                    <label for="videos" class="block text-sm font-medium text-gray-700 mb-2">Videos</label>
                     <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md">
                         <div class="space-y-1 text-center">
                             <svg class="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48">
@@ -175,23 +214,6 @@
         const submitBtn = document.getElementById('submitBtn');
         const fotosInput = document.getElementById('fotos');
         const videosInput = document.getElementById('videos');
-        const fotosCount = document.getElementById('fotos-count');
-        const videosCount = document.getElementById('videos-count');
-        
-        let locationObtained = false;
-        
-        // Auto-get location on page load
-        window.addEventListener('load', function() {
-            setTimeout(() => {
-                getLocationBtn.click();
-            }, 1000);
-        });
-        
-        getLocationBtn.addEventListener('click', function(e) {
-            e.preventDefault();
-            
-            if (!navigator.geolocation) {
-                statusDiv.textContent = 'La geolocalización no es compatible con su navegador.';
                 statusDiv.className = 'mt-2 text-sm text-red-600';
                 statusDiv.classList.remove('hidden');
                 return;

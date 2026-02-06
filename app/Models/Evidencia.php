@@ -11,6 +11,8 @@ class Evidencia extends Model
 
     protected $fillable = [
         'incidencia_id',
+        'usuario_id',
+        'unidad_id',
         'tipo',
         'ruta_archivo',
         'descripcion',
@@ -24,5 +26,15 @@ class Evidencia extends Model
     public function incidencia(): BelongsTo
     {
         return $this->belongsTo(Incidencia::class, 'incidencia_id');
+    }
+
+    public function usuario(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'usuario_id');
+    }
+
+    public function unidad(): BelongsTo
+    {
+        return $this->belongsTo(Unidad::class, 'unidad_id');
     }
 }

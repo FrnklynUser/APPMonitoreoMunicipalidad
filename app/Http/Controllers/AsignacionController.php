@@ -47,6 +47,22 @@ class AsignacionController extends Controller
             'mensaje' => 'nullable|string',
         ]);
 
+        // Validar que la incidencia no esté ya asignada
+        $incidencia = Incidencia::find($request->incidencia_id);
+        if ($incidencia->estado !== 'pendiente') {
+            return redirect()->back()
+                ->withErrors(['incidencia' => 'Esta incidencia ya ha sido asignada o está en proceso. No se puede asignar nuevamente.'])
+                ->withInput();
+        }
+
+        // Validar que la unidad esté disponible
+        $unidad = Unidad::find($request->unidad_id);
+        if (!$unidad->disponible) {
+            return redirect()->back()
+                ->withErrors(['unidad' => 'La unidad seleccionada no está disponible.'])
+                ->withInput();
+        }
+
         $asignacion = Asignacion::create([
             'incidencia_id' => $request->incidencia_id,
             'unidad_id' => $request->unidad_id,
@@ -62,8 +78,10 @@ class AsignacionController extends Controller
         ]);
 
         // Update incident status to 'asignado'
-        $incidencia = Incidencia::find($request->incidencia_id);
         $incidencia->update(['estado' => 'asignado']);
+        
+        // Mark unit as not available
+        $unidad->update(['disponible' => false]);
 
         return redirect()->route('control-municipal.asignaciones.show', $asignacion->id)->with('success', 'Asignación creada correctamente.');
     }
