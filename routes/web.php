@@ -61,6 +61,7 @@ Route::middleware(['auth'])->group(function () {
         ]);
         Route::get('/incidencias', [App\Http\Controllers\IncidenciaController::class, 'index'])->name('serenazgo.incidencias.index');
         Route::get('/incidencias/{incidencia}', [App\Http\Controllers\IncidenciaController::class, 'show'])->name('serenazgo.incidencias.show');
+        Route::get('/incidencias/{incidencia}/datos', [App\Http\Controllers\IncidenciaController::class, 'getDatosIncidencia'])->name('serenazgo.incidencias.datos');
         Route::put('/incidencias/{incidencia}/actualizar-estado', [App\Http\Controllers\IncidenciaController::class, 'actualizarEstado'])->name('incidencias.actualizar_estado');
     });
 });

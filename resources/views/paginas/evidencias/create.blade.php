@@ -78,6 +78,38 @@
                 </div>
             </div>
 
+            <!-- Citizen Data Section -->
+            <div id="datos-ciudadano" class="hidden mb-6 p-4 bg-gray-50 rounded-lg">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">Datos del Ciudadano</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <span class="block text-sm font-medium text-gray-700">Código de Incidente:</span>
+                        <p id="codigo-incidencia" class="mt-1 text-sm text-gray-900">-</p>
+                    </div>
+                    <div>
+                        <span class="block text-sm font-medium text-gray-700">Fecha de Registro:</span>
+                        <p id="fecha-registro" class="mt-1 text-sm text-gray-900">-</p>
+                    </div>
+                    <div>
+                        <span class="block text-sm font-medium text-gray-700">Nombre del Ciudadano:</span>
+                        <p id="nombre-ciudadano" class="mt-1 text-sm text-gray-900">-</p>
+                    </div>
+                    <div>
+                        <span class="block text-sm font-medium text-gray-700">Email del Ciudadano:</span>
+                        <p id="email-ciudadano" class="mt-1 text-sm text-gray-900">-</p>
+                    </div>
+                    <div class="md:col-span-2">
+                        <span class="block text-sm font-medium text-gray-700">Descripción del Incidente:</span>
+                        <p id="descripcion-incidencia" class="mt-1 text-sm text-gray-900">-</p>
+                    </div>
+                    <div class="md:col-span-2">
+                        <span class="block text-sm font-medium text-gray-700">Ubicación GPS:</span>
+                        <p id="ubicacion-gps" class="mt-1 text-sm text-gray-900">-</p>
+                        <div id="mapa-container" class="mt-2 h-48 bg-gray-200 rounded-lg hidden"></div>
+                    </div>
+                </div>
+            </div>
+
             <!-- Submit Button -->
             <div class="flex justify-end space-x-3">
                 <a href="{{ route('serenazgo.evidencias.index') }}" class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
@@ -90,4 +122,84 @@
         </form>
     </div>
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const incidenciaSelect = document.getElementById('incidencia_id');
+    const datosCiudadanoSection = document.getElementById('datos-ciudadano');
+    
+    incidenciaSelect.addEventListener('change', function() {
+        const incidenciaId = this.value;
+        
+        if (incidenciaId) {
+            // Show loading state
+            datosCiudadanoSection.classList.remove('hidden');
+            resetCitizenData();
+            
+            // Fetch incident data
+            fetch(`/serenazgo/incidencias/${incidenciaId}/datos`)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Error al obtener datos del incidente');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    displayCitizenData(data);
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    datosCiudadanoSection.classList.add('hidden');
+                });
+        } else {
+            datosCiudadanoSection.classList.add('hidden');
+        }
+    });
+    
+    function resetCitizenData() {
+        document.getElementById('codigo-incidencia').textContent = 'Cargando...';
+        document.getElementById('fecha-registro').textContent = 'Cargando...';
+        document.getElementById('nombre-ciudadano').textContent = 'Cargando...';
+        document.getElementById('email-ciudadano').textContent = 'Cargando...';
+        document.getElementById('descripcion-incidencia').textContent = 'Cargando...';
+        document.getElementById('ubicacion-gps').textContent = 'Cargando...';
+    }
+    
+    function displayCitizenData(data) {
+        document.getElementById('codigo-incidencia').textContent = data.codigo_incidencia || '-';
+        document.getElementById('fecha-registro').textContent = data.fecha_registro || '-';
+        document.getElementById('nombre-ciudadano').textContent = data.ciudadano?.nombre || '-';
+        document.getElementById('email-ciudadano').textContent = data.ciudadano?.email || '-';
+        document.getElementById('descripcion-incidencia').textContent = data.descripcion || '-';
+        
+        // Display GPS location
+        if (data.latitud && data.longitud) {
+            const ubicacionText = `Lat: ${data.latitud}, Lng: ${data.longitud} (Precisión: ${data.precision_gps || 'N/A'})`;
+            document.getElementById('ubicacion-gps').textContent = ubicacionText;
+            
+            // Create a simple map link
+            const mapLink = document.createElement('a');
+            mapLink.href = `https://www.google.com/maps?q=${data.latitud},${data.longitud}`;
+            mapLink.target = '_blank';
+            mapLink.className = 'mt-2 inline-flex items-center px-3 py-1 border border-gray-300 shadow-sm text-xs font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50';
+            mapLink.innerHTML = 'Ver en Google Maps';
+            
+            const gpsContainer = document.getElementById('ubicacion-gps').parentElement;
+            // Remove existing map link if any
+            const existingLink = gpsContainer.querySelector('a');
+            if (existingLink) {
+                existingLink.remove();
+            }
+            gpsContainer.appendChild(mapLink);
+        } else {
+            document.getElementById('ubicacion-gps').textContent = 'No disponible';
+        }
+    }
+    
+    // If there's a selected incident on page load, load its data
+    if (incidenciaSelect.value) {
+        incidenciaSelect.dispatchEvent(new Event('change'));
+    }
+});
+</script>
 @endsection

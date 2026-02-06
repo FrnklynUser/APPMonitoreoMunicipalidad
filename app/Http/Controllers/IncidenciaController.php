@@ -306,4 +306,42 @@ class IncidenciaController extends Controller
             return redirect()->route('incidencias.index')->with('success', 'Incidente eliminado correctamente.');
         }
     }
+
+    /**
+     * Get incident data for AJAX requests
+     */
+    public function getDatosIncidencia(Incidencia $incidencia)
+    {
+        $user = Auth::user();
+        
+        // Only serenazgo users can access this endpoint
+        if ($user->rol !== 'serenazgo') {
+            return response()->json(['error' => 'Acceso no autorizado'], 403);
+        }
+        
+        // Ensure the incident is assigned to the user's unit
+        $unidadIds = Unidad::where('usuario_id', $user->id)->pluck('id');
+        $isAssignedToUserUnit = $incidencia->asignaciones()->whereIn('unidad_id', $unidadIds)->exists();
+        
+        if (!$isAssignedToUserUnit) {
+            return response()->json(['error' => 'Incidente no asignado a sus unidades'], 403);
+        }
+        
+        // Load incident with citizen data
+        $incidencia->load(['usuario', 'tipoIncidencia']);
+        
+        return response()->json([
+            'codigo_incidencia' => $incidencia->codigo_incidencia,
+            'tipo_incidencia' => $incidencia->tipoIncidencia->nombre ?? 'N/A',
+            'descripcion' => $incidencia->descripcion,
+            'latitud' => $incidencia->latitud,
+            'longitud' => $incidencia->longitud,
+            'precision_gps' => $incidencia->precision_gps,
+            'fecha_registro' => $incidencia->fecha_registro->format('d/m/Y H:i'),
+            'ciudadano' => [
+                'nombre' => $incidencia->usuario->name ?? 'N/A',
+                'email' => $incidencia->usuario->email ?? 'N/A',
+            ]
+        ]);
+    }
 }
