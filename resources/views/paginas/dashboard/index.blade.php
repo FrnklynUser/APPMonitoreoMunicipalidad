@@ -7,6 +7,57 @@
         <p class="mt-2 text-gray-600">Bienvenido al sistema de gestión de incidencias del Serenazgo</p>
     </div>
 
+    <!-- Distance Filter Section -->
+    <div class="bg-white shadow rounded-lg mb-8">
+        <div class="px-4 py-5 sm:p-6">
+            <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">Filtros de Búsqueda</h3>
+            <form id="filterForm" class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <!-- Distance Filter -->
+                <div>
+                    <label for="distancia" class="block text-sm font-medium text-gray-700">Distancia (km)</label>
+                    <select name="distancia" id="distancia" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md">
+                        <option value="">Todas las distancias</option>
+                        <option value="1">Hasta 1 km</option>
+                        <option value="2">Hasta 2 km</option>
+                        <option value="5">Hasta 5 km</option>
+                        <option value="10">Hasta 10 km</option>
+                        <option value="20">Hasta 20 km</option>
+                    </select>
+                </div>
+
+                <!-- Location Filter -->
+                <div>
+                    <label for="ubicacion" class="block text-sm font-medium text-gray-700">Ubicación de Referencia</label>
+                    <input type="text" name="ubicacion" id="ubicacion" placeholder="Ej: Plaza de Armas" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-2 px-3">
+                </div>
+
+                <!-- Status Filter -->
+                <div>
+                    <label for="estado" class="block text-sm font-medium text-gray-700">Estado</label>
+                    <select name="estado" id="estado" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md">
+                        <option value="">Todos los estados</option>
+                        <option value="pendiente">Pendiente</option>
+                        <option value="en_proceso">En Proceso</option>
+                        <option value="cerrado">Cerrado</option>
+                    </select>
+                </div>
+
+                <!-- Filter Actions -->
+                <div class="flex items-end space-x-2">
+                    <button type="submit" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.207A1 1 0 013 6.5V4z"></path>
+                        </svg>
+                        Filtrar
+                    </button>
+                    <button type="button" id="clearFilters" class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                        Limpiar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
         <!-- Total Incidents Card -->
         <div class="bg-white overflow-hidden shadow rounded-lg">
@@ -137,4 +188,54 @@
         </div>
     </div>
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const filterForm = document.getElementById('filterForm');
+    const clearFiltersBtn = document.getElementById('clearFilters');
+    
+    // Filter form submission
+    filterForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const formData = new FormData(this);
+        const params = new URLSearchParams();
+        
+        // Add filter parameters
+        for (let [key, value] of formData.entries()) {
+            if (value) {
+                params.append(key, value);
+            }
+        }
+        
+        // Apply filters (you would implement this logic)
+        applyFilters(params);
+    });
+    
+    // Clear filters
+    clearFiltersBtn.addEventListener('click', function() {
+        filterForm.reset();
+        applyFilters(new URLSearchParams());
+    });
+    
+    // Function to apply filters
+    function applyFilters(params) {
+        // This would typically make an AJAX request to filter incidents
+        console.log('Applying filters:', Object.fromEntries(params));
+        
+        // For now, show a toast notification
+        if (params.toString()) {
+            Toast.success('Filtros aplicados correctamente');
+        } else {
+            Toast.info('Filtros limpiados');
+        }
+        
+        // TODO: Implement actual filtering logic with AJAX
+        // This would involve:
+        // 1. Making an AJAX request to the server
+        // 2. Filtering incidents by distance using GPS coordinates
+        // 3. Updating the table with filtered results
+    }
+});
+</script>
 @endsection

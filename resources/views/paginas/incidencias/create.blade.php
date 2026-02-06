@@ -82,13 +82,21 @@
                 <div class="md:col-span-2">
                     <div class="flex items-center justify-between mb-2">
                         <label class="block text-sm font-medium text-gray-700">Ubicación GPS</label>
-                        <button type="button" id="getLocationBtn" class="inline-flex items-center px-3 py-1 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
-                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                            </svg>
-                            Obtener Ubicación Actual
-                        </button>
+                        <div class="flex space-x-2">
+                            <button type="button" id="getLocationBtn" class="inline-flex items-center px-3 py-1 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                                Obtener Ubicación
+                            </button>
+                            <button type="button" id="updateLocationBtn" class="inline-flex items-center px-3 py-1 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 hidden">
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                                </svg>
+                                Actualizar
+                            </button>
+                        </div>
                     </div>
                     <div class="grid grid-cols-2 gap-4">
                         <div>
@@ -105,6 +113,20 @@
                         </div>
                     </div>
                     <div id="locationStatus" class="mt-2 text-sm hidden"></div>
+                
+                <!-- Interactive Map -->
+                <div class="mt-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Ubicación en el Mapa</label>
+                    <div id="map-container" class="h-64 bg-gray-200 rounded-lg border-2 border-gray-300 flex items-center justify-center">
+                        <div class="text-center text-gray-500">
+                            <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                            <p class="mt-2 text-sm">Haga clic en "Obtener Ubicación" para ver el mapa</p>
+                        </div>
+                    </div>
+                    <p class="mt-2 text-xs text-gray-500">El punto rojo indica la ubicación exacta de la incidencia reportada</p>
                 </div>
             </div>
 
@@ -279,33 +301,185 @@
             );
         });
         
+        // Update location button handler
+        document.getElementById('updateLocationBtn').addEventListener('click', function() {
+            getLocationBtn.click();
+        });
+        
+        // Function to show interactive map
+        function showMap(lat, lng, accuracy) {
+            const mapContainer = document.getElementById('map-container');
+            
+            // Create a simple map visualization using Leaflet (if available) or fallback to static map
+            if (typeof L !== 'undefined') {
+                // Initialize Leaflet map
+                mapContainer.innerHTML = '';
+                mapContainer.className = 'h-64 rounded-lg border-2 border-gray-300';
+                
+                const map = L.map('map-container').setView([lat, lng], 15);
+                
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '© OpenStreetMap contributors'
+                }).addTo(map);
+                
+                // Add marker for incident location
+                const marker = L.marker([lat, lng]).addTo(map);
+                
+                // Add circle to show GPS accuracy
+                L.circle([lat, lng], {
+                    radius: accuracy,
+                    color: accuracy <= 50 ? 'green' : accuracy <= 100 ? 'yellow' : 'red',
+                    fillOpacity: 0.1
+                }).addTo(map);
+                
+                marker.bindPopup(`
+                    <strong>Ubicación de la Incidencia</strong><br>
+                    Lat: ${lat.toFixed(6)}<br>
+                    Lng: ${lng.toFixed(6)}<br>
+                    Precisión: ${Math.round(accuracy)}m
+                `).openPopup();
+            } else {
+                // Fallback: Static map with coordinates
+                mapContainer.innerHTML = `
+                    <div class="w-full h-full bg-gray-200 rounded-lg flex items-center justify-center relative">
+                        <div class="absolute inset-0 bg-gradient-to-br from-blue-100 to-green-100 rounded-lg"></div>
+                        <div class="relative z-10 text-center">
+                            <div class="w-8 h-8 bg-red-500 rounded-full border-4 border-white shadow-lg mb-2 mx-auto animate-pulse"></div>
+                            <p class="text-sm font-medium text-gray-700">Ubicación: ${lat.toFixed(6)}, ${lng.toFixed(6)}</p>
+                            <p class="text-xs text-gray-500">Precisión: ${Math.round(accuracy)}m</p>
+                            <p class="text-xs ${accuracy <= 50 ? 'text-green-600' : accuracy <= 100 ? 'text-yellow-600' : 'text-red-600'}">
+                                Precisión ${accuracy <= 50 ? 'Excelente' : accuracy <= 100 ? 'Buena' : 'Regular'}
+                            </p>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
         // File selection handlers
         fotosInput.addEventListener('change', function() {
             const count = this.files.length;
+            const fotosCount = document.getElementById('fotos-count');
+
             if (count > 0) {
                 fotosCount.textContent = `${count} foto(s) seleccionada(s)`;
                 fotosCount.classList.remove('hidden');
             } else {
                 fotosCount.classList.add('hidden');
             }
+
+            // Show file previews
+            showFilePreviews(this.files, 'fotos');
             checkFormValidity();
         });
-        
+
         videosInput.addEventListener('change', function() {
             const count = this.files.length;
+            const videosCount = document.getElementById('videos-count');
+
             if (count > 0) {
                 videosCount.textContent = `${count} video(s) seleccionado(s)`;
                 videosCount.classList.remove('hidden');
             } else {
                 videosCount.classList.add('hidden');
             }
+
+            // Show file previews
+            showFilePreviews(this.files, 'videos');
             checkFormValidity();
         });
-        
+
+        // Function to show file previews
+        function showFilePreviews(files, type) {
+            const previewContainer = document.getElementById(`${type}-preview`);
+            previewContainer.innerHTML = '';
+
+            Array.from(files).forEach((file, index) => {
+                const fileSize = (file.size / 1024 / 1024).toFixed(2);
+
+                // Check file size limits
+                if (type === 'fotos' && fileSize > 10) {
+                    Toast.error(`La foto "${file.name}" excede el límite de 10MB`);
+                    return;
+                }
+                if (type === 'videos' && fileSize > 50) {
+                    Toast.error(`El video "${file.name}" excede el límite de 50MB`);
+                    return;
+                }
+
+                const previewItem = document.createElement('div');
+                previewItem.className = 'relative group';
+
+                if (type === 'fotos') {
+                    // Image preview
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        previewItem.innerHTML = `
+                            <div class="relative">
+                                <img src="${e.target.result}" alt="Vista previa" class="w-full h-32 object-cover rounded-lg border-2 border-gray-200">
+                                <button type="button" onclick="removeFile('${type}', ${index})" class="absolute top-2 right-2 bg-red-500 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                    </svg>
+                                </button>
+                                <div class="absolute bottom-2 left-2 bg-black bg-opacity-50 text-white text-xs px-2 py-1 rounded">
+                                    ${fileSize}MB
+                                </div>
+                            </div>
+                        `;
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    // Video preview
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        previewItem.innerHTML = `
+                            <div class="relative">
+                                <video src="${e.target.result}" class="w-full h-32 object-cover rounded-lg border-2 border-gray-200" muted></video>
+                                <button type="button" onclick="removeFile('${type}', ${index})" class="absolute top-2 right-2 bg-red-500 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                    </svg>
+                                </button>
+                                <div class="absolute bottom-2 left-2 bg-black bg-opacity-50 text-white text-xs px-2 py-1 rounded">
+                                    ${fileSize}MB
+                                </div>
+                                <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h1.586a1 1 0 01.707.293l2.414 2.414a1 1 0 00.707.293H15M9 10V9a2 2 0 012-2h2a2 2 0 012 2v1"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                        `;
+                    };
+                    reader.readAsDataURL(file);
+                }
+
+                previewContainer.appendChild(previewItem);
+            });
+        }
+
+        // Function to remove file from preview
+        window.removeFile = function(type, index) {
+            const input = document.getElementById(type);
+            const dt = new DataTransfer();
+
+            Array.from(input.files).forEach((file, i) => {
+                if (i !== index) {
+                    dt.items.add(file);
+                }
+            });
+
+            input.files = dt.files;
+
+            // Trigger change event to update previews
+            input.dispatchEvent(new Event('change'));
+        };
+
         function checkFormValidity() {
             const tipoIncidencia = document.getElementById('tipo_incidencia_id').value;
             const descripcion = document.getElementById('descripcion').value;
-            
+
             if (locationObtained && tipoIncidencia && descripcion.trim()) {
                 submitBtn.disabled = false;
                 submitBtn.className = 'inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500';
