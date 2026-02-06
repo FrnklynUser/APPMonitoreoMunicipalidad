@@ -3,12 +3,31 @@
 @section('content')
 <div class="max-w-4xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
     <div class="mb-8">
-        <h1 class="text-3xl font-bold text-gray-900">Registrar Nuevo Incidente</h1>
-        <p class="mt-2 text-gray-600">Complete los detalles del incidente reportado</p>
+        <h1 class="text-3xl font-bold text-gray-900">Reportar Incidencia</h1>
+        <p class="mt-2 text-gray-600">Registre una incidencia en su ubicación actual</p>
+    </div>
+
+    <!-- User Information Display (Read-only) -->
+    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
+        <h3 class="text-sm font-medium text-blue-900 mb-2">Información del Reportante</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+            <div>
+                <span class="font-medium text-blue-700">Nombre:</span>
+                <p class="text-blue-900">{{ auth()->user()->name }}</p>
+            </div>
+            <div>
+                <span class="font-medium text-blue-700">Email:</span>
+                <p class="text-blue-900">{{ auth()->user()->email }}</p>
+            </div>
+            <div>
+                <span class="font-medium text-blue-700">DNI:</span>
+                <p class="text-blue-900">{{ auth()->user()->dni ?? 'Pendiente de validación' }}</p>
+            </div>
+        </div>
     </div>
 
     <div class="bg-white shadow overflow-hidden sm:rounded-lg p-6">
-        <form action="{{ route('ciudadano.incidencias.store') }}" method="POST">
+        <form action="{{ route('ciudadano.incidencias.store') }}" method="POST" enctype="multipart/form-data">
             @csrf
             
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
@@ -26,83 +45,119 @@
                     @enderror
                 </div>
 
-                <!-- User Type -->
-                <div>
-                    <label for="tipo_usuario" class="block text-sm font-medium text-gray-700">Tipo de Usuario</label>
-                    <select name="tipo_usuario" id="tipo_usuario" required class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md">
-                        <option value="">Seleccione...</option>
-                        <option value="miembro_serenazgo">Miembro del Serenazgo</option>
-                        <option value="operador_centro">Operador del Centro de Monitoreo</option>
-                    </select>
-                    @error('tipo_usuario')
-                        <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                    @enderror
-                </div>
-
-                <!-- User ID -->
-                <div>
-                    <label for="codigo_usuario" class="block text-sm font-medium text-gray-700">Código/ID del Usuario</label>
-                    <input type="text" name="codigo_usuario" id="codigo_usuario" required value="{{ old('codigo_usuario') }}" placeholder="Ingrese su código de identificación, ej: SER001" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4">
-                    @error('codigo_usuario')
-                        <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                    @enderror
-                </div>
-
-                <!-- GPS Precision -->
+                <!-- GPS Precision (Auto-calculated) -->
                 <div>
                     <label for="precision_gps" class="block text-sm font-medium text-gray-700">Precisión GPS</label>
-                    <select name="precision_gps" id="precision_gps" required class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md">
-                        <option value="">Seleccione...</option>
-                        <option value="alta">Alta (1-10 mts)</option>
-                        <option value="media">Media (11-50 mts)</option>
-                        <option value="baja">Baja (>50 mts)</option>
-                    </select>
+                    <input type="text" id="precision_gps_display" readonly class="mt-1 block w-full border-gray-200 bg-gray-50 rounded-md shadow-sm text-base py-3 px-4" value="Se calculará automáticamente">
+                    <input type="hidden" name="precision_gps" id="precision_gps" value="">
                     @error('precision_gps')
                         <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
                     @enderror
                 </div>
 
-                <!-- Latitude -->
-                <div>
-                    <div class="flex items-center justify-between">
-                        <label for="latitud" class="block text-sm font-medium text-gray-700">Latitud</label>
-                        <button type="button" id="getLocationBtn" class="text-sm font-medium text-blue-600 hover:text-blue-500">
-                            Usar mi ubicación actual
+                <!-- GPS Location (Auto-obtained) -->
+                <div class="md:col-span-2">
+                    <div class="flex items-center justify-between mb-2">
+                        <label class="block text-sm font-medium text-gray-700">Ubicación GPS</label>
+                        <button type="button" id="getLocationBtn" class="inline-flex items-center px-3 py-1 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                            Obtener Ubicación Actual
                         </button>
                     </div>
-                    <input type="number" name="latitud" id="latitud" required step="any" value="{{ old('latitud') }}" placeholder="Ej: -6.7702, use el botón para auto-obtener" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4">
-                    <div id="locationStatus" class="mt-1 text-sm text-gray-500 hidden"></div>
-                    @error('latitud')
-                        <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                    @enderror
-                </div>
-
-                <!-- Longitude -->
-                <div>
-                    <label for="longitud" class="block text-sm font-medium text-gray-700">Longitud</label>
-                    <input type="number" name="longitud" id="longitud" required step="any" value="{{ old('longitud') }}" placeholder="Ej: -79.8457, use el botón para auto-obtener" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4">
-                    @error('longitud')
-                        <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                    @enderror
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <input type="number" name="latitud" id="latitud" required step="any" readonly placeholder="Latitud (automática)" class="mt-1 block w-full border-gray-200 bg-gray-50 rounded-md shadow-sm text-base py-3 px-4">
+                            @error('latitud')
+                                <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                            @enderror
+                        </div>
+                        <div>
+                            <input type="number" name="longitud" id="longitud" required step="any" readonly placeholder="Longitud (automática)" class="mt-1 block w-full border-gray-200 bg-gray-50 rounded-md shadow-sm text-base py-3 px-4">
+                            @error('longitud')
+                                <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                            @enderror
+                        </div>
+                    </div>
+                    <div id="locationStatus" class="mt-2 text-sm hidden"></div>
                 </div>
             </div>
 
             <!-- Description -->
             <div class="mb-6">
                 <label for="descripcion" class="block text-sm font-medium text-gray-700">Descripción del Incidente</label>
-                <textarea name="descripcion" id="descripcion" rows="6" required placeholder="Describa detalladamente el incidente ocurrido, incluyendo información relevante como personas involucradas, objetos, circunstancias, etc." class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4">{{ old('descripcion') }}</textarea>
+                <textarea name="descripcion" id="descripcion" rows="4" required placeholder="Describa detalladamente lo que está sucediendo, incluyendo información relevante como personas involucradas, objetos, circunstancias, etc." class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4">{{ old('descripcion') }}</textarea>
                 @error('descripcion')
                     <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
                 @enderror
             </div>
 
+            <!-- Evidence Files -->
+            <div class="mb-6">
+                <h3 class="text-lg font-medium text-gray-900 mb-4">Evidencia del Incidente</h3>
+                
+                <!-- Photos -->
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Fotografías</label>
+                    <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md">
+                        <div class="space-y-1 text-center">
+                            <svg class="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48">
+                                <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                            <div class="flex text-sm text-gray-600">
+                                <label for="fotos" class="relative cursor-pointer bg-white rounded-md font-medium text-blue-600 hover:text-blue-500 focus-within:outline-none">
+                                    <span>Seleccionar fotos</span>
+                                    <input id="fotos" name="fotos[]" type="file" class="sr-only" multiple accept="image/*">
+                                </label>
+                                <p class="pl-1">o arrastre y suelte aquí</p>
+                            </div>
+                            <p class="text-xs text-gray-500">PNG, JPG, GIF hasta 10MB cada una</p>
+                            <p id="fotos-count" class="text-xs text-blue-600 mt-1 hidden"></p>
+                        </div>
+                    </div>
+                    @error('fotos')
+                        <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <!-- Videos -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Videos</label>
+                    <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md">
+                        <div class="space-y-1 text-center">
+                            <svg class="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48">
+                                <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                            <div class="flex text-sm text-gray-600">
+                                <label for="videos" class="relative cursor-pointer bg-white rounded-md font-medium text-blue-600 hover:text-blue-500 focus-within:outline-none">
+                                    <span>Seleccionar videos</span>
+                                    <input id="videos" name="videos[]" type="file" class="sr-only" multiple accept="video/*">
+                                </label>
+                                <p class="pl-1">o arrastre y suelte aquí</p>
+                            </div>
+                            <p class="text-xs text-gray-500">MP4, AVI, MOV hasta 50MB cada uno</p>
+                            <p id="videos-count" class="text-xs text-blue-600 mt-1 hidden"></p>
+                        </div>
+                    </div>
+                    @error('videos')
+                        <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                    @enderror
+                </div>
+            </div>
+
             <!-- Submit Button -->
             <div class="flex justify-end space-x-3">
-                <a href="{{ auth()->user()->rol === 'control_municipal' ? route('control-municipal.incidencias.index') : (auth()->user()->rol === 'ciudadano' ? route('ciudadano.incidencias.index') : (auth()->user()->rol === 'serenazgo' ? route('serenazgo.incidencias.index') : route('dashboard'))) }}" class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                <a href="{{ route('ciudadano.incidencias.index') }}" class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
                     Cancelar
                 </a>
-                <button type="submit" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
-                    Registrar Incidente
+                <button type="submit" id="submitBtn" disabled class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-gray-400 cursor-not-allowed">
+                    <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    Reportar Incidente
                 </button>
             </div>
         </form>
@@ -115,22 +170,40 @@
         const latInput = document.getElementById('latitud');
         const lngInput = document.getElementById('longitud');
         const statusDiv = document.getElementById('locationStatus');
+        const precisionInput = document.getElementById('precision_gps');
+        const precisionDisplay = document.getElementById('precision_gps_display');
+        const submitBtn = document.getElementById('submitBtn');
+        const fotosInput = document.getElementById('fotos');
+        const videosInput = document.getElementById('videos');
+        const fotosCount = document.getElementById('fotos-count');
+        const videosCount = document.getElementById('videos-count');
+        
+        let locationObtained = false;
+        
+        // Auto-get location on page load
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                getLocationBtn.click();
+            }, 1000);
+        });
         
         getLocationBtn.addEventListener('click', function(e) {
             e.preventDefault();
             
             if (!navigator.geolocation) {
                 statusDiv.textContent = 'La geolocalización no es compatible con su navegador.';
+                statusDiv.className = 'mt-2 text-sm text-red-600';
                 statusDiv.classList.remove('hidden');
                 return;
             }
             
             statusDiv.textContent = 'Obteniendo ubicación...';
+            statusDiv.className = 'mt-2 text-sm text-yellow-600';
             statusDiv.classList.remove('hidden');
             
             navigator.geolocation.getCurrentPosition(
                 function(position) {
-                    // Set the latitude and longitude values
+                    // Set GPS coordinates
                     latInput.value = position.coords.latitude.toFixed(8);
                     lngInput.value = position.coords.longitude.toFixed(8);
                     
@@ -145,41 +218,84 @@
                         precision = 'baja';
                     }
                     
-                    // Set the precision dropdown
-                    document.getElementById('precision_gps').value = precision;
+                    precisionInput.value = precision;
+                    precisionDisplay.value = `${precision.toUpperCase()} (${Math.round(accuracy)}m de precisión)`;
                     
-                    statusDiv.innerHTML = `Ubicación obtenida: ${position.coords.latitude.toFixed(6)}, ${position.coords.longitude.toFixed(6)} | Precisión: ${Math.round(accuracy)}m`;
-                    statusDiv.className = 'mt-1 text-sm text-green-600';
+                    statusDiv.innerHTML = `✅ Ubicación obtenida: ${position.coords.latitude.toFixed(6)}, ${position.coords.longitude.toFixed(6)} | Precisión: ${Math.round(accuracy)}m`;
+                    statusDiv.className = 'mt-2 text-sm text-green-600';
+                    
+                    locationObtained = true;
+                    checkFormValidity();
                 },
                 function(error) {
                     statusDiv.classList.remove('hidden');
                     
                     switch(error.code) {
                         case error.PERMISSION_DENIED:
-                            statusDiv.textContent = 'Permiso denegado para acceder a la ubicación.';
-                            statusDiv.className = 'mt-1 text-sm text-red-600';
+                            statusDiv.textContent = '❌ Permiso denegado para acceder a la ubicación. Por favor, habilite la geolocalización en su navegador.';
+                            statusDiv.className = 'mt-2 text-sm text-red-600';
                             break;
                         case error.POSITION_UNAVAILABLE:
-                            statusDiv.textContent = 'La información de ubicación no está disponible.';
-                            statusDiv.className = 'mt-1 text-sm text-red-600';
+                            statusDiv.textContent = '❌ La información de ubicación no está disponible.';
+                            statusDiv.className = 'mt-2 text-sm text-red-600';
                             break;
                         case error.TIMEOUT:
-                            statusDiv.textContent = 'Tiempo de espera agotado para obtener la ubicación.';
-                            statusDiv.className = 'mt-1 text-sm text-red-600';
+                            statusDiv.textContent = '❌ Tiempo de espera agotado para obtener la ubicación.';
+                            statusDiv.className = 'mt-2 text-sm text-red-600';
                             break;
                         default:
-                            statusDiv.textContent = 'Error desconocido al obtener la ubicación.';
-                            statusDiv.className = 'mt-1 text-sm text-red-600';
+                            statusDiv.textContent = '❌ Error desconocido al obtener la ubicación.';
+                            statusDiv.className = 'mt-2 text-sm text-red-600';
                             break;
                     }
                 },
                 {
                     enableHighAccuracy: true,
-                    timeout: 10000,
-                    maximumAge: 60000
+                    timeout: 15000,
+                    maximumAge: 30000
                 }
             );
         });
+        
+        // File selection handlers
+        fotosInput.addEventListener('change', function() {
+            const count = this.files.length;
+            if (count > 0) {
+                fotosCount.textContent = `${count} foto(s) seleccionada(s)`;
+                fotosCount.classList.remove('hidden');
+            } else {
+                fotosCount.classList.add('hidden');
+            }
+            checkFormValidity();
+        });
+        
+        videosInput.addEventListener('change', function() {
+            const count = this.files.length;
+            if (count > 0) {
+                videosCount.textContent = `${count} video(s) seleccionado(s)`;
+                videosCount.classList.remove('hidden');
+            } else {
+                videosCount.classList.add('hidden');
+            }
+            checkFormValidity();
+        });
+        
+        function checkFormValidity() {
+            const tipoIncidencia = document.getElementById('tipo_incidencia_id').value;
+            const descripcion = document.getElementById('descripcion').value;
+            
+            if (locationObtained && tipoIncidencia && descripcion.trim()) {
+                submitBtn.disabled = false;
+                submitBtn.className = 'inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500';
+            } else {
+                submitBtn.disabled = true;
+                submitBtn.className = 'inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-gray-400 cursor-not-allowed';
+            }
+        }
+        
+        // Check form validity on input changes
+        document.getElementById('tipo_incidencia_id').addEventListener('change', checkFormValidity);
+        document.getElementById('descripcion').addEventListener('input', checkFormValidity);
     });
 </script>
 

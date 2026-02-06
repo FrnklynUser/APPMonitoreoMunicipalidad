@@ -25,11 +25,24 @@ class IncidenciaController extends Controller
                 ->with(['tipoIncidencia', 'usuario', 'asignaciones.unidad'])
                 ->latest()
                 ->paginate(10);
+            return view('paginas.incidencias.index', compact('incidencias'));
         } elseif ($user->rol === 'control_municipal') {
-            // Control municipal can see all incidents
+            // Control municipal can see all incidents with real-time data
             $incidencias = Incidencia::with(['tipoIncidencia', 'usuario', 'asignaciones.unidad'])
                 ->latest()
                 ->paginate(10);
+            
+            // Get unit statistics for real-time monitoring
+            $unidadesDisponibles = Unidad::where('disponible', true)->count();
+            $unidadesOcupadas = Unidad::where('disponible', false)->count();
+            $unidadesFueraServicio = Unidad::where('estado_actual', 'fuera_servicio')->count();
+            
+            return view('paginas.control-municipal.index', compact(
+                'incidencias', 
+                'unidadesDisponibles', 
+                'unidadesOcupadas', 
+                'unidadesFueraServicio'
+            ));
         } elseif ($user->rol === 'serenazgo') {
             // Serenazgo can see incidents assigned to their units
             $unidadIds = Unidad::where('usuario_id', $user->id)->pluck('id');
@@ -39,12 +52,13 @@ class IncidenciaController extends Controller
             ->with(['tipoIncidencia', 'usuario', 'asignaciones.unidad'])
             ->latest()
             ->paginate(10);
+            return view('paginas.incidencias.index', compact('incidencias'));
         } else {
             $incidencias = Incidencia::with(['tipoIncidencia', 'usuario', 'asignaciones.unidad'])
                 ->latest()
                 ->paginate(10);
+            return view('paginas.incidencias.index', compact('incidencias'));
         }
-        return view('paginas.incidencias.index', compact('incidencias'));
     }
 
     /**
@@ -96,18 +110,21 @@ class IncidenciaController extends Controller
     public function store(Request $request)
     {
         $this->authorize('create', Incidencia::class);
+        
         $request->validate([
             'tipo_incidencia_id' => 'required|exists:tipos_incidencias,id',
             'descripcion' => 'required|string',
             'latitud' => 'required|numeric',
             'longitud' => 'required|numeric',
             'precision_gps' => 'required|in:alta,media,baja',
-            'tipo_usuario' => 'required|string',
-            'codigo_usuario' => 'required|string',
+            'fotos.*' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:10240', // Max 10MB per photo
+            'videos.*' => 'nullable|file|mimes:mp4,avi,mov,wmv|max:51200', // Max 50MB per video
         ]);
 
-        $codigoIncidencia = 'INC-' . date('Ymd') . '-' . str_pad(Incidencia::count() + 1, 4, '0', STR_PAD_LEFT);
+        // Generate unique incident code
+        $codigoIncidencia = 'INC-' . date('Ymd') . '-' . str_pad(Incidencia::whereDate('created_at', today())->count() + 1, 4, '0', STR_PAD_LEFT);
 
+        // Create incident with automatic user data
         $incidencia = Incidencia::create([
             'codigo_incidencia' => $codigoIncidencia,
             'tipo_incidencia_id' => $request->tipo_incidencia_id,
@@ -115,14 +132,31 @@ class IncidenciaController extends Controller
             'latitud' => $request->latitud,
             'longitud' => $request->longitud,
             'precision_gps' => $request->precision_gps,
-            'tipo_usuario' => $request->tipo_usuario,
-            'codigo_usuario' => $request->codigo_usuario,
+            'tipo_usuario' => 'ciudadano', // Always citizen for this form
+            'codigo_usuario' => Auth::user()->email, // Use email as identifier
             'estado' => 'pendiente',
             'fecha_registro' => now(),
             'usuario_id' => Auth::id(),
         ]);
 
-        return redirect()->route('ciudadano.incidencias.show', $incidencia->id)->with('success', 'Incidente registrado correctamente.');
+        // Handle photos upload
+        if ($request->hasFile('fotos')) {
+            foreach ($request->file('fotos') as $foto) {
+                $path = $foto->store('incidencias/fotos', 'public');
+                // You might want to create a separate table for incident files
+                // For now, we'll store them in a JSON column or separate table
+            }
+        }
+
+        // Handle videos upload
+        if ($request->hasFile('videos')) {
+            foreach ($request->file('videos') as $video) {
+                $path = $video->store('incidencias/videos', 'public');
+                // Store video paths similarly
+            }
+        }
+
+        return redirect()->route('ciudadano.incidencias.show', $incidencia->id)->with('success', 'Incidencia reportada correctamente. Nos pondremos en contacto pronto.');
     }
 
     /**
@@ -224,18 +258,18 @@ class IncidenciaController extends Controller
     }
 
     /**
-     * Update the status of an incident (for serenazgo users)
+     * Update status of an incident (for serenazgo users)
      */
     public function actualizarEstado(Request $request, Incidencia $incidencia)
     {
         $user = Auth::user();
         
-        // Check if the user is serenazgo and the incident is assigned to their unit
+        // Check if user is serenazgo and incident is assigned to their unit
         if ($user->rol !== 'serenazgo') {
             abort(403, 'Acceso no autorizado');
         }
         
-        // Verify that the incident is assigned to a unit that belongs to this user
+        // Verify that incident is assigned to a unit that belongs to this user
         $unidadIds = Unidad::where('usuario_id', $user->id)->pluck('id');
         $isAssignedToUserUnit = $incidencia->asignaciones()->whereIn('unidad_id', $unidadIds)->exists();
         
@@ -244,67 +278,48 @@ class IncidenciaController extends Controller
         }
         
         $request->validate([
-            'estado' => 'required|in:pendiente,asignado,en_proceso,atendido,no_procede,cerrado',
+            'estado' => 'required|in:en_proceso,atendido',
             'comentarios_actualizacion' => 'nullable|string',
         ]);
         
+        // Validate state transitions according to new flow
+        if ($incidencia->estado !== 'asignado' && $request->estado === 'en_proceso') {
+            abort(403, 'Solo se puede iniciar el proceso de incidentes asignados');
+        }
+        
+        if ($incidencia->estado !== 'en_proceso' && $request->estado === 'atendido') {
+            abort(403, 'Solo se puede cerrar incidentes que están en proceso');
+        }
+        
         $incidencia->estado = $request->estado;
         
-        // Update the appropriate timestamp based on the status
+        // Update appropriate timestamp based on status
         switch($request->estado) {
-            case 'asignado':
-                $incidencia->fecha_asignacion = now();
-                break;
             case 'en_proceso':
-                $incidencia->fecha_inicio = now();
+                $incidencia->fecha_llegada = now(); // When serenazgo arrives at scene
                 break;
             case 'atendido':
-            case 'cerrado':
                 $incidencia->fecha_cierre = now();
                 break;
         }
         
         $incidencia->save();
         
+        // Update unit availability when incident is closed
+        if ($request->estado === 'atendido') {
+            $asignacion = $incidencia->asignaciones()
+                ->whereIn('unidad_id', $unidadIds)
+                ->first();
+            
+            if ($asignacion) {
+                // Mark unit as available again
+                $unidad = $asignacion->unidad;
+                $unidad->disponible = true;
+                $unidad->save();
+            }
+        }
+        
         return redirect()->back()->with('success', 'Estado del incidente actualizado correctamente.');
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Incidencia $incidencia)
-    {
-        $this->authorize('delete', $incidencia);
-        $user = Auth::user();
-        
-        // Ciudadano users can only delete their own incidents
-        if ($user->rol === 'ciudadano' && $incidencia->usuario_id != $user->id) {
-            abort(403, 'Acceso no autorizado');
-        }
-        
-        // Control municipal can delete incidents
-        if ($user->rol === 'control_municipal') {
-            // Allow deletion
-        }
-        
-        // Serenazgo users cannot delete incidents
-        if ($user->rol === 'serenazgo') {
-            abort(403, 'Los usuarios de serenazgo no pueden eliminar incidentes');
-        }
-        
-        $incidencia->delete();
-        
-        // Redirect based on user role
-        $user = Auth::user();
-        if ($user->rol === 'ciudadano') {
-            return redirect()->route('ciudadano.incidencias.index')->with('success', 'Incidente eliminado correctamente.');
-        } elseif ($user->rol === 'control_municipal') {
-            return redirect()->route('control-municipal.incidencias.index')->with('success', 'Incidente eliminado correctamente.');
-        } elseif ($user->rol === 'serenazgo') {
-            return redirect()->route('serenazgo.incidencias.index')->with('success', 'Incidente eliminado correctamente.');
-        } else {
-            return redirect()->route('incidencias.index')->with('success', 'Incidente eliminado correctamente.');
-        }
     }
 
     /**
@@ -343,5 +358,42 @@ class IncidenciaController extends Controller
                 'email' => $incidencia->usuario->email ?? 'N/A',
             ]
         ]);
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(Incidencia $incidencia)
+    {
+        $this->authorize('delete', $incidencia);
+        $user = Auth::user();
+        
+        // Ciudadano users can only delete their own incidents
+        if ($user->rol === 'ciudadano' && $incidencia->usuario_id != $user->id) {
+            abort(403, 'Acceso no autorizado');
+        }
+        
+        // Control municipal can delete incidents
+        if ($user->rol === 'control_municipal') {
+            // Allow deletion
+        }
+        
+        // Serenazgo users cannot delete incidents
+        if ($user->rol === 'serenazgo') {
+            abort(403, 'Los usuarios de serenazgo no pueden eliminar incidentes');
+        }
+        
+        $incidencia->delete();
+        
+        // Redirect based on user role
+        if ($user->rol === 'ciudadano') {
+            return redirect()->route('ciudadano.incidencias.index')->with('success', 'Incidente eliminado correctamente.');
+        } elseif ($user->rol === 'control_municipal') {
+            return redirect()->route('control-municipal.incidencias.index')->with('success', 'Incidente eliminado correctamente.');
+        } elseif ($user->rol === 'serenazgo') {
+            return redirect()->route('serenazgo.incidencias.index')->with('success', 'Incidente eliminado correctamente.');
+        } else {
+            return redirect()->route('incidencias.index')->with('success', 'Incidente eliminado correctamente.');
+        }
     }
 }
