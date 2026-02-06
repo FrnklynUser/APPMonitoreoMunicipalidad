@@ -54,70 +54,128 @@
                     @enderror
                 </div>
 
-                <!-- File Upload -->
-                <div class="md:col-span-2">
-                    <label for="archivo" class="block text-sm font-medium text-gray-700">Archivo (opcional)</label>
-                    <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md">
-                        <div class="space-y-1 text-center">
-                            <svg class="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48">
-                                <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                            </svg>
-                            <div class="flex text-sm text-gray-600">
-                                <label for="archivo" class="relative cursor-pointer bg-white rounded-md font-medium text-blue-600 hover:text-blue-500 focus-within:outline-none">
-                                    <span>Subir archivo</span>
-                                    <input id="archivo" name="archivo" type="file" class="sr-only">
-                                </label>
-                                <p class="pl-1">o arrastre y suelte aquí</p>
+                <!-- File Upload Section -->
+                <div class="md:col-span-2 space-y-6">
+                    <!-- Photo Upload (Required) -->
+                    <div>
+                        <label for="foto" class="block text-sm font-medium text-gray-700">Foto <span class="text-red-500">*</span></label>
+                        <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md">
+                            <div class="space-y-1 text-center">
+                                <svg class="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48">
+                                    <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                                <div class="flex text-sm text-gray-600">
+                                    <label for="foto" class="relative cursor-pointer bg-white rounded-md font-medium text-blue-600 hover:text-blue-500 focus-within:outline-none">
+                                        <span>Subir foto</span>
+                                        <input id="foto" name="foto" type="file" accept="image/*" class="sr-only" required>
+                                    </label>
+                                    <p class="pl-1">o arrastre y suelte aquí</p>
+                                </div>
+                                <p class="text-xs text-gray-500">PNG, JPG, GIF hasta 10MB (obligatorio)</p>
                             </div>
-                            <p class="text-xs text-gray-500">PNG, JPG, GIF, MP4, MP3, PDF hasta 10MB</p>
+                        </div>
+                        @error('foto')
+                            <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <!-- Video Upload (Optional) -->
+                    <div>
+                        <label for="video" class="block text-sm font-medium text-gray-700">Video (opcional)</label>
+                        <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md">
+                            <div class="space-y-1 text-center">
+                                <svg class="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48">
+                                    <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                                <div class="flex text-sm text-gray-600">
+                                    <label for="video" class="relative cursor-pointer bg-white rounded-md font-medium text-blue-600 hover:text-blue-500 focus-within:outline-none">
+                                        <span>Subir video</span>
+                                        <input id="video" name="video" type="file" accept="video/*" class="sr-only">
+                                    </label>
+                                    <p class="pl-1">o arrastre y suelte aquí</p>
+                                </div>
+                                <p class="text-xs text-gray-500">MP4, AVI, MOV hasta 50MB (opcional)</p>
+                            </div>
+                        </div>
+                        @error('video')
+                            <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <!-- Audio Upload (Optional) -->
+                    <div>
+                        <label for="audio" class="block text-sm font-medium text-gray-700">Audio (opcional)</label>
+                        <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md">
+                            <div class="space-y-1 text-center">
+                                <svg class="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48">
+                                    <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                                <div class="flex text-sm text-gray-600">
+                                    <label for="audio" class="relative cursor-pointer bg-white rounded-md font-medium text-blue-600 hover:text-blue-500 focus-within:outline-none">
+                                        <span>Subir audio</span>
+                                        <input id="audio" name="audio" type="file" accept="audio/*" class="sr-only">
+                                    </label>
+                                    <p class="pl-1">o arrastre y suelte aquí</p>
+                                </div>
+                                <p class="text-xs text-gray-500">MP3, WAV, M4A hasta 20MB (opcional)</p>
+                            </div>
+                        </div>
+                        @error('audio')
+                            <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <!-- Note (Optional) -->
+                    <div>
+                        <label for="nota" class="block text-sm font-medium text-gray-700">Nota (opcional)</label>
+                        <textarea name="nota" id="nota" rows="3" placeholder="Agregue notas adicionales sobre la evidencia recolectada" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4">{{ old('nota') }}</textarea>
+                        @error('nota')
+                            <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                        @enderror
+                    </div>
+                </div>
+
+                <!-- Citizen Data Section -->
+                <div id="datos-ciudadano" class="hidden mb-6 p-4 bg-gray-50 rounded-lg">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Datos del Ciudadano</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <span class="block text-sm font-medium text-gray-700">Código de Incidente:</span>
+                            <p id="codigo-incidencia" class="mt-1 text-sm text-gray-900">-</p>
+                        </div>
+                        <div>
+                            <span class="block text-sm font-medium text-gray-700">Fecha de Registro:</span>
+                            <p id="fecha-registro" class="mt-1 text-sm text-gray-900">-</p>
+                        </div>
+                        <div>
+                            <span class="block text-sm font-medium text-gray-700">Nombre del Ciudadano:</span>
+                            <p id="nombre-ciudadano" class="mt-1 text-sm text-gray-900">-</p>
+                        </div>
+                        <div>
+                            <span class="block text-sm font-medium text-gray-700">Email del Ciudadano:</span>
+                            <p id="email-ciudadano" class="mt-1 text-sm text-gray-900">-</p>
+                        </div>
+                        <div class="md:col-span-2">
+                            <span class="block text-sm font-medium text-gray-700">Descripción del Incidente:</span>
+                            <p id="descripcion-incidencia" class="mt-1 text-sm text-gray-900">-</p>
+                        </div>
+                        <div class="md:col-span-2">
+                            <span class="block text-sm font-medium text-gray-700">Ubicación GPS:</span>
+                            <p id="ubicacion-gps" class="mt-1 text-sm text-gray-900">-</p>
+                            <div id="mapa-container" class="mt-2 h-48 bg-gray-200 rounded-lg hidden"></div>
                         </div>
                     </div>
-                    @error('archivo')
-                        <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                    @enderror
                 </div>
-            </div>
 
-            <!-- Citizen Data Section -->
-            <div id="datos-ciudadano" class="hidden mb-6 p-4 bg-gray-50 rounded-lg">
-                <h3 class="text-lg font-semibold text-gray-900 mb-4">Datos del Ciudadano</h3>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div>
-                        <span class="block text-sm font-medium text-gray-700">Código de Incidente:</span>
-                        <p id="codigo-incidencia" class="mt-1 text-sm text-gray-900">-</p>
-                    </div>
-                    <div>
-                        <span class="block text-sm font-medium text-gray-700">Fecha de Registro:</span>
-                        <p id="fecha-registro" class="mt-1 text-sm text-gray-900">-</p>
-                    </div>
-                    <div>
-                        <span class="block text-sm font-medium text-gray-700">Nombre del Ciudadano:</span>
-                        <p id="nombre-ciudadano" class="mt-1 text-sm text-gray-900">-</p>
-                    </div>
-                    <div>
-                        <span class="block text-sm font-medium text-gray-700">Email del Ciudadano:</span>
-                        <p id="email-ciudadano" class="mt-1 text-sm text-gray-900">-</p>
-                    </div>
-                    <div class="md:col-span-2">
-                        <span class="block text-sm font-medium text-gray-700">Descripción del Incidente:</span>
-                        <p id="descripcion-incidencia" class="mt-1 text-sm text-gray-900">-</p>
-                    </div>
-                    <div class="md:col-span-2">
-                        <span class="block text-sm font-medium text-gray-700">Ubicación GPS:</span>
-                        <p id="ubicacion-gps" class="mt-1 text-sm text-gray-900">-</p>
-                        <div id="mapa-container" class="mt-2 h-48 bg-gray-200 rounded-lg hidden"></div>
-                    </div>
+                <!-- Submit Button -->
+                <div class="flex justify-end space-x-3">
+                    <a href="{{ route('serenazgo.evidencias.index') }}" class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                        Cancelar
+                    </a>
+                    <button type="submit" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                        Guardar Evidencia
+                    </button>
                 </div>
-            </div>
-
-            <!-- Submit Button -->
-            <div class="flex justify-end space-x-3">
-                <a href="{{ route('serenazgo.evidencias.index') }}" class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
-                    Cancelar
-                </a>
-                <button type="submit" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
-                    Guardar Evidencia
-                </button>
             </div>
         </form>
     </div>

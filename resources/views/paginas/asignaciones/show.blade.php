@@ -10,7 +10,7 @@
             </div>
             <div class="flex space-x-3">
                 @if(isset($asignacion) && $asignacion->id)
-                <a href="{{ route('control-municipal.asignaciones.edit', ['asignacione' => $asignacion->id]) }}" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                <a href="{{ route('control-municipal.asignaciones.edit', ['asignacion' => $asignacion->id]) }}" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
                     Editar
                 </a>
                 @endif

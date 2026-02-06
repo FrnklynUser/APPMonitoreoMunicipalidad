@@ -40,7 +40,7 @@ Route::middleware(['auth'])->group(function () {
             'edit' => 'control-municipal.asignaciones.edit',
             'update' => 'control-municipal.asignaciones.update',
             'destroy' => 'control-municipal.asignaciones.destroy',
-        ]);
+        ])->parameters(['asignaciones' => 'asignacion']);
         Route::get('/incidencias', [App\Http\Controllers\IncidenciaController::class, 'index'])->name('control-municipal.incidencias.index');
         Route::get('/incidencias/{incidencia}', [App\Http\Controllers\IncidenciaController::class, 'show'])->name('control-municipal.incidencias.show');
         Route::get('/incidencias/{incidencia}/edit', [App\Http\Controllers\IncidenciaController::class, 'edit'])->name('control-municipal.incidencias.edit');

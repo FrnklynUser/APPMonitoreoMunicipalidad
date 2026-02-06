@@ -46,7 +46,7 @@
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                                 <a href="{{ route('control-municipal.asignaciones.show', $asignacion) }}" class="text-indigo-600 hover:text-indigo-900 mr-3">Ver</a>
                                 @if(isset($asignacion) && $asignacion->id)
-                                <a href="{{ route('control-municipal.asignaciones.edit', ['asignacione' => $asignacion->id]) }}" class="text-blue-600 hover:text-blue-900 mr-3">Editar</a>
+                                <a href="{{ route('control-municipal.asignaciones.edit', ['asignacion' => $asignacion->id]) }}" class="text-blue-600 hover:text-blue-900 mr-3">Editar</a>
                                 @endif
                                 <form action="{{ route('control-municipal.asignaciones.destroy', $asignacion) }}" method="POST" class="inline-block" onsubmit="return confirm('¿Está seguro de eliminar esta asignación?')">
                                     @csrf

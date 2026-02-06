@@ -121,6 +121,6 @@ class AsignacionController extends Controller
     {
         $this->authorize('delete', $asignacion);
         $asignacion->delete();
-        return redirect()->route('asignaciones.index')->with('success', 'Asignación eliminada correctamente.');
+        return redirect()->route('control-municipal.asignaciones.index')->with('success', 'Asignación eliminada correctamente.');
     }
 }

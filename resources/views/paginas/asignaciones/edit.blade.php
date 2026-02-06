@@ -8,14 +8,14 @@
                 <h1 class="text-3xl font-bold text-gray-900">Editar Asignación</h1>
                 <p class="mt-2 text-gray-600">Actualice los detalles de la asignación</p>
             </div>
-            <a href="{{ route('control-municipal.asignaciones.show', $asignacion->id) }}" class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+            <a href="{{ route('control-municipal.asignaciones.show', ['asignacion' => $asignacion->id]) }}" class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
                 Volver
             </a>
         </div>
     </div>
 
     <div class="bg-white shadow overflow-hidden sm:rounded-lg p-6">
-        <form action="{{ route('asignaciones.update', $asignacion->id) }}" method="POST">
+        <form action="{{ route('control-municipal.asignaciones.update', $asignacion->id) }}" method="POST">
             @csrf
             @method('PUT')
             
