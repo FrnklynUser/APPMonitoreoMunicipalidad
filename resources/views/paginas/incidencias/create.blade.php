@@ -9,19 +9,31 @@
 
     <!-- User Information Display (Read-only) -->
     <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
-        <h3 class="text-sm font-medium text-blue-900 mb-2">Información del Reportante</h3>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+        <h3 class="text-sm font-medium text-blue-900 mb-3">Información del Reportante</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
             <div>
-                <span class="font-medium text-blue-700">Nombre:</span>
-                <p class="text-blue-900">{{ auth()->user()->name }}</p>
+                <span class="font-medium text-blue-700">Nombres Completos:</span>
+                <p class="text-blue-900">{{ auth()->user()->nombres ?? auth()->user()->name }}</p>
             </div>
             <div>
-                <span class="font-medium text-blue-700">Email:</span>
-                <p class="text-blue-900">{{ auth()->user()->email }}</p>
+                <span class="font-medium text-blue-700">Apellidos Completos:</span>
+                <p class="text-blue-900">{{ auth()->user()->apellidos ?? 'No registrado' }}</p>
             </div>
             <div>
                 <span class="font-medium text-blue-700">DNI:</span>
                 <p class="text-blue-900">{{ auth()->user()->dni ?? 'Pendiente de validación' }}</p>
+            </div>
+            <div>
+                <span class="font-medium text-blue-700">Fecha de Nacimiento:</span>
+                <p class="text-blue-900">{{ auth()->user()->fecha_nacimiento ? auth()->user()->fecha_nacimiento->format('d/m/Y') : 'No registrado' }}</p>
+            </div>
+            <div class="md:col-span-2">
+                <span class="font-medium text-blue-700">Domicilio:</span>
+                <p class="text-blue-900">{{ auth()->user()->domicilio ?? 'No registrado' }}</p>
+            </div>
+            <div>
+                <span class="font-medium text-blue-700">Email:</span>
+                <p class="text-blue-900">{{ auth()->user()->email }}</p>
             </div>
         </div>
     </div>
@@ -129,6 +141,7 @@
                     <p class="mt-2 text-xs text-gray-500">El punto rojo indica la ubicación exacta de la incidencia reportada</p>
                 </div>
             </div>
+        </div>
 
             <!-- Description -->
             <div class="mb-6">
@@ -143,68 +156,74 @@
             <div class="mb-6">
                 <h3 class="text-lg font-medium text-gray-900 mb-4">Evidencia del Incidente</h3>
                 
-                <!-- Photos Preview -->
-                <div class="mb-4">
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Vista Previa de Fotos</label>
-                    <div id="fotos-preview" class="grid grid-cols-2 md:grid-cols-3 gap-2 mb-2">
-                        <!-- Las miniaturas se agregarán aquí dinámicamente -->
-                    </div>
-                </div>
-
-                <!-- Videos Preview -->
-                <div class="mb-4">
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Vista Previa de Videos</label>
-                    <div id="videos-preview" class="grid grid-cols-1 md:grid-cols-2 gap-2 mb-2">
-                        <!-- Las miniaturas de videos se agregarán aquí dinámicamente -->
-                    </div>
-                </div>
-
-                <!-- Photos -->
-                <div class="mb-4">
-                    <label for="fotos" class="block text-sm font-medium text-gray-700 mb-2">Fotografías</label>
-                    <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md">
-                        <div class="space-y-1 text-center">
-                            <svg class="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48">
-                                <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                            </svg>
-                            <div class="flex text-sm text-gray-600">
-                                <label for="fotos" class="relative cursor-pointer bg-white rounded-md font-medium text-blue-600 hover:text-blue-500 focus-within:outline-none">
-                                    <span>Seleccionar fotos</span>
-                                    <input id="fotos" name="fotos[]" type="file" class="sr-only" multiple accept="image/*">
-                                </label>
-                                <p class="pl-1">o arrastre y suelte aquí</p>
+                <div class="flex flex-col gap-6">
+                    <!-- Photos Column -->
+                    <div>
+                        <!-- Photos Preview -->
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Vista Previa de Fotos</label>
+                            <div id="fotos-preview" class="grid grid-cols-2 md:grid-cols-4 gap-2 mb-2 min-h-[100px] bg-gray-50 rounded border border-gray-200 p-2">
+                                <p class="text-xs text-gray-400 col-span-full text-center py-8">No hay fotos seleccionadas</p>
                             </div>
-                            <p class="text-xs text-gray-500">PNG, JPG, GIF hasta 10MB cada una</p>
-                            <p id="fotos-count" class="text-xs text-blue-600 mt-1 hidden"></p>
+                        </div>
+
+                        <!-- Photos Upload -->
+                        <div>
+                            <label for="fotos" class="block text-sm font-medium text-gray-700 mb-2">Fotografías</label>
+                            <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md bg-white hover:bg-gray-50 transition-colors">
+                                <div class="space-y-1 text-center">
+                                    <svg class="mx-auto h-10 w-10 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48">
+                                        <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                    <div class="flex text-sm text-gray-600 justify-center">
+                                        <label for="fotos" class="relative cursor-pointer bg-white rounded-md font-medium text-blue-600 hover:text-blue-500 focus-within:outline-none">
+                                            <span>Seleccionar fotos</span>
+                                            <input id="fotos" name="fotos[]" type="file" class="sr-only" multiple accept="image/*">
+                                        </label>
+                                    </div>
+                                    <p class="text-xs text-gray-500">PNG, JPG hasta 10MB cada una</p>
+                                    <p id="fotos-count" class="text-xs text-blue-600 mt-1 hidden"></p>
+                                </div>
+                            </div>
+                            @error('fotos')
+                                <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                            @enderror
                         </div>
                     </div>
-                    @error('fotos')
-                        <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                    @enderror
-                </div>
 
-                <!-- Videos -->
-                <div>
-                    <label for="videos" class="block text-sm font-medium text-gray-700 mb-2">Videos</label>
-                    <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md">
-                        <div class="space-y-1 text-center">
-                            <svg class="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48">
-                                <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                            </svg>
-                            <div class="flex text-sm text-gray-600">
-                                <label for="videos" class="relative cursor-pointer bg-white rounded-md font-medium text-blue-600 hover:text-blue-500 focus-within:outline-none">
-                                    <span>Seleccionar videos</span>
-                                    <input id="videos" name="videos[]" type="file" class="sr-only" multiple accept="video/*">
-                                </label>
-                                <p class="pl-1">o arrastre y suelte aquí</p>
+                    <!-- Videos Column -->
+                    <div>
+                        <!-- Videos Preview -->
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Vista Previa de Videos</label>
+                            <div id="videos-preview" class="grid grid-cols-1 md:grid-cols-2 gap-2 mb-2 min-h-[100px] bg-gray-50 rounded border border-gray-200 p-2">
+                                <p class="text-xs text-gray-400 col-span-full text-center py-8">No hay videos seleccionados</p>
                             </div>
-                            <p class="text-xs text-gray-500">MP4, AVI, MOV hasta 50MB cada uno</p>
-                            <p id="videos-count" class="text-xs text-blue-600 mt-1 hidden"></p>
+                        </div>
+
+                        <!-- Videos Upload -->
+                        <div>
+                            <label for="videos" class="block text-sm font-medium text-gray-700 mb-2">Videos</label>
+                            <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md bg-white hover:bg-gray-50 transition-colors">
+                                <div class="space-y-1 text-center">
+                                    <svg class="mx-auto h-10 w-10 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48">
+                                        <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                    <div class="flex text-sm text-gray-600 justify-center">
+                                        <label for="videos" class="relative cursor-pointer bg-white rounded-md font-medium text-blue-600 hover:text-blue-500 focus-within:outline-none">
+                                            <span>Seleccionar videos</span>
+                                            <input id="videos" name="videos[]" type="file" class="sr-only" multiple accept="video/*">
+                                        </label>
+                                    </div>
+                                    <p class="text-xs text-gray-500">MP4, AVI, MOV hasta 50MB cada uno</p>
+                                    <p id="videos-count" class="text-xs text-blue-600 mt-1 hidden"></p>
+                                </div>
+                            </div>
+                            @error('videos')
+                                <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                            @enderror
                         </div>
                     </div>
-                    @error('videos')
-                        <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                    @enderror
                 </div>
             </div>
 
@@ -236,6 +255,12 @@
         const submitBtn = document.getElementById('submitBtn');
         const fotosInput = document.getElementById('fotos');
         const videosInput = document.getElementById('videos');
+        let locationObtained = false;
+
+        // Get location button handler
+        getLocationBtn.addEventListener('click', function() {
+            if (!navigator.geolocation) {
+                statusDiv.textContent = '❌ La geolocalización no está soportada por su navegador.';
                 statusDiv.className = 'mt-2 text-sm text-red-600';
                 statusDiv.classList.remove('hidden');
                 return;
