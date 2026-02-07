@@ -118,9 +118,11 @@
                             <p id="descripcion-incidencia" class="mt-1 text-sm text-gray-900">-</p>
                         </div>
                         <div class="md:col-span-2">
-                            <span class="block text-sm font-medium text-gray-700">Ubicación GPS:</span>
-                            <p id="ubicacion-gps" class="mt-1 text-sm text-gray-900">-</p>
-                            <div id="mapa-container" class="mt-2 h-48 bg-gray-200 rounded-lg hidden"></div>
+                            <span class="block text-sm font-medium text-gray-700 mb-2">Ubicación GPS:</span>
+                            <p id="ubicacion-gps" class="mb-2 text-sm text-gray-900">-</p>
+                            <div id="mapa-container" class="hidden">
+                                <div id="mapa-incidente" style="height: 250px; width: 100%; border-radius: 0.5rem; border: 2px solid #e5e7eb;"></div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -263,6 +265,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 existingLink.remove();
             }
             gpsContainer.appendChild(mapLink);
+            
+            initIncidentMap(data.latitud, data.longitud, data.codigo_incidencia, data.tipo);
         } else {
             document.getElementById('ubicacion-gps').textContent = 'No disponible';
         }
@@ -278,34 +282,59 @@ document.addEventListener('DOMContentLoaded', function() {
         const tipo = tipoSelect.value;
         
         previewContainer.classList.remove('hidden');
+        preview.innerHTML = '<div class="flex items-center justify-center p-4"><svg class="animate-spin h-8 w-8 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg><span class="ml-2 text-gray-600">Cargando vista previa...</span></div>';
         
-        if (tipo === 'foto' && file.type.startsWith('image/')) {
+        const objectUrl = URL.createObjectURL(file);
+        
+        if (tipo === 'foto' || file.type.startsWith('image/')) {
             const img = document.createElement('img');
-            img.src = URL.createObjectURL(file);
-            img.className = 'max-h-64 mx-auto rounded-lg';
+            img.src = objectUrl;
+            img.className = 'max-h-96 mx-auto rounded-lg shadow-md border border-gray-200';
+            img.style.maxWidth = '100%';
+            img.style.height = 'auto';
             img.onload = function() {
-                URL.revokeObjectURL(this.src);
+                preview.innerHTML = '';
+                preview.appendChild(img);
+                // Store URL for cleanup on page unload
+                img.dataset.objectUrl = objectUrl;
             };
-            preview.innerHTML = '';
-            preview.appendChild(img);
-        } else if (tipo === 'video' && file.type.startsWith('video/')) {
+            img.onerror = function() {
+                preview.innerHTML = `<div class="text-center py-4"><svg class="h-12 w-12 text-red-400 mx-auto mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg><p class="text-red-600">No se pudo cargar la imagen</p></div>`;
+                URL.revokeObjectURL(objectUrl);
+            };
+        } else if (tipo === 'video' || file.type.startsWith('video/')) {
             const video = document.createElement('video');
-            video.src = URL.createObjectURL(file);
+            video.src = objectUrl;
             video.controls = true;
-            video.className = 'max-h-64 mx-auto rounded-lg';
+            video.className = 'max-h-96 mx-auto rounded-lg shadow-md';
+            video.style.maxWidth = '100%';
+            video.style.height = 'auto';
+            video.preload = 'metadata';
             preview.innerHTML = '';
             preview.appendChild(video);
-        } else if (tipo === 'audio' && file.type.startsWith('audio/')) {
+            video.dataset.objectUrl = objectUrl;
+        } else if (tipo === 'audio' || file.type.startsWith('audio/')) {
             const audio = document.createElement('audio');
-            audio.src = URL.createObjectURL(file);
+            audio.src = objectUrl;
             audio.controls = true;
             audio.className = 'w-full';
-            preview.innerHTML = '';
+            preview.innerHTML = '<div class="flex items-center justify-center space-x-2">';
             preview.appendChild(audio);
+            audio.dataset.objectUrl = objectUrl;
         } else {
-            preview.innerHTML = `<p class="text-gray-600">Archivo seleccionado: ${file.name}</p><p class="text-xs text-gray-500">${(file.size / 1024 / 1024).toFixed(2)} MB</p>`;
+            preview.innerHTML = `<div class="text-center py-4"><svg class="h-12 w-12 text-gray-400 mx-auto mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg><p class="text-gray-600 font-medium">Archivo seleccionado: ${file.name}</p><p class="text-sm text-gray-500 mt-1">${(file.size / 1024 / 1024).toFixed(2)} MB</p></div>`;
+            URL.revokeObjectURL(objectUrl);
         }
     };
+    
+    // Cleanup object URLs on page unload
+    window.addEventListener('beforeunload', function() {
+        document.querySelectorAll('[data-object-url]').forEach(el => {
+            if (el.dataset.objectUrl) {
+                URL.revokeObjectURL(el.dataset.objectUrl);
+            }
+        });
+    });
     
     // Load initial data if incident is pre-selected
     if (incidenciaSelect.value) {
@@ -315,5 +344,50 @@ document.addEventListener('DOMContentLoaded', function() {
     // Initialize description counter
     descripcionTextarea.dispatchEvent(new Event('input'));
 });
+
+// Initialize map when incident data is loaded
+let incidentMap = null;
+let incidentMarker = null;
+
+function initIncidentMap(lat, lng, codigo, tipo) {
+    const mapContainer = document.getElementById('mapa-container');
+    const mapDiv = document.getElementById('mapa-incidente');
+    
+    if (!mapDiv) return;
+    
+    // Show container
+    mapContainer.classList.remove('hidden');
+    
+    // Destroy existing map if any
+    if (incidentMap) {
+        incidentMap.remove();
+    }
+    
+    // Initialize map
+    incidentMap = L.map('mapa-incidente').setView([lat, lng], 15);
+    
+    // Add OpenStreetMap tiles
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        maxZoom: 19,
+    }).addTo(incidentMap);
+    
+    // Add marker
+    incidentMarker = L.marker([lat, lng]).addTo(incidentMap);
+    
+    // Add popup
+    const popupContent = `<b>Código:</b> ${codigo || 'N/A'}<br><b>Tipo:</b> ${tipo || 'N/A'}`;
+    incidentMarker.bindPopup(popupContent).openPopup();
+    
+    // Invalidate size after a short delay to ensure proper rendering
+    setTimeout(() => {
+        incidentMap.invalidateSize();
+    }, 100);
+}
 </script>
+
+<!-- Leaflet CSS and JS for maps -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
 @endsection
