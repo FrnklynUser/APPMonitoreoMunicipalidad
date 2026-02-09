@@ -250,7 +250,17 @@ class IncidenciaController extends Controller
         
         // Control municipal can update incidents
         if ($user->rol === 'control_municipal') {
-            // Allow updating
+            $request->validate([
+                'estado' => 'required|in:pendiente,asignado,en_proceso,atendido,no_procede,cerrado',
+            ]);
+
+            $incidencia->update([
+                'estado' => $request->estado,
+            ]);
+
+            return redirect()
+                ->route('control-municipal.incidencias.show', $incidencia->id)
+                ->with('success', 'Estado del incidente actualizado correctamente.');
         }
         
         // Serenazgo users cannot update incidents directly, only update status

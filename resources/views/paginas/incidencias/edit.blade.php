@@ -84,17 +84,22 @@
                 <!-- Incident Type -->
                 <div>
                     <label for="tipo_incidencia_id" class="block text-sm font-medium text-gray-700">Tipo de Incidencia</label>
-                    <select name="tipo_incidencia_id" id="tipo_incidencia_id" required class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md">
-                        <option value="">Seleccione...</option>
-                        @foreach($tiposIncidencia as $tipo)
-                            <option value="{{ $tipo->id }}" {{ $incidencia->tipo_incidencia_id == $tipo->id ? 'selected' : '' }}>
-                                {{ $tipo->nombre }}
-                            </option>
-                        @endforeach
-                    </select>
-                    @error('tipo_incidencia_id')
-                        <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                    @enderror
+                    @if(auth()->user()->rol === 'control_municipal')
+                        <input type="text" readonly class="mt-1 block w-full border-gray-200 bg-gray-50 rounded-md shadow-sm text-base py-3 px-4 text-gray-500" value="{{ $incidencia->tipoIncidencia->nombre ?? '—' }}">
+                        <input type="hidden" name="tipo_incidencia_id" value="{{ $incidencia->tipo_incidencia_id }}">
+                    @else
+                        <select name="tipo_incidencia_id" id="tipo_incidencia_id" required class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md">
+                            <option value="">Seleccione...</option>
+                            @foreach($tiposIncidencia as $tipo)
+                                <option value="{{ $tipo->id }}" {{ $incidencia->tipo_incidencia_id == $tipo->id ? 'selected' : '' }}>
+                                    {{ $tipo->nombre }}
+                                </option>
+                            @endforeach
+                        </select>
+                        @error('tipo_incidencia_id')
+                            <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                        @enderror
+                    @endif
                 </div>
 
                 <!-- Status -->
@@ -133,14 +138,6 @@
                 <div class="md:col-span-2">
                     <div class="flex items-center justify-between mb-2">
                         <label class="block text-sm font-medium text-gray-700">Ubicación GPS</label>
-                        @if(auth()->user()->rol === 'control_municipal')
-                        <button type="button" id="updateLocationBtn" class="inline-flex items-center px-3 py-1 border border-transparent text-sm font-medium rounded-md text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500">
-                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
-                            </svg>
-                            Actualizar Ubicación
-                        </button>
-                        @endif
                     </div>
                     <div class="grid grid-cols-2 gap-4">
                         <div>
@@ -167,7 +164,7 @@
                     </div>
                     <p class="mt-2 text-xs text-gray-500">
                         @if(auth()->user()->rol === 'control_municipal')
-                            El punto rojo indica la ubicación actual del incidente. Haga clic en "Actualizar Ubicación" para cambiarla.
+                            El punto rojo indica la ubicación actual del incidente.
                         @else
                             La ubicación fue registrada al momento de crear el incidente y no puede ser modificada.
                         @endif
@@ -178,7 +175,7 @@
             <!-- Description -->
             <div class="mb-6">
                 <label for="descripcion" class="block text-sm font-medium text-gray-700">Descripción del Incidente</label>
-                <textarea name="descripcion" id="descripcion" rows="4" required placeholder="Describa detalladamente lo que está sucediendo..." class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4">{{ old('descripcion', $incidencia->descripcion) }}</textarea>
+                <textarea name="descripcion" id="descripcion" rows="4" required placeholder="Describa detalladamente lo que está sucediendo..." class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4" {{ auth()->user()->rol === 'control_municipal' ? 'readonly' : '' }}>{{ old('descripcion', $incidencia->descripcion) }}</textarea>
                 @error('descripcion')
                     <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
                 @enderror
