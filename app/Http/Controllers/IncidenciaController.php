@@ -251,8 +251,14 @@ class IncidenciaController extends Controller
         // Control municipal can update incidents
         if ($user->rol === 'control_municipal') {
             $request->validate([
-                'estado' => 'required|in:pendiente,asignado,en_proceso,atendido,no_procede,cerrado',
+                'estado' => 'required|in:asignado',
             ]);
+
+            if ($incidencia->estado !== 'pendiente') {
+                return redirect()->back()->withErrors([
+                    'estado' => 'Solo puede asignar incidencias en estado pendiente.',
+                ]);
+            }
 
             $incidencia->update([
                 'estado' => $request->estado,
@@ -321,6 +327,12 @@ class IncidenciaController extends Controller
         
         if ($incidencia->estado !== 'en_proceso' && $request->estado === 'atendido') {
             abort(403, 'Solo se puede cerrar incidentes que están en proceso');
+        }
+
+        if ($request->estado === 'atendido' && !$incidencia->evidencias()->exists()) {
+            return redirect()->back()->withErrors([
+                'estado' => 'No puede cerrar la incidencia sin evidencia registrada.',
+            ]);
         }
         
         $incidencia->estado = $request->estado;

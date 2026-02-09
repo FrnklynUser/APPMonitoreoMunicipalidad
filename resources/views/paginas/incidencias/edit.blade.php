@@ -107,12 +107,12 @@
                     <label for="estado" class="block text-sm font-medium text-gray-700">Estado</label>
                     @if(auth()->user()->rol === 'control_municipal')
                         <select name="estado" id="estado" required class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md">
-                            <option value="pendiente" {{ $incidencia->estado == 'pendiente' ? 'selected' : '' }}>Pendiente</option>
-                            <option value="asignado" {{ $incidencia->estado == 'asignado' ? 'selected' : '' }}>Asignado</option>
-                            <option value="en_proceso" {{ $incidencia->estado == 'en_proceso' ? 'selected' : '' }}>En Proceso</option>
-                            <option value="atendido" {{ $incidencia->estado == 'atendido' ? 'selected' : '' }}>Atendido</option>
-                            <option value="no_procede" {{ $incidencia->estado == 'no_procede' ? 'selected' : '' }}>No Procede</option>
-                            <option value="cerrado" {{ $incidencia->estado == 'cerrado' ? 'selected' : '' }}>Cerrado</option>
+                            @if($incidencia->estado === 'pendiente')
+                                <option value="pendiente" selected disabled>Pendiente</option>
+                                <option value="asignado">Asignado</option>
+                            @else
+                                <option value="{{ $incidencia->estado }}" selected disabled>{{ ucfirst(str_replace('_', ' ', $incidencia->estado)) }}</option>
+                            @endif
                         </select>
                     @else
                         <input type="text" readonly class="mt-1 block w-full border-gray-200 bg-gray-50 rounded-md shadow-sm text-base py-3 px-4 text-gray-500" value="{{ ucfirst(str_replace('_', ' ', $incidencia->estado)) }}">
