@@ -100,14 +100,20 @@
                 <!-- Status -->
                 <div>
                     <label for="estado" class="block text-sm font-medium text-gray-700">Estado</label>
-                    <select name="estado" id="estado" required class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md">
-                        <option value="pendiente" {{ $incidencia->estado == 'pendiente' ? 'selected' : '' }}>Pendiente</option>
-                        <option value="asignado" {{ $incidencia->estado == 'asignado' ? 'selected' : '' }}>Asignado</option>
-                        <option value="en_proceso" {{ $incidencia->estado == 'en_proceso' ? 'selected' : '' }}>En Proceso</option>
-                        <option value="atendido" {{ $incidencia->estado == 'atendido' ? 'selected' : '' }}>Atendido</option>
-                        <option value="no_procede" {{ $incidencia->estado == 'no_procede' ? 'selected' : '' }}>No Procede</option>
-                        <option value="cerrado" {{ $incidencia->estado == 'cerrado' ? 'selected' : '' }}>Cerrado</option>
-                    </select>
+                    @if(auth()->user()->rol === 'control_municipal')
+                        <select name="estado" id="estado" required class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md">
+                            <option value="pendiente" {{ $incidencia->estado == 'pendiente' ? 'selected' : '' }}>Pendiente</option>
+                            <option value="asignado" {{ $incidencia->estado == 'asignado' ? 'selected' : '' }}>Asignado</option>
+                            <option value="en_proceso" {{ $incidencia->estado == 'en_proceso' ? 'selected' : '' }}>En Proceso</option>
+                            <option value="atendido" {{ $incidencia->estado == 'atendido' ? 'selected' : '' }}>Atendido</option>
+                            <option value="no_procede" {{ $incidencia->estado == 'no_procede' ? 'selected' : '' }}>No Procede</option>
+                            <option value="cerrado" {{ $incidencia->estado == 'cerrado' ? 'selected' : '' }}>Cerrado</option>
+                        </select>
+                    @else
+                        <input type="text" readonly class="mt-1 block w-full border-gray-200 bg-gray-50 rounded-md shadow-sm text-base py-3 px-4 text-gray-500" value="{{ ucfirst(str_replace('_', ' ', $incidencia->estado)) }}">
+                        <input type="hidden" name="estado" value="{{ $incidencia->estado }}">
+                        <p class="mt-1 text-xs text-gray-500">El estado solo puede ser modificado por Control Municipal</p>
+                    @endif
                     @error('estado')
                         <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
                     @enderror
@@ -123,18 +129,18 @@
                     @enderror
                 </div>
 
-                <!-- GPS Location with Update Button -->
+                <!-- GPS Location - Botón solo para Control Municipal -->
                 <div class="md:col-span-2">
                     <div class="flex items-center justify-between mb-2">
                         <label class="block text-sm font-medium text-gray-700">Ubicación GPS</label>
-                        <div class="flex space-x-2">
-                            <button type="button" id="updateLocationBtn" class="inline-flex items-center px-3 py-1 border border-transparent text-sm font-medium rounded-md text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500">
-                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
-                                </svg>
-                                Actualizar Ubicación
-                            </button>
-                        </div>
+                        @if(auth()->user()->rol === 'control_municipal')
+                        <button type="button" id="updateLocationBtn" class="inline-flex items-center px-3 py-1 border border-transparent text-sm font-medium rounded-md text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                            </svg>
+                            Actualizar Ubicación
+                        </button>
+                        @endif
                     </div>
                     <div class="grid grid-cols-2 gap-4">
                         <div>
@@ -156,10 +162,16 @@
                 <!-- Interactive Map -->
                 <div class="md:col-span-2">
                     <label class="block text-sm font-medium text-gray-700 mb-2">Ubicación en el Mapa</label>
-                    <div id="map-container" class="h-64 bg-gray-200 rounded-lg border-2 border-gray-300 flex items-center justify-center">
+                    <div id="map-container" class="h-64 bg-gray-200 rounded-lg border-2 border-gray-300 overflow-hidden">
                         <div id="map" style="height: 100%; width: 100%; border-radius: 0.5rem;"></div>
                     </div>
-                    <p class="mt-2 text-xs text-gray-500">El punto rojo indica la ubicación actual del incidente. Haga clic en "Actualizar Ubicación" para cambiarla.</p>
+                    <p class="mt-2 text-xs text-gray-500">
+                        @if(auth()->user()->rol === 'control_municipal')
+                            El punto rojo indica la ubicación actual del incidente. Haga clic en "Actualizar Ubicación" para cambiarla.
+                        @else
+                            La ubicación fue registrada al momento de crear el incidente y no puede ser modificada.
+                        @endif
+                    </p>
                 </div>
             </div>
 
@@ -217,17 +229,22 @@
         
         // Add marker for current location
         let marker = L.marker([currentLat, currentLng]).addTo(map);
-        marker.bindPopup('<b>Ubicación actual del incidente</b><br>Haga clic en "Actualizar Ubicación" para cambiar').openPopup();
+        marker.bindPopup('<b>Ubicación actual del incidente</b><br> La ubicación no puede ser modificada').openPopup();
         
-        // Update location button handler
-        updateLocationBtn.addEventListener('click', function() {
-            if (!navigator.geolocation) {
-                statusDiv.textContent = '❌ La geolocalización no está soportada por su navegador.';
-                statusDiv.className = 'mt-2 text-sm text-red-600';
-                statusDiv.classList.remove('hidden');
-                return;
-            }
-            
+        setTimeout(function() {
+            map.invalidateSize();
+        }, 100);
+        
+        // Update location button handler (solo si existe el botón)
+        if (updateLocationBtn) {
+            updateLocationBtn.addEventListener('click', function() {
+                if (!navigator.geolocation) {
+                    statusDiv.textContent = '❌ La geolocalización no está soportada por su navegador.';
+                    statusDiv.className = 'mt-2 text-sm text-red-600';
+                    statusDiv.classList.remove('hidden');
+                    return;
+                }
+             
             // Show loading state
             const originalText = updateLocationBtn.innerHTML;
             updateLocationBtn.innerHTML = '<svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white inline" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Obteniendo...';
@@ -307,6 +324,7 @@
                 }
             );
         });
+        } // Agregado llave de cierre
         
         // Form submit handler to show loading state
         document.getElementById('editForm').addEventListener('submit', function() {

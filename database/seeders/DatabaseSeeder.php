@@ -24,6 +24,7 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
             TiposIncidenciasSeeder::class,
             UnidadesSeeder::class,
+            IncidenciasSeeder::class,
         ]);
     }
 }
