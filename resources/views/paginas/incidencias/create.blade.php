@@ -12,17 +12,26 @@
         <h3 class="text-sm font-medium text-blue-900 mb-3">Información del Reportante</h3>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
             <div>
-                <span class="font-medium text-blue-700">Nombres Completos:</span>
+                <span class="font-medium text-blue-700">Usuario:</span>
                 <p class="text-blue-900">{{ auth()->user()->nombres ?? auth()->user()->name }}</p>
+            </div>
+            <div>
+                <span class="font-medium text-blue-700">Email:</span>
+                <p class="text-blue-900">{{ auth()->user()->email }}</p>
+            </div>
+            <div>
+                <span class="font-medium text-blue-700">DNI:</span>
+                <p class="text-blue-900">{{ auth()->user()->dni ?? 'Pendiente de validación' }}</p>
+            </div>                        
+            <div>
+                <span class="font-medium text-blue-700">Nombres Completos:</span>
+                <p class="text-blue-900">No registrado</p>
             </div>
             <div>
                 <span class="font-medium text-blue-700">Apellidos Completos:</span>
                 <p class="text-blue-900">{{ auth()->user()->apellidos ?? 'No registrado' }}</p>
             </div>
-            <div>
-                <span class="font-medium text-blue-700">DNI:</span>
-                <p class="text-blue-900">{{ auth()->user()->dni ?? 'Pendiente de validación' }}</p>
-            </div>
+
             <div>
                 <span class="font-medium text-blue-700">Fecha de Nacimiento:</span>
                 <p class="text-blue-900">{{ auth()->user()->fecha_nacimiento ? auth()->user()->fecha_nacimiento->format('d/m/Y') : 'No registrado' }}</p>
@@ -30,10 +39,6 @@
             <div class="md:col-span-2">
                 <span class="font-medium text-blue-700">Domicilio:</span>
                 <p class="text-blue-900">{{ auth()->user()->domicilio ?? 'No registrado' }}</p>
-            </div>
-            <div>
-                <span class="font-medium text-blue-700">Email:</span>
-                <p class="text-blue-900">{{ auth()->user()->email }}</p>
             </div>
         </div>
     </div>

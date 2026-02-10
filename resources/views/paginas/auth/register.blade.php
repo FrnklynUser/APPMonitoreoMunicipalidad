@@ -35,7 +35,7 @@
                 @csrf
 
                 <div>
-                    <label for="name" class="block text-sm font-semibold text-gray-700 mb-2">Nombre Completo</label>
+                    <label for="name" class="block text-sm font-semibold text-gray-700 mb-2">Nombre de Usuario</label>
                     <div class="relative">
                         <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none z-10">
                             <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
