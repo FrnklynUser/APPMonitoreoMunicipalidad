@@ -204,7 +204,13 @@ class IncidenciaController extends Controller
         }
         
         $incidencia->load(['tipoIncidencia', 'usuario', 'asignaciones.usuarioRegistro', 'asignaciones.unidad', 'evidencias']);
-        return view('paginas.incidencias.show', compact('incidencia'));
+        
+        // Use tracking view for citizens, detailed view for other roles
+        if ($user->rol === 'ciudadano') {
+            return view('paginas.incidencias.tracking', compact('incidencia'));
+        } else {
+            return view('paginas.incidencias.show', compact('incidencia'));
+        }
     }
 
     /**
