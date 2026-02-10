@@ -6,35 +6,45 @@
     <title>Login - Gestor de Reportes</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen bg-gradient-to-br from-[#1e293b] via-[#334155] to-[#4f46e5] flex items-center justify-center p-4">
+<body class="min-h-screen bg-gradient-to-br from-indigo-50 via-purple-50 to-blue-100 p-4 relative overflow-auto">
+    <!-- Background decorative elements -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute -top-40 -right-40 w-80 h-80 bg-gradient-to-br from-purple-400/20 to-indigo-600/20 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-gradient-to-br from-blue-400/20 to-purple-600/20 rounded-full blur-3xl"></div>
+    </div>
     
-    <div class="w-full max-w-md">
-        <!-- Card Principal -->
-        <div class="bg-white rounded-3xl shadow-2xl p-8">
-            
-            <!-- Logo y Título -->
-            <div class="flex flex-col items-center mb-8">
-                <div class="w-20 h-20 bg-gradient-to-br from-[#8b5cf6] to-[#6366f1] rounded-2xl flex items-center justify-center mb-4 shadow-lg">
-                    <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                    </svg>
+    <div class="min-h-screen flex flex-col items-center justify-center">
+        <div class="w-full max-w-md relative z-10 mb-8">
+            <!-- Card Principal -->
+            <div class="bg-white/80 backdrop-blur-xl rounded-2xl shadow-2xl p-8 border border-white/20 animate-fade-in">
+                
+                <!-- Logo y Título -->
+                <div class="flex flex-col items-center mb-8 animate-slide-up">
+                    <div class="relative mb-5">
+                        <div class="w-24 h-24 bg-gradient-to-br from-purple-600 via-indigo-600 to-blue-600 rounded-3xl flex items-center justify-center shadow-xl transform rotate-3 hover:rotate-6 transition-transform duration-500">
+                            <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                            </svg>
+                        </div>
+                        <div class="absolute -top-2 -right-2 w-6 h-6 bg-yellow-400 rounded-full animate-pulse"></div>
+                    </div>
+                    <h1 class="text-3xl font-bold bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-600 bg-clip-text text-transparent mb-2">Gestor de Reportes</h1>
+                    <p class="text-gray-600 text-sm font-medium">Sistema de Gestión de Incidencias</p>
+                    <div class="mt-3 w-20 h-1 bg-gradient-to-r from-purple-500 to-indigo-500 rounded-full"></div>
                 </div>
-                <h1 class="text-3xl font-bold text-[#6366f1] mb-1">Gestor de Reportes</h1>
-                <p class="text-gray-500 text-sm">Sistema de Gestión de Incidencias</p>
-            </div>
 
             <!-- Formulario -->
-            <form method="POST" action="{{ route('login.submit') }}" class="space-y-5">
+            <form method="POST" action="{{ route('login.submit') }}" class="space-y-5 animate-fade-in-delay">
                 @csrf
 
                 <!-- Correo Electrónico -->
-                <div>
-                    <label for="email" class="block text-sm font-medium text-gray-700 mb-2">
+                <div class="group">
+                    <label for="email" class="block text-sm font-semibold text-gray-700 mb-2 group-hover:text-indigo-600 transition-colors">
                         Correo Electrónico
                     </label>
                     <div class="relative">
-                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                            <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                            <svg class="h-5 w-5 text-gray-400 group-focus-within:text-indigo-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                             </svg>
                         </div>
@@ -46,22 +56,27 @@
                             required 
                             autofocus
                             placeholder="usuario@ejemplo.com"
-                            class="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#6366f1] focus:border-transparent transition-all"
+                            class="block w-full pl-12 pr-4 py-4 border border-gray-200 rounded-xl focus:ring-4 focus:ring-indigo-100 focus:border-indigo-500 transition-all duration-300 bg-white/50 backdrop-blur-sm hover:bg-white hover:shadow-md"
                         >
                     </div>
                     @error('email')
-                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                        <p class="mt-2 text-sm text-red-500 flex items-center gap-1">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                            </svg>
+                            {{ $message }}
+                        </p>
                     @enderror
                 </div>
 
                 <!-- Contraseña -->
-                <div>
-                    <label for="password" class="block text-sm font-medium text-gray-700 mb-2">
+                <div class="group">
+                    <label for="password" class="block text-sm font-semibold text-gray-700 mb-2 group-hover:text-indigo-600 transition-colors">
                         Contraseña
                     </label>
                     <div class="relative" x-data="{ showPassword: false }">
-                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                            <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                            <svg class="h-5 w-5 text-gray-400 group-focus-within:text-indigo-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                             </svg>
                         </div>
@@ -71,12 +86,12 @@
                             name="password" 
                             required
                             placeholder="••••••••"
-                            class="block w-full pl-10 pr-12 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#6366f1] focus:border-transparent transition-all"
+                            class="block w-full pl-12 pr-12 py-4 border border-gray-200 rounded-xl focus:ring-4 focus:ring-indigo-100 focus:border-indigo-500 transition-all duration-300 bg-white/50 backdrop-blur-sm hover:bg-white hover:shadow-md"
                         >
                         <button 
                             type="button"
                             @click="showPassword = !showPassword"
-                            class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600"
+                            class="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-indigo-600 transition-colors"
                         >
                             <svg x-show="!showPassword" class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -88,21 +103,26 @@
                         </button>
                     </div>
                     @error('password')
-                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                        <p class="mt-2 text-sm text-red-500 flex items-center gap-1">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                            </svg>
+                            {{ $message }}
+                        </p>
                     @enderror
                 </div>
 
                 <!-- Recordarme y Olvidaste contraseña -->
-                <div class="flex items-center justify-between">
-                    <label class="flex items-center">
+                <div class="flex items-center justify-between pt-2">
+                    <label class="flex items-center cursor-pointer group">
                         <input 
                             type="checkbox" 
                             name="remember" 
-                            class="w-4 h-4 text-[#6366f1] border-gray-300 rounded focus:ring-[#6366f1]"
+                            class="w-5 h-5 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500 focus:ring-offset-0 transition-all duration-200"
                         >
-                        <span class="ml-2 text-sm text-gray-600">Recordarme</span>
+                        <span class="ml-3 text-sm text-gray-600 font-medium group-hover:text-indigo-600 transition-colors">Recordarme</span>
                     </label>
-                    <a href="#" class="text-sm text-[#6366f1] hover:text-[#4f46e5] font-medium">
+                    <a href="#" class="text-sm text-indigo-600 hover:text-indigo-800 font-semibold hover:underline transition-all duration-200">
                         ¿Olvidaste tu contraseña?
                     </a>
                 </div>
@@ -110,35 +130,73 @@
                 <!-- Botón Iniciar Sesión -->
                 <button 
                     type="submit"
-                    class="w-full bg-gradient-to-r from-[#8b5cf6] to-[#6366f1] text-white font-semibold py-3 px-4 rounded-lg hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200"
+                    class="w-full bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-600 text-white font-bold py-4 px-4 rounded-xl hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300 hover:from-purple-700 hover:via-indigo-700 hover:to-blue-700 focus:ring-4 focus:ring-indigo-200 active:scale-95 flex items-center justify-center gap-2"
                 >
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
+                    </svg>
                     Iniciar Sesión
                 </button>
 
                 <!-- Separador -->
-                <div class="relative my-6">
+                <div class="relative my-8">
                     <div class="absolute inset-0 flex items-center">
-                        <div class="w-full border-t border-gray-300"></div>
+                        <div class="w-full border-t border-gray-200"></div>
                     </div>
                     <div class="relative flex justify-center text-sm">
-                        <span class="px-2 bg-white text-gray-500">o</span>
+                        <span class="px-4 bg-white/80 backdrop-blur-sm text-gray-500 font-medium">o continúa con</span>
                     </div>
                 </div>
 
                 <!-- Botón Crear Cuenta -->
-                <button 
-                    type="button"
-                    onclick="window.location.href='{{ route('register') }}'"
-                    class="w-full bg-gray-100 text-gray-700 font-semibold py-3 px-4 rounded-lg hover:bg-gray-200 transition-all duration-200 flex items-center justify-center gap-2"
+                <a 
+                    href="{{ route('register') }}"
+                    class="w-full bg-white border-2 border-gray-200 text-gray-700 font-bold py-4 px-4 rounded-xl hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700 transition-all duration-300 flex items-center justify-center gap-3 shadow-sm hover:shadow-md active:scale-95 text-center"
                 >
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
                     </svg>
                     Crear Nueva Cuenta
-                </button>
+                </a>
             </form>
         </div>
+        
+        <!-- Footer con información -->
+        <div class="mt-auto pt-8 pb-4 text-center text-sm text-gray-600 animate-fade-in-delay">
+            <p>© {{ date('Y') }} Serenazgo Distrital. Todos los derechos reservados.</p>
+        </div>
     </div>
+    
+    <style>
+        @keyframes fade-in {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes slide-up {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-fade-in {
+            animation: fade-in 0.6s ease-out forwards;
+        }
+        
+        .animate-slide-up {
+            animation: slide-up 0.5s ease-out 0.2s forwards;
+            opacity: 0;
+        }
+        
+        .animate-fade-in-delay {
+            animation: fade-in 0.6s ease-out 0.4s forwards;
+            opacity: 0;
+        }
+        
+        /* Ensure proper scrolling on all devices */
+        body {
+            -webkit-overflow-scrolling: touch;
+        }
+    </style>
 
 </body>
 </html>
