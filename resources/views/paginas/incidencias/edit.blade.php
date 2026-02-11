@@ -156,6 +156,26 @@
                     <div id="locationStatus" class="mt-2 text-sm hidden"></div>
                 </div>
 
+                <!-- Dirección Aproximada -->
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-medium text-gray-700 mb-2 flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                        Dirección Aproximada
+                    </label>
+                    <div id="direccion-container" class="bg-blue-50 rounded-lg p-4 border border-blue-200">
+                        <p id="direccion-texto" class="text-sm text-blue-900 font-medium">
+                            <svg class="w-4 h-4 inline mr-2 animate-spin" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                            Obteniendo dirección...
+                        </p>
+                    </div>
+                </div>
+
                 <!-- Interactive Map -->
                 <div class="md:col-span-2">
                     <label class="block text-sm font-medium text-gray-700 mb-2">Ubicación en el Mapa</label>
@@ -227,7 +247,52 @@
         // Add marker for current location
         let marker = L.marker([currentLat, currentLng]).addTo(map);
         marker.bindPopup('<b>Ubicación actual del incidente</b><br> La ubicación no puede ser modificada').openPopup();
-        
+
+        // Geocodificación inversa - obtener dirección desde coordenadas
+        const direccionElement = document.getElementById('direccion-texto');
+        const direccionContainer = document.getElementById('direccion-container');
+
+        if (direccionElement && !isNaN(currentLat) && !isNaN(currentLng)) {
+            // Usar Nominatim (OpenStreetMap) para geocodificación inversa
+            fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${currentLat}&lon=${currentLng}&zoom=18&addressdetails=1`, {
+                headers: {
+                    'Accept-Language': 'es'
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data && data.display_name) {
+                    // Formatear dirección - simplificar
+                    let direccion = data.display_name;
+                    // Limpiar dirección (remover códigos postales y partes redundantes)
+                    direccion = direccion.replace(/,\s*\d{5,}\s*,/g, ','); // Remover códigos postales
+                    direccion = direccion.replace(/,\s*Peru/g, ''); // Remover Perú al final
+                    
+                    // Mostrar dirección formateada
+                    direccionElement.innerHTML = `
+                        <svg class="w-4 h-4 inline mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                        ${direccion}
+                    `;
+                } else {
+                    throw new Error('No se encontró dirección');
+                }
+            })
+            .catch(error => {
+                console.error('Error obteniendo dirección:', error);
+                direccionElement.innerHTML = `
+                    <svg class="w-4 h-4 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                    </svg>
+                    Coordenadas: ${currentLat.toFixed(6)}, ${currentLng.toFixed(6)}
+                `;
+                direccionContainer.classList.remove('bg-blue-50', 'border-blue-200');
+                direccionContainer.classList.add('bg-gray-50', 'border-gray-200');
+            });
+        }
+
         setTimeout(function() {
             map.invalidateSize();
         }, 100);
