@@ -30,19 +30,19 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">Incidente</h4>
-                    <p class="mt-1 text-sm text-gray-900">{{ $asignacion->incidencia->codigo_incidencia ?? 'N/A' }}</p>
+                    <p class="mt-1 text-sm text-gray-500">{{ $asignacion->incidencia->codigo_incidencia ?? 'N/A' }}</p>
                 </div>
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">Unidad Asignada</h4>
-                    <p class="mt-1 text-sm text-gray-900">{{ $asignacion->unidad->nombre ?? 'N/A' }} ({{ $asignacion->unidad->tipo_unidad ?? 'N/A' }})</p>
+                    <p class="mt-1 text-sm text-gray-500">{{ $asignacion->unidad->nombre ?? 'N/A' }} ({{ $asignacion->unidad->tipo_unidad ?? 'N/A' }})</p>
                 </div>
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">Registrado por</h4>
-                    <p class="mt-1 text-sm text-gray-900">{{ $asignacion->usuarioRegistro->name ?? 'N/A' }}</p>
+                    <p class="mt-1 text-sm text-gray-500">{{ $asignacion->usuarioRegistro->name ?? 'N/A' }}</p>
                 </div>
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">Fecha de Asignación</h4>
-                    <p class="mt-1 text-sm text-gray-900">
+                    <p class="mt-1 text-sm text-gray-500">
                         {{ $asignacion->fecha_asignacion ? $asignacion->fecha_asignacion->format('d/m/Y H:i') : 'N/A' }}
                     </p>
                 </div>
@@ -66,7 +66,7 @@
                 </div>
                 <div class="md:col-span-2">
                     <h4 class="text-sm font-medium text-gray-500">Mensaje</h4>
-                    <p class="mt-1 text-sm text-gray-900">{{ $asignacion->mensaje ?? 'Sin mensaje' }}</p>
+                    <p class="mt-1 text-sm text-gray-500">{{ $asignacion->mensaje ?? 'Sin mensaje' }}</p>
                 </div>
             </div>
         </div>
@@ -81,11 +81,11 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">Código de Incidencia</h4>
-                    <p class="mt-1 text-sm text-gray-900">{{ $asignacion->incidencia->codigo_incidencia ?? 'N/A' }}</p>
+                    <p class="mt-1 text-sm text-gray-500">{{ $asignacion->incidencia->codigo_incidencia ?? 'N/A' }}</p>
                 </div>
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">Tipo de Incidencia</h4>
-                    <p class="mt-1 text-sm text-gray-900">{{ $asignacion->incidencia->tipoIncidencia->nombre ?? 'N/A' }}</p>
+                    <p class="mt-1 text-sm text-gray-500">{{ $asignacion->incidencia->tipoIncidencia->nombre ?? 'N/A' }}</p>
                 </div>
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">Estado del Incidente</h4>
@@ -109,7 +109,7 @@
                 </div>
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">Fecha de Registro</h4>
-                    <p class="mt-1 text-sm text-gray-900">
+                    <p class="mt-1 text-sm text-gray-500">
                         @if($asignacion->incidencia && $asignacion->incidencia->fecha_registro)
                             {{ $asignacion->incidencia->fecha_registro->format('d/m/Y H:i') }}
                         @else
@@ -119,7 +119,7 @@
                 </div>
                 <div class="md:col-span-2">
                     <h4 class="text-sm font-medium text-gray-500">Descripción</h4>
-                    <p class="mt-1 text-sm text-gray-900">{{ $asignacion->incidencia->descripcion ?? 'N/A' }}</p>
+                    <p class="mt-1 text-sm text-gray-500">{{ $asignacion->incidencia->descripcion ?? 'N/A' }}</p>
                 </div>
             </div>
         </div>

@@ -127,7 +127,7 @@
                 <!-- GPS Precision (Auto-calculated) -->
                 <div>
                     <label for="precision_gps" class="block text-sm font-medium text-gray-700">Precisión GPS</label>
-                    <input type="text" id="precision_gps_display" readonly class="mt-1 block w-full border-gray-200 bg-gray-50 rounded-md shadow-sm text-base py-3 px-4" value="{{ $incidencia->precision_gps ? ucfirst($incidencia->precision_gps) . ' (Calculada automáticamente)' : 'Se calculará al actualizar ubicación' }}">
+                    <input type="text" id="precision_gps_display" readonly class="mt-1 block w-full border-gray-200 bg-gray-50 rounded-md shadow-sm text-base py-3 px-4 text-gray-500" value="{{ $incidencia->precision_gps ? ucfirst($incidencia->precision_gps) . ' (Calculada automáticamente)' : 'Se calculará al actualizar ubicación' }}">
                     <input type="hidden" name="precision_gps" id="precision_gps" value="{{ $incidencia->precision_gps }}">
                     @error('precision_gps')
                         <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
@@ -141,13 +141,13 @@
                     </div>
                     <div class="grid grid-cols-2 gap-4">
                         <div>
-                            <input type="number" name="latitud" id="latitud" required step="any" value="{{ old('latitud', $incidencia->latitud) }}" readonly class="mt-1 block w-full border-gray-200 bg-gray-50 rounded-md shadow-sm text-base py-3 px-4" placeholder="Latitud (automática)">
+                            <input type="number" name="latitud" id="latitud" required step="any" value="{{ old('latitud', $incidencia->latitud) }}" readonly class="block w-full border-gray-200 bg-gray-50 rounded-md shadow-sm text-base py-3 px-4 text-gray-500" placeholder="Latitud (automática)">
                             @error('latitud')
                                 <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
                             @enderror
                         </div>
                         <div>
-                            <input type="number" name="longitud" id="longitud" required step="any" value="{{ old('longitud', $incidencia->longitud) }}" readonly class="mt-1 block w-full border-gray-200 bg-gray-50 rounded-md shadow-sm text-base py-3 px-4" placeholder="Longitud (automática)">
+                            <input type="number" name="longitud" id="longitud" required step="any" value="{{ old('longitud', $incidencia->longitud) }}" readonly class="block w-full border-gray-200 bg-gray-50 rounded-md shadow-sm text-base py-3 px-4 text-gray-500" placeholder="Longitud (automática)">
                             @error('longitud')
                                 <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
                             @enderror
@@ -195,7 +195,7 @@
             <!-- Description -->
             <div class="mb-6">
                 <label for="descripcion" class="block text-sm font-medium text-gray-700">Descripción del Incidente</label>
-                <textarea name="descripcion" id="descripcion" rows="4" required placeholder="Describa detalladamente lo que está sucediendo..." class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4" {{ auth()->user()->rol === 'control_municipal' ? 'readonly' : '' }}>{{ old('descripcion', $incidencia->descripcion) }}</textarea>
+                <textarea name="descripcion" id="descripcion" rows="4" required placeholder="Describa detalladamente lo que está sucediendo..." class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4 {{ auth()->user()->rol === 'control_municipal' ? 'bg-gray-50 text-gray-500' : '' }}" {{ auth()->user()->rol === 'control_municipal' ? 'readonly' : '' }}>{{ old('descripcion', $incidencia->descripcion) }}</textarea>
                 @error('descripcion')
                     <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
                 @enderror

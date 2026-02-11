@@ -30,15 +30,15 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">Código de Incidencia</h4>
-                    <p class="mt-1 text-sm text-gray-900">{{ $incidencia->codigo_incidencia }}</p>
+                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->codigo_incidencia }}</p>
                 </div>
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">Fecha y Hora de Registro</h4>
-                    <p class="mt-1 text-sm text-gray-900">{{ $incidencia->fecha_registro ? $incidencia->fecha_registro->format('d/m/Y H:i') : '—' }}</p>
+                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->fecha_registro ? $incidencia->fecha_registro->format('d/m/Y H:i') : '—' }}</p>
                 </div>
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">Tipo de Incidencia</h4>
-                    <p class="mt-1 text-sm text-gray-900">{{ $incidencia->tipoIncidencia->nombre ?? 'N/A' }}</p>
+                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->tipoIncidencia->nombre ?? 'N/A' }}</p>
                 </div>
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">Estado</h4>
@@ -62,7 +62,7 @@
                 </div>
                 <div class="md:col-span-2">
                     <h4 class="text-sm font-medium text-gray-500">Descripción</h4>
-                    <p class="mt-1 text-sm text-gray-900">{{ $incidencia->descripcion }}</p>
+                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->descripcion }}</p>
                 </div>
             </div>
         </div>
@@ -77,11 +77,11 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">Latitud</h4>
-                    <p class="mt-1 text-sm text-gray-900">{{ $incidencia->latitud }}</p>
+                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->latitud }}</p>
                 </div>
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">Longitud</h4>
-                    <p class="mt-1 text-sm text-gray-900">{{ $incidencia->longitud }}</p>
+                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->longitud }}</p>
                 </div>
                 <div>
                     <h4 class="text-sm font-medium text-gray-500 flex items-center">
