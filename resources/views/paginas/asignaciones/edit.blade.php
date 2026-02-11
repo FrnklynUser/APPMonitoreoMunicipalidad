@@ -50,19 +50,11 @@
     <!-- Detalles del Incidente (Solo lectura) -->
     <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-6">
         <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
-            <h3 class="text-lg leading-6 font-medium text-gray-900">Detalles del Incidente</h3>
+            <h3 class="text-lg leading-6 font-medium text-gray-900">Reporte del Incidente</h3>
             <p class="mt-1 text-sm text-gray-500">Información del incidente asignado</p>
         </div>
         <div class="px-4 py-5 sm:p-6">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div>
-                    <label class="block text-sm font-medium text-gray-700">Código de Incidencia</label>
-                    <input type="text" readonly class="mt-1 block w-full border-gray-200 bg-gray-50 rounded-md shadow-sm text-base py-3 px-4 text-gray-500" value="{{ $asignacion->incidencia->codigo_incidencia }}">
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700">Tipo de Incidencia</label>
-                    <input type="text" readonly class="mt-1 block w-full border-gray-200 bg-gray-50 rounded-md shadow-sm text-base py-3 px-4 text-gray-500" value="{{ $asignacion->incidencia->tipoIncidencia->nombre ?? 'N/A' }}">
-                </div>
                 <div>
                     <label class="block text-sm font-medium text-gray-700">Fecha de Registro</label>
                     <input type="text" readonly class="mt-1 block w-full border-gray-200 bg-gray-50 rounded-md shadow-sm text-base py-3 px-4 text-gray-500" value="{{ $asignacion->incidencia->fecha_registro ? $asignacion->incidencia->fecha_registro->format('d/m/Y H:i') : 'N/A' }}">
