@@ -91,19 +91,19 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">Código de Seguimiento</h4>
-                    <p class="mt-1 text-sm text-gray-900 font-mono bg-gray-50 px-2 py-1 rounded">{{ $incidencia->codigo_incidencia }}</p>
+                    <p class="mt-1 text-sm text-gray-500 font-mono bg-gray-50 px-2 py-1 rounded">{{ $incidencia->codigo_incidencia }}</p>
                 </div>
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">Fecha de Reporte</h4>
-                    <p class="mt-1 text-sm text-gray-900">{{ $incidencia->created_at->format('d/m/Y H:i') }}</p>
+                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->created_at->format('d/m/Y H:i') }}</p>
                 </div>
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">Tipo de Incidente</h4>
-                    <p class="mt-1 text-sm text-gray-900">{{ $incidencia->tipoIncidencia->nombre ?? 'N/A' }}</p>
+                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->tipoIncidencia->nombre ?? 'N/A' }}</p>
                 </div>
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">Última Actualización</h4>
-                    <p class="mt-1 text-sm text-gray-900">{{ $incidencia->updated_at->format('d/m/Y H:i') }}</p>
+                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->updated_at->format('d/m/Y H:i') }}</p>
                 </div>
             </div>
         </div>
@@ -119,7 +119,7 @@
             <div class="mb-6">
                 <h4 class="text-sm font-medium text-gray-500 mb-2">Descripción del Incidente</h4>
                 <div class="bg-gray-50 rounded-lg p-4 border border-gray-200">
-                    <p class="text-sm text-gray-900">{{ $incidencia->descripcion }}</p>
+                    <p class="text-sm text-gray-500">{{ $incidencia->descripcion }}</p>
                 </div>
             </div>
             
@@ -145,11 +145,11 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">Latitud</h4>
-                    <p class="mt-1 text-sm text-gray-900 font-mono">{{ $incidencia->latitud }}</p>
+                    <p class="mt-1 text-sm text-gray-500 font-mono">{{ $incidencia->latitud }}</p>
                 </div>
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">Longitud</h4>
-                    <p class="mt-1 text-sm text-gray-900 font-mono">{{ $incidencia->longitud }}</p>
+                    <p class="mt-1 text-sm text-gray-500 font-mono">{{ $incidencia->longitud }}</p>
                 </div>
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">Precisión GPS</h4>

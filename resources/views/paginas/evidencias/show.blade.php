@@ -28,19 +28,19 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">Incidente</h4>
-                    <p class="mt-1 text-sm text-gray-900">{{ $evidencia->incidencia->codigo_incidencia ?? 'N/A' }}</p>
+                    <p class="mt-1 text-sm text-gray-500">{{ $evidencia->incidencia->codigo_incidencia ?? 'N/A' }}</p>
                 </div>
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">Tipo</h4>
-                    <p class="mt-1 text-sm text-gray-900 capitalize">{{ $evidencia->tipo }}</p>
+                    <p class="mt-1 text-sm text-gray-500 capitalize">{{ $evidencia->tipo }}</p>
                 </div>
                 <div class="md:col-span-2">
                     <h4 class="text-sm font-medium text-gray-500">Descripción</h4>
-                    <p class="mt-1 text-sm text-gray-900">{{ $evidencia->descripcion ?: 'Sin descripción' }}</p>
+                    <p class="mt-1 text-sm text-gray-500">{{ $evidencia->descripcion ?: 'Sin descripción' }}</p>
                 </div>
                 <div class="md:col-span-2">
                     <h4 class="text-sm font-medium text-gray-500">Fecha de Registro</h4>
-                    <p class="mt-1 text-sm text-gray-900">{{ $evidencia->fecha_registro ? $evidencia->fecha_registro->format('d/m/Y H:i') : '—' }}</p>
+                    <p class="mt-1 text-sm text-gray-500">{{ $evidencia->fecha_registro ? $evidencia->fecha_registro->format('d/m/Y H:i') : '—' }}</p>
                 </div>
                 @if($evidencia->ruta_archivo)
                 <div class="md:col-span-2">

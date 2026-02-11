@@ -99,27 +99,27 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
                             <span class="block text-sm font-medium text-gray-700">Código de Incidente:</span>
-                            <p id="codigo-incidencia" class="mt-1 text-sm text-gray-900">-</p>
+                            <p id="codigo-incidencia" class="mt-1 text-sm text-gray-500">-</p>
                         </div>
                         <div>
                             <span class="block text-sm font-medium text-gray-700">Fecha de Registro:</span>
-                            <p id="fecha-registro" class="mt-1 text-sm text-gray-900">-</p>
+                            <p id="fecha-registro" class="mt-1 text-sm text-gray-500">-</p>
                         </div>
                         <div>
                             <span class="block text-sm font-medium text-gray-700">Nombre del Ciudadano:</span>
-                            <p id="nombre-ciudadano" class="mt-1 text-sm text-gray-900">-</p>
+                            <p id="nombre-ciudadano" class="mt-1 text-sm text-gray-500">-</p>
                         </div>
                         <div>
                             <span class="block text-sm font-medium text-gray-700">Email del Ciudadano:</span>
-                            <p id="email-ciudadano" class="mt-1 text-sm text-gray-900">-</p>
+                            <p id="email-ciudadano" class="mt-1 text-sm text-gray-500">-</p>
                         </div>
                         <div class="md:col-span-2">
                             <span class="block text-sm font-medium text-gray-700">Descripción del Incidente:</span>
-                            <p id="descripcion-incidencia" class="mt-1 text-sm text-gray-900">-</p>
+                            <p id="descripcion-incidencia" class="mt-1 text-sm text-gray-500">-</p>
                         </div>
                         <div class="md:col-span-2">
                             <span class="block text-sm font-medium text-gray-700 mb-2">Ubicación GPS:</span>
-                            <p id="ubicacion-gps" class="mb-2 text-sm text-gray-900">-</p>
+                            <p id="ubicacion-gps" class="mb-2 text-sm text-gray-500">-</p>
                             <div id="mapa-container" class="hidden">
                                 <div id="mapa-incidente" style="height: 250px; width: 100%; border-radius: 0.5rem; border: 2px solid #e5e7eb;"></div>
                             </div>
