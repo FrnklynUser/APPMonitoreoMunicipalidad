@@ -18,7 +18,32 @@
             </div>
         </div>
     </div>
-
+    <!-- Basic Information -->
+    <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8">
+        <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
+            <h3 class="text-lg leading-6 font-medium text-gray-900">Información General</h3>
+        </div>
+        <div class="px-4 py-5 sm:p-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <h4 class="text-sm font-medium text-gray-500">Código de Seguimiento</h4>
+                    <p class="mt-1 text-sm text-gray-500 font-mono bg-gray-50 px-2 py-1 rounded">{{ $incidencia->codigo_incidencia }}</p>
+                </div>
+                <div>
+                    <h4 class="text-sm font-medium text-gray-500">Fecha de Reporte</h4>
+                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->created_at->format('d/m/Y H:i') }}</p>
+                </div>
+                <div>
+                    <h4 class="text-sm font-medium text-gray-500">Tipo de Incidente</h4>
+                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->tipoIncidencia->nombre ?? 'N/A' }}</p>
+                </div>
+                <div>
+                    <h4 class="text-sm font-medium text-gray-500">Última Actualización</h4>
+                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->updated_at->format('d/m/Y H:i') }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
     <!-- Tracking Status Card -->
     <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8">
         <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
@@ -82,32 +107,7 @@
         </div>
     </div>
 
-    <!-- Basic Information -->
-    <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8">
-        <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
-            <h3 class="text-lg leading-6 font-medium text-gray-900">Información General</h3>
-        </div>
-        <div class="px-4 py-5 sm:p-6">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div>
-                    <h4 class="text-sm font-medium text-gray-500">Código de Seguimiento</h4>
-                    <p class="mt-1 text-sm text-gray-500 font-mono bg-gray-50 px-2 py-1 rounded">{{ $incidencia->codigo_incidencia }}</p>
-                </div>
-                <div>
-                    <h4 class="text-sm font-medium text-gray-500">Fecha de Reporte</h4>
-                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->created_at->format('d/m/Y H:i') }}</p>
-                </div>
-                <div>
-                    <h4 class="text-sm font-medium text-gray-500">Tipo de Incidente</h4>
-                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->tipoIncidencia->nombre ?? 'N/A' }}</p>
-                </div>
-                <div>
-                    <h4 class="text-sm font-medium text-gray-500">Última Actualización</h4>
-                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->updated_at->format('d/m/Y H:i') }}</p>
-                </div>
-            </div>
-        </div>
-    </div>
+
 
     <!-- GPS Location -->
     <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8">
@@ -179,46 +179,6 @@
         </div>
     </div>
 
-    <!-- Assignment Status (if applicable) -->
-    @if($incidencia->asignaciones->count() > 0)
-    <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8">
-        <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
-            <h3 class="text-lg leading-6 font-medium text-gray-900">Asignación</h3>
-        </div>
-        <div class="px-4 py-5 sm:p-6">
-            <div class="flow-root">
-                <ul class="divide-y divide-gray-200">
-                    @foreach($incidencia->asignaciones as $asignacion)
-                    <li class="py-4">
-                        <div class="flex items-center">
-                            <div class="flex-shrink-0">
-                                <div class="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center">
-                                    <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
-                                    </svg>
-                                </div>
-                            </div>
-                            <div class="ml-4 min-w-0 flex-1">
-                                <p class="text-sm font-medium text-gray-900">
-                                    Asignado a unidad de respuesta
-                                </p>
-                                <p class="text-sm text-gray-500">
-                                    Fecha de asignación: {{ $asignacion->created_at->format('d/m/Y H:i') }}
-                                </p>
-                                @if($asignacion->unidad)
-                                <p class="text-sm text-gray-500">
-                                    Unidad: {{ $asignacion->unidad->nombre ?? 'Unidad asignada' }}
-                                </p>
-                                @endif
-                            </div>
-                        </div>
-                    </li>
-                    @endforeach
-                </ul>
-            </div>
-        </div>
-    </div>
-    @endif
 
     <!-- Timeline -->
     <div class="bg-white shadow overflow-hidden sm:rounded-lg">
@@ -280,22 +240,30 @@
         </div>
     </div>
 
-    <!-- Contact Information -->
+    <!-- Assignment Information -->
+    @if($incidencia->asignaciones->count() > 0)
+    @php $asignacion = $incidencia->asignaciones->first(); @endphp
     <div class="mt-8 bg-blue-50 border border-blue-200 rounded-lg p-6">
         <div class="flex">
             <div class="flex-shrink-0">
                 <svg class="h-5 w-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
                 </svg>
             </div>
             <div class="ml-3">
-                <h3 class="text-sm font-medium text-blue-800">¿Necesita ayuda adicional?</h3>
+                <h3 class="text-sm font-medium text-blue-800">Asignación</h3>
                 <div class="mt-2 text-sm text-blue-700">
-                    <p>Para consultas sobre su reporte, puede contactar al centro de atención ciudadana al teléfono <span class="font-medium">XXX-XXX-XXXX</span> indicando el código de seguimiento: <span class="font-mono font-medium">{{ $incidencia->codigo_incidencia }}</span></p>
+                    <p class="font-medium">Asignado a unidad de respuesta</p>
+                    <p class="mt-1">Fecha de asignación: {{ $asignacion->created_at->format('d/m/Y H:i') }}</p>
+                    @if($asignacion->unidad)
+                    <p class="mt-1">Unidad: {{ $asignacion->unidad->nombre ?? 'Unidad asignada' }}</p>
+                    @endif
                 </div>
             </div>
         </div>
     </div>
+    @endif
+
 </div>
 
 <!-- Leaflet CSS and JS for maps -->
