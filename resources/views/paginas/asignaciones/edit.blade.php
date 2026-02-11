@@ -14,13 +14,97 @@
         </div>
     </div>
 
+    <!-- Información del Ciudadano Reportante (Solo lectura) -->
+    <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-6">
+        <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
+            <h3 class="text-lg leading-6 font-medium text-gray-900">Información del Ciudadano Reportante</h3>
+            <p class="mt-1 text-sm text-gray-500">Datos del ciudadano que registró el incidente</p>
+        </div>
+        <div class="px-4 py-5 sm:p-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Nombres Completos</label>
+                    <input type="text" readonly class="mt-1 block w-full border-gray-200 bg-gray-50 rounded-md shadow-sm text-base py-3 px-4 text-gray-500" value="{{ $asignacion->incidencia->usuario->nombres ?? $asignacion->incidencia->usuario->name ?? 'N/A' }}">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Apellidos Completos</label>
+                    <input type="text" readonly class="mt-1 block w-full border-gray-200 bg-gray-50 rounded-md shadow-sm text-base py-3 px-4 text-gray-500" value="{{ $asignacion->incidencia->usuario->apellidos ?? 'N/A' }}">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">DNI</label>
+                    <input type="text" readonly class="mt-1 block w-full border-gray-200 bg-gray-50 rounded-md shadow-sm text-base py-3 px-4 text-gray-500" value="{{ $asignacion->incidencia->usuario->dni ?? 'Pendiente de validación' }}">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Correo Electrónico</label>
+                    <input type="text" readonly class="mt-1 block w-full border-gray-200 bg-gray-50 rounded-md shadow-sm text-base py-3 px-4 text-gray-500" value="{{ $asignacion->incidencia->usuario->email ?? 'N/A' }}">
+                </div>
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-medium text-gray-700">Domicilio</label>
+                    <input type="text" readonly class="mt-1 block w-full border-gray-200 bg-gray-50 rounded-md shadow-sm text-base py-3 px-4 text-gray-500" value="{{ $asignacion->incidencia->usuario->domicilio ?? 'No registrado' }}">
+                </div>
+            </div>
+            <p class="mt-2 text-xs text-gray-500">Estos datos son de solo lectura y provienen del registro del ciudadano.</p>
+        </div>
+    </div>
+
+    <!-- Detalles del Incidente (Solo lectura) -->
+    <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-6">
+        <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
+            <h3 class="text-lg leading-6 font-medium text-gray-900">Detalles del Incidente</h3>
+            <p class="mt-1 text-sm text-gray-500">Información del incidente asignado</p>
+        </div>
+        <div class="px-4 py-5 sm:p-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Código de Incidencia</label>
+                    <input type="text" readonly class="mt-1 block w-full border-gray-200 bg-gray-50 rounded-md shadow-sm text-base py-3 px-4 text-gray-500" value="{{ $asignacion->incidencia->codigo_incidencia }}">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Tipo de Incidencia</label>
+                    <input type="text" readonly class="mt-1 block w-full border-gray-200 bg-gray-50 rounded-md shadow-sm text-base py-3 px-4 text-gray-500" value="{{ $asignacion->incidencia->tipoIncidencia->nombre ?? 'N/A' }}">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Fecha de Registro</label>
+                    <input type="text" readonly class="mt-1 block w-full border-gray-200 bg-gray-50 rounded-md shadow-sm text-base py-3 px-4 text-gray-500" value="{{ $asignacion->incidencia->fecha_registro ? $asignacion->incidencia->fecha_registro->format('d/m/Y H:i') : 'N/A' }}">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Estado del Incidente</label>
+                    <div class="mt-1">
+                        @if($asignacion->incidencia->estado == 'pendiente')
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Pendiente</span>
+                        @elseif($asignacion->incidencia->estado == 'asignado')
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">Asignado</span>
+                        @elseif($asignacion->incidencia->estado == 'en_proceso')
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-purple-100 text-purple-800">En Proceso</span>
+                        @elseif($asignacion->incidencia->estado == 'atendido')
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Atendido</span>
+                        @elseif($asignacion->incidencia->estado == 'no_procede')
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">No Procede</span>
+                        @elseif($asignacion->incidencia->estado == 'cerrado')
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">Cerrado</span>
+                        @else
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">{{ ucfirst($asignacion->incidencia->estado) }}</span>
+                        @endif
+                    </div>
+                </div>
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-medium text-gray-700">Descripción del Incidente</label>
+                    <div class="mt-1 bg-gray-50 rounded-lg p-4 border border-gray-200">
+                        <p class="text-sm text-gray-500">{{ $asignacion->incidencia->descripcion ?? 'Sin descripción' }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Formulario de Edición -->
     <div class="bg-white shadow overflow-hidden sm:rounded-lg p-6">
         <form action="{{ route('control-municipal.asignaciones.update', $asignacion->id) }}" method="POST">
             @csrf
             @method('PUT')
             
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                <!-- Incident -->
+                <!-- Incident (Disabled) -->
                 <div>
                     <label for="incidencia_id" class="block text-sm font-medium text-gray-700">Incidente</label>
                     <select name="incidencia_id" id="incidencia_id" required class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md" disabled>
