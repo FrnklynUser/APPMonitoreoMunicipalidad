@@ -16,13 +16,7 @@ return new class extends Migration
             $table->string('estado_actual', 50)->nullable()->after('tipo');
             $table->json('ubicacion_actual')->nullable()->after('estado_actual');
             
-            // Update the tipo enum to match documentation
-            $table->enum('tipo', ['patrulla', 'moto', 'sereno_a_pie', 'camara', 'unidad_rapida', 'patrulla_1', 'patrulla_2', 'moto_1'])->default('patrulla')->change();
-        });
-        
-        // Now rename the column
-        Schema::table('unidades', function (Blueprint $table) {
-            $table->renameColumn('tipo', 'tipo_unidad');
+            // Note: Enum change will be handled separately due to DB engine limitations
         });
     }
 
@@ -35,11 +29,7 @@ return new class extends Migration
             // Remove new columns
             $table->dropColumn(['estado_actual', 'ubicacion_actual']);
             
-            // Rename column back
-            $table->renameColumn('tipo_unidad', 'tipo');
-            
-            // Revert enum
-            $table->enum('tipo', ['patrulla', 'moto', 'sereno_a_pie', 'camara', 'unidad_rapida'])->default('patrulla')->change();
+            // Note: Enum revert will be handled separately
         });
     }
 };
