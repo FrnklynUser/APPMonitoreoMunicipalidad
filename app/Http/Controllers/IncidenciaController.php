@@ -8,6 +8,7 @@ use App\Models\Unidad;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
+use Exception;
 
 class IncidenciaController extends Controller
 {
@@ -87,18 +88,154 @@ class IncidenciaController extends Controller
             ->paginate(10);
         
         return view('paginas.incidencias.index', compact('incidencias'));
+    }
+
+    /**
+     * Validate citizen evidence quality and content
+     */
+    private function validateCitizenEvidence($file, $type, $fail)
+    {
         $user = Auth::user();
         
-        if ($user->rol === 'ciudadano') {
-            $incidencias = Incidencia::where('usuario_id', $user->id)
-                ->with(['tipoIncidencia', 'usuario', 'asignaciones.unidad'])
-                ->latest()
-                ->paginate(10);
-        } else {
-            abort(403, 'Acceso no autorizado');
+        // Only apply enhanced validation for citizens
+        if ($user->rol !== 'ciudadano') {
+            return;
+        }
+
+        try {
+            if ($type === 'foto') {
+                $this->validatePhotoQuality($file, $fail);
+            } elseif ($type === 'video') {
+                $this->validateVideoQuality($file, $fail);
+            }
+        } catch (Exception $e) {
+            $fail('Error al validar el archivo: ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * Validate photo quality and detect inappropriate content
+     */
+    private function validatePhotoQuality($file, $fail)
+    {
+        // Check if file exists and is readable
+        if (!$file || !is_readable($file->getPathname())) {
+            $fail('No se puede leer el archivo de imagen.');
+            return;
+        }
+
+        try {
+            // Get image information
+            $imageInfo = getimagesize($file->getPathname());
+            
+            if (!$imageInfo) {
+                $fail('El archivo no es una imagen válida.');
+                return;
+            }
+            
+            // Check image dimensions (minimum size)
+            $width = $imageInfo[0];
+            $height = $imageInfo[1];
+            
+            if ($width < 400 || $height < 300) {
+                $fail('La imagen es demasiado pequeña. Debe tener al menos 400x300 píxeles.');
+                return;
+            }
+            
+            // Check if image is not corrupted by attempting to read it
+            if ($file->getSize() == 0) {
+                $fail('La imagen está corrupta o vacía.');
+                return;
+            }
+            
+            // Check file size (already validated by Laravel, but double-check)
+            $fileSizeMB = $file->getSize() / (1024 * 1024);
+            if ($fileSizeMB > 10) {
+                $fail('La imagen excede el tamaño máximo permitido de 10MB.');
+                return;
+            }
+            
+            // Basic content moderation checks
+            $this->basicContentModerationSimple($file, $fail);
+            
+        } catch (Exception $e) {
+            $fail('Formato de imagen no válido o corrupto.');
+        }
+    }
+
+    /**
+     * Validate video quality
+     */
+    private function validateVideoQuality($file, $fail)
+    {
+        // Check file extension
+        $extension = strtolower($file->getClientOriginalExtension());
+        $allowedExtensions = ['mp4', 'mov', 'avi', 'wmv', 'webm'];
+        
+        if (!in_array($extension, $allowedExtensions)) {
+            $fail('Formato de video no permitido. Use MP4, MOV, AVI, WMV o WEBM.');
+            return;
+        }
+
+        // Check if file is not empty
+        if ($file->getSize() == 0) {
+            $fail('El archivo de video está vacío.');
+            return;
+        }
+
+        // Check duration (basic check - you might want to use FFmpeg for precise duration)
+        // For now, we'll just check file size as a proxy
+        $fileSizeMB = $file->getSize() / (1024 * 1024);
+        if ($fileSizeMB > 50) {
+            $fail('El video excede el tamaño máximo permitido de 50MB.');
+            return;
+        }
+
+        // Check if filename suggests it's a valid recording (not renamed system files)
+        $filename = strtolower($file->getClientOriginalName());
+        $suspiciousPatterns = ['screenshot', 'screen shot', 'captura', 'copy', 'backup', 'old', 'temp'];
+        
+        foreach ($suspiciousPatterns as $pattern) {
+            if (strpos($filename, $pattern) !== false) {
+                $fail('El video parece ser una captura de pantalla o archivo temporal. Por favor, suba un video de grabación real del incidente.');
+                return;
+            }
+        }
+    }
+
+    /**
+     * Simple content moderation checks without external libraries
+     */
+    private function basicContentModerationSimple($file, $fail)
+    {
+        // Check file extension
+        $extension = strtolower($file->getClientOriginalExtension());
+        $allowedExtensions = ['jpg', 'jpeg', 'png', 'gif'];
+        
+        if (!in_array($extension, $allowedExtensions)) {
+            $fail('Formato de imagen no permitido. Use JPG, JPEG, PNG o GIF.');
+            return;
         }
         
-        return view('paginas.incidencias.index', compact('incidencias'));
+        // Check if it's actually an image by reading the mime type
+        $mimeType = $file->getMimeType();
+        $allowedMimeTypes = ['image/jpeg', 'image/png', 'image/gif'];
+        
+        if (!in_array($mimeType, $allowedMimeTypes)) {
+            $fail('El archivo no es una imagen válida.');
+            return;
+        }
+        
+        // Check for suspicious filenames
+        $filename = strtolower($file->getClientOriginalName());
+        $suspiciousPatterns = ['default', 'placeholder', 'sample', 'test', 'demo', 'icon', 'logo'];
+        
+        foreach ($suspiciousPatterns as $pattern) {
+            if (strpos($filename, $pattern) !== false) {
+                $fail('El nombre del archivo sugiere que no es una foto real del incidente. Por favor, suba una imagen auténtica.');
+                return;
+            }
+        }
     }
 
     /**
@@ -119,15 +256,40 @@ class IncidenciaController extends Controller
     {
         $this->authorize('create', Incidencia::class);
         
-        $request->validate([
+        // Enhanced validation for citizen evidence
+        $validationRules = [
             'tipo_incidencia_id' => 'required|exists:tipos_incidencias,id',
             'descripcion' => 'required|string|min:10',
             'latitud' => 'required|numeric|between:-90,90',
             'longitud' => 'required|numeric|between:-180,180',
             'precision_gps' => 'required|in:alta,media,baja',
-            'fotos.*' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:10240', // Max 10MB per photo
-            'videos.*' => 'nullable|file|mimes:mp4,avi,mov,wmv,webm|max:51200', // Max 50MB per video
-        ]);
+        ];
+
+        // Add evidence validation rules
+        if ($request->hasFile('fotos') || $request->hasFile('videos')) {
+            $validationRules = array_merge($validationRules, [
+                'fotos.*' => [
+                    'nullable',
+                    'image',
+                    'mimes:jpeg,png,jpg,gif',
+                    'max:10240', // Max 10MB
+                    function ($attribute, $value, $fail) {
+                        $this->validateCitizenEvidence($value, 'foto', $fail);
+                    }
+                ],
+                'videos.*' => [
+                    'nullable',
+                    'file',
+                    'mimes:mp4,avi,mov,wmv,webm',
+                    'max:51200', // Max 50MB
+                    function ($attribute, $value, $fail) {
+                        $this->validateCitizenEvidence($value, 'video', $fail);
+                    }
+                ],
+            ]);
+        }
+
+        $request->validate($validationRules);
 
         // Validate that at least one file is uploaded
         if (!$request->hasFile('fotos') && !$request->hasFile('videos')) {

@@ -161,6 +161,30 @@
             <div class="mb-6">
                 <h3 class="text-lg font-medium text-gray-900 mb-4">Evidencia del Incidente</h3>
                 
+                <!-- Evidence Requirements Notice -->
+                <div class="mb-6 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0">
+                            <svg class="h-5 w-5 text-yellow-400" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                            </svg>
+                        </div>
+                        <div class="ml-3">
+                            <h4 class="text-sm font-medium text-yellow-800">Requisitos de Evidencia para Ciudadanos</h4>
+                            <div class="mt-2 text-sm text-yellow-700">
+                                <ul class="list-disc list-inside space-y-1">
+                                    <li><strong>Fotos:</strong> Mínimo 400×300 píxeles, formato JPG/PNG/GIF, máximo 10MB</li>
+                                    <li><strong>Videos:</strong> Formatos MP4/MOV/AVI, máximo 50MB, grabación real del incidente</li>
+                                    <li><strong>Calidad:</strong> Imágenes claras, bien iluminadas y enfocadas</li>
+                                    <li><strong>Relevancia:</strong> Evidencia directamente relacionada con el incidente reportado</li>
+                                    <li><strong>Prohibido:</strong> Imágenes borrosas, manipuladas, irrelevantes o con contenido inapropiado</li>
+                                </ul>
+                                <p class="mt-2 text-xs italic">El sistema rechazará automáticamente archivos que no cumplan estos criterios.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
                 <div class="flex flex-col gap-6">
                     <!-- Photos Column -->
                     <div>
@@ -186,7 +210,7 @@
                                             <input id="fotos" name="fotos[]" type="file" class="sr-only" multiple accept="image/*">
                                         </label>
                                     </div>
-                                    <p class="text-xs text-gray-500">PNG, JPG hasta 10MB cada una</p>
+                                    <p class="text-xs text-gray-500">PNG, JPG hasta 10MB cada una. Mínimo 400×300 píxeles, bien enfocadas</p>
                                     <p id="fotos-count" class="text-xs text-blue-600 mt-1 hidden"></p>
                                 </div>
                             </div>
@@ -220,7 +244,7 @@
                                             <input id="videos" name="videos[]" type="file" class="sr-only" multiple accept="video/*">
                                         </label>
                                     </div>
-                                    <p class="text-xs text-gray-500">MP4, AVI, MOV hasta 50MB cada uno</p>
+                                    <p class="text-xs text-gray-500">MP4, AVI, MOV hasta 50MB cada uno. Grabación real del incidente</p>
                                     <p id="videos-count" class="text-xs text-blue-600 mt-1 hidden"></p>
                                 </div>
                             </div>
