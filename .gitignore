@@ -17,4 +17,5 @@ yarn-error.log
 /.fleet
 /.idea
 /.vscode
-DocumentacionTesis
+DocumentacionTesis/
+MIGRATION_FIX.md
