@@ -31,7 +31,7 @@
                     <div class="mt-3 w-20 h-1 bg-gradient-to-r from-purple-500 to-indigo-500 rounded-full"></div>
                 </div>
 
-            <form method="POST" action="#" class="space-y-5 animate-fade-in-delay">
+            <form method="POST" action="{{ route('register.submit') }}" class="space-y-5 animate-fade-in-delay">
                 @csrf
 
                 <div>
@@ -73,6 +73,28 @@
                 </div>
 
                 <div>
+                    <label for="dni" class="block text-sm font-semibold text-gray-700 mb-2">DNI (Documento Nacional de Identidad)</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none z-10">
+                            <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                            </svg>
+                        </div>
+                        <input 
+                            type="text" 
+                            id="dni" 
+                            name="dni" 
+                            required
+                            maxlength="8"
+                            pattern="[0-9]{8}"
+                            placeholder="12345678"
+                            class="block w-full pl-12 pr-4 py-4 border border-gray-200 rounded-xl focus:ring-4 focus:ring-indigo-100 focus:border-indigo-500 transition-all duration-300 bg-white/50 backdrop-blur-sm hover:bg-white hover:shadow-md relative z-0"
+                        >
+                    </div>
+                    <p class="mt-1 text-xs text-gray-500">Ingrese su número de DNI de 8 dígitos</p>
+                </div>
+
+                <div>
                     <label for="password" class="block text-sm font-semibold text-gray-700 mb-2">Contraseña</label>
                     <div class="relative">
                         <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none z-10">
@@ -90,7 +112,7 @@
                         >
                         <button 
                             type="button"
-                            onclick="togglePasswordVisibility()"
+                            onclick="togglePasswordVisibility('password', 'eyeIcon', 'eyeOffIcon')"
                             class="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-indigo-600 transition-colors z-10"
                             id="togglePasswordBtn"
                         >
@@ -102,6 +124,25 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
                             </svg>
                         </button>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="password_confirmation" class="block text-sm font-semibold text-gray-700 mb-2">Confirmar Contraseña</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none z-10">
+                            <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <input 
+                            type="password" 
+                            id="password_confirmation" 
+                            name="password_confirmation" 
+                            required
+                            placeholder="••••••••"
+                            class="block w-full pl-12 pr-4 py-4 border border-gray-200 rounded-xl focus:ring-4 focus:ring-indigo-100 focus:border-indigo-500 transition-all duration-300 bg-white/50 backdrop-blur-sm hover:bg-white hover:shadow-md relative z-0"
+                        >
                     </div>
                 </div>
 
@@ -165,10 +206,10 @@
     </style>
     
     <script>
-        function togglePasswordVisibility() {
-            const passwordInput = document.getElementById('password');
-            const eyeIcon = document.getElementById('eyeIcon');
-            const eyeOffIcon = document.getElementById('eyeOffIcon');
+        function togglePasswordVisibility(inputId, eyeIconId, eyeOffIconId) {
+            const passwordInput = document.getElementById(inputId);
+            const eyeIcon = document.getElementById(eyeIconId);
+            const eyeOffIcon = document.getElementById(eyeOffIconId);
             
             if (passwordInput.type === 'password') {
                 passwordInput.type = 'text';

@@ -1,0 +1,83 @@
+<?php
+
+namespace App\Http\Controllers\Auth;
+
+use App\Http\Controllers\Controller;
+use App\Models\User;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
+
+class RegisterController extends Controller
+{
+    /**
+     * Show the registration form
+     */
+    public function showRegistrationForm()
+    {
+        return view('paginas.auth.register');
+    }
+
+    /**
+     * Handle a registration request for the application
+     */
+    public function register(Request $request)
+    {
+        $validator = $this->validator($request->all());
+
+        if ($validator->fails()) {
+            return redirect()->back()
+                ->withErrors($validator)
+                ->withInput();
+        }
+
+        $user = $this->create($validator->validated());
+
+        // Auto-login the user
+        \Illuminate\Support\Facades\Auth::login($user);
+
+        return redirect()->route('dashboard')
+            ->with('success', '¡Bienvenido! Tu cuenta ha sido creada exitosamente.');
+    }
+
+    /**
+     * Get a validator for an incoming registration request
+     */
+    protected function validator(array $data)
+    {
+        return Validator::make($data, [
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'string', 'email', 'max:255', 'unique:users', 'ends_with:.pe,.com,.org'],
+            'dni' => ['required', 'string', 'size:8', 'regex:/^[0-9]{8}$/'],
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
+        ], [
+            'name.required' => 'El nombre es obligatorio.',
+            'name.max' => 'El nombre no puede exceder 255 caracteres.',
+            'email.required' => 'El correo electrónico es obligatorio.',
+            'email.email' => 'Ingrese un correo electrónico válido.',
+            'email.unique' => 'Este correo electrónico ya está registrado.',
+            'email.ends_with' => 'El correo debe ser de dominio peruano (.pe) o institucional.',
+            'dni.required' => 'El DNI es obligatorio.',
+            'dni.size' => 'El DNI debe tener exactamente 8 dígitos.',
+            'dni.regex' => 'El DNI debe contener solo números.',
+            'password.required' => 'La contraseña es obligatoria.',
+            'password.min' => 'La contraseña debe tener al menos 8 caracteres.',
+            'password.confirmed' => 'Las contraseñas no coinciden.',
+        ]);
+    }
+
+    /**
+     * Create a new user instance after a valid registration
+     */
+    protected function create(array $data)
+    {
+        return User::create([
+            'name' => $data['name'],
+            'email' => $data['email'],
+            'password' => Hash::make($data['password']),
+            'rol' => 'ciudadano', // Ciudadanos se registran automáticamente como ciudadanos
+            'email_verified_at' => now(),
+        ]);
+    }
+}
