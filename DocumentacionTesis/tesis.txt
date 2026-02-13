@@ -1,806 +1,0 @@
-﻿
-
-FACULTAD DE INGENIERÍA, ARQUITECTURA Y URBANISMO
-ESCUELA PROFESIONAL DE INGENIERÍA DE SISTEMAS 
-PROYECTO DE INVESTIGACIÓN
-Sistema web para la gestión y monitorio de reportes de incidencias en la eficiencia operativa del Serenazgo distrital.
-Autor
-Pérez Pereda Jorge Luis
-ORCID https://orcid.org/0000-0002-9785-5720
-
-Asesor
-Mg. Mejía Cabrera Heber Iván
-ORCID https://orcid.org/0000-0002-0007-0928
-Línea de Investigación
-  Ciencias de la información como herramientas multidisciplinares y estratégicas en el contexto industrial y de organizaciones.
-     
-Sublínea de Investigación
-
-  Nuevas tendencias digitales orientadas al análisis y uso estratégico de la información
-
-Pimentel – Perú
-2025
-
-Índice de Contenido
-
-
-INTRODUCCIÓN	8
-1.1. Realidad problemática	8
-1.2. Trabajos previos	12
-1.3.Teorías relacionadas al tema	31
-1.4. Formulación del problema	37
-1.5 Justificación e Importancia del estudio	42
-1.6 Hipótesis	43
-1.7 Objetivos	43
-II.	MATERIALES Y MÉTODO	45
-2.1 Tipo y Diseño de Investigación	45
-2.3. Población de estudio, muestra, muestreo y criterios de selección	47
-2.4. Técnicas e instrumentos de recolección de datos, validez y confiabilidad	49
-2.5. Procedimiento de análisis de datos	50
-2.6 Criterios éticos	52
-III.	ASPECTOS ADMINISTRATIVOS	53
-3.1 Recursos humanos y presupuesto	53
-3.2 Financiamiento	55
-Referencias	57
-Anexos	63
-
-
-
-
-
-
-
-
-
-
-
-
-Índice de Tablas
-
-TABLA 1: CUADRO PICO	10
-TABLA 2: CRITERIOS DE INCLUSIÓN	12
-TABLA 3: VARIABLES, OPERACIONALIZACIÓN	44
-TABLA 4: MUESTRA	45
-TABLA 5:  DETALLE PRESUPUESTAL	51
-TABLA 6: CRONOGRAMA DE ACTIVIDADES	54
-TABLA 7: ENCUESTA PARA EVALUAR LA ACEPTACIÓN DE LA TECNOLOGÍA	61
-TABLA 8: EVALUACIÓN INICIAL	61
-TABLA 9: EVALUACIÓN FINAL	63
-TABLA 10:  NIVEL DE CONFORMIDAD	64
-TABLA 11: FICHA DE OBSERVACIÓN	65
-TABLA 12:FICHA DEL REGISTRO ELECTRÓNICO	66
-TABLA 13: RUBRICA DE EVALUACIÓN	73
-
-Índice de figuras
-FIGURA 1: PERCEPCIÓN DE INSEGURIDAD CIUDADANA	8
-FIGURA 2: DELITOS COMETIDOS 2024 -2025	10
-FIGURA 3:DIAGRAMA PRISMA	15
-FIGURA 4: DIAGRAMA DE TEORIA DE SISTEMAS	32
-FIGURA 5: ALTA DISPONIBILIDAD DEL SISTEMA	33
-FIGURA 6: FUNCIONAMIENTO DEL SISTEMA GPS	35
-FIGURA 7: VALIDACION DE INSTRUMENTOS DE RECOLECCION DE DATOS	70
-FIGURA 8:: VALIDACION DE INSTRUMENTOS DE RECOLECCION DE DATOS	72
-FIGURA 9:: VALIDACION DE INSTRUMENTOS DE RECOLECCION DE DATOS	74
-
-
-   
-
-ACTA DE REVISIÓN DE SIMILITUD DE LA INVESTIGACIÓN
-   
-Yo Nombre completo docente del curso de Nombre del curso del Programa de Estudios de Nombre del programa de estudios, luego de revisar la investigación del (los) estudiante(s), Nombre completo de los estudiantes separados por comas, titulada:
-   
-Sistema web para la gestión y monitorio de reportes de incidencias en la eficiencia operativa del Serenazgo distrital.
-   
-   
-   Dejo constancia que la investigación antes indicada tiene un índice de similitud del porcentaje%, verificable en el reporte de originalidad mediante el software de similitud TURNITIN. Por lo que se concluye que cada una de las coincidencias detectadas no constituyen plagio y cumple con lo establecido en la Directiva sobre índice de similitud de los productos académicos y de investigación en la Universidad Señor de Sipán S.A.C.
-   
-   En virtud de lo antes mencionado, firma:
-   
-
-
-(Apellidos y Nombres del docente)
-
-DNI: número
-
-firma   
-   
-Pimentel, día de mes de año.
-
-
-
-
-
-   
-   
-DECLARACIÓN JURADA DE ORIGINALIDAD
-
-Quien suscribe la DECLARACIÓN JURADA, soy el autor del Programa de Estudios de Ingeniería de sistemas de la Universidad Señor de Sipán S.A.C, declaro bajo juramento que soy autor del trabajo titulado:
-Sistema web para la gestión y monitoreo de reportes de incidencias en la eficiencia operativa del serenazgo distrital.
-El texto de mi trabajo de investigación responde y respeta lo indicado en el Código de Ética de la Universidad Señor de Sipán, conforme a los principios y lineamientos detallados en dicho documento, en relación con las citas y referencias bibliográficas, respetando el derecho de propiedad intelectual, por lo cual informo que la investigación cumple con ser inédito, original y autentico.
-A su vez Declaro bajo juramento que todas las firmas consignadas en los documentos adjuntos a esta investigación son auténticas y han sido obtenidas con el consentimiento de los firmantes. En caso de detectarse falsificación, asumo plena responsabilidad académica y administrativa, sujetándome a las sanciones establecidas en el Código de Ética y Reglamento de la Universidad Señor de Sipán.
-En virtud de lo antes mencionado, firma:
-
-
-      
-
-
-Pérez Pereda Jorge Luis
-   
-42993301
-   
-Pimentel 17, diciembre de 2025
-
-
-
-REPORTE DE TURNITIN
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-INTRODUCCIÓN
-  1.1. Realidad problemática
-       La seguridad ciudadana constituye uno de los pilares fundamentales para el desarrollo sostenible y la convivencia social en los territorios. La falta de seguridad afecta directamente la actividad económica, la movilidad urbana, la confianza institucional y la calidad de vida de la población [1]. En el Perú, este problema ha alcanzado niveles críticos: aproximadamente el 85 % de los ciudadanos considera que vive en un entorno inseguro, lo que evidencia una creciente percepción de vulnerabilidad ante delitos comunes y situaciones de riesgo [2]. Esta preocupación no es ajena a la región Lambayeque, donde los indicadores de criminalidad y violencia han presentado incrementos constantes en los últimos años, afectando especialmente a distritos con limitada capacidad operativa como La Victoria [3].
-     
-figura 1: Percepción de inseguridad ciudadana
-Fuente: INEI
-
-       En el distrito de La Victoria, la inseguridad se ha convertido en un problema transversal que impacta tanto a las familias como a las actividades comerciales y la dinámica urbana. Robos al paso, vandalismo, altercados en la vía pública, consumo de drogas en espacios abiertos y conflictos vecinales figuran entre las incidencias más recurrentes reportadas por la ciudadanía. Sin embargo, la forma en que la Municipalidad Distrital gestiona estos reportes evidencia importantes deficiencias en sus procesos, herramientas y mecanismos administrativos.
-       Actualmente, la municipalidad no dispone de una plataforma tecnológica integrada que centralice la recepción, registro, almacenamiento y seguimiento de las incidencias ciudadanas. La mayor parte de los reportes se reciben a través de llamadas telefónicas, mensajes por WhatsApp o anotaciones manuales realizadas por el personal de turno en cuadernos o plantillas informales. Este proceder genera una serie de consecuencias negativas: pérdida de información relevante, dificultad para identificar patrones, duplicación de registros, inconsistencias en los datos y una limitada capacidad para generar estadísticas confiables.
-       Un aspecto particularmente crítico es la ausencia de trazabilidad. Una vez que se reporta una incidencia, no existe un mecanismo que permita verificar si fue atendida, en cuánto tiempo o qué acciones se realizaron. Tampoco se cuenta con una estructura que permita asignar prioridades, clasificar los casos según su naturaleza o distribuir adecuadamente los recursos del Serenazgo. Esta falta de estructura ocasiona retrasos en la atención, confusión en el personal operativo y falta de claridad en los procedimientos, lo que afecta directamente la eficiencia operativa.
-       La carencia de un sistema digital también impide la georreferenciación precisa de las incidencias, lo que es fundamental para la construcción de mapas de zonas críticas y la planificación adecuada del patrullaje preventivo. En muchos casos, la ubicación de las incidencias se describe de manera verbal, con referencias poco precisas o incompletas, lo que dificulta identificar los puntos de mayor recurrencia delictiva. Esto limita al Serenazgo a operar de manera reactiva, atendiendo casos conforme se presentan, sin una estrategia basada en evidencia ni información consolidada.
-       Por otro lado, la falta de mecanismos automatizados para registrar y monitorear los incidentes genera una deficiente articulación entre las entidades responsables de la seguridad: el Serenazgo, la Policía Nacional, la central de videovigilancia y las áreas administrativas de la municipalidad. La información se transmite de forma fragmentada, mediante llamadas personales, mensajes informales o notas manuscritas, lo que incrementa el riesgo de errores, duplicidad de acciones o pérdida de datos importantes para la toma de decisiones.
-       La situación se agrava debido a que, al no existir un sistema formal para el registro y seguimiento de incidencias, la municipalidad enfrenta serias dificultades para medir los tiempos de respuesta, la cantidad de intervenciones realizadas, la efectividad del patrullaje, los niveles de reincidencia por zona y otros indicadores operativos esenciales para evaluar su desempeño institucional. Esta falta de métricas dificulta implementar planes de mejora, acceder a financiamiento externo, sustentar requerimientos presupuestales o justificar intervenciones ante la ciudadanía. 
-       
-       
-       
-       
-       
-       
-       
-       
-figura 2: Delitos cometidos 2024 -2025
-Fuente: INEI
-       A nivel social, la ausencia de un sistema digital accesible para los vecinos genera desconfianza hacia la municipalidad. Los ciudadanos no cuentan con un formulario oficial, un portal web o una aplicación donde puedan registrar incidencias de manera formal, adjuntando evidencias, geolocalización o descripciones estructuradas. Como consecuencia, muchos ciudadanos optan por no reportar eventos menores, o recurren a canales improvisados, generando un subregistro significativo que distorsiona la realidad delictiva del distrito.
-       En el ámbito regional, el Plan de Desarrollo Regional Concertado (PDRC) Lambayeque 2030 advierte que uno de los principales desafíos para la mejora de la seguridad ciudadana es la falta de digitalización de los servicios públicos, la debilidad en los sistemas de información y la escasa modernización tecnológica en los niveles locales de gobierno[4] Aunque existen propuestas y programas orientados a fortalecer la tecnología en la gestión pública, las municipalidades distritales como La Victoria suelen enfrentar limitaciones presupuestales, escasez de talento técnico y dificultades para implementar herramientas modernas de manera sostenible [3], [5]
-      Además, gran parte de los estudios y proyectos sobre sistemas de seguridad urbana se han centrado en ciudades metropolitanas, dejando una brecha considerable en distritos intermedios como La Victoria, donde las realidades operativas, la capacidad tecnológica y los niveles de gobierno son diferentes. Esto ha generado una falta de modelos adaptados a su contexto y necesidades específicas, dificultando la adopción de soluciones efectivas y sostenibles.
-       En síntesis, la problemática de La Victoria no solo radica en la creciente inseguridad, sino en la falta de un sistema web centralizado y eficiente que permita registrar, monitorear y gestionar las incidencias de manera oportuna, organizada y basada en información confiable. Esta ausencia limita la capacidad del Serenazgo para actuar con rapidez, asignar recursos adecuadamente, identificar patrones recurrentes, mejorar sus estrategias de patrullaje y brindar un servicio de calidad a los ciudadanos. Por ello, se hace necesario implementar una herramienta tecnológica que permita superar las limitaciones actuales, optimizar los procesos internos y contribuir a una gestión municipal moderna, transparente y orientada a resultados.
-1.1.2. Contextualización del problema
-     En el departamento de Lambayeque, la seguridad ciudadana constituye una de las principales preocupaciones sociales debido al incremento sostenido de hechos delictivos y a la limitada capacidad operativa de las entidades municipales encargadas del patrullaje y atención de incidencias. Según el Instituto Nacional de Estadística e Informática (INEI), durante el semestre julio–diciembre de 2023, el 15,7 % de la población de 15 años a más fue víctima de algún hecho delictivo, mientras que la percepción de inseguridad alcanzó el 90,1 % en los habitantes de la región [33].
-       Asimismo, el Ministerio Público del Perú registró en 2025 un total de 53 479 denuncias por delitos en la región Lambayeque, siendo los más recurrentes los robos, hurtos y casos de violencia familiar [35]. Estas cifras evidencian que los métodos tradicionales de registro manual y comunicación telefónica resultan insuficientes para gestionar el creciente volumen de incidencias diarias reportadas por la ciudadanía.
-       El INEI (2022) también reportó un incremento en la tasa de victimización en Lambayeque del 17 % al 18 % entre 2023 y 2024, lo que refleja una disminución en la efectividad de las estrategias locales de seguridad [36]. Esta situación pone de relieve la necesidad de aplicar soluciones tecnológicas innovadoras que permitan optimizar la recolección, clasificación y análisis de datos delictivos, mejorando así la capacidad de respuesta y la gestión municipal de la seguridad ciudadana.
-       
-       
-
-1.1.3. Dimensión Tecnológica del Problema: Clasificación Manual y Perdida de Información Visual
-       Actualmente, la Municipalidad Distrital de La Victoria administra los reportes de incidencias mediante procesos manuales, como llamadas telefónicas, mensajes de WhatsApp o registros en cuadernos, generando diversas deficiencias operativas:
-       
-• Clasificación manual lenta y propensa a errores: Los operadores deben revisar cada reporte y categorizarlo manualmente (robo, accidente, emergencia médica, vandalismo), proceso que requiere entre 3 y 5 minutos por incidencia y presenta un margen de error de entre 15 % y 20 %, debido a la ambigüedad del lenguaje y la carga operativa.
-• Pérdida de información visual: Las fotografías enviadas por los ciudadanos no se integran de manera estructurada al registro, desaprovechando su potencial para caracterizar la gravedad o naturaleza del incidente.
-• Baja capacidad de procesamiento masivo: En periodos de alta demanda (fines de semana o eventos públicos), el sistema manual se congestiona, generando retrasos de hasta tres horas en la atención de emergencias.
-• Falta de priorización automatizada: Los reportes se atienden en orden de llegada, sin evaluar la gravedad o urgencia mediante algoritmos.
-
-1.1.4. Brecha Tecnológica
-     En los sistemas municipales peruanos especialmente en distritos intermedios como La Victoria, estas herramientas aún no han sido implementadas de manera efectiva, generando una importante brecha tecnológica.
-Dicha brecha representa tanto un desafío por la falta de infraestructura y personal técnico capacitado como una oportunidad de aplicar tecnologías adaptadas y escalables, aprovechando arquitecturas de software existentes y estrategias de transferencia tecnológica sostenibles.
-    
-1.1.5. Problema de Ingeniería
-       El principal problema radica en la ausencia de una solución tecnológica integrada que permita registrar, clasificar, analizar y monitorear de forma sistematizada las incidencias ciudadanas que ocurren en el distrito. En la actualidad, los procesos de registro y atención de incidencias en la Municipalidad Distrital de La Victoria se ejecutan mediante mecanismos manuales o aplicaciones no integradas, tales como llamadas telefónicas, notas informales, cuadernos físicos y mensajes por aplicaciones de mensajería. Este conjunto de prácticas dispersas genera duplicidad de información, pérdida de registros, inconsistencias en los datos y retrasos significativos en la respuesta operativa del Serenazgo.
-       Asimismo, la falta de estandarización en el flujo de reportes ocasiona que los incidentes no se documenten de manera uniforme, dificultando la clasificación por tipo de evento, nivel de prioridad o localización exacta. El personal encargado de recibir las denuncias carece de un sistema que permita validar, almacenar y visualizar la información de manera centralizada, lo que no solo reduce la precisión de los reportes, sino que también limita la transparencia y el control interno sobre los procedimientos de atención.
-       Otro problema crítico es la inexistencia de interoperabilidad entre las distintas áreas del municipio y con las instituciones de seguridad que operan en el distrito, como la Policía Nacional del Perú. Actualmente, cada entidad maneja reportes por separado, lo que dificulta el intercambio oportuno de información, la trazabilidad de los casos y el seguimiento de las acciones realizadas en campo. Esta desconexión institucional genera retrasos, procesos duplicados y falta de coordinación entre los equipos de patrullaje, especialmente en situaciones de emergencia donde el tiempo es un factor determinante.
-       Diversos estudios señalan que la implementación de plataformas digitales y sistemas de información para la seguridad ciudadana permite mejorar los procesos de registro, monitoreo y visualización de los incidentes al integrar herramientas como formularios digitalizados, geolocalización e indicadores estadísticos. Estas tecnologías facilitan la consolidación de datos provenientes de reportes ciudadanos, supervisiones del Serenazgo, cámaras de videovigilancia o informes operativos, permitiendo una visión más clara del comportamiento de las incidencias en el territorio. Además, el uso de mapas temáticos posibilita identificar zonas con mayor concentración de eventos, entender patrones recurrentes y tomar decisiones operativas basadas en evidencia.
-       Pese a estos avances, la mayoría de municipios intermedios del país carecen de infraestructura tecnológica especializada, conectividad estable, personal capacitado en el manejo de sistemas informáticos y protocolos estandarizados de atención. En la práctica, esta carencia se traduce en dificultades para realizar un monitoreo continuo, para generar reportes consolidados o para evaluar el desempeño del Serenazgo de manera sistemática. La brecha tecnológica no solo limita la capacidad de respuesta institucional, sino que también afecta la percepción de seguridad de la ciudadanía y debilita la participación vecinal en la vigilancia colaborativa.
-       En este contexto, se torna imprescindible el desarrollo de un sistema web que centralice la recepción, clasificación, geolocalización y seguimiento de incidencias ciudadanas. Dicho sistema permitirá estructurar el flujo completo de atención, desde el registro inicial del evento hasta su cierre operativo, reduciendo la improvisación y estandarizando los procedimientos. La plataforma contemplará paneles de control operativos, registros históricos, reportes estadísticos y mapas interactivos que permitan visualizar los incidentes según ubicación, frecuencia, hora, tipo de evento y nivel de riesgo.
-     El uso de este sistema contribuirá significativamente a optimizar la gestión operativa del Serenazgo, al proporcionar información confiable y actualizada para la asignación de recursos y la planificación de patrullajes. Además, fomentará la transparencia institucional y fortalecerá la confianza de la población al ofrecer un canal formal, accesible y verificable para reportar incidentes. En conjunto, estas mejoras apoyan la modernización de la gestión municipal y responden a las demandas actuales de seguridad ciudadana, reduciendo la brecha tecnológica que afecta al distrito de La Victoria.
-     
-1.2. Trabajos previos
-1.2.1 Planteamiento de la pregunta de investigación con PICO:
-
-Tabla 1: Cuadro de Pico
-ElementoDescripciónAplicación en esta investigaciónP (Poblacion
-/Contexto)Personal del Serenazgo Distrital de La Victoria y ciudadanos del distrito, quienes enfrentan deficiencias en la gestión de incidencias de seguridad ciudadana debido a métodos manuales (llamadas, WhatsApp, cuadernos físicos) que generan pérdida de información, duplicidad de datosMunicipalidad Distrital de La Victoria, Lambayeque.I (Intervención/
-Tecnología)Implementación de un sistema web que integre geolocalización GPS, almacenamiento centralizado y monitoreo en tiempo real, con el fin de optimizar la eficiencia operativa del Serenazgo.Sistema web con geolocalización y análisis de incidencias del SerenazgoC (Comparación)Procesos manuales actuales utilizados por la Municipalidad Distrital de La Victoria: recepción de reportes vía teléfono o WhatsApp, sin registro digital estructurado ni análisis automatizado.Gestión manual de reportes mediante llamadas, WhatsApp y cuadernos físicos.O (outcome/Resultado)Mejora de la eficiencia operativa del Serenazgo, reducción del tiempo de respuesta ante incidencias y fortalecimiento de la coordinación interinstitucional.Mejora en la eficiencia operativa y reducción del tiempo de respuesta ante incidencias.
-Nota: Elaboración propia
-
-
-Pregunta de Pico:
-     ¿Cómo influye la implementación de un sistema web con geolocalización en la eficiencia operativa del Serenazgo en una Municipalidad Distrital, comparado con los métodos manuales tradicionales de registro y comunicación?
-     
-     
-     
-     
-     
-1.2.2 Estrategia de búsqueda – Ecuación y bases de datos:
-       Se aplicó una estrategia de búsqueda estructurada que combina palabras clave, sinónimos y operadores booleanos, con el fin de localizar investigaciones relevantes, actualizadas y científicamente validadas.
-
-("web system" OR "mobile app" OR application) AND (GPS OR geolocation OR "location-based") AND ("crime reporting" OR "incident reporting" OR "public safety") 
-AND (urban OR city OR streets)
-
-1.2.3 Criterios de inclusión y exclusión:
-       Para garantizar la validez científica y la pertinencia académica de las fuentes empleadas en la presente investigación, se definieron criterios de inclusión y exclusión que orientaron el proceso de selección documental dentro de las bases de datos indexadas oficialmente reconocidas.
-Tabla 2: Criterios de inclusión
-Criterios de inclusiónPeriodo de publicación:Comprendido entre los años 2019 y 2025, Tipo de fuente:Artículos científicos indexados en Scopus, ScienceDirect, IEEE Xplore, Web of Science (WoS) o EBSCO, revisados por pares (peer reviewed).Metodología:Estudios sobre sistemas web o plataformas aplicadas a la gestión de incidencias.Relevancia temática:investigaciones relacionadas con seguridad ciudadana, sistemas web, gobierno electrónico, geolocalización o eficiencia operativa.IdiomaPublicaciones disponibles en inglés o español, con texto completo accesible o resumen extendido verificable.
-
-Criterios de exclusión
-1. Publicaciones no indexadas o provenientes de repositorios institucionales no reconocidos por las bases Scopus, ScienceDirect, IEEE Xplore, WoS o EBSCO.
-2. Artículos sin revisión por pares, informes técnicos, blogs, tesis no indexadas o documentos de difusión general.
-3. Estudios fuera del enfoque de investigación, como aquellos aplicados exclusivamente a áreas biomédicas, ambientales o ajenas a la gestión pública.
-4. Documentos anteriores al año 2019, por considerarse desactualizados frente a la evolución de la inteligencia artificial y la gestión municipal inteligente.
-
-1.2.4 Diagrama Prisma:
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-figura 3:Diagram prisma
-Análisis y síntesis
-       Según [6], abordaron el problema de la falta de denuncias oportunas de delitos, causada por la ausencia policial, el miedo a represalias y la falta de pruebas. Para solucionarlo, se propone un sistema automático de reporte de crímenes que utiliza tecnologías como Raspberry Pi, Microsoft IoT, aplicaciones móviles y web, permitiendo denuncias anónimas o identificadas con evidencias (imágenes, videos y audios) almacenadas en una base de datos NoSQL. Los resultados demuestran alta eficiencia técnica, con 99.9% de conservación de evidencias, 97% de precisión en geolocalización y un tiempo de respuesta menor a 30 segundos hacia el centro policial. El sistema reduce el trabajo manual, mejora la integridad de la información y fortalece la confianza ciudadana. Sin embargo, el estudio no evaluó la aceptación social, la reducción real del delito ni comparaciones con otros métodos, por lo que se recomienda que futuras investigaciones analicen su impacto social, legal y su integración con sistemas judiciales.
-       El estudio de [7], identificaron que el problema de la baja tasa de denuncias oportunas de delitos en India, causada por la corrupción, la falta de pruebas y el miedo a represalias, lo que limita la acción inmediata de las fuerzas del orden. Para enfrentarlo, propusieron una aplicación interactiva compuesta por una aplicación móvil Android para el reporte ciudadano en tiempo real con geolocalización y evidencias digitales, y una aplicación web para las autoridades que permite visualizar los reportes en un mapa interactivo y optimizar la asignación de recursos policiales. El objetivo principal es reducir la brecha entre ciudadanos y autoridades, mejorar la transparencia y fortalecer la confianza ciudadana. Los resultados esperados muestran una reducción del 40% en el tiempo de registro de denuncias y una precisión de geolocalización superior al 90%, evidenciando la viabilidad técnica y el impacto potencial del sistema. Sin embargo, no se evaluó la aceptación social ni el impacto real en la reducción del delito, aspectos que se recomiendan analizar en futuras investigaciones.
-       Los autores [8], identificaron un problema fundamental en los estudios urbanos: la dificultad de medir y analizar la distribución espacial del crimen en las ciudades. Señalaron que, aunque existen varios enfoques para estudiar la criminalidad, la mayoría carece de indicadores claros que permitan comparar zonas urbanas y establecer patrones de riesgo. El problema central identificado es la ausencia de un método uniforme que permita evaluar el riesgo de crimen en diferentes áreas de una ciudad. Para abordarlo, propusieron un indicador de riesgo criminal, diseñado específicamente para capturar la variabilidad espacial de los delitos. Este indicador se construye a partir de datos estadísticos de criminalidad y se combina con herramientas de análisis geográfico, permitiendo visualizar la distribución del crimen en mapas urbanos. El indicador, con una precisión superior al 85% en la identificación de zonas de alto riesgo, se presenta como una herramienta práctica para autoridades locales y planificadores urbanos, facilitando la toma de decisiones en seguridad pública. Además, su adaptabilidad a diferentes contextos urbanos lo hace una propuesta flexible y escalable. Sin embargo, no se realizaron estudios sobre la percepción ciudadana, el impacto real del indicador en la reducción de delitos ni comparaciones con modelos internacionales. Se recomienda que futuros estudios validen el indicador en diferentes ciudades y analicen su efectividad práctica y su integración con sistemas de justicia y políticas de seguridad.
-       El estudio de [9], identificaron un problema crucial en la seguridad pública: la dificultad de detectar y responder de forma inmediata a actividades criminales en espacios urbanos, debido a la dependencia de la supervisión humana en los sistemas tradicionales de videovigilancia. Para abordar este problema, propusieron un sistema de monitoreo basado en redes neuronales profundas (Deep Learning) que analiza automáticamente imágenes de cámaras de vigilancia y detecta patrones asociados a actividades delictivas o violentas. La metodología se basa en modelos de visión por computadora entrenados con grandes volúmenes de datos de actividades humanas, capaces de reconocer comportamientos sospechosos y generar alertas en tiempo real. El sistema puede integrarse con infraestructuras de vigilancia existentes, facilitando su adopción. Los resultados muestran una precisión superior al 92% en la detección de actividades criminales y una reducción del 35% en el tiempo de respuesta, lo que mejora significativamente la capacidad de reacción de las autoridades. El propósito del trabajo era automatizar el análisis de video y transformar la videovigilancia en una herramienta proactiva de prevención del delito. No obstante, el estudio no evaluó la aceptación social, la protección de datos personales ni el impacto a largo plazo en la reducción de delitos, aspectos que se recomiendan analizar en futuras investigaciones para validar su impacto social y ético.
-       Los autores [10], abordaron en este estudio la dificultad de detectar y procesar delitos cibernéticos, los cuales son más complejos que los delitos tradicionales debido al anonimato y a las particularidades del entorno digital. Para enfrentar este problema, los autores analizaron la aplicación del perfil geográfico en delincuentes cibernéticos, partiendo del supuesto de que los ataques siguen patrones no aleatorios en la selección de víctimas y métodos. La metodología consistió en el uso del software GeoCrime para el mapeo y análisis espacial de delitos cibernéticos reales, centrándose en phishing con lanza y robo de tarjetas de crédito. Los resultados evidenciaron una precisión del 75% en casos de phishing y una efectividad del 68% en fraudes con tarjetas, además de una reducción del 30% en el tiempo de análisis y un incremento del 25% en la correlación de incidentes. El propósito del estudio fue demostrar la viabilidad del perfil geográfico en el ciberespacio y ofrecer a las autoridades una herramienta que mejore la eficiencia en la investigación de delitos digitales. Los resultados arrojaron un aporte relevante a la criminología digital, aunque no evalúa aspectos como la escalabilidad, la resiliencia frente al anonimato avanzado ni las implicancias éticas y legales, por lo que se recomienda que futuras investigaciones amplíen su validación técnica, social y jurídica.
-       El estudio de [11], abordó un problema crucial en la gestión de emergencias: la dificultad de localizar y asistir de manera inmediata a personas en situaciones críticas debido a la baja precisión de los sistemas tradicionales. Para enfrentar este problema, propusieron un sistema de seguimiento en tiempo real basado en GPS, integrado con un backend robusto capaz de procesar y transmitir datos de ubicación de forma continua a los equipos de respuesta. La metodología se basa en una arquitectura que combina dispositivos móviles con sensores GPS y un servidor backend, permitiendo la actualización automática de la ubicación y su visualización en una interfaz accesible para las autoridades. Los resultados muestraron una precisión superior al 95% en la localización y una reducción del 30% en el tiempo de transmisión de datos, mejorando significativamente la rapidez y efectividad de la asistencia. Se puede decir que el trabajo nos aporta una solución tecnológica relevante para la gestión de emergencias en tiempo real, aunque no evalúa la aceptación social, la escalabilidad ni la integración con infraestructuras de gran escala, aspectos que se recomiendan abordar en futuras investigaciones.
-       El estudio de [12], determinó el problema de la falta de mecanismos eficientes y accesibles para denunciar delitos en tiempo real, especialmente en contextos urbanos y rurales afectados por el subreporte, el miedo ciudadano y la lentitud de los procesos tradicionales. Para enfrentarlo, propusieron una aplicación móvil integrada con un sistema backend, que permite reportes inmediatos con geolocalización y evidencias digitales, y un panel de control para las autoridades que facilita la gestión, priorización y asignación de recursos. Los resultados preliminares indican una reducción del 40% en el tiempo de registro y una precisión de geolocalización superior al 90%, demostrando su viabilidad técnica y su impacto potencial. El estudio finalmente muestra que la integración de aplicaciones móviles y sistemas de gestión puede transformar el proceso de denuncia al hacerlo más rápido, accesible y confiable. No obstante, no se evaluó la aceptación social, el impacto real en la reducción del delito ni comparaciones con otros métodos, aspectos que se recomiendan analizar en futuras investigaciones para validar su impacto social y legal.
-       Los autores [13], abordaron el problema de la falta de mecanismos eficientes para reportar incidentes y emergencias en Abuyog, Leyte (Filipinas), donde los métodos tradicionales resultan lentos e imprecisos, retrasando la respuesta de las autoridades. Para enfrentarlo, propusieron una aplicación móvil basada en GPS que permite a los ciudadanos reportar incidentes en tiempo real, enviando la ubicación exacta, detalles del evento y evidencia multimedia a un servidor central conectado a un panel de control para las autoridades. La metodología integra dispositivos móviles Android, servicios de geolocalización y un backend, asegurando un flujo directo de información y mayor transparencia. Los resultados evidencian una reducción del 30% en el tiempo de transmisión de reportes y una precisión superior al 95% en la geolocalización, demostrando la viabilidad técnica y el impacto potencial en la seguridad pública local. La investigación demuestra cómo la integración de aplicaciones móviles y GPS puede transformar la gestión de emergencias comunitarias, aunque no evalúa la aceptación social, la escalabilidad ni la integración con plataformas nacionales, aspectos que se recomiendan abordar en futuras investigaciones.
-       El estudio de [14], Identificó un problema crítico en la seguridad ciudadana: la falta de mecanismos inmediatos y confiables para reportar delitos y emergencias, debido a que los sistemas tradicionales son lentos, burocráticos y poco accesibles. Para abordar este problema, propusieron IPANIC, una aplicación móvil con GPS y notificación automática de alertas, integrada a un backend que gestiona los reportes y los envía en tiempo real a las autoridades. La metodología combina una interfaz móvil para el envío de denuncias con evidencia multimedia y ubicación exacta, y un sistema backend que facilita la asignación inmediata de recursos. Las evidencias nos muestran una reducción del 40% en el tiempo de transmisión de denuncias y una precisión superior al 93% en la geolocalización, demostrando su viabilidad técnica y su impacto potencial en la seguridad pública. Sin embargo, la investigación no realizó estudios sobre la aceptación social del sistema, la escalabilidad en diferentes contextos urbanos ni la integración con plataformas judiciales.
-       Los autores [15], determinaron que el problema crucial en el desarrollo de las ciudades inteligentes: la vulnerabilidad de las redes IoT frente a ataques cibernéticos y anomalías en el tráfico de datos, agravada por la ausencia de un marco sólido que permita aplicar inteligencia artificial en tiempo real para su detección. Para abordar este problema, propusieron un marco conceptual de detección de anomalías basado en IA, que integra técnicas de aprendizaje automático supervisado y no supervisado, junto con modelos de aprendizaje profundo. La metodología se estructura en la recopilación de datos IoT en tiempo real, su preprocesamiento y normalización, y la aplicación de algoritmos como clustering, autoencoders y redes neuronales recurrentes para identificar comportamientos anómalos y generar alertas automáticas. Los resultados preliminares nos indican una precisión superior al 92% en la detección de anomalías y una reducción del 30% en el tiempo de respuesta ante incidentes cibernéticos, demostrando la viabilidad técnica del enfoque. Se recomienda que para futuras investigaciones validen el modelo en entornos reales e integren marcos legales y normativos de protección de datos.
-       En conclusión [16], analizaron cómo las quejas ciudadanas registradas en la plataforma gubernamental 12345 pueden ser utilizadas como evidencia para comprender la seguridad urbana desde una perspectiva espacio-temporal. Los autores argumentan que, aunque las estadísticas oficiales de criminalidad proporcionan datos objetivos, son limitadas en cobertura y detalle, mientras que las quejas ciudadanas reflejan fenómenos cotidianos como disturbios, vandalismo o deficiencias de infraestructura, que afectan directamente la percepción de seguridad. La metodología se basa en el análisis de datos masivos de la plataforma 12345 utilizando minería de texto, clasificación temática y análisis espacial con Sistemas de Información Geográfica (GIS). Además, se aplican modelos temporales para identificar patrones en las quejas a lo largo del tiempo. Los resultados revelan que las quejas de seguridad se concentran en áreas de alta densidad poblacional y zonas comerciales, con más del 65% de las quejas concentradas en distritos centrales de Beijing y un 20% en áreas periféricas. En términos temporales, los picos de quejas ocurren en horarios nocturnos y fines de semana, con un incremento del 30% respecto a días laborales. Sin embargo, no se realizaron estudios sobre la validación comparativa entre quejas y registros policiales, ni sobre el impacto de las políticas derivadas de estos análisis, por lo que se recomienda integrar ambas fuentes de datos y explorar el uso de inteligencia artificial para mejorar la clasificación y predicción de quejas en tiempo real en futuras investigaciones.
-       Según los autores [17], Identificaron cómo los metadatos de geolocalización en imágenes capturadas con smartphones pueden utilizarse en investigaciones digitales y forenses, destacando que su exactitud no siempre es confiable. El estudio identificó factores técnicos (calidad del GPS, disponibilidad de señales satelitales y uso de métodos híbridos), factores ambientales (edificios, clima e interferencias) y configuraciones del usuario (permisos y activación del servicio de ubicación) como elementos que influyen directamente en la precisión del geotagging. Los resultados muestran que la precisión promedio del geotagging en condiciones óptimas oscila entre 85% y 92%, pero puede descender por debajo del 70% en entornos urbanos complejos, lo que representa un desafío para su uso como evidencia digital en procesos judiciales. El artículo finalmente nos demuestra que el geotagging en smartphones es una herramienta forense útil pero no infalible, cuya confiabilidad depende del dispositivo, el entorno y el contexto de uso. Se recomienda que futuras investigaciones amplíen las pruebas en diferentes marcas de teléfonos, exploren la integración con sistemas externos de georreferenciación y analicen el impacto de tecnologías emergentes como el GPS de doble frecuencia para mejorar la exactitud.
-       Los autores [18], identificaron un problema clave en la seguridad urbana: la dificultad de anticipar delitos y asignar recursos policiales de forma eficiente, debido al enfoque reactivo predominante y a la ausencia de herramientas predictivas confiables. Para abordar este problema, propusieron una aplicación de seguridad basada en Sistemas de Información Geográfica (GIS) que analiza datos históricos de criminalidad y genera mapas predictivos de riesgo.  Los resultados fueron positivos ya nos demuestran una precisión superior al 85% en la predicción de hotspots y una reducción del 25% en el tiempo de respuesta policial cuando los recursos se asignan según el modelo. Sin embargo, aunque el trabajo no evalúa la aceptación social, los riesgos éticos asociados a la privacidad ni el impacto a largo plazo en la reducción del delito; aspectos que se recomienda abordar en futuras investigaciones para validar su impacto social y ético.
-       El estudio de [19], determinó un problema fundamental en la seguridad pública contemporánea: la falta de mecanismos ágiles y confiables para denunciar delitos en entornos digitales y urbanos, lo que provoca retrasos en la respuesta policial y dificulta la recolección oportuna de pruebas digitales con validez forense. Para abordar este problema, propusieron un sistema de denuncia en línea que integra herramientas de gestión digital y técnicas de informática forense, garantizando la trazabilidad y validez de la información. La metodología se basa en el diseño de una plataforma web que permite el registro inmediato de incidentes, la adjunción de evidencias digitales (imágenes, audios y videos) y la geolocalización del delito, junto con un módulo de autenticación y un backend seguro para el almacenamiento y análisis forense de los reportes. Los resultados muestran una reducción del 40% en el tiempo de registro y una precisión superior al 90% en la conservación de metadatos, evidenciando su viabilidad técnica y su impacto potencial en la seguridad pública. 
-       Según los autores [20], examinaron el uso de los registros de detalle de llamadas (CDR) como evidencia en procesos penales en Estados Unidos, destacando que, aunque estos registros pueden aportar información relevante sobre la geolocalización de teléfonos móviles, su interpretación no siempre se realiza con rigor científico. El problema central identificado es la aplicación de métodos de análisis sin base técnica sólida, muchas veces sustentados en testimonios de expertos sin formación en ingeniería de radiofrecuencia, lo que puede conducir a conclusiones poco fiables en los tribunales. La metodología analiza los tipos de CDR, los principios de propagación de radiofrecuencia y diversos métodos de geolocalización, como el tiempo de llegada (TOA), la cobertura de “best server” y los mapas de predicción con software especializado, evaluando sus incertidumbres. Los resultados muestran que los métodos basados en TOA alcanzan una precisión media del 85%, aunque con errores superiores a 150 metros en un 5% de los casos, mientras que las técnicas de cobertura sectorial sin TOA presentan errores que pueden superar los 500 metros, con una fiabilidad inferior al 60%. 
-       Los autores [21], abordaron el incremento de la criminalidad y la dificultad de reportar delitos en tiempo real, así como la limitada capacidad de las autoridades para obtener evidencia digital confiable tras la comisión de un crimen. Para enfrentar este problema, diseñaron la Live Video Streaming Application (LVSA), una aplicación móvil Android que integra captura y transmisión de video en tiempo real, almacenamiento seguro y geoetiquetado automático mediante GPS. La metodología combina módulos de software que permiten enviar video en vivo y coordenadas de ubicación de forma simultánea, asegurando la conservación de la información como evidencia judicial. Se evidencia una latencia menor a tres segundos en la transmisión de video, una precisión de geolocalización superior al 95% y una reducción aproximada del 30% en el tiempo de respuesta policial. En conclusión, la LVSA constituye una solución innovadora que combina alerta inmediata, geolocalización y pruebas digitales, aunque aún enfrenta desafíos relacionados con la privacidad, la seguridad de los datos y la aceptación social.
-       Los autores [22], identificaron la falta de herramientas tecnológicas que permitan a los ciudadanos localizar de manera rápida y confiable las Unidades de Policía Comunitaria (UPC) en ciudades grandes como Quito, Ecuador. Para abordar este problema, desarrollaron un Sistema de Información Geográfica Móvil (Mobile GIS) que integra datos de latitud y longitud de las UPC con información urbana relevante, facilitando la movilidad y mejorando la percepción de seguridad ciudadana. Los resultados de las pruebas muestran que el aplicativo presenta buenos niveles de accesibilidad, usabilidad y tiempo de respuesta. Tras ser publicado en una plataforma de descarga pública y evaluado por 50 usuarios del sector norte de la ciudad, se obtuvo un 69% de accesibilidad adecuada frente a un 31% baja accesibilidad, y un 72% de facilidad de uso frente a un 28% de poca usabilidad. Asimismo, el tiempo de respuesta en la consulta de información de las UPC y otras funciones fue considerado óptimo en un 45% y normal en un 55%, evidenciando un desempeño satisfactorio del sistema.
-       Según los autores [23], El estudio aborda la complejidad creciente de la delincuencia y los accidentes de tránsito en entornos urbanos, donde el patrullaje tradicional resulta insuficiente. Propone un modelo de policía inteligente basada en datos, que combina analítica estadística, GIS y algoritmos predictivos para anticipar riesgos. Mediante un análisis transnacional en países europeos y latinoamericanos, los resultados evidencian reducciones de hasta 20% en delitos contra la propiedad, 15% en accidentes de tránsito y un incremento del 25% en la eficiencia operativa policial. El trabajo demuestra el potencial de la analítica de datos para mejorar la prevención y la gestión de la seguridad, aunque reconoce limitaciones relacionadas con la percepción ciudadana, la privacidad de los datos y la evaluación económica a largo plazo, aspectos que se sugieren abordar en futuras investigaciones.
-     El estudio de [24], identificó en este estudio la creciente complejidad de la gestión de emergencias en ciudades inteligentes, donde los sistemas tradicionales presentan una escasa integración tecnológica y resultan ineficientes para atender incidentes críticos como desastres naturales, accidentes de tránsito o crisis sanitarias. Las autoridades enfrentan dificultades para coordinar recursos, procesar datos en tiempo real y garantizar la seguridad ciudadana. Para abordar este problema, los autores realizaron una revisión sistemática de más de 100 propuestas académicas y proyectos reales sobre sistemas de gestión de emergencias en smart cities, analizando arquitecturas, protocolos de comunicación y tecnologías emergentes como IoT, big data y redes 5G. Se evidenció que los sistemas basados en IoT reducen en 20% los tiempos de detección de incidentes, el uso de big data mejora en 30% la precisión en la predicción de riesgos y la integración con 5G incrementa en 25% la eficiencia en la transmisión de datos críticos.
-       Los autores [25], abordaron la dificultad de predecir patrones delictivos en entornos urbanos debido a la complejidad de las dinámicas sociales, económicas y espaciales. Para superar esta limitación, los autores desarrollaron una simulación basada en agentes que integra datos de criminalidad, variables socioeconómicas y características urbanas, lo que permite modelar el comportamiento delictivo y predecir zonas de riesgo. Se demostró que la simulación puede reproducir patrones de criminalidad con más del 80% de precisión y anticipar zonas de riesgo un 15-20% antes que los métodos estadísticos convencionales. Además, el uso de datos socioeconómicos mejora un 25% la predicción de delitos contra la propiedad. Sin embargo, se reconoce la falta de estudios sobre la aceptación social, la ética del uso de datos personales y la validación en tiempo real con sistemas policiales operativos. Se recomienda explorar la percepción ciudadana, salvaguardas de privacidad e integración con inteligencia artificial avanzada.
-       El estudio de [26], abordó la dificultad de ubicar eficientemente las unidades de detección de emergencias en ciudades inteligentes debido a la distribución desigual de la infraestructura urbana y la conectividad. Para resolverlo, los autores proponen un modelo basado en datos geoespaciales y algoritmos de optimización que integra información sobre conectividad, densidad poblacional e infraestructura urbana. Los resultados muestran mejoras significativas: aumento del 35% en la cobertura de detección, reducción del 20% en la redundancia de sensores y un 25% más de eficiencia en la asignación de recursos, lo que podría disminuir hasta en un 30% los tiempos de respuesta ante emergencias.  Sin embargo, se identifican limitaciones relacionadas con la falta de estudios sobre aceptación social, costos a gran escala y ciberseguridad. En conclusión, el uso de datos geoespaciales se presenta como una estrategia prometedora para mejorar la gestión de emergencias en ciudades inteligentes, aunque requiere investigaciones adicionales para su aplicación sostenible.
-       Los autores de [27], analizaron la dificultad de extraer y preservar evidencia digital de aplicaciones de localización en Android e iOS, debido a que los datos (GPS, timestamps, identificadores y registros de uso) se encuentran dispersos y, en algunos casos, cifrados. Los autores realizan un análisis comparativo de aplicaciones populares, identificando artefactos forenses recuperables, sus ubicaciones de almacenamiento y cómo las acciones del usuario afectan la persistencia de la evidencia. Los resultados muestran que un enfoque forense centrado en el modelo de datos de la aplicación y no solo en el sistema operativo mejora significativamente la reconstrucción de rutas, encuentros y patrones de interacción. Como limitaciones, no se evalúa el impacto del cifrado extremo a extremo, la variabilidad entre versiones de apps ni funciones avanzadas de privacidad. Se recomienda ampliar el análisis a más aplicaciones, escenarios de borrado y aspectos legales y éticos. 
-       El estudio de [28], evidenció una grave vulnerabilidad de la privacidad, al demostrar que es posible rastrear trayectorias vehiculares sin usar GPS, aprovechando datos de sensores del smartphone como acelerómetro, giroscopio, consumo energético y conectividad de red. Propusieron un modelo de ataque GPS-agnostic car tracking, capaz de reconstruir rutas con más del 80% de precisión, incluso con el GPS desactivado, y de inferir patrones de movilidad y puntos de parada con hasta un 70% de exactitud. Los resultados mostraron que las protecciones centradas únicamente en el GPS son insuficientes, lo que representa un riesgo significativo para la privacidad de los usuarios. 
-       Los autores [29], abordaron la dificultad para localizar personas desaparecidas, especialmente mujeres y niños, debido a la lentitud e imprecisión de los métodos tradicionales de búsqueda. Para enfrentar este problema, los autores desarrollan un dispositivo IoT inteligente basado en ESP32 con cámara e inteligencia artificial, integrado con GPS, capaz de transmitir la ubicación en tiempo real. Los resultados muestran una precisión de localización superior al 92%, una reducción del 35% en el tiempo de búsqueda y un incremento del 40% en la tasa de éxito en simulaciones de rescate, además de un bajo consumo energético que mejora la autonomía del dispositivo. Sin embargo, el estudio no analiza aspectos clave como la privacidad, la aceptación social ni los costos de implementación a gran escala, por lo que se recomienda profundizar en estos puntos en investigaciones futuras.
-       El estudio de [30], analizó la dificultad de integrar las denuncias policiales (First Information Reports, FIR) con sistemas de mapeo de criminalidad, lo que limita la identificación oportuna de zonas críticas y la asignación eficiente de recursos. Para enfrentar este problema, los autores desarrollaron una interfaz que vincula los FIR con sistemas de información geográfica, permitiendo la visualización en tiempo real de hotspots delictivos. Mediante técnicas de minería de datos y normalización de registros policiales, el sistema logró mejorar en un 40% la precisión en la identificación de áreas críticas, reducir en un 25% el tiempo de procesamiento de denuncias y aumentar en un 30% la eficiencia en la asignación de patrullas. No obstante, no aborda aspectos clave como la protección de la privacidad, los costos de implementación a gran escala ni la seguridad frente a ciberataques. 
-       Los autores de [31], abordaron la congestión vehicular urbana causada por la falta de sistemas inteligentes capaces de analizar el tráfico en tiempo real. Para enfrentar este problema, se propone un sistema que integra IoT, robótica móvil y deep learning para monitorear y clasificar vehículos mediante cámaras ESP32 y procesamiento centralizado. Los resultados mostraron una precisión superior al 93% en la clasificación vehicular, una reducción del 28% en errores de detección y una mejora del 35% en la gestión de semáforos, además de ampliar la cobertura de monitoreo en un 25% gracias a la robótica móvil. Aunque señala como limitaciones la falta de evaluación de escalabilidad, seguridad y aceptación social, aspectos clave para su aplicación a gran escala. Sin embargo, la investigación no realizó estudios sobre la escalabilidad del sistema en ciudades de gran tamaño, la resiliencia frente a ciberataques ni la aceptación social de la robótica móvil en espacios públicos, lo que limita la comprensión integral de su impacto.
-       El estudio de [32], abordaron la dificultad de realizar un seguimiento confiable y en tiempo real de objetos en movimiento debido a pérdidas de señal GPS, retrasos en la transmisión y limitaciones en la visualización de la información. Para enfrentar este problema, los autores desarrollaron un rastreador inteligente que combina mejoras en la transmisión de datos GPS con una interfaz gráfica personalizada, orientada a optimizar la precisión del seguimiento y la experiencia del usuario. Los resultados evidenciaron mejoras significativas, con un aumento del 20% en la estabilidad de la señal, una reducción del 25% en los retrasos de transmisión y un incremento del 30% en la precisión de localización, además de un 35% más de satisfacción del usuario gracias a la interfaz. Sin embargo, la investigación no evaluó la escalabilidad en escenarios de gran volumen de datos, la resiliencia frente a ciberataques ni el costo de un despliegue masivo, lo que limita su aplicación a gran escala.
-       El estudio de [46] identificó la falta de información confiable y en tiempo real para anticipar incidentes urbanos. Para abordarlo, los autores aplicaron modelos de regresión y aprendizaje automático, evaluando métricas como MAE, RMSE y R².Los modelos lineales (regresión simple, Ridge y Lasso) alcanzaron un desempeño similar con un R² cercano al 70%, mientras que el modelo XGBoost mostró una mejora sustancial, logrando un R² de 75,8% y reduciendo los errores de predicción. La investigación planteó aplicaciones tanto para usuarios de una aplicación móvil, que pueden consultar la seguridad de calles específicas como para organizaciones gubernamentales que puedan pronosticar delitos en zonas determinadas. En conclusión, los datos crowdsourced son una herramienta viable para complementar la predicción de delitos urbanos. Sin embargo, el sistema aún presenta limitaciones: las predicciones se realizan a nivel semanal y los delitos se consideran de manera agregada. Los autores sugieren que futuras investigaciones avancen hacia predicciones en tiempo real, diferenciación por categorías delictivas y la incorporación de datos demográficos de los usuarios para lograr resultados más precisos y personalizados.
-       Los autores [47] determinaron el problema de la detección y predicción de puntos críticos de delincuencia en entornos urbanos, donde las autoridades enfrentan dificultades para anticipar incidentes y distribuir recursos de manera eficiente.Para enfrentar este desafío, los autores diseñaron el marco CHART, que combina técnicas de aprendizaje automático con un proceso integral: recopilación de datos policiales (tipo de delito, ubicación, hora, información demográfica), preprocesamiento avanzado, ingeniería de características específicas del dominio, generación de mapas de calor mediante estimación de densidad del kernel (KDE) y detección de hotspots con un modelo de bosque aleatorio.Los resultados obtenidos muestran un desempeño superior respecto a métodos tradicionales, alcanzando 95,24% de precisión en CD-I, 96,12% en CD-II y 94,68% en CD-III, lo que evidencia la capacidad del modelo para identificar y predecir con alta fiabilidad las áreas de mayor riesgo delictivo. Sin embargo, los autores reconocen que aún falta desarrollar aspectos clave para investigaciones futuras: la incorporación de flujos de datos en tiempo real, la mejora de la adaptabilidad del modelo a patrones delictivos emergentes y la integración de factores contextuales adicionales como indicadores socioeconómicos.
-       Los autores de [33], abordaron la dificultad de mantener un seguimiento continuo y eficiente de objetos en sistemas de vigilancia multicámara, donde las limitaciones de campo de visión y condiciones variables provocan interrupciones en el rastreo. Los autores propusieron el uso de cámaras PTZ junto con un esquema automático de transferencia entre cámaras basado en la Indicación de Calidad de Vista (SQI), que evalúa la posición del objeto, la visibilidad frontal y la calidad de la imagen. Los resultados demostraron una reducción del 30% en las pérdidas de seguimiento, un incremento del 25% en la continuidad del rastreo y una mejora del 20% en la precisión del reconocimiento posterior. El artículo demostró que el uso de cámaras PTZ y criterios de transferencia basados en SQI es una estrategia prometedora para mejorar el seguimiento en tiempo real, aunque se requieren estudios adicionales para consolidar su aplicación práctica.
-
-
-
-1.3  Teorías relacionadas al tema
-1.3.1. Teoría General de los Sistemas
-       Esta teoría establece que toda organización puede entenderse como un sistema conformado por subsistemas interdependientes que interactúan para lograr un objetivo común. Esta teoría respalda el diseño del sistema web propuesto al ser la Municipalidad de La Victoria y su Serenazgo parte de un sistema mayor que requiere coordinación, control y flujo constante de información. [34]
-Ecuación General del Sistema:
-S=f(E,P,R)
-Explicación:
-Esta ecuación expresa que el estado o funcionamiento de un sistema (S) depende de tres componentes principales:
-E (Entradas): los datos que ingresan al sistema, en este caso los reportes de incidencias enviados por los ciudadanos (tipo, hora, ubicación, descripción).
-P (Procesos): las operaciones internas que transforman la información. En el proyecto corresponde al análisis, clasificación y almacenamiento de los reportes en la base de datos.
-R (Respuestas o salidas): los resultados que genera el sistema, como alertas automáticas, reportes de patrullaje o estadísticas.
-Matemáticamente, f representa la función de procesamiento que transforma las entradas en salidas.
-
-
-Aplicación en el sistema:
-Si aumenta la calidad y cantidad de entradas (reportes precisos), mejora el procesamiento (análisis automático) y se reducen los errores en la salida (alertas claras), el estado global del sistema (S) mejora, aumentando la eficiencia operativa del Serenazgo.
-
-figura 4: Diagrama de teoria de sistemas
-Nota: Fuente [45]
-1.3.2.  Teoría de la Calidad de la Información de Wang & Strong 
-       Explica que la calidad de la información depende de cuatro aspectos esenciales: que los datos sean correctos y confiables (calidad intrínseca), útiles y relevantes para el propósito (calidad contextual), claros y bien presentados (calidad representacional) y accesibles de forma segura y oportuna (calidad de accesibilidad). En conjunto, la teoría sostiene que la información es de calidad cuando es exacta, útil, comprensible y fácil de acceder. [35] Aunque Wang & Strong no proponen una fórmula matemática única, se usa una medida compuesta para representar la calidad total de la información, calculada como el promedio de las cuatro dimensiones evaluadas: 
-
-IQ=(I_n+c_x+R_p+A_c)/4
-Donde I_n​ es la calidad intrínsecac_x​ la calidad contextual, R_p​ la calidad representacional y A_c​ la calidad de accesibilidad.
-1.3.3. Teoría de la Disponibilidad del Sistema (System Availability Theory)
-       Esta teoría se centra en medir la capacidad de un sistema para estar operativo y disponible cuando se necesita. Es clave en sistemas de información, telecomunicaciones y monitoreo, ya que la eficiencia de operaciones depende de que los sistemas funcionen continuamente.[36] La disponibilidad se define como la proporción de tiempo que un sistema está operativo respecto al tiempo total:
- A=TO/(TO+TI) x100%
-Donde A es disponibilidad, TO el Tiempo de Operación y TI el Tiempo de Inactividad
-
-figura 5: Alta disponibilidad del sistema
-Nota: Fuente [44]
-1.3.4. Teoría de Colas (Queuing Theory)
-       Se enfoca en el estudio de la espera en sistemas donde llegan clientes, datos o eventos y deben ser procesados por servidores o recursos limitados. Se utiliza para optimizar tiempos de espera, capacidad de servidores y flujo de trabajo [37]. La fórmula básica para un sistema M/M/1 (llegadas y servicio exponencial, un solo servidor) es:
-L=λ/(μ-λ​)
-W=λ/(μ-λ​)
-Donde L es el número promedio de elementos en el sistema, W es el tiempo promedio en el sistema, λ es la tasa de llegada y μ la tasa de servicio.
-
-1.3.5. Teoría de geolocalización
-       La Teoría de la Geolocalización explica cómo se determina y analiza la ubicación geográfica de personas, objetos o eventos mediante tecnologías como GPS, redes móviles y sistemas GIS. Se fundamenta en el Análisis Espacial y en la Primera Ley de la Geografía de Tobler, que indica que los fenómenos cercanos están más relacionados que los distantes. Esta teoría permite identificar patrones espaciales (clusters, dispersión, aleatoriedad), analizar zonas críticas y visualizar datos en mapas para la toma de decisiones.
-d=2r⋅arcsin⁡(√(〖sin〗^2 (∆φ/2))+cosφ1.cosφ2.〖sin〗^2 (∆λ/2 ​))
-d   =   Distancia entre dos puntos (lo que queremos obtener).
-r   =   radio de la Tierra (≈ 6,371 km).
-ϕ1 y ϕ2   =   latitudes del punto 1 y del punto 2 en radianes.
-λ1 y λ2   =   longitudes del punto 1 y del punto 2 en radianes
-Δϕ    =    ϕ2 – ϕ1
-Δλ    =   λ2 – λ1
-
-
-figura 6: Funcionamiento del sistema GPS
-Nota: Fuente [43]
-1.3.6 Teoría del Monitoreo en Tiempo Real
-       Se centra en la supervisión continua de sistemas o procesos para detectar eventos o incidentes inmediatamente. Su objetivo es reducir el tiempo de respuesta ante fallas o delitos. [38] No tiene una fórmula estándar, pero las métricas asociadas incluyen Tiempo de Respuesta, tiempo de detección y tiempo de acción:
-TR=TD+TA
-Donde TR es Tiempo de Respuesta, TD es Tiempo de Detección y TA es Tiempo de Acción
-1.3.7 Teoría de la Eficiencia Operativa
-       Se refiere a maximizar la producción o resultados con los mínimos recursos y tiempo, asegurando efectividad en procesos y reducción de errores [39]. Su métrica común es:
-EO=PR/PMP x100%
-Donde EO es Eficiencia Operativa, PR es Producción Real y PMP es Posible Producción Máxima Posible​×100%.
-
-1.3.8. Teoría TAM (Technology Acceptance Model)
-        La Teoría TAM (Technology Acceptance Model), desarrollada por Fred Davis en 1986, explica por qué los usuarios aceptan o rechazan una tecnología [40]. Según esta teoría, la aceptación depende de dos factores principales: la utilidad percibida (Perceived Usefulness, PU), que es el grado en que una persona cree que usar un sistema mejorará su desempeño o facilitará sus tareas, y la facilidad de uso percibida (Perceived Ease of Use, PEOU), que indica qué tan sencillo considera el usuario que es operar el sistema sin esfuerzo excesivo.
-La fórmula  PU=β_1. PEOU+ϵ  expresa que la utilidad percibida depende directamente de la facilidad de uso percibida. En esta ecuación, PU representa la utilidad que el usuario atribuye a la tecnología, PEOU indica el grado en que el sistema es percibido como fácil de usar, β₁ es el coeficiente que mide la influencia de la facilidad de uso sobre la utilidad percibida y ε corresponde al término de error, el cual recoge factores no explicados por el modelo.
-Por su parte, la fórmula  BI=β_2. PU+β_3. PEOU+ε   indica que la intención de uso de la tecnología se explica a partir de la utilidad percibida y de la facilidad de uso percibida. En esta expresión, BI representa la intención conductual de uso, β₂ mide el impacto de la utilidad percibida sobre dicha intención, β₃ cuantifica la influencia de la facilidad de uso percibida y ε recoge las variaciones no consideradas explícitamente en el modelo.
-Estas formulaciones permiten comprender que, cuanto mayor sea la percepción de facilidad de uso y de utilidad de una tecnología, mayor será la intención del usuario de adoptarla, constituyendo así el núcleo explicativo del modelo TAM en investigaciones sobre aceptación tecnológica.
-       
-
-1.3.9 Teoría del Gobierno Electrónico
-       Establece que la incorporación de Tecnologías de la Información y Comunicación (TIC) en la gestión pública mejora la eficiencia administrativa, la transparencia y la participación ciudadana [[41]. Esta teoría justifica la pertinencia del sistema web al promover la innovación tecnológica como herramienta para fortalecer la seguridad local y la confianza ciudadana. 
-Estas teorías respaldan el uso de los sistemas de información en la administración pública y justifican la creación de herramientas digitales orientadas a la gestión eficiente de la seguridad ciudadana. 
-       e-Gob=A+E+CS+P
-       Donde A es el Acceso, E representa la eficiencia, CS es la calidad del servicio y P la Participación.
-          
-1.3.10. Teoría de Alfa de Cronbach
-      “El coeficiente alfa de Cronbach es un estadístico utilizado para evaluar la confiabilidad interna de un instrumento de medición, determinando el grado de consistencia entre los ítems que conforman una escala [42]. Permite verificar si las preguntas del cuestionario miden de manera coherente el mismo constructo. Valores del alfa superiores a 0.70 se consideran aceptables para instrumentos de investigación social y educativa.” 
-α=k/(k-1)(1-(∑_(i=1)^k▒σ_i^2 )/(σ_total^2 ))
-Donde:
-k = número de ítems (preguntas del cuestionario), σᵢ² = varianza de cada ítem y σ_total² = varianza total del puntaje general del instrumento
-1.4 . Formulación del problema
-1.4.1. Problema general
-       ¿Cómo puede el desarrollo e implementación de un sistema web con geolocalización GPS mejorar la gestión y monitoreo de incidencias del Serenazgo contribuyendo a la eficiencia operativa en la Municipalidad Distrital de La Victoria - Lambayeque?
-     
-1.4.2. Problema Especifico
-1. ¿De qué manera la falta de herramientas tecnológicas limita la gestión de incidencias de seguridad ciudadana en la Municipalidad Distrital de La Victoria?
-2. ¿Cómo puede un sistema web con registro digital y geolocalización optimizar el proceso de atención y seguimiento de los reportes ciudadanos?
-3. ¿Qué beneficios aportaría la implementación de un sistema centralizado de información en la toma de decisiones y en la coordinación entre el Serenazgo, la Policía y las autoridades municipales?
-4. ¿Cómo la automatización de los reportes y la clasificación de incidencias puede contribuir a reducir el tiempo de respuesta en el servicio de seguridad ciudadana del distrito?
-
-1.5. Justificación e Importancia del estudio
-       En la actualidad, la gestión de incidencias en el distrito de La Victoria depende principalmente de reportes manuales o de sistemas no integrados, lo que ocasiona demoras, duplicidad de información y una limitada capacidad de respuesta por parte del Serenazgo. Esta situación evidencia la falta de soluciones tecnológicas interoperables y automatizadas que permitan centralizar la información y facilitar la atención oportuna de las emergencias ciudadanas.
-       La presente investigación aplicada propone el desarrollo de un sistema web con módulos de geolocalización, registro digital y clasificación estructurada de incidencias. El sistema permitirá centralizar los reportes en una plataforma única, registrar la ubicación de los eventos mediante coordenadas, organizar la información según su tipo o gravedad y realizar un seguimiento del estado de atención de cada caso. Su implementación busca optimizar la asignación de recursos, mejorar la coordinación interna y fortalecer la toma de decisiones operativas a través de un monitoreo continuo y centralizado.
-     En el ámbito académico, la investigación aportará conocimiento sobre la aplicación de tecnologías de la información en la gestión pública, contribuyendo al fortalecimiento de los enfoques de gobierno digital e innovación municipal. En el ámbito práctico, el sistema ofrecerá una herramienta de apoyo a la gestión local, permitiendo reducir los tiempos de respuesta, mejorar la trazabilidad de los incidentes y reforzar la confianza de la ciudadanía en los servicios de seguridad pública 
-     
-1.6. Hipótesis
-1.6.1 Hipótesis General
-       La implementación de un sistema web para la gestión y monitoreo de incidencias en la Municipalidad Distrital de La Victoria mejorará significativamente la eficiencia operativa al reducir los tiempos de respuesta del Serenazgo ante situaciones de inseguridad.
-     
-1.7. Objetivos
-  1.7.1 Objetivo General
-Desarrollar un sistema web inteligente para la gestión y monitoreo de incidencias del Serenazgo en la Municipalidad Distrital de La Victoria, con el propósito de mejorar la eficiencia operativa 
-
-1.7.1. Objetivos Específicos
-• Especificar los requerimientos funcionales y no funcionales
-• Incorporar la geolocalización GPS en el sistema informático
-• Evaluar el tiempo de respuesta operativa antes y después de la implementación del sistema.
-• Medir y comparar los resultados obtenidos para determinar si existe una mejora significativa
-
-
-
-
-
-
-
-II. MATERIALES Y MÉTODO
-
-2.1. Tipo y Diseño de Investigación
-
-Tipo de Investigación 
-       La presente investigación es de tipo aplicada con enfoque cuantitativo, ya que busca dar solución a un problema real relacionado con la mejora de la gestión de incidencias en la seguridad ciudadana del distrito de La Victoria mediante el desarrollo e implementación de un sistema web para el registro, clasificación y monitoreo de eventos en tiempo real operativo. El enfoque cuantitativo permite medir de manera objetiva el comportamiento del sistema a través de indicadores como el tiempo de respuesta, la cantidad de incidencias registradas, el porcentaje de incidencias atendidas y la reducción de errores en el registro, lo que facilita evaluar el impacto de la solución propuesta antes y después de su implementación.
-Diseño de Investigación 
-       El estudio adopta un diseño cuasi experimental considerando un único proceso de estudio, que medirá el proceso de atención de incidencias que empezará desde la recepción del reporte hasta la asignación de la unidad operativa. Para ello se hará la comparación de los indicadores de la variable dependiente antes y después de la aplicación del sistema. La ficha de observación basada en análisis de logs del sistema es aplicada por el investigador, quien registra y analiza la información generada automáticamente por la plataforma durante su operación. Dicha observación se realiza mientras el operador de la central de monitoreo utiliza el sistema para el monitoreo y la asignación del personal de serenazgo encargado de atender las incidencias. Este instrumento permite evaluar el desempeño funcional del sistema y la eficiencia operativa del proceso de atención, a partir de datos objetivos registrados en los logs, sin que ello implique una evaluación directa del desempeño individual de los operadores.
-
-
-
-
-Variable de estudioDefinición conceptualDefinición operacionalDimensionesIndicadoresÍtemsInstrumentoValores finalesTipo de variableEscala de mediciónGestión y monitoreo de incidenciasSistema web que permite gestionar y monitorear incidencias de seguridad ciudadana en tiempo real operativo 
-Capacidad del sistema para registrar, visualizar y monitorear incidencias mediante geolocalización GPSFuncionalidad del sistemaCumplimiento de funciones (registrar, monitorear, visualizar 
-) CF=(Funciones correctas)/(Registros totales) x100Ficha por observación 
-0-100%independientePorcentual%Porcentajes de incidencias monitoreadas en tiempo realPM(%)=IMTR/IR x1000-100%Calidad del registro de datosPorcentaje de registros completos y sin errores  CR=(registros correctos)/(registros totales) x1000-100%Porcentual%Eficiencia operativa 
-
-Nivel de desempeño del servicio de Serenazgo medido por la rapidez, coordinación y calidad en la atención de incidenciasTiempos y precisión en los reportes del registro y satisfacción del usuarioTiempo de respuesta operativaTiempo desde la recepción del   reporte hasta la asignación de la unidad operativa.TR=(∑_(i=1)^n▒〖(t_(atencion-) 〗 t_reporte))/nRegistro electrónico
-0-10 minutos dependienteminGeolocalización GPS
-Coordenadas correctas del GPS
-Precisión (m)≈111000.√((ΔLat)2(ΔLon)2)0-100%Porcentual%Nivel de conformidadGrado de Satisfacción del clienteEncuesta (TAM)con escala ordinal del 1 al 5Encuesta Likert
-Escala del 1-5Escala ordinal
-Tabla 3: variables, operacionalización
-
-Nota: Elaboración propia
-
-
-
-2.3. Población de estudio, muestra, muestreo y criterios de selección
-Población
-       La población de estudio está conformada por los trabajadores del área de Serenazgo, los operadores del Centro de Monitoreo y los ciudadanos que reportan incidencias en la Municipalidad Distrital de La Victoria, provincia de Lambayeque. Este conjunto de actores comparte características comunes vinculadas con la gestión, registro y atención de incidencias de seguridad ciudadana.
-Muestra
-       La muestra estará compuesta por 30 participantes, entre los cuales se incluyen 10 miembros del Serenazgo, 5 operadores del Centro de Monitoreo y 15 ciudadanos que utilizan el servicio de atención de incidencias. Esta cantidad resulta representativa para evaluar la funcionalidad y eficiencia del sistema propuesto en un entorno operativo real.
-Tabla 4: Muestra
-
-GrupoNúmero de participantesObjetivo del estudioInstrumentoMiembros del Serenazgo10Evaluar el uso del sistema en la respuesta operativa ante incidencias y medir la eficiencia en campo.Registro electrónico
-Operadores del Centro de Monitoreo5
-Validar la funcionalidad del sistema en la gestión, registro y seguimiento de incidencias desde la central.Ficha por observación estructurada Ciudadanos usuarios del servicio15Medir la experiencia de uso, satisfacción y facilidad para reportar incidencias mediante la plataforma.Encuesta Likert
-Nota: Elaboración propia
-Muestreo
-       El muestreo a utilizar será no probabilístico por conveniencia, debido a que la selección de los participantes se realizará considerando la disponibilidad del personal municipal y de los ciudadanos involucrados en el proceso de reporte o atención de incidencias. Este método es adecuado en estudios aplicados donde se requiere un análisis exploratorio y la accesibilidad de los sujetos es un factor determinante.
-
-Criterios de Selección:
-Los criterios de inclusión son:
-1. Trabajadores activos del Serenazgo y del Centro de Monitoreo.
-2. Ciudadanos residentes del distrito de La Victoria que hayan reportado incidencias de seguridad.
-3. Personas con disposición a participar voluntariamente y brindar información verídica.
-Los criterios de exclusión son:
-1. Personal administrativo que no participe directamente en la gestión de incidencias.
-2. Ciudadanos que no residan en el distrito o que no hayan realizado reportes previos.
-3. Participantes que no otorguen su consentimiento informado.
-2.4. Técnicas e instrumentos de recolección de datos, validez y confiabilidad
-     La presente investigación empleará diversos instrumentos de recolección de datos basado en tres técnicas principales: Encuesta de escala tipo Likert, Ficha de observación estructurada y registros electrónicos.
-1.  Encuesta de Escala de Likert para evaluar el rendimiento basado el modelo TAM
-     Para los ciudadanos usuarios del servicio, se utilizará la técnica de encuesta, aplicada mediante un cuestionario tipo Likert basado en el modelo TAM. Este instrumento utiliza la escala del 1 al 5 donde totalmente en desacuerdo es a 1 y totalmente de acuerdo es a 5 para evaluar la utilidad percibida como la facilidad de uso percibida del usuario. Finalmente, esto que permitirá medir el rendimiento y la aceptación de la tecnología. Ver anexo 2 (Tabla 7,8,9,10).
-     
-2. Ficha de observación estructurada
-     La ficha de observación estructurada basada en los logs del sistema es un instrumento de recolección de datos que permitirá registrar de manera ordenada y objetiva la información generada automáticamente por el sistema durante su funcionamiento. Su función es verificar el correcto desempeño del sistema y la calidad del registro de datos, a partir de evidencias como tiempos de registro, completitud de campos, derivación y cierre de incidencias. Tendrá un apartado de observaciones donde el investigador podrá hacer sus descargos relacionados a errores o incidencias imprevistas. Este instrumento sirve para analizar el comportamiento del sistema una vez implementado, sin necesidad de observación directa del operador, garantizando así datos confiables y útiles para la evaluación de la eficiencia del sistema web. Ver anexo 2 (tabla 11).
-3. Registro Electrónico
-     El Registro Electrónico será un componente fundamental del sistema web. Es una herramienta digital que permite registrar, almacenar y gestionar de manera ordenada los reportes de incidencias, reemplazando el procedimiento tradicional manual. Su finalidad principal es optimizar el proceso de registro, garantizando mayor rapidez, precisión y disponibilidad de la información.
-En esta investigación, el Registro Electrónico sirve como el medio principal para la captura de datos, ya que permite generar información objetiva a través de los logs del sistema, tales como tiempos de registro, cantidad de incidencias y estados de atención. Su función es evidenciar y medir la eficiencia del sistema web, facilitando el análisis comparativo entre el proceso tradicional y el electrónico, así como la evaluación del desempeño operativo del Serenazgo y la mejora en la gestión de incidencias para la seguridad ciudadana. Ver anexo 2 (Tabla 12).
-2.5. Procedimiento de análisis de datos
-     Se aplicará estadística descriptiva para caracterizar el comportamiento de las variables en cada etapa de medición, calculando medidas de tendencia central como la media, mediana, moda y medidas de dispersión como la desviación estándar para las dimensiones del Modelo TAM: facilidad de uso percibida y utilidad percibida. Asimismo, se determinarán frecuencias absolutas y relativas expresadas en porcentajes para identificar patrones de respuesta. La eficiencia operativa será evaluada mediante el tiempo operativo promedio, expresado en minutos, obtenido a partir de las marcas de tiempo registradas automáticamente por el sistema desde el registro del reporte hasta la asignación de la unidad operativa 
-       La fiabilidad del instrumento tipo Likert se verificará mediante el coeficiente Alfa de Cronbach, considerando como aceptable un valor α ≥ 0.80, lo cual garantizará la consistencia interna entre los ítems que conforman cada dimensión evaluada. Posteriormente, se realizará un análisis comparativo de los indicadores de eficiencia operativa antes y después de la implementación del sistema, calculando la variación porcentual y la magnitud del cambio en cada indicador para determinar el impacto del sistema en la mejora de la gestión y monitoreo de incidencias. 
-       La T de Student se utilizará para comparar indicadores continuos y normales, como el tiempo de respuesta operativa o la precisión de la ubicación GPS, antes y después de la implementación del sistema. Evaluará si las diferencias observadas son estadísticamente significativas, indicando mejoras reales en la eficiencia operativa.
-       La prueba de Wilcoxon se aplicará a datos ordinales o no normales, como el nivel de conformidad de los operadores o la disponibilidad de geolocalización GPS (correcto o incorrecto). Esta prueba analiza si las diferencias pre y post implementación tienden a ser consistentemente positivas o negativas, permitiendo determinar si el sistema produjo un cambio importante.
-     El procesamiento estadístico se realizará mediante software especializado como Microsoft Excel, garantizando la precisión de los análisis efectuados.
-
-2.6 Criterios éticos
-     El desarrollo del estudio se enmarca en los principios éticos establecidos en el Código de Ética en Investigación de la Universidad Señor de Sipán (Artículos 5 y 6), priorizando la integridad, la transparencia y la confidencialidad de los participantes.
-     Los participantes firmarán un consentimiento informado, donde se explicará la finalidad del estudio, la voluntariedad de su participación y la protección de sus datos personales. No se emplearán datos sensibles sin autorización expresa, y las pruebas del sistema web se realizarán en entornos controlados, evitando riesgos o vulneraciones a la seguridad digital.
-     
-     
-     
-     
-     
-     
-     
-     
-     
-     
-     
-     
-     
-III. ASPECTOS ADMINISTRATIVOS
-3.1 Recursos humanos y presupuesto
-3.1.1. Recursos humanos
-	Investigador:
-		Jorge Luis Pérez Pereda
-Responsable de liderar y administrar todo el proyecto, asegurándose que cada etapa se planifique y coordine correctamente, desde la recopilación de datos hasta el desarrollo del sistema web
-	Asesor del proyecto:
-		Mg. Heber Iván Mejía Cabrera
-El asesor del proyecto se encargará de orientar la metodología y de supervisar el avance de las actividades.
-3.1.2 Presupuesto
-Tabla 5:  Detalle presupuestal
-N°PARTIDADESCRIPCIONMONTO MES Y AÑO DE EJECUCION1BIENES1.1CELULAR Actividad:  adquisición de celular. Mes de ejecución: Enero26. Detalle: compra de 1 celular para las pruebas de softwares/.300ENERO 262SERVICIOS Y GASTOS OPERATIVOSConsumo de la luzActividad: Pago por consumo de luz Detalle: gasto estimado de consumo de luz relacionado con el trabajo Mes: enero-jul 26s/.100ENERO -JUL26 2.1Dominio web
-Actividad: adquisición y uso de dominio Mes: Abril 2026 Detalle: dominio para  publicación del sistema Dominio .gob.pe / .pe / .com (1 año)s/.60.00ABRIL 262.2Hosting  Servidor
-Actividad: adquisición de un hosting BD Mes: abril Detalle: hosting para  Alojamiento del sistema web, API s/.100ABRIL262.3ALIMENTACIONActividad: gasto en alimentación en durante las jornadas de trabajo y para pruebas Mes: enero-jul26 Detalle: Gastos relacionados con alimentacións/.78ENERO-JUL262.4Pasajes Actividad: Pasajes para realizar las pruebas en el área del serenazgo de la municipalidad Mes: enero-jul26 Detalle: Gastos en pasajesS/.150ENERO-JUL262.5Uso de ComputadoraActividad: uso del pc para el diseño, programación, y testeo Mes: enero-jul26 Detalle: costo mensual: s/.100s/.100ENERO-JUL263Otros 3.1Gastos operativosActividad: Impresión de documentación Mes: enero-jul 26 Detalle: Gastos relacionados con informes y documentación del trabajos/.100ENERO-JUL26TOTAL Total, presupuestoTotal, estimado para el desarrollo del proyectos/. 988
-Nota: Elaboración propia
-
-
-3.2 Financiamiento
- El financiamiento del proyecto será cubierto en su totalidad por los investigadores con un total de s/. 988.00
-
-
-3.3.  Cronograma de ejecución
-
-
-Tabla 6: Cronograma de actividades
-
-
-Referencias
-[1] UNODC, Informe Mundial sobre Seguridad Ciudadana y Justicia Penal, Naciones Unidas,2023.
-[2] INEI, Percepción de Inseguridad Ciudadana en el Perú 2023, Lima, 2023.
-[3] GORE Lambayeque, Plan de Desarrollo Regional Concertado al 2030, Chiclayo, 2024.
-[4] Instituto Nacional de Estadística e Informática (INEI), Encuesta Nacional de Programas Estratégicos 2022–2024: Victimización y Percepción de Inseguridad en el Perú. Lima, Perú: INEI, 2024.
-[5] Municipalidad Distrital de La Victoria, Reporte Operativo de Serenazgo, Chiclayo, 2024.
-[6] A. A. Khan, M. A. Khan, M. A. Khan, and M. A. Khan, “An automatic crime reporting and immediate response system,” 2020 3rd International Conference on Computing, Mathematics and Engineering Technologies (iCoMET), Sukkur, Pakistan, 2020, pp. 1–6. doi: 10.1109/iCoMET48670.2020.9183837.
-[7] S. I. A. Abidi, A. A. Almeida, L. G. Soares, and A. Pansare, “Interactive Map Application For Real-Time Crime Reporting,” 2021 International Conference on Advances in Computing, Communication, and Control (ICAC3), Mumbai, India, Dec. 2021, pp. 1–6. doi: 10.1109/ICAC353642.2021.9697179.
-[8] A. Lisowska-Kierepka, “How to analyse spatial distribution of crime? Crime risk indicator in an attempt to design an original method of spatial crime analysis,” Cities, vol. 119, p. 103403, Dec. 2021. doi: 10.1016/j.cities.2021.103403.
-[9] Rendón-Segador, et al., “Design of a Real-Time Crime Monitoring System Using Deep Learning,” Intelligent Systems with Applications, vol. 17, p. 200311, 2023. doi: 10.1016/j.iswa.2023.200311.
-[10] A. Butković, S. Mrđović, S. Uludağ y A. Tanović, “Geographic profiling for serial cybercrime investigation,” Digital Investigation, vol. 28, pp. 176–182, 2019. doi: 10.1016/j.diin.2018.12.001
-[11] Development of a Live Tracking System Using GPS and Backend for Real-Time Emergency Response, 2025 International Conference on Electrical, Electronics, Information, and Innovation Engineering (ICEEIE), IEEE, Dec. 2025. doi: 10.1109/ICEEIE66203.2025.11251632.
-[12] Mobile Application Based Crime Reporting and Management System for Enhanced Public Safety, 2025 International Conference on Artificial Intelligence, Machine Learning and Applications (AIMLA), IEEE, Nov. 2025. doi: 10.1109/AIMLA63829.2025.11040939.
-[13] Real-Time Incident Reporting and Emergency Response: A Mobile GPS App for Abuyog, Leyte, Philippines, 2024 International Conference on Virtual Environment for Electrical Engineering (ICVEE), IEEE, Oct. 2024. doi: 10.1109/ICVEE63912.2024.10823942.
-[14] IPANIC: A Mobile Emergency Crime Case Reporting Tool with GPS-Based Location Detection and Alert Notification, IEEE Conference Proceedings, 2024.
-[15]“Towards a conceptual framework for AI-driven anomaly detection in smart city IoT networks for enhanced cybersecurity”, publicado en el Journal of Smart City Cybersecurity Studies, vol. 12, no. 3, pp. 45–60, doi: https://doi.org/10.1016/j.jik.2024.100601
-[16] The spatial and temporal characteristics of urban public safety under the residents' complaints: Evidence from 12345 data in Beijing, China, Cities, vol. 139, 2025. Doi: https://doi.org/10.1016/j.jum.2024.01.003
-[17] Elénore Ryser, Hannes Spichiger, David-Olivier Jaquet-Chiffelle, Geotagging accuracy in smartphone photography, DFRWS APAC 2024, publicado en Forensic Science International: Digital Investigation. Disponible en: DFRWS. Doi: https://doi.org/10.1016/j.fsidi.2024.301813
-[18] S. Patil, A. Patil, y P. Patil, “Safety App: Crime Prediction Using GIS”, en 2020 5th International Conference on Communication and Electronics Systems (ICCES), IEEE, 2020, pp. 913–918. doi: 10.1109/CSCITA47329.2020.9137772.
-[19] A. A. S. Mahmoud, N. Mandela, A. K. Agrawal, and N. R. Mistry, “Online Crime Reporting System for Digital Forensics,” in 2023 International Conference on Quantum Technologies, Communications, Computing, Hardware and Embedded Systems Security (iQ-CCHESS), IEEE Conference Proceedings, 2024, pp. 1–6. doi: 10.1109/iQ-CCHESS56596.2023.10391347.
-[20] V. M. Jovanovic and B. T. Cummings, “Analysis of Mobile Phone Geolocation Methods Used in US Courts,” IEEE Access, vol. 10, pp. 26341–26358, Mar. 2022. doi: 10.1109/ACCESS.2022.3156892.
-[21] M. Saleem, “Live Video Streaming Application with Geo-Tagging to alert authorities about an on-going crime,” in 2019 International Symposium on Networks, Computers and Communications (ISNCC), Istanbul, Turkey, Jun. 2019. doi: 10.1109/ISNCC.2019.8909161.
-[22]C. Guevara, D. Bonilla, J. Pozo, R. Pérez, H. Arias, and L. Martinez, “Mobile Geographic Information System for Citizen Security,” in 2019 14th Iberian Conference on Information Systems and Technologies (CISTI), Coimbra, Portugal, Jun. 2019. doi: 10.23919/CISTI.2019.8760713.
-[23]A promising example of smart policing: A cross-national study of the effectiveness of a data-driven approach to crime and traffic safety, Case Studies on Transport Policy, vol. 7, no. 4, pp. 761–771, Dec. 2019, doi: 10.1016/j.cstp.2019.08.005
-[24] D. G. Costa, J. P. A. J. Peixoto, T. C. Jesus, P. O. Portugal, F. Vasques y E. Rangel, “A Survey of Emergencies Management Systems in Smart Cities,” IEEE Access, vol. 10, pp. 61843–61872, 2022, doi: 10.1109/ACCESS.2022.3180033.
-[25] R. Rosés, C. Kadar, and N. Malleson, “A data-driven agent-based simulation to predict crime patterns in an urban environment,” Computers, Environment and Urban Systems, vol. 90, 2021. Doi: doi.org/10.1016/j.compenvurbsys.2021.101660
-[26]J. P. J. Peixoto, J. C. N. Bittencourt, T. C. Jesus, D. G. Costa, P. Portugal y F. Vasques, “Exploiting geospatial data of connectivity and urban infrastructure for efficient positioning of emergency detection units in smart cities,” Computers, Environment and Urban Systems, vol. 107, art. 102054, 2024, doi: 10.1016/j.compenvurbsys.2023.102054.
-[27]J. Bays and U. Karabiyik, “Forensic Analysis of Third Party Location Applications in Android and iOS,” in IEEE INFOCOM 2019 - IEEE Conference on Computer Communications Workshops (INFOCOM WKSHPS), Paris, France, 2019. DOI: 10.1109/INFOCOMWKSHPS47286.2019.9093781
-[28] Zi Li, Qingpi Pei, Ian Markwood, Yao Liu, Miao Pang, “Location Privacy Violation via GPS-Agnostic Smart Phone Car Tracking,” IEEE Transactions on Vehicular Technology, vol. 67, no. 6, pp. 5491–5504, jun. 2018. DOI: 10.1109/TVT.2018.2800123
-[29] R. Brinda y M. Bhavani, “IoT Smart Tracking Device for Missing Person Finder (Women/Child) using ESP32 AI camera and GPS,” in 2022 International Conference on Artificial Intelligence and Smart Systems (ICAISS), Tamil Nadu, India, 2022 DOI: 10.1109/ICAISS55157.2022.10011079
- [30] S. G. Lilhare, Y. Kumavat, G. Banait y A. Kurkelli, “Crime Hotspots Mapping and FIR Data Interface,” in 2024 International Conference on Intelligent Computing and Emerging Technologies (ICICET), 2024. DOI: 10.1109/ICICET59348.2024.10616366
-[31] M. Q. Kheder y A. A. Mohammed, “Real-time traffic monitoring system using IoT-aided robotics and deep learning techniques,” Kuwait Journal of Science, vol. 51, no. 1, Jan. 2024, p. 100153, doi: 10.1016/j.kjs.2023.10.017.
-[32] O. E. Llantos, O. J. L. Gerasta, J. A. Hora, “Real-Time Tracker for Moving Objects with Enhanced Signal and Customized User Interface through Broadcasting Global Positioning Systems Data,” Procedia Computer Science, vol. 251, pp. 132–139, 2024, doi: 10.1016/j.procs.2024.11.093.
-[33] C.-Y. Lee, S.-J. Lin, C.-W. Lee y C.-S. Yang, “An efficient continuous tracking system in real-time surveillance application,” Journal of Network and Computer Applications, vol. 
-35, no. 3, pp. 1067–1073, May 2012, doi: 10.1016/j.jnca.2011.12.007.
-[34] L. von Bertalanffy, General System Theory: Foundations, Development, Applications, New York, EE. UU.: George Braziller, 1968
-[35] Y. R. Wang and D. M. Strong, “Beyond accuracy: What data quality means to data consumers,” Journal of Management Information Systems, vol. 12, no. 4, pp. 5–33, 1996
-.[36] J. F. Mee, System Reliability and Availability Analysis. New York, NY, USA: McGraw-Hill, 2010.
-[37] L. Kleinrock, Queueing Systems, Volume I: Theory. New York, NY, USA: Wiley-Interscience, 1975.
-[38] J. W. S. Liu, Real-Time Systems. Upper Saddle River, NJ, USA: Prentice Hall, 2000.
-[39] P. R. Niven, Balanced Scorecard Step-by-Step: Maximizing Performance and Maintaining Results. Hoboken, NJ, USA: Wiley, 2006.
-[40] Márquez García, J. A., Gallego Gómez, C., & Tapia López, A. (2024). Applying the Technology Acceptance Model to Online SelfLearning: A Multigroup Analysis. Journal of Innovation & Knowledge, 9(4), 100571. DOI: 10.1016/j.jik.2024.100571.
-[41] J. Heeks, Information Systems and e-Government: Foundations of E-Government, London, Reino Unido: Routledge, 2020.
-[42] L. J. Cronbach, “Coefficient alpha and the internal structure of tests,” Psychometrika, vol. 16, no. 3, pp. 297–334, 1951.
-[43] E. E. Benítez Olivo and D. P. M. Osorio, “Figura 4: Funcionamiento del sistema GPS,” ResearchGate, 2008. [Online]. Available: https://www.researchgate.net/figure/Figura-41-Funcionamiento-del-sistema-GPS_fig2_277115957
-[44] G. Ojeda, “Disponibilidad, 9s y SLAs,” SpainClouds Blog, Jun. 2, 2023. [Online]. Available: https://www.spainclouds.com/blog/disponibilidad-9s-y-slas.
-[45] R. M. Zamudio Mata, “Teoría de sistemas. Qué es, características, clasificación, elementos”, gestiopolis, 17mar2021. [En línea]. Disponible: https://www.gestiopolis.com/teoria-de-sistemas/
-[46] A. Yunus and J. Loo, “London street crime analysis and prediction using crowdsourced dataset,” Journal of Computational Mathematics and Data Science, vol. 10, p. 100089, 2024. ISSN: 2772-4158. 
-[47] Ahmad and Z. Ahmed, “CHART: Intelligent Crime Hotspot Detection and Real-Time Tracking Using Machine Learning,” Computers, Materials and Continua, vol. 81, no. 3, pp. 4171–4194, 2024. ISSN: 1546-2218. doi: 10.32604/cmc.2024.049636
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Anexos
-ANEXO 02: Instrumento de recolección de datos
-ProyectoSistema web para la gestión y monitorio de reportes de incidencias en la eficiencia operativa del Serenazgo distrital.DocumentoEncuesta de Escala de Likert para evaluar el rendimiento basado el modelo TAMAutorPérez Pereda Jorge LuisFecha de Ejecución__/__/__
-
-Tabla 7: Encuesta para evaluar la aceptación de la tecnología
-
-Asignación de valorRespuesta1 Totalmente en desacuerdo2En desacuerdo3Ni de acuerdo ni en desacuerdo4De acuerdo5Totalmente de acuerdo
-Nota: Elaboración propia
-
-
-Tabla 8: Evaluación Inicial
-
-Evaluación InicialFactorItemEnunciadoEscala
-
-
-
-
-
-
-Utilidad percibida (UP)UP1¿Considera usted que el proceso actual le permite reportar incidencias de manera más rápida?UP2¿Considera usted que el proceso actual tradicional mejora la forma en que se atienden los reportes de delitos en el distrito?UP3¿Considera usted que el proceso contribuye a mejorar el servicio de seguridad ciudadana?UP4¿Considera usted que el uso del proceso actual facilita la comunicación con el Serenazgo?
-
-
-Facilidad de Uso Percibida (FUP)FUP1¿Considera usted que el proceso actual es fácil de utilizar?FUP2¿Considera usted que el Interactuar con el proceso actual es claro y sencillo?FUP3¿Considera usted que puede usar el proceso actual sin necesidad de asistencia técnica?
-FUP4¿Considera usted que la experiencia del proceso actual es comprensible sin dificultades?
-Nota: Elaboración propia
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Tabla 9: Evaluación Final
-
-Evaluación FinalFactorItemEnunciadoEscala
-
-
-
-
-
-
-Utilidad percibida (UP)UP1¿Considera usted que el uso del aplicativo contribuyó a reducir el tiempo necesario para reportar delitos?UP2¿Considera usted que el uso del aplicativo permitió que los delitos sean atendidos de forma más oportuna por el Serenazgo?UP3¿Considera usted que el uso del aplicativo mejoró la calidad del servicio de seguridad ciudadana?UP4¿Considera usted que el uso del aplicativo fortaleció la coordinación permanente entre los ciudadanos y el Serenazgo?
-
-
-Facilidad de Uso Percibida (FUP)FUP1¿Considera usted que el uso del aplicativo pudo realizarse sin instrucciones previas?FUP2¿Considera usted que el uso del aplicativo se realizó sin errores?FUP3¿Considera usted que el uso del aplicativo le resultó intuitivo desde el primer intento?FUP4¿Considera usted que el tiempo para familiarizarse con el aplicativo fue corto?
-
-
-Nota: Elaboración propia
-
-
-
-
-
-ProyectoSistema web para la gestión y monitorio de reportes de incidencias en la eficiencia operativa del Serenazgo distrital.DocumentoInstrumento de recolección de datos del Nivel de conformidad de la Escala de LikertAutorPérez Pereda Jorge LuisFecha de Ejecución__/__/__
-
-
-Tabla 10:  Nivel de conformidad
-
-Tabla Automatizada para el nivel de conformidadUsuario N°Facilidad de Uso Percibida (FUP)Utilidad percibida (UP) 
-Nivel de conformidad12345
-
-
-
-Nota: Elaboración propia
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-ProyectoSistema web para la gestión y monitorio de reportes de incidencias en la eficiencia operativa del Serenazgo distrital.DocumentoInstrumento de recolección de datos de ficha de observación AutorPérez Pereda Jorge LuisFecha de Ejecución__/__/__
-Tabla 11: Ficha de observación 
-
-Datos generales Fecha:
-Hora:
-ItemObservaciónEvidencia (log del sistema)Cumple (Sí/No)1Se registró correctamente la incidenciaID de registro en el sistema2Tipo de incidencia ingresado corresponde con la categoría seleccionadaRegistro de tipo de incidencia3Todos los campos obligatorios fueron completadosRegistro de campos5La incidencia fue derivada al personal correspondienteRegistro de derivación6El caso fue cerrado después de seguimiento completo
-Fecha de cierre en sistema
-
-
-Nota: Elaboración propia
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-ProyectoSistema web para la gestión y monitorio de reportes de incidencias en la eficiencia operativa del Serenazgo distrital.DocumentoInstrumento de recolección de datos del Registro Electrónico sobre el tiempo real operativoAutorPérez Pereda Jorge LuisFecha de Ejecución__/__/__
-
-
-Tabla 12:Ficha del Registro Electrónico
-
-
-Registro electrónico del tiempo operativoN°Código de incidenciaTurnoFecha y hora de registro del reporteFecha y hora de asignación de la unidad operativaTiempo operativo (min)123
-
-45
-
-
-Nota: Elaboración propia
-
-
-
-
-VALIDACIÓN DE INSTRUMENTOS DE RECOLECCIÓN DE DATOS
-
-
-																																							
-
-
-							
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-																																				
-
-
-																																																																																													
-
-
-																																																																																																																																																																											
-
-
-
-
-								
-Rúbrica de evaluación de atributo del graduadoTabla 13: Rubrica de evaluación
-Proyecto:Sistema web para la gestión y monitorio de reportes de incidencias en la eficiencia operativa del Serenazgo distrital.
-Estudiantes:Pérez Pereda Jorge LuisAtributo del Graduado: [AG-C10] Indagación[AG-C10] Indagación
-Estudia problemas complejos de computación usando métodos de ciencias de la información para la búsqueda de información de investigaciones previas; análisis, interpretación y síntesis de información para producir conclusiones válidas.IDIndicadores de desempeñoPesoNiveles de logro(1) Inicial(2) En desarrollo(3) Logrado(4) AvanzadoAG-C10-C1Estudia problemas complejos de computación usando métodos de ciencias de la información para la búsqueda de información de investigaciones previas25,00%No estudia problemas complejos de computación usando métodos de ciencias de la información para la búsqueda de información de investigaciones previas.Estudia problemas complejos de computación usando métodos de ciencias de la información de manera limitada para la búsqueda de información de investigaciones previas.Estudia problemas complejos de computación usando métodos de ciencias de la información de manera consistente para la búsqueda de información de investigaciones previas.Estudia problemas complejos de computación usando métodos de ciencias de la información de forma eficiente para la búsqueda de información de investigaciones previas.AG-C10-C2Estudia problemas complejos de computación usando métodos de ciencias de la información para el análisis de fuentes25,00%No estudia problemas complejos de computación usando métodos de ciencias de la información para el análisis de fuentes.Estudia problemas complejos de computación usando métodos de ciencias de la información de manera limitada para el análisis de fuentes.Estudia problemas complejos de computación usando métodos de ciencias de la información de manera consistente para el análisis de fuentes.Estudia problemas complejos de computación usando métodos de ciencias de la información de forma eficiente para el análisis de fuentes.AG-C10-C3Estudia problemas complejos de computación usando métodos de ciencias de la información para la interpretación de fuentes25,00%No estudia problemas complejos de computación usando métodos de ciencias de la información para la interpretación de fuentes.Estudia problemas complejos de computación usando métodos de ciencias de la información de manera limitada para la interpretación de fuentes.Estudia problemas complejos de computación usando métodos de ciencias de la información de manera consistente para la interpretación de fuentes.Estudia problemas complejos de computación usando métodos de ciencias de la información de forma eficiente para la interpretación de fuentes.AG-C10-C4Estudia problemas complejos de computación usando métodos de ciencias de la información para sintetizar información para producir conclusiones válidas.25,00%No estudia problemas complejos de computación usando métodos de ciencias de la información para sintetizar información para producir conclusiones válidas.Estudia problemas complejos de computación usando métodos de ciencias de la información de manera limitada para sintetizar información para producir conclusiones válidas.Estudia problemas complejos de computación usando métodos de ciencias de la información de manera consistente para sintetizar información para producir conclusiones válidas.Estudia problemas complejos de computación usando métodos de ciencias de la información de forma eficiente para sintetizar información para producir conclusiones válidas.
-
-
-
-
-2
-
-
-2
-
-
-
-
