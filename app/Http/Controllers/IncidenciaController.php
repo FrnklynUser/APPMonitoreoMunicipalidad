@@ -608,4 +608,70 @@ class IncidenciaController extends Controller
             return redirect()->route('incidencias.index')->with('success', 'Incidente eliminado correctamente.');
         }
     }
+    
+    /**
+     * Iniciar atención de una incidencia (Serenazgo - Operaciones de Campo)
+     */
+    public function iniciarAtencion(Incidencia $incidencia)
+    {
+        $user = Auth::user();
+        
+        // Verificar que sea serenazgo
+        if ($user->rol !== 'serenazgo') {
+            abort(403, 'Acceso no autorizado');
+        }
+        
+        // Verificar que la incidencia esté asignada a una unidad del usuario
+        $unidadIds = Unidad::where('usuario_id', $user->id)->pluck('id');
+        $asignacion = $incidencia->asignaciones()->whereIn('unidad_id', $unidadIds)->first();
+        
+        if (!$asignacion) {
+            return redirect()->back()->with('error', 'Esta incidencia no está asignada a su unidad.');
+        }
+        
+        // Actualizar estado de la incidencia a 'en_proceso'
+        $incidencia->update(['estado' => 'en_proceso']);
+        
+        // Actualizar estado de la asignación
+        $asignacion->update(['estado_actual' => 'en_proceso']);
+        
+        return redirect()->back()->with('success', 'Atención iniciada. La incidencia ahora está en proceso.');
+    }
+    
+    /**
+     * Finalizar intervención de una incidencia (Serenazgo - Operaciones de Campo)
+     */
+    public function finalizarIntervencion(Incidencia $incidencia)
+    {
+        $user = Auth::user();
+        
+        // Verificar que sea serenazgo
+        if ($user->rol !== 'serenazgo') {
+            abort(403, 'Acceso no autorizado');
+        }
+        
+        // Verificar que la incidencia esté en proceso
+        if ($incidencia->estado !== 'en_proceso') {
+            return redirect()->back()->with('error', 'La incidencia debe estar en proceso para finalizarse.');
+        }
+        
+        // Verificar que la incidencia esté asignada a una unidad del usuario
+        $unidadIds = Unidad::where('usuario_id', $user->id)->pluck('id');
+        $asignacion = $incidencia->asignaciones()->whereIn('unidad_id', $unidadIds)->first();
+        
+        if (!$asignacion) {
+            return redirect()->back()->with('error', 'Esta incidencia no está asignada a su unidad.');
+        }
+        
+        // Actualizar estado de la incidencia a 'atendido'
+        $incidencia->update(['estado' => 'atendido']);
+        
+        // Actualizar estado de la asignación
+        $asignacion->update(['estado_actual' => 'atendido']);
+        
+        // Marcar unidad como disponible
+        $asignacion->unidad->update(['disponible' => true]);
+        
+        return redirect()->back()->with('success', 'Intervención finalizada correctamente. La incidencia ha sido atendida.');
+    }
 }

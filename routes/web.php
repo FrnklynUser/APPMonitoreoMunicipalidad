@@ -63,5 +63,9 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/incidencias/{incidencia}', [App\Http\Controllers\IncidenciaController::class, 'show'])->name('serenazgo.incidencias.show');
         Route::get('/incidencias/{incidencia}/datos', [App\Http\Controllers\IncidenciaController::class, 'getDatosIncidencia'])->name('serenazgo.incidencias.datos');
         Route::put('/incidencias/{incidencia}/actualizar-estado', [App\Http\Controllers\IncidenciaController::class, 'actualizarEstado'])->name('incidencias.actualizar_estado');
+        
+        // Rutas para iniciar y finalizar atención (Operaciones de Campo)
+        Route::patch('/incidencias/{incidencia}/iniciar', [App\Http\Controllers\IncidenciaController::class, 'iniciarAtencion'])->name('serenazgo.incidencias.iniciar');
+        Route::patch('/incidencias/{incidencia}/finalizar', [App\Http\Controllers\IncidenciaController::class, 'finalizarIntervencion'])->name('serenazgo.incidencias.finalizar');
     });
 });
