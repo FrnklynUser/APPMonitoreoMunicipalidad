@@ -213,15 +213,33 @@
                                 {{ $incidencia->fecha_registro ? $incidencia->fecha_registro->format('d/m/Y H:i') : '—' }}
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                                <div class="flex items-center space-x-2">
-                                    <button onclick="mostrarModalAsignacion({{ $incidencia->id }}, '{{ $incidencia->codigo_incidencia }}')" 
-                                            class="inline-flex items-center px-3 py-1 border border-transparent text-xs font-medium rounded text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
-                                        Asignar
-                                    </button>
-                                    <a href="{{ route('control-municipal.incidencias.show', $incidencia->id) }}" 
-                                       class="text-blue-600 hover:text-blue-900">
-                                        Ver
-                                    </a>
+                                <div class="flex flex-col sm:flex-row items-start sm:items-center space-y-2 sm:space-y-0 sm:space-x-2">
+                                    <!-- Asignación Rápida - Botones para unidades comunes -->
+                                    <div class="flex flex-wrap gap-1 mb-2 sm:mb-0">
+                                        @foreach($unidades->take(3) as $unidad)
+                                            @if($unidad->disponible)
+                                                <button onclick="asignarRapida({{ $incidencia->id }}, {{ $unidad->id }}, '{{ $incidencia->codigo_incidencia }}', '{{ $unidad->nombre }}')" 
+                                                        class="inline-flex items-center px-2 py-1 text-xs font-medium rounded text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-green-500 transition-colors">
+                                                    {{ $unidad->nombre }}
+                                                </button>
+                                            @endif
+                                        @endforeach
+                                    </div>
+                                    
+                                    <!-- Opciones adicionales -->
+                                    <div class="flex items-center space-x-2">
+                                        <button onclick="mostrarModalAsignacionAvanzada({{ $incidencia->id }}, '{{ $incidencia->codigo_incidencia }}')" 
+                                                class="inline-flex items-center px-3 py-1 border border-transparent text-xs font-medium rounded text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                                            <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                                            </svg>
+                                            Avanzado
+                                        </button>
+                                        <a href="{{ route('control-municipal.incidencias.show', $incidencia->id) }}" 
+                                           class="text-blue-600 hover:text-blue-900 text-xs">
+                                            Ver
+                                        </a>
+                                    </div>
                                 </div>
                             </td>
                         </tr>
@@ -537,7 +555,7 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 // Modal functions
-function mostrarModalAsignacion(incidenciaId, codigoIncidencia) {
+function mostrarModalAsignacionAvanzada(incidenciaId, codigoIncidencia) {
     incidenciaIdActual = incidenciaId;
     document.getElementById('codigoIncidenciaModal').textContent = codigoIncidencia;
     document.getElementById('formAsignacion').action = `/control-municipal/asignaciones`;
@@ -554,6 +572,52 @@ function mostrarModalAsignacion(incidenciaId, codigoIncidencia) {
     inputIncidencia.value = incidenciaId;
     
     document.getElementById('modalAsignacion').classList.remove('hidden');
+}
+
+// Función para asignación rápida (estilo delete)
+function asignarRapida(incidenciaId, unidadId, codigoIncidencia, nombreUnidad) {
+    // Mostrar confirmación estilo delete
+    if (confirm(`¿Asignar ${nombreUnidad} a la incidencia ${codigoIncidencia}?\n\nLa incidencia cambiará al estado 'Asignado'.`)) {
+        // Crear formulario oculto para la asignación rápida
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = '/control-municipal/asignaciones';
+        
+        // Agregar token CSRF
+        const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || 
+                         document.querySelector('input[name="_token"]')?.value;
+        if (csrfToken) {
+            const csrfInput = document.createElement('input');
+            csrfInput.type = 'hidden';
+            csrfInput.name = '_token';
+            csrfInput.value = csrfToken;
+            form.appendChild(csrfInput);
+        }
+        
+        // Agregar datos de la asignación
+        const incidenciaInput = document.createElement('input');
+        incidenciaInput.type = 'hidden';
+        incidenciaInput.name = 'incidencia_id';
+        incidenciaInput.value = incidenciaId;
+        form.appendChild(incidenciaInput);
+        
+        const unidadInput = document.createElement('input');
+        unidadInput.type = 'hidden';
+        unidadInput.name = 'unidad_id';
+        unidadInput.value = unidadId;
+        form.appendChild(unidadInput);
+        
+        // Agregar mensaje predeterminado
+        const mensajeInput = document.createElement('input');
+        mensajeInput.type = 'hidden';
+        mensajeInput.name = 'mensaje';
+        mensajeInput.value = `Asignación rápida de ${nombreUnidad}`;
+        form.appendChild(mensajeInput);
+        
+        // Agregar al DOM y enviar
+        document.body.appendChild(form);
+        form.submit();
+    }
 }
 
 function cerrarModal() {

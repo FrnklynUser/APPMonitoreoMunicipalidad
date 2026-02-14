@@ -10,7 +10,7 @@ class IncidenciasSeeder extends Seeder
     public function run(): void
     {
         // Obtener usuario ciudadano directamente de la base de datos
-        $ciudadano = DB::table('users')->where('email', 'ciudadano@ejemplo.com')->first();
+        $ciudadano = DB::table('users')->where('email', 'carlos.ruiz@upeu.edu.pe')->first();
         
         if (!$ciudadano) {
             $this->command->warn('❌ No se encontró el usuario ciudadano. Ejecute UserSeeder primero:');

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Incidencia;
+use App\Models\Unidad;
 
 class DashboardController extends Controller
 {
@@ -33,6 +34,12 @@ class DashboardController extends Controller
                 ->take(5)
                 ->get();
                 
+            // Initialize unit variables for citizens (not used but needed for compact)
+            $unidades = collect();
+            $unidadesDisponibles = 0;
+            $unidadesOcupadas = 0;
+            $unidadesFueraServicio = 0;
+                
         } else {
             // Control Municipal and Serenazgo see all incidents
             $totalIncidencias = Incidencia::count();
@@ -45,6 +52,12 @@ class DashboardController extends Controller
                 ->orderBy('created_at', 'desc')
                 ->take(5)
                 ->get();
+                
+            // Get available units for assignment
+            $unidades = Unidad::where('disponible', true)->get();
+            $unidadesDisponibles = $unidades->count();
+            $unidadesOcupadas = Unidad::where('disponible', false)->count();
+            $unidadesFueraServicio = Unidad::where('estado_actual', 'fuera_servicio')->count();
         }
         
         return view('paginas.dashboard.index', compact(
@@ -52,7 +65,11 @@ class DashboardController extends Controller
             'incidenciasActivas', 
             'incidenciasAsignadas', 
             'incidenciasCerradas', 
-            'incidenciasRecientes'
+            'incidenciasRecientes',
+            'unidades',
+            'unidadesDisponibles',
+            'unidadesOcupadas',
+            'unidadesFueraServicio'
         ));
     }
 }
