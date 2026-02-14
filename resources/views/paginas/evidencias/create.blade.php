@@ -94,7 +94,7 @@
                 </div>
 
                 <!-- Citizen Data Section -->
-                <div id="datos-ciudadano" class="hidden mb-6 p-4 bg-gray-50 rounded-lg">
+                <div id="datos-ciudadano" class="hidden mb-6 p-6 bg-gray-50 rounded-lg md:col-span-2">
                     <h3 class="text-lg font-semibold text-gray-900 mb-4">Datos del Ciudadano</h3>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
