@@ -9,8 +9,8 @@ class IncidenciasSeeder extends Seeder
 {
     public function run(): void
     {
-        // Obtener usuario ciudadano directamente de la base de datos
-        $ciudadano = DB::table('users')->where('email', 'carlos.ruiz@upeu.edu.pe')->first();
+        // Obtener usuario ciudadano (cualquiera)
+        $ciudadano = DB::table('users')->where('rol', 'ciudadano')->first();
         
         if (!$ciudadano) {
             $this->command->warn('❌ No se encontró el usuario ciudadano. Ejecute UserSeeder primero:');
@@ -18,7 +18,7 @@ class IncidenciasSeeder extends Seeder
             return;
         }
 
-        // Obtener tipo de incidencia (Robo/Hurto) directamente
+        // Obtener tipo de incidencia (Robo/Hurto)
         $tipoRobo = DB::table('tipos_incidencias')->where('nombre', 'Robo / Hurto')->first();
         
         if (!$tipoRobo) {
@@ -27,49 +27,122 @@ class IncidenciasSeeder extends Seeder
             return;
         }
 
-        // Verificar si ya existe una incidencia de prueba
-        $existe = DB::table('incidencias')
-            ->where('codigo_incidencia', 'INC-' . date('Ymd') . '-001')
-            ->exists();
+        // Obtener una unidad disponible
+        $unidad = DB::table('unidades')->where('disponible', true)->first();
         
-        if ($existe) {
-            $this->command->info('ℹ️ La incidencia de prueba ya existe.');
+        if (!$unidad) {
+            $this->command->warn('❌ No se encontró unidad disponible. Ejecute UnidadesSeeder primero:');
+            $this->command->warn('   php artisan db:seed --class=UnidadesSeeder');
             return;
         }
 
-        // Coordenadas de Chiclayo (cerca de Plaza de Armas)
+        // Obtener usuario control municipal para registrar asignación
+        $controlMunicipal = DB::table('users')->where('rol', 'control_municipal')->first();
+
+        // Coordenadas de Chiclayo
         $latitud = -6.7731;
         $longitud = -79.8409;
 
-        // Crear incidencia de prueba
-        $incidenciaId = DB::table('incidencias')->insertGetId([
+        // Crear incidencia de prueba 1 (pendiente - sin asignar)
+        $incidenciaId1 = DB::table('incidencias')->insertGetId([
             'codigo_incidencia' => 'INC-' . date('Ymd') . '-001',
             'usuario_id' => $ciudadano->id,
             'tipo_incidencia_id' => $tipoRobo->id,
             'estado' => 'pendiente',
-            'descripcion' => 'Se reporta un intento de robo en la zona. Un sujeto en motocicleta intentó arrebatar el celular a un transeúnte cerca de la Plaza de Armas. Se solicitó apoyo de Serenazgo.',
+            'descripcion' => 'Se reporta un intento de robo en la zona. Un sujeto en motocicleta intentó arrebatar el celular a un transeúnte cerca de la Plaza de Armas.',
             'latitud' => $latitud,
             'longitud' => $longitud,
-            'precision_gps' => 'alta', // Precisión < 20m
+            'precision_gps' => 'alta',
             'fecha_registro' => now(),
             'created_at' => now(),
             'updated_at' => now(),
         ]);
 
-        $this->command->info("");
-        $this->command->info("✅ Incidencia de prueba creada exitosamente:");
-        $this->command->info("   📋 Código: INC-" . date('Ymd') . "-001");
-        $this->command->info("   👤 Ciudadano: {$ciudadano->name} ({$ciudadano->email})");
-        $this->command->info("   ⚠️ Tipo: Robo / Hurto");
-        $this->command->info("   📍 Ubicación: {$latitud}, {$longitud} (Chiclayo - Plaza de Armas)");
-        $this->command->info("   🎯 Precisión GPS: Alta (< 20m)");
-        $this->command->info("   📊 Estado: Pendiente");
-        $this->command->info("");
-        $this->command->info("🔗 Puede verificar la incidencia en:");
-        $this->command->info("   http://127.0.0.1:8000/ciudadano/incidencias/{$incidenciaId}");
-        $this->command->info("");
-        $this->command->info("🔑 Login como ciudadano:");
-        $this->command->info("   Email: ciudadano@ejemplo.com");
-        $this->command->info("   Password: ciudadano123");
+        // Crear incidencia de prueba 2 (asignada - para serenazgo)
+        $incidenciaId2 = DB::table('incidencias')->insertGetId([
+            'codigo_incidencia' => 'INC-' . date('Ymd') . '-002',
+            'usuario_id' => $ciudadano->id,
+            'tipo_incidencia_id' => $tipoRobo->id,
+            'estado' => 'asignado',
+            'descripcion' => 'Reporte de actividad sospechosa en la zona del mercado. Se requiere verificación de serenazgo.',
+            'latitud' => -6.7715,
+            'longitud' => -79.8390,
+            'precision_gps' => 'media',
+            'fecha_registro' => now(),
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        // Crear incidencia de prueba 3 (en_proceso - para serenazgo)
+        $incidenciaId3 = DB::table('incidencias')->insertGetId([
+            'codigo_incidencia' => 'INC-' . date('Ymd') . '-003',
+            'usuario_id' => $ciudadano->id,
+            'tipo_incidencia_id' => $tipoRobo->id,
+            'estado' => 'en_proceso',
+            'descripcion' => 'Ruido excesivo en la vía pública. Vecinos reportan música alta en horario nocturno.',
+            'latitud' => -6.7750,
+            'longitud' => -79.8420,
+            'precision_gps' => 'alta',
+            'fecha_registro' => now(),
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        // Crear asignaciones para las incidencias 2 y 3
+        if ($controlMunicipal) {
+            // Asignar incidencia 2 a una unidad
+            DB::table('asignaciones')->insert([
+                'incidencia_id' => $incidenciaId2,
+                'unidad_id' => $unidad->id,
+                'usuario_registro_id' => $controlMunicipal->id,
+                'mensaje' => 'Se requiere verificación inmediata en la zona reportada.',
+                'fecha_asignacion' => now(),
+                'hora_asignacion' => now(),
+                'estado_actual' => 'asignado',
+                'linea_tiempo' => json_encode([
+                    'registro' => now()->toISOString(),
+                    'asignacion' => now()->toISOString(),
+                ]),
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+
+            // Asignar incidencia 3 a otra unidad si existe
+            $unidad2 = DB::table('unidades')->where('id', '!=', $unidad->id)->where('disponible', true)->first();
+            if ($unidad2) {
+                DB::table('asignaciones')->insert([
+                    'incidencia_id' => $incidenciaId3,
+                    'unidad_id' => $unidad2->id,
+                    'usuario_registro_id' => $controlMunicipal->id,
+                    'mensaje' => 'Verificación de ruido en zona residencial.',
+                    'fecha_asignacion' => now(),
+                    'hora_asignacion' => now(),
+                    'estado_actual' => 'en_proceso',
+                    'linea_tiempo' => json_encode([
+                        'registro' => now()->toISOString(),
+                        'asignacion' => now()->toISOString(),
+                        'inicio_atencion' => now()->toISOString(),
+                    ]),
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]);
+                
+                // Marcar unidad 2 como no disponible
+                DB::table('unidades')->where('id', $unidad2->id)->update(['disponible' => false]);
+            }
+            
+            // Marcar unidad 1 como no disponible
+            DB::table('unidades')->where('id', $unidad->id)->update(['disponible' => false]);
+        }
+
+        $this->command->info('');
+        $this->command->info('✅ Incidencias de prueba creadas exitosamente:');
+        $this->command->info('   📋 INC-' . date('Ymd') . '-001 - Estado: Pendiente (sin asignar)');
+        $this->command->info('   📋 INC-' . date('Ymd') . '-002 - Estado: Asignado (para serenazgo)');
+        $this->command->info('   📋 INC-' . date('Ymd') . '-003 - Estado: En Proceso (para serenazgo)');
+        $this->command->info('');
+        $this->command->info('🔑 Credenciales de prueba:');
+        $this->command->info('   👤 Ciudadano: ' . $ciudadano->email);
+        $this->command->info('   🖥️ Control Municipal: ' . ($controlMunicipal ? $controlMunicipal->email : 'N/A'));
     }
 }

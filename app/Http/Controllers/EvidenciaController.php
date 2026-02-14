@@ -44,20 +44,29 @@ class EvidenciaController extends Controller
             abort(403, 'Acceso no autorizado');
         }
         
-        // Only show incidents assigned to user's units (distinct, ordered)
+        // Get user's units
         $unidadIds = Unidad::where('usuario_id', $user->id)->pluck('id');
-        $incidencias = Incidencia::select('incidencias.*')
-            ->whereHas('asignaciones', function($query) use ($unidadIds) {
-                $query->whereIn('unidad_id', $unidadIds);
-            })
-            ->with('tipoIncidencia')
-            ->orderBy('fecha_registro', 'desc')
-            ->distinct()
-            ->get();
         
-        // ...existing code...
+        // If user has no units assigned, show empty list
+        if ($unidadIds->isEmpty()) {
+            $incidencias = collect();
+        } else {
+            // Show ALL incidents assigned to user's units (in any state)
+            // Including: pendiente, asignado, en_proceso, atendido, cerrado
+            $incidencias = Incidencia::select('incidencias.*')
+                ->whereHas('asignaciones', function($query) use ($unidadIds) {
+                    $query->whereIn('unidad_id', $unidadIds);
+                })
+                ->with('tipoIncidencia')
+                ->orderBy('fecha_registro', 'desc')
+                ->distinct()
+                ->get();
+        }
         
-        return view('paginas.evidencias.create', compact('incidencias'));
+        // Get pre-selected incident from URL parameter
+        $incidenciaIdSeleccionada = request('incidencia_id');
+        
+        return view('paginas.evidencias.create', compact('incidencias', 'incidenciaIdSeleccionada'));
     }
 
     /**
@@ -85,15 +94,14 @@ class EvidenciaController extends Controller
         $user = Auth::user();
         $unidadIds = Unidad::where('usuario_id', $user->id)->pluck('id');
         
-        // Verificar que la incidencia esté asignada a una de las unidades del serenazgo
+        // Verificar que la incidencia esté asignada a una de las unidades del serenazgo (en cualquier estado)
         $asignacion = $incidencia->asignaciones()
             ->whereIn('unidad_id', $unidadIds)
-            ->where('estado_actual', 'asignado')
             ->first();
             
         if (!$asignacion) {
             return redirect()->back()
-                ->withErrors(['incidencia_id' => 'No puede registrar evidencia para esta incidencia. Solo puede agregar evidencia a incidencias asignadas a su unidad en estado "Asignado".'])
+                ->withErrors(['incidencia_id' => 'No puede registrar evidencia para esta incidencia. Solo puede agregar evidencia a incidencias asignadas a su unidad.'])
                 ->withInput();
         }
 

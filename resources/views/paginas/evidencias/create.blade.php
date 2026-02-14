@@ -18,7 +18,7 @@
                     <select name="incidencia_id" id="incidencia_id" required class="mt-1 block w-full pl-3 pr-10 py-3 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 rounded-md">
                         <option value="">Seleccione un incidente...</option>
                         @forelse($incidencias as $incidencia)
-                            <option value="{{ $incidencia->id }}" {{ request('incidencia_id') == $incidencia->id ? 'selected' : '' }}>
+                            <option value="{{ $incidencia->id }}" {{ (isset($incidenciaIdSeleccionada) && $incidenciaIdSeleccionada == $incidencia->id) ? 'selected' : '' }}>
                                 {{ $incidencia->codigo_incidencia }} - {{ $incidencia->tipoIncidencia->nombre ?? 'N/A' }}
                             </option>
                         @empty
