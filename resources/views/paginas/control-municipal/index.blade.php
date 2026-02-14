@@ -574,56 +574,134 @@ function mostrarModalAsignacionAvanzada(incidenciaId, codigoIncidencia) {
     document.getElementById('modalAsignacion').classList.remove('hidden');
 }
 
-// Función para asignación rápida (estilo delete)
-function asignarRapida(incidenciaId, unidadId, codigoIncidencia, nombreUnidad) {
-    // Mostrar confirmación estilo delete
-    if (confirm(`¿Asignar ${nombreUnidad} a la incidencia ${codigoIncidencia}?\n\nLa incidencia cambiará al estado 'Asignado'.`)) {
-        // Crear formulario oculto para la asignación rápida
-        const form = document.createElement('form');
-        form.method = 'POST';
-        form.action = '/control-municipal/asignaciones';
-        
-        // Agregar token CSRF
-        const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || 
-                         document.querySelector('input[name="_token"]')?.value;
-        if (csrfToken) {
-            const csrfInput = document.createElement('input');
-            csrfInput.type = 'hidden';
-            csrfInput.name = '_token';
-            csrfInput.value = csrfToken;
-            form.appendChild(csrfInput);
-        }
-        
-        // Agregar datos de la asignación
-        const incidenciaInput = document.createElement('input');
-        incidenciaInput.type = 'hidden';
-        incidenciaInput.name = 'incidencia_id';
-        incidenciaInput.value = incidenciaId;
-        form.appendChild(incidenciaInput);
-        
-        const unidadInput = document.createElement('input');
-        unidadInput.type = 'hidden';
-        unidadInput.name = 'unidad_id';
-        unidadInput.value = unidadId;
-        form.appendChild(unidadInput);
-        
-        // Agregar mensaje predeterminado
-        const mensajeInput = document.createElement('input');
-        mensajeInput.type = 'hidden';
-        mensajeInput.name = 'mensaje';
-        mensajeInput.value = `Asignación rápida de ${nombreUnidad}`;
-        form.appendChild(mensajeInput);
-        
-        // Agregar al DOM y enviar
-        document.body.appendChild(form);
-        form.submit();
-    }
-}
-
 function cerrarModal() {
     document.getElementById('modalAsignacion').classList.add('hidden');
     incidenciaIdActual = null;
     document.getElementById('formAsignacion').reset();
+}
+
+// Close modal on Escape key
+document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+        cerrarModal();
+        closeCustomModal();
+    }
+});
+</script>
+
+<!-- Custom Confirmation Modal -->
+<div id="customConfirmModal" class="fixed inset-0 z-50 hidden overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+    <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+        <div id="modalBackdrop" class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" aria-hidden="true" onclick="closeCustomModal()"></div>
+        <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+        <div class="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full">
+            <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                <div class="sm:flex sm:items-start">
+                    <div id="modalIcon" class="mx-auto flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-blue-100 sm:mx-0 sm:h-10 sm:w-10">
+                        <svg class="h-6 w-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left">
+                        <h3 class="text-lg leading-6 font-medium text-gray-900" id="modal-title">Confirmar acción</h3>
+                        <div class="mt-2">
+                            <p id="modalMessage" class="text-sm text-gray-500">¿Está seguro de realizar esta acción?</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
+                <button id="modalConfirmBtn" type="button" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-blue-600 text-base font-medium text-white hover:bg-blue-700 focus:outline-none sm:ml-3 sm:w-auto sm:text-sm" onclick="confirmCustomAction()">Aceptar</button>
+                <button type="button" class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm" onclick="closeCustomModal()">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Custom Modal functionality for Control Municipal
+let customModalCallback = null;
+
+function showCustomModal(title, message, callback, type = 'info') {
+    const modal = document.getElementById('customConfirmModal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalMessage = document.getElementById('modalMessage');
+    const modalIcon = document.getElementById('modalIcon');
+    const confirmBtn = document.getElementById('modalConfirmBtn');
+    
+    modalTitle.textContent = title;
+    modalMessage.textContent = message;
+    customModalCallback = callback;
+    
+    if (type === 'warning') {
+        modalIcon.className = 'mx-auto flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-yellow-100 sm:mx-0 sm:h-10 sm:w-10';
+        modalIcon.innerHTML = '<svg class="h-6 w-6 text-yellow-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>';
+        confirmBtn.className = 'w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-yellow-600 text-base font-medium text-white hover:bg-yellow-700 focus:outline-none sm:ml-3 sm:w-auto sm:text-sm';
+    } else {
+        modalIcon.className = 'mx-auto flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-blue-100 sm:mx-0 sm:h-10 sm:w-10';
+        modalIcon.innerHTML = '<svg class="h-6 w-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>';
+        confirmBtn.className = 'w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-blue-600 text-base font-medium text-white hover:bg-blue-700 focus:outline-none sm:ml-3 sm:w-auto sm:text-sm';
+    }
+    
+    modal.classList.remove('hidden');
+}
+
+function closeCustomModal() {
+    const modal = document.getElementById('customConfirmModal');
+    modal.classList.add('hidden');
+    customModalCallback = null;
+}
+
+function confirmCustomAction() {
+    if (customModalCallback) {
+        customModalCallback();
+    }
+    closeCustomModal();
+}
+
+// Updated asignarRapida function
+function asignarRapida(incidenciaId, unidadId, codigoIncidencia, nombreUnidad) {
+    showCustomModal(
+        'Asignar Unidad',
+        `¿Asignar ${nombreUnidad} a la incidencia ${codigoIncidencia}?\n\nLa incidencia cambiará al estado 'Asignado'.`,
+        function() {
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = '/control-municipal/asignaciones';
+            
+            const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || 
+                             document.querySelector('input[name="_token"]')?.value;
+            if (csrfToken) {
+                const csrfInput = document.createElement('input');
+                csrfInput.type = 'hidden';
+                csrfInput.name = '_token';
+                csrfInput.value = csrfToken;
+                form.appendChild(csrfInput);
+            }
+            
+            const incidenciaInput = document.createElement('input');
+            incidenciaInput.type = 'hidden';
+            incidenciaInput.name = 'incidencia_id';
+            incidenciaInput.value = incidenciaId;
+            form.appendChild(incidenciaInput);
+            
+            const unidadInput = document.createElement('input');
+            unidadInput.type = 'hidden';
+            unidadInput.name = 'unidad_id';
+            unidadInput.value = unidadId;
+            form.appendChild(unidadInput);
+            
+            const mensajeInput = document.createElement('input');
+            mensajeInput.type = 'hidden';
+            mensajeInput.name = 'mensaje';
+            mensajeInput.value = `Asignación rápida de ${nombreUnidad}`;
+            form.appendChild(mensajeInput);
+            
+            document.body.appendChild(form);
+            form.submit();
+        },
+        'warning'
+    );
 }
 
 function confirmarAsignacion() {
@@ -634,18 +712,14 @@ function confirmarAsignacion() {
         return;
     }
     
-    if (!confirm('¿Está seguro de asignar esta unidad? La incidencia cambiará a estado "Asignado".')) {
-        return;
-    }
-    
-    document.getElementById('formAsignacion').submit();
+    showCustomModal(
+        'Confirmar Asignación',
+        '¿Está seguro de asignar esta unidad? La incidencia cambiará a estado "Asignado".',
+        function() {
+            document.getElementById('formAsignacion').submit();
+        },
+        'warning'
+    );
 }
-
-// Close modal on Escape key
-document.addEventListener('keydown', function(event) {
-    if (event.key === 'Escape') {
-        cerrarModal();
-    }
-});
 </script>
 @endsection
