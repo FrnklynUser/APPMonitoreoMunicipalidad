@@ -3,8 +3,8 @@
 @section('content')
 <div class="max-w-4xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
     <div class="mb-8">
-        <h1 class="text-3xl font-bold text-gray-900">Reportar Incidencia</h1>
-        <p class="mt-2 text-gray-600">Registre una incidencia en su ubicación actual</p>
+        <h1 class="text-3xl font-bold text-gray-900">Reportar Incidente</h1>
+        <p class="mt-2 text-gray-600">Describa lo ocurrido y confirme su ubicación para enviar el reporte.</p>
     </div>
 
     <!-- User Information Display (Read-only) -->

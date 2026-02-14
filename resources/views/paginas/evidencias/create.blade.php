@@ -3,8 +3,8 @@
 @section('content')
 <div class="max-w-4xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
     <div class="mb-8">
-        <h1 class="text-3xl font-bold text-gray-900">Agregar Nueva Evidencia</h1>
-        <p class="mt-2 text-gray-600">Registre evidencia para un incidente</p>
+        <h1 class="text-3xl font-bold text-gray-900">Registrar Evidencia de Intervención</h1>
+        <p class="mt-2 text-gray-600">Adjunte material que respalde la atención realizada en campo.</p>
     </div>
 
     <div class="bg-white shadow overflow-hidden sm:rounded-lg p-6">
