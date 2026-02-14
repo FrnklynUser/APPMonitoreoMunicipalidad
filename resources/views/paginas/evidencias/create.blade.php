@@ -92,45 +92,10 @@
                         @enderror
                     </div>
                 </div>
-
-                <!-- Citizen Data Section -->
-                <div id="datos-ciudadano" class="hidden mb-6 p-6 bg-gray-50 rounded-lg md:col-span-2">
-                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Datos del Ciudadano</h3>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div>
-                            <span class="block text-sm font-medium text-gray-700">Código de Incidente:</span>
-                            <p id="codigo-incidencia" class="mt-1 text-sm text-gray-500">-</p>
-                        </div>
-                        <div>
-                            <span class="block text-sm font-medium text-gray-700">Fecha de Registro:</span>
-                            <p id="fecha-registro" class="mt-1 text-sm text-gray-500">-</p>
-                        </div>
-                        <div>
-                            <span class="block text-sm font-medium text-gray-700">Nombre del Ciudadano:</span>
-                            <p id="nombre-ciudadano" class="mt-1 text-sm text-gray-500">-</p>
-                        </div>
-                        <div>
-                            <span class="block text-sm font-medium text-gray-700">Email del Ciudadano:</span>
-                            <p id="email-ciudadano" class="mt-1 text-sm text-gray-500">-</p>
-                        </div>
-                        <div class="md:col-span-2">
-                            <span class="block text-sm font-medium text-gray-700">Descripción del Incidente:</span>
-                            <p id="descripcion-incidencia" class="mt-1 text-sm text-gray-500">-</p>
-                        </div>
-                        <div class="md:col-span-2">
-                            <span class="block text-sm font-medium text-gray-700 mb-2">Ubicación GPS:</span>
-                            <p id="ubicacion-gps" class="mb-2 text-sm text-gray-500">-</p>
-                            <div id="mapa-container" class="hidden">
-                                <div id="mapa-incidente" style="height: 250px; width: 100%; border-radius: 0.5rem; border: 2px solid #e5e7eb;"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
             </div>
 
             <!-- Submit Button -->
-            <div class="flex justify-end space-x-3 mt-6">
+            <div class="flex justify-end space-x-3 mb-6">
                     <a href="{{ route('serenazgo.evidencias.index') }}" class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
                         Cancelar
                     </a>
@@ -140,6 +105,70 @@
                 </div>
             </div>
         </form>
+
+        <!-- Citizen Data Section - Outside Form, Full Width -->
+        <div id="datos-ciudadano" class="hidden mt-6">
+            <!-- Información del Ciudadano Reportante -->
+            <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-6">
+                <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
+                    <h3 class="text-lg leading-6 font-medium text-gray-900">Información del Ciudadano Reportante</h3>
+                    <p class="mt-1 text-sm text-gray-500">Datos del ciudadano que registró el incidente</p>
+                </div>
+                <div class="px-4 py-5 sm:p-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="text-sm font-medium text-gray-500">Código de Incidente</h4>
+                            <p id="codigo-incidencia" class="mt-1 text-sm text-gray-900 font-medium">-</p>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-medium text-gray-500">Fecha de Registro</h4>
+                            <p id="fecha-registro" class="mt-1 text-sm text-gray-900">-</p>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-medium text-gray-500">Nombre del Ciudadano</h4>
+                            <p id="nombre-ciudadano" class="mt-1 text-sm text-gray-900">-</p>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-medium text-gray-500">Email del Ciudadano</h4>
+                            <p id="email-ciudadano" class="mt-1 text-sm text-gray-900">-</p>
+                        </div>
+                        <div class="md:col-span-2">
+                            <h4 class="text-sm font-medium text-gray-500">Descripción del Incidente</h4>
+                            <p id="descripcion-incidencia" class="mt-1 text-sm text-gray-900">-</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ubicación GPS del Incidente -->
+            <div class="bg-white shadow overflow-hidden sm:rounded-lg">
+                <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
+                    <h3 class="text-lg leading-6 font-medium text-gray-900">Ubicación GPS del Incidente</h3>
+                </div>
+                <div class="px-4 py-5 sm:p-6">
+                    <!-- GPS Coordinates -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                        <div>
+                            <h4 class="text-sm font-medium text-gray-500">Latitud</h4>
+                            <p id="latitud" class="mt-1 text-sm text-gray-900 font-mono">-</p>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-medium text-gray-500">Longitud</h4>
+                            <p id="longitud" class="mt-1 text-sm text-gray-900 font-mono">-</p>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-medium text-gray-500">Precisión GPS</h4>
+                            <p id="precision-gps" class="mt-1 text-sm text-gray-900">-</p>
+                        </div>
+                    </div>
+                    <!-- Map -->
+                    <div id="mapa-container" class="hidden">
+                        <h4 class="text-sm font-medium text-gray-500 mb-3">Visualización en Mapa</h4>
+                        <div id="mapa-incidente" style="height: 300px; width: 100%; border-radius: 0.5rem; border: 1px solid #e5e7eb;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 
@@ -239,7 +268,9 @@ document.addEventListener('DOMContentLoaded', function() {
         document.getElementById('nombre-ciudadano').textContent = 'Cargando...';
         document.getElementById('email-ciudadano').textContent = 'Cargando...';
         document.getElementById('descripcion-incidencia').textContent = 'Cargando...';
-        document.getElementById('ubicacion-gps').textContent = 'Cargando...';
+        document.getElementById('latitud').textContent = 'Cargando...';
+        document.getElementById('longitud').textContent = 'Cargando...';
+        document.getElementById('precision-gps').textContent = 'Cargando...';
     }
     
     function displayCitizenData(data) {
@@ -249,26 +280,38 @@ document.addEventListener('DOMContentLoaded', function() {
         document.getElementById('email-ciudadano').textContent = data.ciudadano?.email || '-';
         document.getElementById('descripcion-incidencia').textContent = data.descripcion || '-';
         
+        // GPS Coordinates
+        document.getElementById('latitud').textContent = data.latitud || '-';
+        document.getElementById('longitud').textContent = data.longitud || '-';
+        
+        // Precision badge
+        const precisionText = data.precision_gps || 'N/A';
+        let precisionBadge = '';
+        if (data.precision_gps === 'alta') {
+            precisionBadge = '<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-green-100 text-green-800">✓ Alta (1-10 mts)</span>';
+        } else if (data.precision_gps === 'media') {
+            precisionBadge = '<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-yellow-100 text-yellow-800">○ Media (10-50 mts)</span>';
+        } else if (data.precision_gps === 'baja') {
+            precisionBadge = '<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-red-100 text-red-800">✗ Baja (>50 mts)</span>';
+        } else {
+            precisionBadge = precisionText;
+        }
+        document.getElementById('precision-gps').innerHTML = precisionBadge;
+        
         if (data.latitud && data.longitud) {
-            const ubicacionText = `Lat: ${data.latitud}, Lng: ${data.longitud} (Precisión: ${data.precision_gps || 'N/A'})`;
-            document.getElementById('ubicacion-gps').textContent = ubicacionText;
-            
-            const mapLink = document.createElement('a');
-            mapLink.href = `https://www.google.com/maps?q=${data.latitud},${data.longitud}`;
-            mapLink.target = '_blank';
-            mapLink.className = 'mt-2 inline-flex items-center px-3 py-1 border border-gray-300 shadow-sm text-xs font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50';
-            mapLink.innerHTML = 'Ver en Google Maps';
-            
-            const gpsContainer = document.getElementById('ubicacion-gps').parentElement;
-            const existingLink = gpsContainer.querySelector('a');
-            if (existingLink) {
-                existingLink.remove();
+            // Add Google Maps link
+            const mapContainer = document.getElementById('mapa-container');
+            let googleMapsLink = mapContainer.querySelector('.google-maps-link');
+            if (!googleMapsLink) {
+                googleMapsLink = document.createElement('a');
+                googleMapsLink.className = 'google-maps-link mt-2 inline-flex items-center px-3 py-1 border border-gray-300 shadow-sm text-xs font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50';
+                googleMapsLink.target = '_blank';
+                mapContainer.appendChild(googleMapsLink);
             }
-            gpsContainer.appendChild(mapLink);
+            googleMapsLink.href = `https://www.google.com/maps?q=${data.latitud},${data.longitud}`;
+            googleMapsLink.innerHTML = 'Ver en Google Maps';
             
             initIncidentMap(data.latitud, data.longitud, data.codigo_incidencia, data.tipo);
-        } else {
-            document.getElementById('ubicacion-gps').textContent = 'No disponible';
         }
     }
     
