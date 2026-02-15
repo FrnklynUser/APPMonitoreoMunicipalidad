@@ -18,6 +18,7 @@
             </p>
         </div>
         <div class="px-6 py-6 sm:p-8">
+            <br>
             <!-- Privacy Notice -->
             <div class="mb-8 bg-blue-50 border border-blue-200 rounded-lg p-5">
                 <div class="flex items-start">
