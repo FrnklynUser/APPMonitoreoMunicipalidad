@@ -47,28 +47,4 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     });
-    
-    // Mostrar notificaciones de sesión
-    @if(session('success'))
-        Toast.success("{{ session('success') }}");
-    @endif
-    
-    @if(session('error'))
-        Toast.error("{{ session('error') }}");
-    @endif
-    
-    @if(session('warning'))
-        Toast.warning("{{ session('warning') }}");
-    @endif
-    
-    @if(session('info'))
-        Toast.info("{{ session('info') }}");
-    @endif
-    
-    // Mostrar errores de validación
-    @if($errors->any())
-        @foreach($errors->all() as $error)
-            Toast.error("{{ $error }}");
-        @endforeach
-    @endif
 });
