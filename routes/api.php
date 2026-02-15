@@ -10,3 +10,8 @@ Route::get('/user', function (Request $request) {
 Route::get('/health', function () {
     return response()->json(['status' => 'ok', 'service' => 'Serenazgo API']);
 });
+
+// RENIEC DNI Validation API
+Route::get('/reniec/{dni}', [App\Http\Controllers\Api\ReniecController::class, 'consultarDni'])
+    ->where('dni', '\d{8}')
+    ->middleware('throttle:10,1');
