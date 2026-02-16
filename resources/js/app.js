@@ -6,6 +6,8 @@ Alpine.start();
 
 // Importar sistema de toast
 import './toast.js';
+// Import typography adjustments
+import './typography-adjustments.js';
 
 document.addEventListener('DOMContentLoaded', function() {
     // Lazy loading de imágenes

@@ -1,0 +1,159 @@
+/* Typography Normalization - Maintaining Existing Design Structure */
+
+/* Base font sizes based on existing Tailwind classes */
+:root {
+  /* Dashboard titles - text-3xl */
+  --dashboard-title-size: 1.875rem; /* 30px */
+  --dashboard-title-line-height: 2.25rem; /* 36px */
+  
+  /* Section titles - text-xl/text-lg */
+  --section-title-size: 1.25rem; /* 20px */
+  --section-title-line-height: 1.75rem; /* 28px */
+  
+  /* Form labels - text-sm/text-base */
+  --form-label-size: 0.875rem; /* 14px */
+  --form-label-line-height: 1.25rem; /* 20px */
+  
+  /* Form inputs - text-base */
+  --form-input-size: 1rem; /* 16px */
+  --form-input-line-height: 1.5rem; /* 24px */
+  
+  /* Table text - text-sm/text-xs */
+  --table-text-size: 0.875rem; /* 14px */
+  --table-text-line-height: 1.25rem; /* 20px */
+  
+  /* Small text - text-xs/text-sm */
+  --small-text-size: 0.75rem; /* 12px */
+  --small-text-line-height: 1rem; /* 16px */
+}
+
+/* Ensure dashboard titles are consistent */
+.text-3xl {
+  font-size: var(--dashboard-title-size) !important;
+  line-height: var(--dashboard-title-line-height) !important;
+}
+
+/* Ensure section titles are consistent */
+.text-xl {
+  font-size: var(--section-title-size) !important;
+  line-height: var(--section-title-line-height) !important;
+}
+
+.text-lg {
+  font-size: calc(var(--section-title-size) * 0.9) !important; /* Slightly smaller than XL */
+  line-height: calc(var(--section-title-line-height) * 0.9) !important;
+}
+
+/* Ensure form labels are consistent */
+.text-sm.label,
+label .text-sm,
+label.text-sm {
+  font-size: var(--form-label-size) !important;
+  line-height: var(--form-label-line-height) !important;
+}
+
+/* Ensure form inputs maintain consistent sizing */
+input[type="text"].text-base,
+input[type="email"].text-base,
+input[type="password"].text-base,
+input[type="number"].text-base,
+input[type="date"].text-base,
+select.text-base,
+textarea.text-base,
+.form-input,
+.form-select,
+.form-textarea {
+  font-size: var(--form-input-size) !important;
+  line-height: var(--form-input-line-height) !important;
+}
+
+/* Maintain consistency for readonly/autocompleted fields */
+input[readonly].text-base,
+input[readonly],
+input.form-input[readonly],
+input.form-select[readonly] {
+  font-size: var(--form-input-size) !important;
+  line-height: var(--form-input-line-height) !important;
+}
+
+/* Ensure table text is consistent */
+.text-sm.table-text,
+.table-text.text-sm,
+td .text-sm,
+th .text-sm,
+table .text-sm {
+  font-size: var(--table-text-size) !important;
+  line-height: var(--table-text-line-height) !important;
+}
+
+/* Ensure small helper text is consistent */
+.text-xs,
+.helper-text,
+.text-sm.small-text {
+  font-size: var(--small-text-size) !important;
+  line-height: var(--small-text-line-height) !important;
+}
+
+/* Specific overrides for form labels to ensure consistency */
+label.block.text-sm,
+label.text-sm,
+.form-label {
+  font-size: var(--form-label-size) !important;
+  line-height: var(--form-label-line-height) !important;
+}
+
+/* Ensure buttons maintain consistent text sizing */
+.button-text,
+.btn-text,
+.text-sm.button,
+button.text-sm {
+  font-size: var(--form-label-size) !important;
+  line-height: var(--form-label-line-height) !important;
+}
+
+/* Maintain existing font weights and styles */
+.font-bold {
+  font-weight: 700 !important;
+}
+
+.font-medium {
+  font-weight: 500 !important;
+}
+
+.font-semibold {
+  font-weight: 600 !important;
+}
+
+/* Ensure consistency across different dashboard roles */
+.dashboard-title,
+.role-dashboard-title,
+.main-title {
+  font-size: var(--dashboard-title-size) !important;
+  line-height: var(--dashboard-title-line-height) !important;
+}
+
+.section-title,
+.sub-title,
+.subtitle {
+  font-size: var(--section-title-size) !important;
+  line-height: var(--section-title-line-height) !important;
+}
+
+/* Normalize input fields specifically for RENIEC autocompleted fields */
+input.autocomplete,
+input[aria-autocomplete],
+.dni-input,
+.autocompleted-field {
+  font-size: var(--form-input-size) !important;
+  line-height: var(--form-input-line-height) !important;
+}
+
+/* Ensure error/success messages have consistent sizing */
+.error-message,
+.success-message,
+.validation-message,
+.text-sm.error,
+.text-sm.success {
+  font-size: var(--small-text-size) !important;
+  line-height: var(--small-text-line-height) !important;
+}
