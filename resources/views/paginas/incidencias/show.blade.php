@@ -33,7 +33,7 @@
                 </div>
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">Tipo de Incidencia</h4>
-                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->tipoIncidencia->nombre ?? 'N/A' }}</p>
+                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->tipoIncidencia->nombre ?? 'No registrado' }}</p>
                 </div>
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">Estado</h4>
@@ -58,6 +58,41 @@
                 <div class="md:col-span-2">
                     <h4 class="text-sm font-medium text-gray-500">Descripción</h4>
                     <p class="mt-1 text-sm text-gray-500">{{ $incidencia->descripcion }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reporter Information -->
+    <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8">
+        <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
+            <h3 class="text-lg leading-6 font-medium text-gray-900">Información del Reportante</h3>
+        </div>
+        <div class="px-4 py-5 sm:p-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div>
+                    <h4 class="text-sm font-medium text-gray-500">Nombres Completos</h4>
+                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->usuario->nombres ?? $incidencia->usuario->name ?? 'No registrado' }}</p>
+                </div>
+                <div>
+                    <h4 class="text-sm font-medium text-gray-500">Apellidos Completos</h4>
+                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->usuario->apellidos ?? 'No registrado' }}</p>
+                </div>
+                <div>
+                    <h4 class="text-sm font-medium text-gray-500">DNI</h4>
+                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->usuario->dni ?? 'No registrado' }}</p>
+                </div>
+                <div>
+                    <h4 class="text-sm font-medium text-gray-500">Fecha de Nacimiento</h4>
+                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->usuario->fecha_nacimiento ? $incidencia->usuario->fecha_nacimiento->format('d/m/Y') : 'No registrado' }}</p>
+                </div>
+                <div class="md:col-span-2">
+                    <h4 class="text-sm font-medium text-gray-500">Domicilio</h4>
+                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->usuario->domicilio ?? 'No registrado' }}</p>
+                </div>
+                <div>
+                    <h4 class="text-sm font-medium text-gray-500">Email</h4>
+                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->usuario->email ?? 'No registrado' }}</p>
                 </div>
             </div>
         </div>
@@ -135,7 +170,7 @@
             <!-- Map Visualization -->
             <div class="mt-6">
                 <h4 class="text-sm font-medium text-gray-500 mb-3">Visualización en Mapa</h4>
-                <div id="map" style="height: 300px; width: 100%; border-radius: 0.5rem; border: 1px solid #e5e7eb;" data-lat="{{ $incidencia->latitud }}" data-lng="{{ $incidencia->longitud }}" data-codigo="{{ $incidencia->codigo_incidencia }}" data-tipo="{{ $incidencia->tipoIncidencia->nombre ?? 'N/A' }}" data-estado="{{ $incidencia->estado }}"></div>
+                <div id="map" style="height: 300px; width: 100%; border-radius: 0.5rem; border: 1px solid #e5e7eb;" data-lat="{{ $incidencia->latitud }}" data-lng="{{ $incidencia->longitud }}" data-codigo="{{ $incidencia->codigo_incidencia }}" data-tipo="{{ $incidencia->tipoIncidencia->nombre ?? 'No registrado' }}" data-estado="{{ $incidencia->estado }}"></div>
             </div>
         </div>
     </div>
@@ -168,8 +203,8 @@
                             <tbody class="bg-white divide-y divide-gray-200">
                                 @foreach($incidencia->asignaciones as $asignacion)
                                 <tr>
-                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $asignacion->unidad->nombre ?? 'N/A' }}</td>
-                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $asignacion->usuario->name ?? $asignacion->usuario->nombres ?? 'Control Municipal' }}</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $asignacion->unidad->nombre ?? 'No registrado' }}</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $asignacion->usuario->name ?? $asignacion->usuario->nombres ?? 'No registrado' }}</td>
                                     <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $asignacion->fecha_asignacion->format('d/m/Y H:i') }}</td>
                                     <td class="px-6 py-4 whitespace-nowrap">
                                         <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">{{ $asignacion->estado_actual }}</span>
