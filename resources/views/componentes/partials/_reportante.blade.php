@@ -9,13 +9,13 @@
     </div>
     <div class="px-6 py-6 sm:p-8">
         <!-- Privacy Notice -->
-        <div class="mb-3 bg-blue-50 border border-blue-100 rounded-md p-2">
-            <div class="flex items-center">
-                <svg class="h-4 w-4 text-blue-500 mr-2 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <div class="mb-4 bg-blue-50 border border-blue-200 rounded-lg p-4">
+            <div class="flex items-start">
+                <svg class="h-5 w-5 text-blue-600 mr-3 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
-                <div class="text-xs text-blue-900 leading-snug">
-                    <span class="font-bold">Aviso:</span> Los datos ingresados serán validados mediante fuentes oficiales (RENIEC) conforme a la normativa de protección de datos. Uso exclusivo para procesar su reporte.
+                <div class="text-sm text-blue-800 leading-relaxed">
+                    <span class="font-semibold">Aviso:</span> Los datos ingresados serán validados mediante fuentes oficiales (RENIEC) conforme a la normativa de protección de datos. Uso exclusivo para procesar su reporte.
                 </div>
             </div>
         </div>

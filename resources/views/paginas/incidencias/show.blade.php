@@ -72,27 +72,27 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">Nombres Completos</h4>
-                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->usuario->nombres ?? $incidencia->usuario->name ?? 'No registrado' }}</p>
+                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->usuario->nombres ?? $incidencia->usuario->name ?? 'Nombres Completos' }}</p>
                 </div>
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">Apellidos Completos</h4>
-                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->usuario->apellidos ?? 'No registrado' }}</p>
+                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->usuario->apellidos ?? 'Apellidos Completos' }}</p>
                 </div>
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">DNI</h4>
-                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->usuario->dni ?? 'No registrado' }}</p>
+                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->usuario->dni ?? 'Ingrese DNI' }}</p>
                 </div>
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">Fecha de Nacimiento</h4>
-                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->usuario->fecha_nacimiento ? $incidencia->usuario->fecha_nacimiento->format('d/m/Y') : 'No registrado' }}</p>
+                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->usuario->fecha_nacimiento ? $incidencia->usuario->fecha_nacimiento->format('d/m/Y') : 'Fecha de Nacimiento' }}</p>
                 </div>
                 <div class="md:col-span-2">
                     <h4 class="text-sm font-medium text-gray-500">Domicilio</h4>
-                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->usuario->domicilio ?? 'No registrado' }}</p>
+                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->usuario->domicilio ?? 'Domicilio' }}</p>
                 </div>
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">Email</h4>
-                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->usuario->email ?? 'No registrado' }}</p>
+                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->usuario->email ?? 'Email' }}</p>
                 </div>
             </div>
         </div>

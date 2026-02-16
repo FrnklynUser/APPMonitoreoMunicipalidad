@@ -20,27 +20,27 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
             <div>
                 <span class="font-medium text-blue-700">Nombres Completos:</span>
-                <p class="text-blue-900">{{ $incidencia->usuario->nombres ?? $incidencia->usuario->name ?? 'Nombres Completos' }}</p>
+                <p class="text-blue-900">{{ $incidencia->usuario->nombres ?? $incidencia->usuario->name ?? 'Ej. Juan Manuel' }}</p>
             </div>
             <div>
                 <span class="font-medium text-blue-700">Apellidos Completos:</span>
-                <p class="text-blue-900">{{ $incidencia->usuario->apellidos ?? 'Apellidos Completos' }}</p>
+                <p class="text-blue-900">{{ $incidencia->usuario->apellidos ?? 'Ej. Perez Medina' }}</p>
             </div>
             <div>
                 <span class="font-medium text-blue-700">DNI:</span>
-                <p class="text-blue-900">{{ $incidencia->usuario->dni ?? 'Ingrese DNI' }}</p>
+                <p class="text-blue-900">{{ $incidencia->usuario->dni ?? 'Ej. 20346678' }}</p>
             </div>
             <div>
                 <span class="font-medium text-blue-700">Fecha de Nacimiento:</span>
-                <p class="text-blue-900">{{ $incidencia->usuario->fecha_nacimiento ? $incidencia->usuario->fecha_nacimiento->format('d/m/Y') : 'Fecha de Nacimiento' }}</p>
+                <p class="text-blue-900">{{ $incidencia->usuario->fecha_nacimiento ? $incidencia->usuario->fecha_nacimiento->format('d/m/Y') : 'Ej. 01/01/1990' }}</p>
             </div>
             <div class="md:col-span-2">
                 <span class="font-medium text-blue-700">Domicilio:</span>
-                <p class="text-blue-900">{{ $incidencia->usuario->domicilio ?? 'Domicilio' }}</p>
+                <p class="text-blue-900">{{ $incidencia->usuario->domicilio ?? 'Ej. Av. Siempre Viva Nro. 123' }}</p>
             </div>
             <div>
                 <span class="font-medium text-blue-700">Email:</span>
-                <p class="text-blue-900">{{ $incidencia->usuario->email ?? 'Email' }}</p>
+                <p class="text-blue-900">{{ $incidencia->usuario->email ?? 'Ej. juanmanuel.perezmedina@example.com' }}</p>
             </div>
         </div>
     </div>
@@ -85,6 +85,15 @@
                 </p>
             </div>
             <div class="px-6 py-6 sm:p-8">
+                <!-- Description -->
+                <div class="mb-6">
+                    <label for="descripcion" class="block text-sm font-medium text-gray-700">Descripción del Incidente</label>
+                    <textarea name="descripcion" id="descripcion" rows="4" required placeholder="Describa detalladamente lo que está sucediendo..." class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4 {{ auth()->user()->rol === 'control_municipal' ? 'bg-gray-50 text-gray-500' : '' }}" {{ auth()->user()->rol === 'control_municipal' ? 'readonly' : '' }}>{{ old('descripcion', $incidencia->descripcion) }}</textarea>
+                    @error('descripcion')
+                        <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                    @enderror
+                </div>
+                
                 <!-- Incident Code (Read-only) -->
                 <div class="mb-6">
                     <label class="block text-sm font-medium text-gray-700">Código de Incidencia</label>
@@ -202,15 +211,6 @@
                             @endif
                         </p>
                     </div>
-                </div>
-
-                <!-- Description -->
-                <div class="mb-6">
-                    <label for="descripcion" class="block text-sm font-medium text-gray-700">Descripción del Incidente</label>
-                    <textarea name="descripcion" id="descripcion" rows="4" required placeholder="Describa detalladamente lo que está sucediendo..." class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4 {{ auth()->user()->rol === 'control_municipal' ? 'bg-gray-50 text-gray-500' : '' }}" {{ auth()->user()->rol === 'control_municipal' ? 'readonly' : '' }}>{{ old('descripcion', $incidencia->descripcion) }}</textarea>
-                    @error('descripcion')
-                        <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                    @enderror
                 </div>
             </div>
         </div>

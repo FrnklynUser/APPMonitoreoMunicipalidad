@@ -8,6 +8,15 @@
         </p>
     </div>
     <div class="px-6 py-6 sm:p-8">
+        <!-- Description -->
+        <div class="mb-6">
+            <label for="descripcion" class="block text-sm font-medium text-gray-700">Descripción del Incidente</label>
+            <textarea name="descripcion" id="descripcion" rows="4" required placeholder="Describa detalladamente lo que está sucediendo, incluyendo información relevante como personas involucradas, objetos, circunstancias, etc." class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4">{{ old('descripcion') }}</textarea>
+            @error('descripcion')
+                <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+            @enderror
+        </div>
+        
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
             <!-- Incident Type -->
             <div>
@@ -84,15 +93,6 @@
                 </div>
                 <p class="mt-2 text-xs text-gray-500">El punto rojo indica la ubicación exacta de la incidencia reportada</p>
             </div>
-        </div>
-        
-        <!-- Description -->
-        <div class="mb-6">
-            <label for="descripcion" class="block text-sm font-medium text-gray-700">Descripción del Incidente</label>
-            <textarea name="descripcion" id="descripcion" rows="4" required placeholder="Describa detalladamente lo que está sucediendo, incluyendo información relevante como personas involucradas, objetos, circunstancias, etc." class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4">{{ old('descripcion') }}</textarea>
-            @error('descripcion')
-                <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-            @enderror
         </div>
     </div>
 </div>
