@@ -33,7 +33,11 @@
                 </div>
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">Tipo de Incidencia</h4>
-                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->tipoIncidencia->nombre ?? 'No registrado' }}</p>
+                    <p class="mt-1 text-sm">
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-100 text-blue-800">
+                            {{ $incidencia->tipoIncidencia->nombre ?? 'No registrado' }}
+                        </span>
+                    </p>
                 </div>
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">Estado</h4>
@@ -72,29 +76,120 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">Nombres Completos</h4>
-                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->usuario->nombres ?? $incidencia->usuario->name ?? 'Nombres Completos' }}</p>
+                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->usuario->nombres ?? $incidencia->usuario->name ?? 'Ej. Juan Manuel' }}</p>
                 </div>
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">Apellidos Completos</h4>
-                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->usuario->apellidos ?? 'Apellidos Completos' }}</p>
+                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->usuario->apellidos ?? 'Ej. Perez Medina' }}</p>
                 </div>
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">DNI</h4>
-                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->usuario->dni ?? 'Ingrese DNI' }}</p>
+                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->usuario->dni ?? 'Ej. 20346678' }}</p>
                 </div>
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">Fecha de Nacimiento</h4>
-                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->usuario->fecha_nacimiento ? $incidencia->usuario->fecha_nacimiento->format('d/m/Y') : 'Fecha de Nacimiento' }}</p>
+                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->usuario->fecha_nacimiento ? $incidencia->usuario->fecha_nacimiento->format('d/m/Y') : 'Ej. 01/01/1990' }}</p>
                 </div>
                 <div class="md:col-span-2">
                     <h4 class="text-sm font-medium text-gray-500">Domicilio</h4>
-                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->usuario->domicilio ?? 'Domicilio' }}</p>
+                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->usuario->domicilio ?? 'Ej. Av. Siempre Viva Nro. 123' }}</p>
                 </div>
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">Email</h4>
-                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->usuario->email ?? 'Email' }}</p>
+                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->usuario->email ?? 'Ej. juanmanuel.perezmedina@example.com' }}</p>
                 </div>
             </div>
+        </div>
+    </div>
+
+    <!-- Timeline Information -->
+    <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8">
+        <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
+            <h3 class="text-lg leading-6 font-medium text-gray-900">Cronograma de Seguimiento</h3>
+        </div>
+        <div class="px-4 py-5 sm:p-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div>
+                    <h4 class="text-sm font-medium text-gray-500">Registro de Incidencia</h4>
+                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->fecha_registro ? $incidencia->fecha_registro->format('d/m/Y H:i') : '—' }}</p>
+                </div>
+                <div>
+                    <h4 class="text-sm font-medium text-gray-500">Primer Asignación</h4>
+                    <p class="mt-1 text-sm text-gray-500">
+                        @if($incidencia->asignaciones->first())
+                            {{ $incidencia->asignaciones->first()->fecha_asignacion->format('d/m/Y H:i') }}
+                        @else
+                            Pendiente
+                        @endif
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-sm font-medium text-gray-500">Tiempo de Respuesta</h4>
+                    <p class="mt-1 text-sm text-gray-500">
+                        @if($incidencia->asignaciones->first())
+                            @php
+                                $registro = $incidencia->fecha_registro;
+                                $asignacion = $incidencia->asignaciones->first()->fecha_asignacion;
+                                $diff = $registro->diff($asignacion);
+                                $hours = $diff->h + ($diff->days * 24);
+                                echo $hours . 'h ' . $diff->i . 'm';
+                            @endphp
+                        @else
+                            —
+                        @endif
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-sm font-medium text-gray-500">Estado Actual</h4>
+                    <p class="mt-1 text-sm">
+                        @if($incidencia->estado == 'pendiente')
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Pendiente</span>
+                        @elseif($incidencia->estado == 'asignado')
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">Asignado</span>
+                        @elseif($incidencia->estado == 'en_proceso')
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-purple-100 text-purple-800">En Proceso</span>
+                        @elseif($incidencia->estado == 'atendido')
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Atendido</span>
+                        @elseif($incidencia->estado == 'no_procede')
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">No Procede</span>
+                        @elseif($incidencia->estado == 'cerrado')
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">Cerrado</span>
+                        @else
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">{{ ucfirst($incidencia->estado) }}</span>
+                        @endif
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Detailed Assignment Timeline -->
+            @if($incidencia->asignaciones->count() > 0)
+            <div class="mt-6">
+                <h4 class="text-sm font-medium text-gray-500 mb-3">Historial de Asignaciones</h4>
+                <div class="space-y-4">
+                    @foreach($incidencia->asignaciones->sortBy('fecha_asignacion') as $asignacion)
+                    <div class="flex items-start border-l-4 border-blue-500 pl-4 py-2">
+                        <div class="flex-shrink-0">
+                            <div class="flex items-center justify-center h-8 w-8 rounded-full bg-blue-100 text-blue-800">
+                                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-sm font-medium text-gray-900">
+                                {{ $asignacion->unidad->nombre ?? 'Unidad no especificada' }}
+                            </p>
+                            <p class="text-sm text-gray-500">
+                                Asignado por: {{ $asignacion->usuario->name ?? $asignacion->usuario->nombres ?? 'Usuario' }} |
+                                Fecha: {{ $asignacion->fecha_asignacion->format('d/m/Y H:i') }} |
+                                Estado: <span class="font-medium">{{ $asignacion->estado_actual }}</span>
+                            </p>
+                        </div>
+                    </div>
+                    @endforeach
+                </div>
+            </div>
+            @endif
         </div>
     </div>
 
