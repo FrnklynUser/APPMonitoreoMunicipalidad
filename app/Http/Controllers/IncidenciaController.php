@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreIncidenciaRequest;
 use App\Models\Incidencia;
 use App\Models\TipoIncidencia;
 use App\Models\Unidad;
@@ -252,50 +253,48 @@ class IncidenciaController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreIncidenciaRequest $request)
     {
         $this->authorize('create', Incidencia::class);
         
-        // Enhanced validation for citizen evidence
-        $validationRules = [
-            'tipo_incidencia_id' => 'required|exists:tipos_incidencias,id',
-            'descripcion' => 'required|string|min:10',
-            'latitud' => 'required|numeric|between:-90,90',
-            'longitud' => 'required|numeric|between:-180,180',
-            'precision_gps' => 'required|in:alta,media,baja',
-        ];
-
-        // Add evidence validation rules
-        if ($request->hasFile('fotos') || $request->hasFile('videos')) {
-            $validationRules = array_merge($validationRules, [
-                'fotos.*' => [
-                    'nullable',
-                    'image',
-                    'mimes:jpeg,png,jpg,gif',
-                    'max:10240', // Max 10MB
-                    function ($attribute, $value, $fail) {
-                        $this->validateCitizenEvidence($value, 'foto', $fail);
-                    }
-                ],
-                'videos.*' => [
-                    'nullable',
-                    'file',
-                    'mimes:mp4,avi,mov,wmv,webm',
-                    'max:51200', // Max 50MB
-                    function ($attribute, $value, $fail) {
-                        $this->validateCitizenEvidence($value, 'video', $fail);
-                    }
-                ],
-            ]);
-        }
-
-        $request->validate($validationRules);
-
         // Validate that at least one file is uploaded
         if (!$request->hasFile('fotos') && !$request->hasFile('videos')) {
             return redirect()->back()
                 ->withErrors(['archivos' => 'Debe subir al menos una foto o un video como evidencia'])
                 ->withInput();
+        }
+
+        // Enhanced validation for citizen evidence
+        if ($request->hasFile('fotos') || $request->hasFile('videos')) {
+            // Validate photos
+            if ($request->hasFile('fotos')) {
+                foreach ($request->file('fotos') as $foto) {
+                    try {
+                        $this->validateCitizenEvidence($foto, 'foto', function($message) {
+                            throw new Exception($message);
+                        });
+                    } catch (Exception $e) {
+                        return redirect()->back()
+                            ->withErrors(['fotos' => $e->getMessage()])
+                            ->withInput();
+                    }
+                }
+            }
+
+            // Validate videos
+            if ($request->hasFile('videos')) {
+                foreach ($request->file('videos') as $video) {
+                    try {
+                        $this->validateCitizenEvidence($video, 'video', function($message) {
+                            throw new Exception($message);
+                        });
+                    } catch (Exception $e) {
+                        return redirect()->back()
+                            ->withErrors(['videos' => $e->getMessage()])
+                            ->withInput();
+                    }
+                }
+            }
         }
 
         // Validate GPS coordinates

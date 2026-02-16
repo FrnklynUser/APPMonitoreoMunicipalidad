@@ -20,17 +20,16 @@
         <div class="px-6 py-6 sm:p-8">
             <br>
             <!-- Privacy Notice -->
-            <div class="mb-8 bg-blue-50 border border-blue-200 rounded-lg p-5">
-                <div class="flex items-start">
-                    <svg class="h-6 w-6 text-blue-400 mt-0.5 mr-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <div class="mb-3 bg-blue-50 border border-blue-100 rounded-md p-2">
+                <div class="flex items-center">
+                    <svg class="h-4 w-4 text-blue-500 mr-2 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
-                    <div class="text-base text-blue-900">
-                        <strong>Aviso de Privacidad:</strong> Los datos ingresados serán validados mediante fuentes oficiales (RENIEC) conforme a la normativa de protección de datos personales. Sus datos serán utilizados exclusivamente para procesar su reporte de incidente.
+                    <div class="text-xs text-blue-900 leading-snug">
+                        <span class="font-bold">Aviso:</span> Los datos ingresados serán validados mediante fuentes oficiales (RENIEC) conforme a la normativa de protección de datos. Uso exclusivo para procesar su reporte.
                     </div>
                 </div>
             </div>
-
             <!-- DNI Validation Section -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <!-- DNI Input -->
@@ -177,6 +176,7 @@
             
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                 <!-- Incident Type -->
+                <h3 class="text-lg font-medium text-gray-900 mb-4">Requisitos de Evidencia</h3>
                 <div>
                     <label for="tipo_incidencia_id" class="block text-sm font-medium text-gray-700">Tipo de Incidencia</label>
                     <select name="tipo_incidencia_id" id="tipo_incidencia_id" required class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md">
@@ -235,6 +235,7 @@
                         </div>
                     </div>
                     <div id="locationStatus" class="mt-2 text-sm hidden"></div>
+                </div>
                 
                 <!-- Interactive Map -->
                 <div class="mt-4">
@@ -251,9 +252,7 @@
                     <p class="mt-2 text-xs text-gray-500">El punto rojo indica la ubicación exacta de la incidencia reportada</p>
                 </div>
             </div>
-        </div>
-
-            <!-- Description -->
+                        <!-- Description -->
             <div class="mb-6">
                 <label for="descripcion" class="block text-sm font-medium text-gray-700">Descripción del Incidente</label>
                 <textarea name="descripcion" id="descripcion" rows="4" required placeholder="Describa detalladamente lo que está sucediendo, incluyendo información relevante como personas involucradas, objetos, circunstancias, etc." class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4">{{ old('descripcion') }}</textarea>
@@ -261,6 +260,9 @@
                     <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
                 @enderror
             </div>
+        </div>
+
+
 
             <!-- Evidence Files -->
             <div class="mb-6">
@@ -269,26 +271,24 @@
                 <!-- Evidence Requirements Notice -->
                 <div class="mb-6 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
                     <div class="flex items-start">
-                        <div class="flex-shrink-0">
-                            <svg class="h-5 w-5 text-yellow-400" viewBox="0 0 20 20" fill="currentColor">
-                                <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
-                            </svg>
-                        </div>
-                        <div class="ml-3">
-                            <h4 class="text-sm font-medium text-yellow-800">Requisitos de Evidencia para Ciudadanos</h4>
-                            <div class="mt-2 text-sm text-yellow-700">
-                                <ul class="list-disc list-inside space-y-1">
-                                    <li><strong>Fotos:</strong> Mínimo 400×300 píxeles, formato JPG/PNG/GIF, máximo 10MB</li>
-                                    <li><strong>Videos:</strong> Formatos MP4/MOV/AVI, máximo 50MB, grabación real del incidente</li>
-                                    <li><strong>Calidad:</strong> Imágenes claras, bien iluminadas y enfocadas</li>
-                                    <li><strong>Relevancia:</strong> Evidencia directamente relacionada con el incidente reportado</li>
-                                    <li><strong>Prohibido:</strong> Imágenes borrosas, manipuladas, irrelevantes o con contenido inapropiado</li>
-                                </ul>
-                                <p class="mt-2 text-xs italic">El sistema rechazará automáticamente archivos que no cumplan estos criterios.</p>
-                            </div>
+                        <svg class="h-4 w-4 text-yellow-500 mt-0.5 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                        <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                    </svg>
+                    <div class="ml-2.5">
+                        <h4 class="text-xs font-bold text-yellow-800 uppercase tracking-wide">Requisitos de Evidencia</h4>
+                        <div class="mt-1 text-xs text-yellow-700 leading-tight">
+                            <ul class="list-disc list-inside space-y-0.5">
+                                <li><strong>Fotos:</strong> JPG/PNG, min 400px, máx 10MB</li>
+                                <li><strong>Videos:</strong> MP4/MOV, máx 50MB, grabación real</li>
+                                <li><strong>Calidad:</strong> Imágenes claras y enfocadas</li>
+                                <li><strong>Relevancia:</strong> Relacionada al incidente</li>
+                                <li><strong>Prohibido:</strong> Contenido borroso o manipulado</li>
+                            </ul>
                         </div>
                     </div>
                 </div>
+            </div>
                 
                 <div class="flex flex-col gap-6">
                     <!-- Photos Column -->
@@ -429,6 +429,15 @@
                     
                     locationObtained = true;
                     checkFormValidity();
+                    
+                    // Show the map with the obtained location
+                    showMap(position.coords.latitude, position.coords.longitude, accuracy);
+                    
+                    // Show approximate address based on coordinates
+                    showApproximateAddress(position.coords.latitude, position.coords.longitude);
+                    
+                    // Show update button
+                    showUpdateButton();
                 },
                 function(error) {
                     statusDiv.classList.remove('hidden');
@@ -465,16 +474,26 @@
             getLocationBtn.click();
         });
         
+        // Show update button after location is obtained
+        function showUpdateButton() {
+            const updateBtn = document.getElementById('updateLocationBtn');
+            const getBtn = document.getElementById('getLocationBtn');
+            
+            updateBtn.classList.remove('hidden');
+            getBtn.classList.add('hidden');
+        }
+        
         // Function to show interactive map
         function showMap(lat, lng, accuracy) {
             const mapContainer = document.getElementById('map-container');
             
             // Create a simple map visualization using Leaflet (if available) or fallback to static map
             if (typeof L !== 'undefined') {
-                // Initialize Leaflet map
+                // Clear previous map if exists
                 mapContainer.innerHTML = '';
                 mapContainer.className = 'h-64 rounded-lg border-2 border-gray-300';
                 
+                // Initialize Leaflet map
                 const map = L.map('map-container').setView([lat, lng], 15);
                 
                 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -513,6 +532,50 @@
                     </div>
                 `;
             }
+        }
+        
+        // Function to show approximate address based on coordinates
+        function showApproximateAddress(lat, lng) {
+            // Create a div to display the address if it doesn't exist
+            let addressDiv = document.getElementById('approximate-address');
+            if (!addressDiv) {
+                // Insert after the location status div
+                const locationStatus = document.getElementById('locationStatus');
+                addressDiv = document.createElement('div');
+                addressDiv.id = 'approximate-address';
+                addressDiv.className = 'mt-2 text-sm text-gray-600';
+                locationStatus.parentNode.insertBefore(addressDiv, locationStatus.nextSibling);
+            }
+            
+            addressDiv.innerHTML = '📍 Obteniendo ubicación aproximada...';
+            addressDiv.className = 'mt-2 text-sm text-blue-600';
+            
+            // Use OpenStreetMap Nominatim API for reverse geocoding
+            fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&accept-language=es`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.display_name) {
+                        // Extract the most relevant parts of the address
+                        const address = data.display_name;
+                        
+                        // Limit the length of the address to avoid overflow
+                        let shortAddress = address;
+                        if (address.length > 100) {
+                            shortAddress = address.substring(0, 100) + '...';
+                        }
+                        
+                        addressDiv.innerHTML = `<strong>📍 Ubicación aproximada:</strong> ${shortAddress}`;
+                        addressDiv.className = 'mt-2 text-sm text-gray-700';
+                    } else {
+                        addressDiv.innerHTML = '📍 No se pudo obtener la ubicación aproximada';
+                        addressDiv.className = 'mt-2 text-sm text-gray-500';
+                    }
+                })
+                .catch(error => {
+                    console.warn('Error getting address:', error);
+                    addressDiv.innerHTML = '📍 Servicio de ubicación no disponible';
+                    addressDiv.className = 'mt-2 text-sm text-gray-500';
+                });
         }
 
         // File selection handlers
@@ -748,5 +811,9 @@
         }
     });
 </script>
+
+<!-- Leaflet CSS and JS for maps -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 @endsection
