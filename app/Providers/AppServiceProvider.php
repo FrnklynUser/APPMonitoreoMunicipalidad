@@ -19,6 +19,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // Set the application timezone to Peru (America/Lima)
+        date_default_timezone_set('America/Lima');
     }
 }
