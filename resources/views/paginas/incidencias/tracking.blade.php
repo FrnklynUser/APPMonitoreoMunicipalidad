@@ -32,7 +32,7 @@
                 </div>
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">Fecha de Reporte</h4>
-                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->created_at->format('d/m/Y H:i') }}</p>
+                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->created_at->format('d/m/Y h:i:s A') }}</p>
                 </div>
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">Tipo de Incidente</h4>
@@ -40,7 +40,7 @@
                 </div>
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">Última Actualización</h4>
-                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->updated_at->format('d/m/Y H:i') }}</p>
+                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->updated_at->format('d/m/Y h:i:s A') }}</p>
                 </div>
             </div>
         </div>
@@ -103,7 +103,7 @@
                         <h4 class="text-sm font-medium text-gray-500">Unidad asignada</h4>
                         <div class="mt-2 space-y-1 text-sm text-gray-700">
                             <p><span class="text-gray-500">Unidad:</span> {{ $asignacion->unidad->nombre ?? 'Unidad asignada' }}</p>
-                            <p><span class="text-gray-500">Fecha asignación:</span> {{ $asignacion->fecha_asignacion->format('d/m/Y H:i') }}</p>
+                            <p><span class="text-gray-500">Fecha asignación:</span> {{ $asignacion->fecha_asignacion->format('d/m/Y h:i:s A') }}</p>
                         </div>
                     </div>
                     @endif
@@ -133,20 +133,20 @@
                     <ul class="relative border-l border-gray-200 ml-2 space-y-2">
                         <li class="ml-5">
                             <div class="absolute -left-1.5 mt-1 h-2.5 w-2.5 rounded-full border border-white bg-blue-500"></div>
-                            <time class="text-xs text-gray-400">{{ $incidencia->fecha_registro ? $incidencia->fecha_registro->format('d/m/Y H:i') : $incidencia->created_at->format('d/m/Y H:i') }}</time>
+                            <time class="text-xs text-gray-400">{{ $incidencia->fecha_registro ? $incidencia->fecha_registro->format('d/m/Y h:i:s A') : $incidencia->created_at->format('d/m/Y h:i:s A') }}</time>
                             <h5 class="text-sm font-semibold text-gray-900">Reporte registrado</h5>
                         </li>
                         @if($incidencia->asignaciones->count() > 0)
                         <li class="ml-5">
                             <div class="absolute -left-1.5 mt-1 h-2.5 w-2.5 rounded-full border border-white bg-indigo-500"></div>
-                            <time class="text-xs text-gray-400">{{ $incidencia->asignaciones->first()->fecha_asignacion->format('d/m/Y H:i') }}</time>
+                            <time class="text-xs text-gray-400">{{ $incidencia->asignaciones->first()->fecha_asignacion->format('d/m/Y h:i:s A') }}</time>
                             <h5 class="text-sm font-semibold text-gray-900">Unidad asignada</h5>
                         </li>
                         @endif
                         @if($incidencia->fecha_cierre)
                         <li class="ml-5">
                             <div class="absolute -left-1.5 mt-1 h-2.5 w-2.5 rounded-full border border-white bg-green-500"></div>
-                            <time class="text-xs text-gray-400">{{ $incidencia->fecha_cierre->format('d/m/Y H:i') }}</time>
+                            <time class="text-xs text-gray-400">{{ $incidencia->fecha_cierre->format('d/m/Y h:i:s A') }}</time>
                             <h5 class="text-sm font-semibold text-gray-900">Resuelto</h5>
                         </li>
                         @endif

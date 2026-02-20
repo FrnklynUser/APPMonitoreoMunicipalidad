@@ -85,7 +85,7 @@ class Incidencia extends Model
         if ($registro) {
             $events[] = [
                 'label' => 'Incidencia registrada',
-                'fecha' => $registro->format('d/m/Y g:i A'),
+                'fecha' => $registro->format('d/m/Y h:i:s A'),
                 'fecha_iso' => $registro->toIso8601String(),
                 'duracion_anterior' => null,
                 'completado' => true,
@@ -101,7 +101,7 @@ class Incidencia extends Model
             $duracion = $prev ? $this->formatDuracion($prev->diffInMinutes($fechaAsignacion)) : null;
             $events[] = [
                 'label' => 'Revisada por Control Municipal / Derivada a Serenazgo',
-                'fecha' => $fechaAsignacion->format('d/m/Y g:i A'),
+                'fecha' => $fechaAsignacion->format('d/m/Y h:i:s A'),
                 'fecha_iso' => $fechaAsignacion->toIso8601String(),
                 'duracion_anterior' => $duracion,
                 'completado' => true,
@@ -114,7 +114,7 @@ class Incidencia extends Model
             $duracion = $prev ? $this->formatDuracion($prev->diffInMinutes($fechaLlegada)) : null;
             $events[] = [
                 'label' => 'En intervención',
-                'fecha' => $fechaLlegada->format('d/m/Y g:i A'),
+                'fecha' => $fechaLlegada->format('d/m/Y h:i:s A'),
                 'fecha_iso' => $fechaLlegada->toIso8601String(),
                 'duracion_anterior' => $duracion,
                 'completado' => true,
@@ -127,7 +127,7 @@ class Incidencia extends Model
             $duracion = $prev ? $this->formatDuracion($prev->diffInMinutes($fechaCierre)) : null;
             $events[] = [
                 'label' => 'Cerrada / Atendida',
-                'fecha' => $fechaCierre->format('d/m/Y g:i A'),
+                'fecha' => $fechaCierre->format('d/m/Y h:i:s A'),
                 'fecha_iso' => $fechaCierre->toIso8601String(),
                 'duracion_anterior' => $duracion,
                 'completado' => true,
