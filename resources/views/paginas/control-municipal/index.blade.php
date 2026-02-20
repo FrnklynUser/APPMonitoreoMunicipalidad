@@ -265,7 +265,7 @@
                 <p class="mt-1 text-sm text-gray-500">Ubicación de incidencias y unidades de serenazgo</p>
             </div>
             <div class="p-4">
-                <div id="map" style="height: 400px; width: 100%; background-color: #e5e7eb; border-radius: 0.5rem;"></div>
+                <div id="map" style="height: 400px; width: 100%; background-color: #e5e7eb; border-radius: 0.5rem; position: relative; z-index: 1;"></div>
                 
                 <!-- Map Legend -->
                 <div class="mt-4 grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
@@ -396,15 +396,15 @@
 
 
 
-    <!-- Modal de Asignación -->
-    <div id="modalAsignacion" class="fixed inset-0 z-10 overflow-y-auto hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+    <!-- Modal de Asignación (z-index alto para quedar por encima del mapa Leaflet) -->
+    <div id="modalAsignacion" class="fixed inset-0 overflow-y-auto hidden" style="z-index: 1100;" aria-labelledby="modal-title" role="dialog" aria-modal="true">
         <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
             <!-- Background overlay -->
             <div class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" aria-hidden="true" onclick="cerrarModal()"></div>
 
             <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
 
-            <div class="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full">
+            <div class="relative z-10 inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full">
                 <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
                     <div class="sm:flex sm:items-start">
                         <div class="mx-auto flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-blue-100 sm:mx-0 sm:h-10 sm:w-10">
@@ -583,8 +583,8 @@ document.addEventListener('keydown', function(event) {
 </script>
 @endpush
 
-<!-- Custom Confirmation Modal -->
-<div id="customConfirmModal" class="fixed inset-0 z-50 hidden overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+<!-- Custom Confirmation Modal (z-index alto para quedar por encima del mapa Leaflet) -->
+<div id="customConfirmModal" class="fixed inset-0 hidden overflow-y-auto" style="z-index: 1200;" aria-labelledby="modal-title" role="dialog" aria-modal="true">
     <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
         <div id="modalBackdrop" class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" aria-hidden="true" onclick="closeCustomModal()"></div>
         <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
