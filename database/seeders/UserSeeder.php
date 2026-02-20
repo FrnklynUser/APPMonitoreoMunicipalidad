@@ -24,16 +24,6 @@ class UserSeeder extends Seeder
                 'email' => 'juan.perez@outlook.com',
                 'password' => Hash::make('ciudadano123'),
             ],
-            [
-                'name' => 'María López Torres',
-                'email' => 'maria.lopez@gmail.com',
-                'password' => Hash::make('ciudadano456'),
-            ],
-            [
-                'name' => 'Carlos Ruiz Medina',
-                'email' => 'carlos.ruiz@upeu.edu.pe',
-                'password' => Hash::make('ciudadano789'),
-            ],
         ];
 
         foreach ($citizens as $citizen) {

@@ -5,7 +5,7 @@
     <div class="mb-8">
         <div class="flex justify-between items-start">
             <div>
-                <h1 class="text-3xl font-bold text-gray-900">Seguimiento de Mi Reporte</h1>
+                <h1 class="text-3xl font-bold text-gray-900">Seguimiento de Mi Incidencia</h1>
                 <p class="mt-2 text-gray-600">Código: {{ $incidencia->codigo_incidencia }}</p>
             </div>
             <div class="flex space-x-3">
@@ -13,7 +13,7 @@
                     <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
                     </svg>
-                    Mis Reportes
+                    Mis Incidencias
                 </a>
             </div>
         </div>

@@ -16,174 +16,199 @@
         </div>
     </div>
 
-    <!-- Incident Details -->
+    <!-- Información General -->
     <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8">
-        <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
-            <h3 class="text-lg leading-6 font-medium text-gray-900">Detalles del Incidente</h3>
+        <div class="px-4 py-4 sm:px-6 border-b border-gray-200 bg-gray-50/50 flex flex-wrap items-center justify-between gap-3">
+            <h3 class="text-lg font-semibold text-gray-900">Información General</h3>
+            @if($incidencia->estado == 'pendiente')
+                <span class="px-3 py-1.5 inline-flex text-sm font-semibold rounded-full bg-yellow-100 text-yellow-800">Pendiente</span>
+            @elseif($incidencia->estado == 'asignado')
+                <span class="px-3 py-1.5 inline-flex text-sm font-semibold rounded-full bg-blue-100 text-blue-800">Asignado</span>
+            @elseif($incidencia->estado == 'en_proceso')
+                <span class="px-3 py-1.5 inline-flex text-sm font-semibold rounded-full bg-purple-100 text-purple-800">En Proceso</span>
+            @elseif($incidencia->estado == 'atendido')
+                <span class="px-3 py-1.5 inline-flex text-sm font-semibold rounded-full bg-green-100 text-green-800">Atendido</span>
+            @elseif($incidencia->estado == 'no_procede')
+                <span class="px-3 py-1.5 inline-flex text-sm font-semibold rounded-full bg-red-100 text-red-800">No Procede</span>
+            @elseif($incidencia->estado == 'cerrado')
+                <span class="px-3 py-1.5 inline-flex text-sm font-semibold rounded-full bg-gray-100 text-gray-800">Cerrado</span>
+            @else
+                <span class="px-3 py-1.5 inline-flex text-sm font-semibold rounded-full bg-gray-100 text-gray-800">{{ ucfirst($incidencia->estado) }}</span>
+            @endif
         </div>
         <div class="px-4 py-5 sm:p-6">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div>
-                    <h4 class="text-sm font-medium text-gray-500">Código de Incidencia</h4>
-                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->codigo_incidencia }}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="pl-3 border-l-2 border-blue-200">
+                    <p class="text-xs font-medium text-gray-500 uppercase tracking-wide">Código</p>
+                    <p class="mt-1 text-base font-medium text-gray-900">{{ $incidencia->codigo_incidencia }}</p>
                 </div>
-                <div>
-                    <h4 class="text-sm font-medium text-gray-500">Fecha y Hora de Registro</h4>
-                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->fecha_registro ? $incidencia->fecha_registro->format('d/m/Y H:i') : '—' }}</p>
+                <div class="pl-3 border-l-2 border-blue-200">
+                    <p class="text-xs font-medium text-gray-500 uppercase tracking-wide">Fecha y hora</p>
+                    <p class="mt-1 text-base text-gray-900">{{ $incidencia->fecha_registro ? $incidencia->fecha_registro->format('d/m/Y H:i') : '—' }}</p>
                 </div>
-                <div>
-                    <h4 class="text-sm font-medium text-gray-500">Tipo de Incidencia</h4>
-                    <p class="mt-1 text-sm">
+                <div class="pl-3 border-l-2 border-blue-200">
+                    <p class="text-xs font-medium text-gray-500 uppercase tracking-wide">Tipo</p>
+                    <p class="mt-1">
                         <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-100 text-blue-800">
                             {{ $incidencia->tipoIncidencia->nombre ?? 'No registrado' }}
                         </span>
                     </p>
                 </div>
-                <div>
-                    <h4 class="text-sm font-medium text-gray-500">Estado</h4>
-                    <p class="mt-1 text-sm">
-                        @if($incidencia->estado == 'pendiente')
-                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Pendiente</span>
-                        @elseif($incidencia->estado == 'asignado')
-                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">Asignado</span>
-                        @elseif($incidencia->estado == 'en_proceso')
-                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-purple-100 text-purple-800">En Proceso</span>
-                        @elseif($incidencia->estado == 'atendido')
-                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Atendido</span>
-                        @elseif($incidencia->estado == 'no_procede')
-                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">No Procede</span>
-                        @elseif($incidencia->estado == 'cerrado')
-                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">Cerrado</span>
-                        @else
-                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">{{ ucfirst($incidencia->estado) }}</span>
-                        @endif
-                    </p>
+                <div class="pl-3 border-l-2 border-blue-200 sm:col-span-2 lg:col-span-1">
+                    <p class="text-xs font-medium text-gray-500 uppercase tracking-wide">Precisión GPS</p>
+                    <p class="mt-1 text-sm text-gray-700">{{ $incidencia->precision_gps ? ucfirst($incidencia->precision_gps) : '—' }}</p>
                 </div>
-                <div class="md:col-span-2">
-                    <h4 class="text-sm font-medium text-gray-500">Descripción</h4>
-                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->descripcion }}</p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-gray-100">
+                <p class="text-xs font-medium text-gray-500 uppercase tracking-wide mb-2">Descripción del incidente</p>
+                <p class="text-gray-700 leading-relaxed">{{ $incidencia->descripcion }}</p>
+            </div>
+            {{-- Datos del reportante (resumen) --}}
+            <div class="mt-6 pt-4 border-t border-gray-100">
+                <p class="text-xs font-medium text-gray-500 uppercase tracking-wide mb-3">Reportante</p>
+                <div class="flex flex-wrap gap-x-6 gap-y-1 text-sm text-gray-700">
+                    <span><strong>Nombre:</strong> {{ $incidencia->usuario->nombres ?? $incidencia->usuario->name ?? '—' }} {{ $incidencia->usuario->apellidos ?? '' }}</span>
+                    <span><strong>DNI:</strong> {{ $incidencia->usuario->dni ?? '—' }}</span>
+                    <span><strong>Email:</strong> {{ $incidencia->usuario->email ?? '—' }}</span>
+                    @if($incidencia->usuario->domicilio ?? null)
+                        <span><strong>Domicilio:</strong> {{ $incidencia->usuario->domicilio }}</span>
+                    @endif
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Reporter Information -->
+    <!-- Estado de Seguimiento -->
     <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8">
-        <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
-            <h3 class="text-lg leading-6 font-medium text-gray-900">Información del Reportante</h3>
+        <div class="px-4 py-4 sm:px-6 border-b border-gray-200 bg-gray-50/50">
+            <h3 class="text-lg font-semibold text-gray-900">Estado de Seguimiento</h3>
+            <p class="mt-1 text-sm text-gray-500">Avance y fechas clave de tu reporte</p>
         </div>
         <div class="px-4 py-5 sm:p-6">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div>
-                    <h4 class="text-sm font-medium text-gray-500">Nombres Completos</h4>
-                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->usuario->nombres ?? $incidencia->usuario->name ?? 'Ej. Juan Manuel' }}</p>
-                </div>
-                <div>
-                    <h4 class="text-sm font-medium text-gray-500">Apellidos Completos</h4>
-                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->usuario->apellidos ?? 'Ej. Perez Medina' }}</p>
-                </div>
-                <div>
-                    <h4 class="text-sm font-medium text-gray-500">DNI</h4>
-                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->usuario->dni ?? 'Ej. 20346678' }}</p>
-                </div>
-                <div class="md:col-span-2">
-                    <h4 class="text-sm font-medium text-gray-500">Domicilio</h4>
-                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->usuario->domicilio ?? 'Ej. Av. Siempre Viva Nro. 123' }}</p>
-                </div>
-                <div>
-                    <h4 class="text-sm font-medium text-gray-500">Email</h4>
-                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->usuario->email ?? 'Ej. juanmanuel.perezmedina@example.com' }}</p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Timeline Information -->
-    <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8">
-        <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
-            <h3 class="text-lg leading-6 font-medium text-gray-900">Cronograma de Seguimiento</h3>
-        </div>
-        <div class="px-4 py-5 sm:p-6">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <div>
-                    <h4 class="text-sm font-medium text-gray-500">Registro de Incidencia</h4>
-                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->fecha_registro ? $incidencia->fecha_registro->format('d/m/Y H:i') : '—' }}</p>
-                </div>
-                <div>
-                    <h4 class="text-sm font-medium text-gray-500">Primer Asignación</h4>
-                    <p class="mt-1 text-sm text-gray-500">
-                        @if($incidencia->asignaciones->first())
-                            {{ $incidencia->asignaciones->first()->fecha_asignacion->format('d/m/Y H:i') }}
-                        @else
-                            Pendiente
-                        @endif
-                    </p>
-                </div>
-                <div>
-                    <h4 class="text-sm font-medium text-gray-500">Tiempo de Respuesta</h4>
-                    <p class="mt-1 text-sm text-gray-500">
-                        @if($incidencia->asignaciones->first())
-                            @php
-                                $registro = $incidencia->fecha_registro;
-                                $asignacion = $incidencia->asignaciones->first()->fecha_asignacion;
-                                $diff = $registro->diff($asignacion);
-                                $hours = $diff->h + ($diff->days * 24);
-                                echo $hours . 'h ' . $diff->i . 'm';
-                            @endphp
-                        @else
-                            —
-                        @endif
-                    </p>
-                </div>
-                <div>
-                    <h4 class="text-sm font-medium text-gray-500">Estado Actual</h4>
-                    <p class="mt-1 text-sm">
-                        @if($incidencia->estado == 'pendiente')
-                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Pendiente</span>
-                        @elseif($incidencia->estado == 'asignado')
-                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">Asignado</span>
-                        @elseif($incidencia->estado == 'en_proceso')
-                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-purple-100 text-purple-800">En Proceso</span>
-                        @elseif($incidencia->estado == 'atendido')
-                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Atendido</span>
-                        @elseif($incidencia->estado == 'no_procede')
-                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">No Procede</span>
-                        @elseif($incidencia->estado == 'cerrado')
-                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">Cerrado</span>
-                        @else
-                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">{{ ucfirst($incidencia->estado) }}</span>
-                        @endif
-                    </p>
-                </div>
-            </div>
-            
-            <!-- Detailed Assignment Timeline -->
-            @if($incidencia->asignaciones->count() > 0)
-            <div class="mt-6">
-                <h4 class="text-sm font-medium text-gray-500 mb-3">Historial de Asignaciones</h4>
-                <div class="space-y-4">
-                    @foreach($incidencia->asignaciones->sortBy('fecha_asignacion') as $asignacion)
-                    <div class="flex items-start border-l-4 border-blue-500 pl-4 py-2">
-                        <div class="flex-shrink-0">
-                            <div class="flex items-center justify-center h-8 w-8 rounded-full bg-blue-100 text-blue-800">
-                                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                </svg>
-                            </div>
+            {{-- Timeline visual --}}
+            <div class="relative">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+                    @php
+                        $paso1 = true;
+                        $paso2 = $incidencia->asignaciones->isNotEmpty();
+                        $paso3 = in_array($incidencia->estado, ['en_proceso', 'atendido', 'cerrado']);
+                        $paso4 = in_array($incidencia->estado, ['atendido', 'cerrado']);
+                    @endphp
+                    <div class="text-center">
+                        <div class="inline-flex items-center justify-center w-12 h-12 rounded-full {{ $paso1 ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-400' }}">
+                            @if($paso1)
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                            @else
+                                <span class="text-sm font-bold">1</span>
+                            @endif
                         </div>
-                        <div class="ml-3">
-                            <p class="text-sm font-medium text-gray-900">
-                                {{ $asignacion->unidad->nombre ?? 'Unidad no especificada' }}
-                            </p>
-                            <p class="text-sm text-gray-500">
-                                Asignado por: {{ $asignacion->usuario->name ?? $asignacion->usuario->nombres ?? 'Usuario' }} |
-                                Fecha: {{ $asignacion->fecha_asignacion->format('d/m/Y H:i') }} |
-                                Estado: <span class="font-medium">{{ $asignacion->estado_actual }}</span>
-                            </p>
-                        </div>
+                        <p class="mt-2 text-xs font-medium text-gray-500 uppercase">Registro</p>
+                        <p class="text-sm font-medium text-gray-900">{{ $incidencia->fecha_registro ? $incidencia->fecha_registro->format('d/m/Y H:i') : '—' }}</p>
                     </div>
-                    @endforeach
+                    <div class="text-center">
+                        <div class="inline-flex items-center justify-center w-12 h-12 rounded-full {{ $paso2 ? 'bg-green-100 text-green-700' : ($paso1 ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-400') }}">
+                            @if($paso2)
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                            @else
+                                <span class="text-sm font-bold">2</span>
+                            @endif
+                        </div>
+                        <p class="mt-2 text-xs font-medium text-gray-500 uppercase">Asignación</p>
+                        <p class="text-sm font-medium text-gray-900">
+                            @if($incidencia->asignaciones->first())
+                                {{ $incidencia->asignaciones->first()->fecha_asignacion->format('d/m/Y H:i') }}
+                            @else
+                                Pendiente
+                            @endif
+                        </p>
+                    </div>
+                    <div class="text-center">
+                        <div class="inline-flex items-center justify-center w-12 h-12 rounded-full {{ $paso3 ? 'bg-green-100 text-green-700' : ($paso2 ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-400') }}">
+                            @if($paso3)
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                            @else
+                                <span class="text-sm font-bold">3</span>
+                            @endif
+                        </div>
+                        <p class="mt-2 text-xs font-medium text-gray-500 uppercase">En proceso</p>
+                        <p class="text-sm text-gray-600">En atención</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="inline-flex items-center justify-center w-12 h-12 rounded-full {{ $paso4 ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-400' }}">
+                            @if($paso4)
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                            @else
+                                <span class="text-sm font-bold">4</span>
+                            @endif
+                        </div>
+                        <p class="mt-2 text-xs font-medium text-gray-500 uppercase">Resolución</p>
+                        <p class="text-sm text-gray-600">{{ $paso4 ? 'Completado' : 'Pendiente' }}</p>
+                    </div>
                 </div>
+
+                {{-- Resumen: tiempo de respuesta y estado actual --}}
+                <div class="flex flex-wrap gap-6 py-4 px-4 rounded-lg bg-gray-50 border border-gray-100">
+                    <div>
+                        <p class="text-xs font-medium text-gray-500 uppercase">Tiempo de respuesta</p>
+                        <p class="mt-0.5 text-base font-semibold text-gray-900">
+                            @if($incidencia->asignaciones->first())
+                                @php
+                                    $registro = $incidencia->fecha_registro;
+                                    $asignacion = $incidencia->asignaciones->first()->fecha_asignacion;
+                                    $diff = $registro->diff($asignacion);
+                                    $hours = $diff->h + ($diff->days * 24);
+                                @endphp
+                                {{ $hours }}h {{ $diff->i }}m
+                            @else
+                                —
+                            @endif
+                        </p>
+                    </div>
+                    <div>
+                        <p class="text-xs font-medium text-gray-500 uppercase">Estado actual</p>
+                        <p class="mt-0.5">
+                            @if($incidencia->estado == 'pendiente')
+                                <span class="px-3 py-1 inline-flex text-sm font-semibold rounded-full bg-yellow-100 text-yellow-800">Pendiente</span>
+                            @elseif($incidencia->estado == 'asignado')
+                                <span class="px-3 py-1 inline-flex text-sm font-semibold rounded-full bg-blue-100 text-blue-800">Asignado</span>
+                            @elseif($incidencia->estado == 'en_proceso')
+                                <span class="px-3 py-1 inline-flex text-sm font-semibold rounded-full bg-purple-100 text-purple-800">En Proceso</span>
+                            @elseif($incidencia->estado == 'atendido')
+                                <span class="px-3 py-1 inline-flex text-sm font-semibold rounded-full bg-green-100 text-green-800">Atendido</span>
+                            @elseif($incidencia->estado == 'no_procede')
+                                <span class="px-3 py-1 inline-flex text-sm font-semibold rounded-full bg-red-100 text-red-800">No Procede</span>
+                            @elseif($incidencia->estado == 'cerrado')
+                                <span class="px-3 py-1 inline-flex text-sm font-semibold rounded-full bg-gray-100 text-gray-800">Cerrado</span>
+                            @else
+                                <span class="px-3 py-1 inline-flex text-sm font-semibold rounded-full bg-gray-100 text-gray-800">{{ ucfirst($incidencia->estado) }}</span>
+                            @endif
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            @if($incidencia->asignaciones->count() > 0)
+            <div class="mt-8 pt-6 border-t border-gray-200">
+                <h4 class="text-sm font-semibold text-gray-900 mb-4">Historial de asignaciones</h4>
+                <ul class="space-y-0">
+                    @foreach($incidencia->asignaciones->sortBy('fecha_asignacion') as $asignacion)
+                    <li class="flex gap-4 pb-4 last:pb-0">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center">
+                            <svg class="w-5 h-5 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="font-medium text-gray-900">{{ $asignacion->unidad->nombre ?? 'Unidad no especificada' }}</p>
+                            <p class="text-sm text-gray-500 mt-0.5">
+                                {{ $asignacion->fecha_asignacion->format('d/m/Y H:i') }}
+                                · Por {{ $asignacion->usuario->name ?? $asignacion->usuario->nombres ?? 'sistema' }}
+                            </p>
+                            <span class="inline-block mt-2 px-2.5 py-0.5 text-xs font-medium rounded-full bg-blue-100 text-blue-800">{{ $asignacion->estado_actual }}</span>
+                        </div>
+                    </li>
+                    @endforeach
+                </ul>
             </div>
             @endif
         </div>
