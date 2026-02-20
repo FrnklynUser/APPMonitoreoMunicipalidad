@@ -103,20 +103,6 @@
                 >
             </div>
 
-            <!-- Fecha de Nacimiento -->
-            <div>
-                <label for="fecha_nacimiento" class="block text-base font-medium text-gray-700">
-                    Fecha de Nacimiento
-                </label>
-                <input 
-                    type="date" 
-                    name="fecha_nacimiento" 
-                    id="fecha_nacimiento" 
-                    class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4"
-                    value="{{ auth()->user() && auth()->user()->fecha_nacimiento ? auth()->user()->fecha_nacimiento->format('Y-m-d') : old('fecha_nacimiento') }}"
-                >
-            </div>
-
             <!-- Domicilio -->
             <div class="md:col-span-2">
                 <label for="domicilio" class="block text-base font-medium text-gray-700">

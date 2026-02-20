@@ -28,7 +28,6 @@ class StoreUsuarioRequest extends FormRequest
             'email' => 'required|email|max:255|unique:users,email',
             'password' => 'required|string|min:8|confirmed',
             'telefono' => 'nullable|string|max:20',
-            'fecha_nacimiento' => 'nullable|date',
             'domicilio' => 'nullable|string|max:255',
         ];
     }
@@ -61,7 +60,6 @@ class StoreUsuarioRequest extends FormRequest
             'password.confirmed' => 'Las contraseñas no coinciden.',
             'telefono.string' => 'El teléfono debe ser un texto válido.',
             'telefono.max' => 'El teléfono no puede exceder los :max caracteres.',
-            'fecha_nacimiento.date' => 'Debe ingresar una fecha de nacimiento válida.',
             'domicilio.string' => 'El domicilio debe ser un texto válido.',
             'domicilio.max' => 'El domicilio no puede exceder los :max caracteres.',
         ];
@@ -81,7 +79,6 @@ class StoreUsuarioRequest extends FormRequest
             'email' => 'correo electrónico',
             'password' => 'contraseña',
             'telefono' => 'teléfono',
-            'fecha_nacimiento' => 'fecha de nacimiento',
             'domicilio' => 'domicilio',
         ];
     }

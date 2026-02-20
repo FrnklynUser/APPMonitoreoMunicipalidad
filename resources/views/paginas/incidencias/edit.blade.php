@@ -31,10 +31,6 @@
                 <p class="text-blue-900">{{ $incidencia->usuario->dni ?? 'Ej. 20346678' }}</p>
             </div>
             <div>
-                <span class="font-medium text-blue-700">Fecha de Nacimiento:</span>
-                <p class="text-blue-900">{{ $incidencia->usuario->fecha_nacimiento ? $incidencia->usuario->fecha_nacimiento->format('d/m/Y') : 'Ej. 01/01/1990' }}</p>
-            </div>
-            <div class="md:col-span-2">
                 <span class="font-medium text-blue-700">Domicilio:</span>
                 <p class="text-blue-900">{{ $incidencia->usuario->domicilio ?? 'Ej. Av. Siempre Viva Nro. 123' }}</p>
             </div>

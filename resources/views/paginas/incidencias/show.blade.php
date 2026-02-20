@@ -86,10 +86,6 @@
                     <h4 class="text-sm font-medium text-gray-500">DNI</h4>
                     <p class="mt-1 text-sm text-gray-500">{{ $incidencia->usuario->dni ?? 'Ej. 20346678' }}</p>
                 </div>
-                <div>
-                    <h4 class="text-sm font-medium text-gray-500">Fecha de Nacimiento</h4>
-                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->usuario->fecha_nacimiento ? $incidencia->usuario->fecha_nacimiento->format('d/m/Y') : 'Ej. 01/01/1990' }}</p>
-                </div>
                 <div class="md:col-span-2">
                     <h4 class="text-sm font-medium text-gray-500">Domicilio</h4>
                     <p class="mt-1 text-sm text-gray-500">{{ $incidencia->usuario->domicilio ?? 'Ej. Av. Siempre Viva Nro. 123' }}</p>
