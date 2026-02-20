@@ -50,4 +50,10 @@ class Asignacion extends Model
     {
         return $this->belongsTo(User::class, 'usuario_registro_id');
     }
+
+    /** Alias para compatibilidad en vistas que usan $asignacion->usuario */
+    public function getUsuarioAttribute()
+    {
+        return $this->usuarioRegistro;
+    }
 }

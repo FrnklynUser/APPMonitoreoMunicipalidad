@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -60,5 +61,143 @@ class Incidencia extends Model
     public function getHoraRegistroAttribute()
     {
         return $this->fecha_registro ? $this->fecha_registro->format('H:i') : null;
+    }
+
+    /**
+     * Zona horaria para cálculos de tiempo (Perú).
+     */
+    protected static function tz(): string
+    {
+        return 'America/Lima';
+    }
+
+    /**
+     * Eventos de la línea de tiempo con fecha/hora y duración desde el evento anterior.
+     * Formato: [ ['label' => ..., 'fecha' => ..., 'fecha_iso' => ..., 'duracion_anterior' => 'Xh Ym'|null], ... ]
+     */
+    public function getTimelineEvents(): array
+    {
+        $events = [];
+        $tz = self::tz();
+        $prev = null;
+
+        $registro = $this->fecha_registro ? $this->fecha_registro->copy()->setTimezone($tz) : null;
+        if ($registro) {
+            $events[] = [
+                'label' => 'Incidencia registrada',
+                'fecha' => $registro->format('d/m/Y g:i A'),
+                'fecha_iso' => $registro->toIso8601String(),
+                'duracion_anterior' => null,
+                'completado' => true,
+            ];
+            $prev = $registro;
+        }
+
+        $primeraAsignacion = $this->asignaciones->sortBy('fecha_asignacion')->first();
+        $fechaAsignacion = $primeraAsignacion && $primeraAsignacion->fecha_asignacion
+            ? Carbon::parse($primeraAsignacion->fecha_asignacion)->setTimezone($tz)
+            : null;
+        if ($fechaAsignacion) {
+            $duracion = $prev ? $this->formatDuracion($prev->diffInMinutes($fechaAsignacion)) : null;
+            $events[] = [
+                'label' => 'Revisada por Control Municipal / Derivada a Serenazgo',
+                'fecha' => $fechaAsignacion->format('d/m/Y g:i A'),
+                'fecha_iso' => $fechaAsignacion->toIso8601String(),
+                'duracion_anterior' => $duracion,
+                'completado' => true,
+            ];
+            $prev = $fechaAsignacion;
+        }
+
+        $fechaLlegada = $this->fecha_llegada ? Carbon::parse($this->fecha_llegada)->setTimezone($tz) : null;
+        if ($fechaLlegada) {
+            $duracion = $prev ? $this->formatDuracion($prev->diffInMinutes($fechaLlegada)) : null;
+            $events[] = [
+                'label' => 'En intervención',
+                'fecha' => $fechaLlegada->format('d/m/Y g:i A'),
+                'fecha_iso' => $fechaLlegada->toIso8601String(),
+                'duracion_anterior' => $duracion,
+                'completado' => true,
+            ];
+            $prev = $fechaLlegada;
+        }
+
+        $fechaCierre = $this->fecha_cierre ? Carbon::parse($this->fecha_cierre)->setTimezone($tz) : null;
+        if ($fechaCierre) {
+            $duracion = $prev ? $this->formatDuracion($prev->diffInMinutes($fechaCierre)) : null;
+            $events[] = [
+                'label' => 'Cerrada / Atendida',
+                'fecha' => $fechaCierre->format('d/m/Y g:i A'),
+                'fecha_iso' => $fechaCierre->toIso8601String(),
+                'duracion_anterior' => $duracion,
+                'completado' => true,
+            ];
+        }
+
+        return $events;
+    }
+
+    /**
+     * Métricas de tiempo por rol (tiempos en formato legible, zona America/Lima).
+     */
+    public function getTiemposResumen(): array
+    {
+        $tz = self::tz();
+        $registro = $this->fecha_registro ? $this->fecha_registro->copy()->setTimezone($tz) : null;
+        $primeraAsignacion = $this->asignaciones->sortBy('fecha_asignacion')->first();
+        $fechaAsignacion = $primeraAsignacion && $primeraAsignacion->fecha_asignacion
+            ? Carbon::parse($primeraAsignacion->fecha_asignacion)->setTimezone($tz)
+            : null;
+        $fechaLlegada = $this->fecha_llegada ? Carbon::parse($this->fecha_llegada)->setTimezone($tz) : null;
+        $fechaCierre = $this->fecha_cierre ? Carbon::parse($this->fecha_cierre)->setTimezone($tz) : null;
+        $ahora = Carbon::now($tz);
+
+        $tiempo_desde_registro = $registro ? $registro->diffInMinutes($fechaCierre ?? $ahora) : 0;
+        $tiempo_revision_control = ($registro && $fechaAsignacion) ? $registro->diffInMinutes($fechaAsignacion) : null;
+        $tiempo_hasta_inicio_intervencion = ($fechaAsignacion && $fechaLlegada) ? $fechaAsignacion->diffInMinutes($fechaLlegada) : null;
+        $tiempo_total_resolucion = ($registro && $fechaCierre) ? $registro->diffInMinutes($fechaCierre) : null;
+
+        return [
+            'fecha_registro_iso' => $registro ? $registro->toIso8601String() : null,
+            'tiempo_transcurrido_minutos' => $tiempo_desde_registro,
+            'tiempo_transcurrido_formato' => $this->formatDuracion($tiempo_desde_registro),
+            'tiempo_revision_control' => $tiempo_revision_control !== null ? $this->formatDuracion($tiempo_revision_control) : null,
+            'tiempo_hasta_inicio_intervencion' => $tiempo_hasta_inicio_intervencion !== null ? $this->formatDuracion($tiempo_hasta_inicio_intervencion) : null,
+            'tiempo_total_resolucion' => $tiempo_total_resolucion !== null ? $this->formatDuracion($tiempo_total_resolucion) : null,
+        ];
+    }
+
+    protected function formatDuracion(int $minutes): string
+    {
+        return self::formatDuracionLegible($minutes);
+    }
+
+    /**
+     * Formato legible: "3 días, 23 horas y 31 minutos" / "5 horas y 20 minutos" / "45 minutos"
+     */
+    public static function formatDuracionLegible(int $minutes): string
+    {
+        $d = (int) floor($minutes / 1440);
+        $h = (int) floor(($minutes % 1440) / 60);
+        $m = $minutes % 60;
+
+        $partes = [];
+        if ($d > 0) {
+            $partes[] = $d . ' ' . ($d === 1 ? 'día' : 'días');
+        }
+        if ($h > 0) {
+            $partes[] = $h . ' ' . ($h === 1 ? 'hora' : 'horas');
+        }
+        if ($m > 0 || empty($partes)) {
+            $partes[] = $m . ' ' . ($m === 1 ? 'minuto' : 'minutos');
+        }
+
+        if (count($partes) === 1) {
+            return $partes[0];
+        }
+        if (count($partes) === 2) {
+            return $partes[0] . ' y ' . $partes[1];
+        }
+        return $partes[0] . ', ' . $partes[1] . ' y ' . $partes[2];
     }
 }

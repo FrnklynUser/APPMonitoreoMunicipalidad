@@ -229,6 +229,9 @@
                             <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Código</th>
                             <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tipo</th>
                             <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Fecha</th>
+                            @if($isCiudadano)
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tiempo transcurrido</th>
+                            @endif
                             <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Estado</th>
                             <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{{ $isCiudadano ? 'Seguimiento' : 'Acciones' }}</th>
                         </tr>
@@ -238,7 +241,16 @@
                         <tr>
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $incidencia->codigo_incidencia }}</td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $incidencia->tipoIncidencia ? $incidencia->tipoIncidencia->nombre : 'N/A' }}</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $incidencia->created_at->format('d/m/Y') }}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $incidencia->fecha_registro ? $incidencia->fecha_registro->format('d/m/Y H:i') : $incidencia->created_at->format('d/m/Y') }}</td>
+                            @if($isCiudadano)
+                                @php
+                                    $inicio = $incidencia->fecha_registro ?? $incidencia->created_at;
+                                    $fin = $incidencia->fecha_cierre ?? now();
+                                    $minutos = $inicio ? $inicio->diffInMinutes($fin) : 0;
+                                    $tiempoTranscurrido = \App\Models\Incidencia::formatDuracionLegible($minutos);
+                                @endphp
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700 font-medium">{{ $tiempoTranscurrido }}</td>
+                            @endif
                             <td class="px-6 py-4 whitespace-nowrap">
                                 @if($incidencia->estado == 'pendiente')
                                     <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Pendiente</span>
@@ -303,7 +315,7 @@
                         </tr>
                         @empty
                         <tr>
-                            <td colspan="5" class="px-6 py-4 text-center text-sm text-gray-500">
+                            <td colspan="{{ $isCiudadano ? 6 : 5 }}" class="px-6 py-4 text-center text-sm text-gray-500">
                                 No hay incidentes registrados aún.
                             </td>
                         </tr>

@@ -1,6 +1,7 @@
 @extends('layouts.app_auth')
 
 @section('content')
+@php $tiempos = $tiempos ?? []; $timelineEvents = $timelineEvents ?? []; @endphp
 <div class="max-w-4xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
     <div class="mb-8">
         <div class="flex justify-between items-start">
@@ -44,22 +45,41 @@
             </div>
         </div>
     </div>
-    <!-- Estado de Seguimiento - 2 Columnas -->
+    <!-- Cronómetro y Estado de Seguimiento (Ciudadano) -->
     <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8">
-        <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
-            <h3 class="text-lg leading-6 font-medium text-gray-900">Estado de Seguimiento</h3>
+        <div class="px-4 py-4 sm:px-6 border-b border-gray-200 bg-gray-50/50">
+            <h3 class="text-lg font-semibold text-gray-900">Estado de Seguimiento</h3>
+            <p class="mt-1 text-sm text-gray-500">Avance y fechas clave de tu reporte</p>
         </div>
         <div class="p-6">
+            {{-- Cronómetro: tiempo transcurrido desde el reporte --}}
+            <div class="mb-6 flex flex-wrap items-center gap-4 p-4 rounded-lg bg-blue-50 border border-blue-100">
+                <span class="text-sm font-medium text-gray-700">Tiempo transcurrido desde el reporte:</span>
+                <span id="cronometro-incidencia" class="text-xl font-bold text-blue-800" data-fecha-registro-iso="{{ $tiempos['fecha_registro_iso'] ?? '' }}" data-cerrada="{{ $incidencia->fecha_cierre ? '1' : '0' }}">
+                    {{ $tiempos['tiempo_transcurrido_formato'] ?? '—' }}
+                </span>
+                <span class="text-xs text-gray-500">(zona horaria Perú)</span>
+            </div>
+
+            @if($incidencia->fecha_cierre && !empty($tiempos['tiempo_total_resolucion']))
+            <div class="mb-6 p-3 rounded-lg bg-green-50 border border-green-100">
+                <p class="text-sm text-gray-700">Tiempo total de resolución</p>
+                <p class="text-lg font-semibold text-green-800">{{ $tiempos['tiempo_total_resolucion'] }}</p>
+            </div>
+            @endif
+
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <!-- Columna Izquierda: Estado y Asignación -->
+                <!-- Estado actual y asignación -->
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">Estado Actual</h4>
                     <p class="text-base font-bold mt-0.5">
                         @if($incidencia->estado == 'pendiente')
                             <span class="text-yellow-600">En Evaluación</span>
+                        @elseif($incidencia->estado == 'asignado')
+                            <span class="text-blue-600">Asignado</span>
                         @elseif($incidencia->estado == 'en_proceso')
-                            <span class="text-blue-600">En Proceso</span>
-                        @elseif($incidencia->estado == 'cerrado')
+                            <span class="text-purple-600">En Proceso</span>
+                        @elseif($incidencia->estado == 'atendido' || $incidencia->estado == 'cerrado')
                             <span class="text-green-600">Resuelto</span>
                         @else
                             <span class="text-gray-600">{{ ucfirst($incidencia->estado) }}</span>
@@ -69,9 +89,9 @@
                         @if($incidencia->estado == 'pendiente')
                             Su reporte ha sido recibido y está en evaluación.
                         @elseif($incidencia->estado == 'en_proceso')
-                            Su reporte está siendo procesado. Pronto recibirá actualizaciones.
-                        @elseif($incidencia->estado == 'cerrado')
-                            Su reporte ha sido cerrado. Gracias por su colaboración.
+                            Su reporte está siendo atendido en campo.
+                        @elseif($incidencia->estado == 'atendido' || $incidencia->estado == 'cerrado')
+                            Su reporte ha sido atendido. Gracias por su colaboración.
                         @else
                             El reporte está en proceso de revisión.
                         @endif
@@ -80,81 +100,58 @@
                     @if($incidencia->asignaciones->count() > 0)
                     @php $asignacion = $incidencia->asignaciones->first(); @endphp
                     <div class="mt-4 pt-4 border-t border-gray-200">
-                        <h4 class="text-sm font-medium text-gray-500">Asignación</h4>
-                        <p class="text-xs text-indigo-700 font-medium mt-0.5">Unidad de respuesta asignada</p>
-                        
-                        <div class="mt-2 space-y-1">
-                            <div>
-                                <span class="text-xs text-gray-400">Estado:</span>
-                                <span class="text-xs font-semibold text-gray-700 ml-1">Asignado a unidad</span>
-                            </div>
-                            <div>
-                                <span class="text-xs text-gray-400">Fecha:</span>
-                                <span class="text-xs text-gray-700 ml-1">{{ $asignacion->created_at->format('d/m/Y H:i') }}</span>
-                            </div>
-                            <div>
-                                <span class="text-xs text-gray-400">Unidad:</span>
-                                <span class="text-xs font-semibold text-gray-700 ml-1">{{ $asignacion->unidad->nombre ?? 'Unidad asignada' }}</span>
-                            </div>
+                        <h4 class="text-sm font-medium text-gray-500">Unidad asignada</h4>
+                        <div class="mt-2 space-y-1 text-sm text-gray-700">
+                            <p><span class="text-gray-500">Unidad:</span> {{ $asignacion->unidad->nombre ?? 'Unidad asignada' }}</p>
+                            <p><span class="text-gray-500">Fecha asignación:</span> {{ $asignacion->fecha_asignacion->format('d/m/Y H:i') }}</p>
                         </div>
                     </div>
                     @endif
                 </div>
 
-                <!-- Columna Derecha: Línea de Tiempo -->
+                <!-- Línea de tiempo simplificada -->
                 <div class="border-l border-gray-200 pl-6">
-                    <h4 class="text-sm font-medium text-gray-500 mb-3">Línea de Tiempo</h4>
-                    <div class="flow-root">
-                        <ul class="relative border-l border-gray-200 ml-2 space-y-2">
-                            <!-- Registration -->
-                            <li class="ml-5">
-                                <div class="absolute -left-1.5 mt-1 h-2.5 w-2.5 rounded-full border border-white bg-blue-500"></div>
-                                <time class="text-xs font-normal text-gray-400">{{ $incidencia->created_at->format('d/m/Y H:i') }}</time>
-                                <h5 class="text-sm font-semibold text-gray-900">Reporte Registrado</h5>
-                                <p class="text-xs text-gray-500">Código: {{ $incidencia->codigo_incidencia }}</p>
-                            </li>
-
-                            <!-- Processing -->
-                            @if($incidencia->estado !== 'pendiente')
-                            <li class="ml-5">
-                                <div class="absolute -left-1.5 mt-1 h-2.5 w-2.5 rounded-full border border-white bg-yellow-500"></div>
-                                <time class="text-xs font-normal text-gray-400">
-                                    @if($incidencia->asignaciones->first())
-                                        {{ $incidencia->asignaciones->first()->created_at->format('d/m/Y H:i') }}
-                                    @else
-                                        En proceso
-                                    @endif
-                                </time>
-                                <h5 class="text-sm font-semibold text-gray-900">En Evaluación</h5>
-                                <p class="text-xs text-gray-500">Evaluación municipal</p>
-                            </li>
-                            @endif
-
-                            <!-- Assignment -->
-                            @if($incidencia->asignaciones->count() > 0)
-                            <li class="ml-5">
-                                <div class="absolute -left-1.5 mt-1 h-2.5 w-2.5 rounded-full border border-white bg-indigo-500"></div>
-                                <time class="text-xs font-normal text-gray-400">{{ $incidencia->asignaciones->first()->created_at->format('d/m/Y H:i') }}</time>
-                                <h5 class="text-sm font-semibold text-gray-900">Unidad Asignada</h5>
-                                <p class="text-xs text-gray-500">Respuesta asignada</p>
-                            </li>
-                            @endif
-
-                            <!-- Resolution -->
-                            @if($incidencia->estado === 'cerrado')
-                            <li class="ml-5">
-                                <div class="absolute -left-1.5 mt-1 h-2.5 w-2.5 rounded-full border border-white bg-green-500"></div>
-                                <time class="text-xs font-normal text-gray-400">
-                                    @if($incidencia->updated_at)
-                                        {{ $incidencia->updated_at->format('d/m/Y H:i') }}
-                                    @endif
-                                </time>
-                                <h5 class="text-sm font-semibold text-gray-900">Resuelto</h5>
-                                <p class="text-xs text-gray-500">Incidente cerrado</p>
-                            </li>
-                            @endif
-                        </ul>
-                    </div>
+                    <h4 class="text-sm font-semibold text-gray-900 mb-3">Línea de tiempo</h4>
+                    @if(count($timelineEvents ?? []) > 0)
+                    <ul class="space-y-0">
+                        @foreach($timelineEvents as $event)
+                        <li class="flex gap-3 py-2 border-b border-gray-100 last:border-0">
+                            <div class="flex-shrink-0 w-6 h-6 rounded-full bg-green-100 flex items-center justify-center mt-0.5">
+                                <svg class="w-3.5 h-3.5 text-green-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-gray-900">{{ $event['label'] }}</p>
+                                <p class="text-xs text-gray-500">{{ $event['fecha'] }}</p>
+                                @if(!empty($event['duracion_anterior']))
+                                    <p class="text-xs text-gray-400">+ {{ $event['duracion_anterior'] }}</p>
+                                @endif
+                            </div>
+                        </li>
+                        @endforeach
+                    </ul>
+                    @else
+                    <ul class="relative border-l border-gray-200 ml-2 space-y-2">
+                        <li class="ml-5">
+                            <div class="absolute -left-1.5 mt-1 h-2.5 w-2.5 rounded-full border border-white bg-blue-500"></div>
+                            <time class="text-xs text-gray-400">{{ $incidencia->fecha_registro ? $incidencia->fecha_registro->format('d/m/Y H:i') : $incidencia->created_at->format('d/m/Y H:i') }}</time>
+                            <h5 class="text-sm font-semibold text-gray-900">Reporte registrado</h5>
+                        </li>
+                        @if($incidencia->asignaciones->count() > 0)
+                        <li class="ml-5">
+                            <div class="absolute -left-1.5 mt-1 h-2.5 w-2.5 rounded-full border border-white bg-indigo-500"></div>
+                            <time class="text-xs text-gray-400">{{ $incidencia->asignaciones->first()->fecha_asignacion->format('d/m/Y H:i') }}</time>
+                            <h5 class="text-sm font-semibold text-gray-900">Unidad asignada</h5>
+                        </li>
+                        @endif
+                        @if($incidencia->fecha_cierre)
+                        <li class="ml-5">
+                            <div class="absolute -left-1.5 mt-1 h-2.5 w-2.5 rounded-full border border-white bg-green-500"></div>
+                            <time class="text-xs text-gray-400">{{ $incidencia->fecha_cierre->format('d/m/Y H:i') }}</time>
+                            <h5 class="text-sm font-semibold text-gray-900">Resuelto</h5>
+                        </li>
+                        @endif
+                    </ul>
+                    @endif
                 </div>
             </div>
         </div>
@@ -235,6 +232,35 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
+            // Cronómetro dinámico (ciudadano)
+            const cronoEl = document.getElementById('cronometro-incidencia');
+            if (cronoEl) {
+                const iso = cronoEl.getAttribute('data-fecha-registro-iso');
+                const cerrada = cronoEl.getAttribute('data-cerrada') === '1';
+                function formatDuracion(minutos) {
+                    var d = Math.floor(minutos / 1440), h = Math.floor((minutos % 1440) / 60), m = minutos % 60;
+                    var partes = [];
+                    if (d > 0) partes.push(d + ' ' + (d === 1 ? 'día' : 'días'));
+                    if (h > 0) partes.push(h + ' ' + (h === 1 ? 'hora' : 'horas'));
+                    partes.push(m + ' ' + (m === 1 ? 'minuto' : 'minutos'));
+                    if (partes.length === 1) return partes[0];
+                    if (partes.length === 2) return partes[0] + ' y ' + partes[1];
+                    return partes[0] + ', ' + partes[1] + ' y ' + partes[2];
+                }
+                function actualizarCronometro() {
+                    if (!iso) return;
+                    var inicio = new Date(iso);
+                    var fin = cerrada ? inicio : new Date();
+                    var diffMs = fin - inicio;
+                    var minutos = Math.max(0, Math.floor(diffMs / 60000));
+                    cronoEl.textContent = formatDuracion(minutos);
+                }
+                if (!cerrada && iso) {
+                    actualizarCronometro();
+                    setInterval(actualizarCronometro, 60000);
+                }
+            }
+
             const mapElement = document.getElementById('map');
             if (!mapElement) return;
             

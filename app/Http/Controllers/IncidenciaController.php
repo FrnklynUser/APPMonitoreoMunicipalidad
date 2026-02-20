@@ -365,13 +365,16 @@ class IncidenciaController extends Controller
         }
         
         $incidencia->load(['tipoIncidencia', 'usuario', 'asignaciones.usuarioRegistro', 'asignaciones.unidad', 'evidencias']);
-        
+
+        // Línea de tiempo y métricas de tiempo (zona America/Lima)
+        $timelineEvents = $incidencia->getTimelineEvents();
+        $tiempos = $incidencia->getTiemposResumen();
+
         // Use tracking view for citizens, detailed view for other roles
         if ($user->rol === 'ciudadano') {
-            return view('paginas.incidencias.tracking', compact('incidencia'));
-        } else {
-            return view('paginas.incidencias.show', compact('incidencia'));
+            return view('paginas.incidencias.tracking', compact('incidencia', 'timelineEvents', 'tiempos'));
         }
+        return view('paginas.incidencias.show', compact('incidencia', 'timelineEvents', 'tiempos'));
     }
 
     /**
@@ -628,12 +631,15 @@ class IncidenciaController extends Controller
             return redirect()->back()->with('error', 'Esta incidencia no está asignada a su unidad.');
         }
         
-        // Actualizar estado de la incidencia a 'en_proceso'
-        $incidencia->update(['estado' => 'en_proceso']);
-        
+        // Actualizar estado de la incidencia y registrar fecha de inicio de intervención
+        $incidencia->update([
+            'estado' => 'en_proceso',
+            'fecha_llegada' => now(),
+        ]);
+
         // Actualizar estado de la asignación
         $asignacion->update(['estado_actual' => 'en_proceso']);
-        
+
         return redirect()->back()->with('success', 'Atención iniciada. La incidencia ahora está en proceso.');
     }
     
@@ -662,15 +668,18 @@ class IncidenciaController extends Controller
             return redirect()->back()->with('error', 'Esta incidencia no está asignada a su unidad.');
         }
         
-        // Actualizar estado de la incidencia a 'atendido'
-        $incidencia->update(['estado' => 'atendido']);
-        
+        // Actualizar estado de la incidencia y registrar fecha de cierre
+        $incidencia->update([
+            'estado' => 'atendido',
+            'fecha_cierre' => now(),
+        ]);
+
         // Actualizar estado de la asignación
         $asignacion->update(['estado_actual' => 'atendido']);
-        
+
         // Marcar unidad como disponible
         $asignacion->unidad->update(['disponible' => true]);
-        
+
         return redirect()->back()->with('success', 'Intervención finalizada correctamente. La incidencia ha sido atendida.');
     }
 }

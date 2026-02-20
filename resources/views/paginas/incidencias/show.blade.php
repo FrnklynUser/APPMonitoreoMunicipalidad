@@ -1,6 +1,7 @@
 @extends('layouts.app_auth')
 
 @section('content')
+@php $tiempos = $tiempos ?? []; $timelineEvents = $timelineEvents ?? []; @endphp
 <div class="max-w-4xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
     <div class="mb-8">
         <div class="flex justify-between items-start">
@@ -78,14 +79,71 @@
         </div>
     </div>
 
-    <!-- Estado de Seguimiento -->
+    <!-- Cronómetro y Estado de Seguimiento -->
     <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8">
         <div class="px-4 py-4 sm:px-6 border-b border-gray-200 bg-gray-50/50">
             <h3 class="text-lg font-semibold text-gray-900">Estado de Seguimiento</h3>
-            <p class="mt-1 text-sm text-gray-500">Avance y fechas clave de tu reporte</p>
+            <p class="mt-1 text-sm text-gray-500">Avance y fechas clave del reporte</p>
         </div>
         <div class="px-4 py-5 sm:p-6">
-            {{-- Timeline visual --}}
+            {{-- Cronómetro: tiempo transcurrido desde el reporte --}}
+            <div class="mb-6 flex flex-wrap items-center gap-4 p-4 rounded-lg bg-blue-50 border border-blue-100">
+                <span class="text-sm font-medium text-gray-700">Tiempo transcurrido desde el reporte:</span>
+                <span id="cronometro-incidencia" class="text-xl font-bold text-blue-800" data-fecha-registro-iso="{{ $tiempos['fecha_registro_iso'] ?? '' }}" data-cerrada="{{ $incidencia->fecha_cierre ? '1' : '0' }}">
+                    {{ $tiempos['tiempo_transcurrido_formato'] ?? '—' }}
+                </span>
+                <span class="text-xs text-gray-500">(zona horaria Perú)</span>
+            </div>
+
+            {{-- Métricas por rol --}}
+            @if(auth()->user()->rol === 'control_municipal')
+                <div class="mb-6 grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+                    <div class="p-3 rounded-lg bg-gray-50 border border-gray-100">
+                        <p class="text-gray-500">Tiempo de revisión / derivación</p>
+                        <p class="font-semibold text-gray-900">{{ $tiempos['tiempo_revision_control'] ?? '—' }}</p>
+                    </div>
+                    <div class="p-3 rounded-lg bg-gray-50 border border-gray-100">
+                        <p class="text-gray-500">Tiempo total hasta cierre</p>
+                        <p class="font-semibold text-gray-900">{{ $tiempos['tiempo_total_resolucion'] ?? '—' }}</p>
+                    </div>
+                </div>
+            @elseif(auth()->user()->rol === 'serenazgo')
+                <div class="mb-6 grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+                    <div class="p-3 rounded-lg bg-gray-50 border border-gray-100">
+                        <p class="text-gray-500">Tiempo hasta inicio de intervención</p>
+                        <p class="font-semibold text-gray-900">{{ $tiempos['tiempo_hasta_inicio_intervencion'] ?? '—' }}</p>
+                    </div>
+                    <div class="p-3 rounded-lg bg-gray-50 border border-gray-100">
+                        <p class="text-gray-500">Tiempo total de resolución</p>
+                        <p class="font-semibold text-gray-900">{{ $tiempos['tiempo_total_resolucion'] ?? '—' }}</p>
+                    </div>
+                </div>
+            @endif
+
+            {{-- Línea de tiempo detallada --}}
+            @if(count($timelineEvents ?? []) > 0)
+            <div class="mb-8">
+                <h4 class="text-sm font-semibold text-gray-900 mb-3">Línea de tiempo del proceso</h4>
+                <ul class="space-y-0">
+                    @foreach($timelineEvents as $event)
+                    <li class="flex gap-4 py-3 border-b border-gray-100 last:border-0">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-full bg-green-100 flex items-center justify-center">
+                            <svg class="w-4 h-4 text-green-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="font-medium text-gray-900">{{ $event['label'] }}</p>
+                            <p class="text-sm text-gray-500">{{ $event['fecha'] }}</p>
+                            @if(!empty($event['duracion_anterior']))
+                                <p class="text-xs text-gray-400 mt-0.5">Duración desde paso anterior: {{ $event['duracion_anterior'] }}</p>
+                            @endif
+                        </div>
+                    </li>
+                    @endforeach
+                </ul>
+            </div>
+            @endif
+
+            {{-- Timeline visual (pasos) --}}
             <div class="relative">
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
                     @php
@@ -551,6 +609,35 @@
     });
 
     document.addEventListener('DOMContentLoaded', function() {
+        // Cronómetro dinámico (actualización cada 60 s si la incidencia no está cerrada)
+        const cronoEl = document.getElementById('cronometro-incidencia');
+        if (cronoEl) {
+            const iso = cronoEl.getAttribute('data-fecha-registro-iso');
+            const cerrada = cronoEl.getAttribute('data-cerrada') === '1';
+            function formatDuracion(minutos) {
+                var d = Math.floor(minutos / 1440), h = Math.floor((minutos % 1440) / 60), m = minutos % 60;
+                var partes = [];
+                if (d > 0) partes.push(d + ' ' + (d === 1 ? 'día' : 'días'));
+                if (h > 0) partes.push(h + ' ' + (h === 1 ? 'hora' : 'horas'));
+                partes.push(m + ' ' + (m === 1 ? 'minuto' : 'minutos'));
+                if (partes.length === 1) return partes[0];
+                if (partes.length === 2) return partes[0] + ' y ' + partes[1];
+                return partes[0] + ', ' + partes[1] + ' y ' + partes[2];
+            }
+            function actualizarCronometro() {
+                if (!iso) return;
+                var inicio = new Date(iso);
+                var fin = cerrada ? inicio : new Date();
+                var diffMs = fin - inicio;
+                var minutos = Math.max(0, Math.floor(diffMs / 60000));
+                cronoEl.textContent = formatDuracion(minutos);
+            }
+            if (!cerrada && iso) {
+                actualizarCronometro();
+                setInterval(actualizarCronometro, 60000);
+            }
+        }
+
         // Get the coordinates from data attributes
         const mapElement = document.getElementById('map');
         const lat = parseFloat(mapElement.getAttribute('data-lat'));
