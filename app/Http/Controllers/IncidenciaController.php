@@ -30,7 +30,7 @@ class IncidenciaController extends Controller
             return view('paginas.incidencias.index', compact('incidencias'));
         } elseif ($user->rol === 'control_municipal') {
             // Control municipal can see all incidents with real-time data
-            $incidencias = Incidencia::with(['tipoIncidencia', 'usuario', 'asignaciones.unidad'])
+            $incidencias = Incidencia::with(['tipoIncidencia', 'usuario', 'asignaciones.unidad', 'evidencias'])
                 ->latest()
                 ->paginate(10);
             
@@ -42,8 +42,8 @@ class IncidenciaController extends Controller
             // Get all incident types for filters
             $tiposIncidencia = TipoIncidencia::all();
             
-            // Get all available units for assignment
-            $unidades = Unidad::where('disponible', true)->get();
+            // Get all units for assignment and map display (available and unavailable)
+            $unidades = Unidad::all();  // Changed from just available units
             
             return view('paginas.control-municipal.index', compact(
                 'incidencias', 

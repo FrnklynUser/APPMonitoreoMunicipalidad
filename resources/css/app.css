@@ -3,3 +3,15 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Estilos para el mapa Leaflet */
+#map {
+    height: 400px !important;
+    width: 100% !important;
+    border-radius: 0.5rem;
+}
+
+.leaflet-container {
+    height: 100%;
+    width: 100%;
+}

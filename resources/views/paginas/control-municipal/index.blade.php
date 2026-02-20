@@ -184,22 +184,23 @@
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap">
                                 @php
-                                    $fotosCount = 0; // Aquí contar fotos reales
-                                    $videosCount = 0; // Aquí contar videos reales
+                                    $fotosCount = $incidencia->evidencias->where('tipo', 'foto')->count();
+                                    $videosCount = $incidencia->evidencias->where('tipo', 'video')->count();
                                 @endphp
                                 <div class="flex items-center space-x-2">
                                     @if($fotosCount > 0)
                                         <span class="inline-flex items-center px-2 py-1 text-xs font-medium bg-blue-100 text-blue-800 rounded">
                                             <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
                                             </svg>
                                             {{ $fotosCount }} fotos
                                         </span>
                                     @endif
+                                    
                                     @if($videosCount > 0)
                                         <span class="inline-flex items-center px-2 py-1 text-xs font-medium bg-purple-100 text-purple-800 rounded">
                                             <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
                                             </svg>
                                             {{ $videosCount }} videos
                                         </span>
@@ -264,15 +265,7 @@
                 <p class="mt-1 text-sm text-gray-500">Ubicación de incidencias y unidades de serenazgo</p>
             </div>
             <div class="p-4">
-                <div id="map" class="h-96 bg-gray-200 rounded-lg flex items-center justify-center">
-                    <div class="text-center">
-                        <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
-                        </svg>
-                        <p class="mt-2 text-sm text-gray-500">Mapa interactivo</p>
-                        <p class="text-xs text-gray-400">Se mostrarán incidencias y unidades en tiempo real</p>
-                    </div>
-                </div>
+                <div id="map" style="height: 400px; width: 100%; background-color: #e5e7eb; border-radius: 0.5rem;"></div>
                 
                 <!-- Map Legend -->
                 <div class="mt-4 grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
@@ -291,6 +284,14 @@
                     <div class="flex items-center">
                         <div class="w-3 h-3 bg-green-500 rounded-full mr-2"></div>
                         <span class="text-gray-700">Unidad Disponible</span>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="w-3 h-3 bg-orange-500 rounded-full mr-2"></div>
+                        <span class="text-gray-700">Unidad Ocupada</span>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="w-3 h-3 bg-red-700 rounded-full mr-2"></div>
+                        <span class="text-gray-700">Unidad Fuera Servicio</span>
                     </div>
                 </div>
             </div>
@@ -320,7 +321,7 @@
                             <p class="text-sm text-gray-600 mb-2">{{ $incidencia->tipoIncidencia->nombre ?? 'N/A' }}</p>
                             <div class="flex items-center text-xs text-gray-500 mb-1">
                                 <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-14 0z"/>
                                 </svg>
                                 {{ $incidencia->usuario->name ?? 'N/A' }}
                             </div>
@@ -454,105 +455,97 @@
     </div>
 </div>
 
+@push('scripts')
 <script>
 let incidenciaIdActual = null;
 
-document.addEventListener('DOMContentLoaded', function() {
-    // Initialize map (placeholder for real map implementation)
-    function initializeMap() {
-        const mapElement = document.getElementById('map');
-        
-        // This is a placeholder - in real implementation you would use:
-        // - Google Maps API
-        // - Leaflet.js
-        // - OpenStreetMap
-        // - Or any other mapping service
-        
-        // For now, just show a message
-        mapElement.innerHTML = `
-            <div class="text-center p-8">
-                <svg class="mx-auto h-16 w-16 text-gray-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                </svg>
-                <h3 class="text-lg font-medium text-gray-900 mb-2">Mapa Interactivo</h3>
-                <p class="text-sm text-gray-500 mb-4">Aquí se mostrarán las incidencias y unidades en tiempo real</p>
-                <div class="space-y-2 text-xs text-gray-400">
-                    <p>• Incidencias pendientes: Marcadores rojos</p>
-                    <p>• Unidades disponibles: Marcadores verdes</p>
-                    <p>• Actualización automática cada 30 segundos</p>
-                </div>
-            </div>
-        `;
-    }
+// Función simple para inicializar el mapa
+function initSimpleMap() {
+    console.log('Iniciando mapa con incidencias...');
     
-    // Filter functionality
-    const filterTipo = document.getElementById('filterTipo');
-    const filterFecha = document.getElementById('filterFecha');
-    const tablaIncidencias = document.getElementById('tablaIncidencias');
-    
-    function aplicarFiltros() {
-        const tipoSeleccionado = filterTipo.value;
-        const fechaSeleccionada = filterFecha.value;
-        const filas = tablaIncidencias.querySelectorAll('tr[data-tipo]');
+    // Esperar un poco a que Leaflet se cargue completamente
+    setTimeout(function() {
+        console.log('Verificando Leaflet después de timeout...');
+        console.log('Leaflet disponible:', typeof L !== 'undefined');
         
-        filas.forEach(fila => {
-            const tipoIncidencia = fila.getAttribute('data-tipo');
-            const fechaTexto = fila.querySelector('td:nth-child(6)').textContent;
-            let mostrar = true;
-            
-            // Filter by type
-            if (tipoSeleccionado && tipoIncidencia !== tipoSeleccionado) {
-                mostrar = false;
-            }
-            
-            // Filter by date
-            if (fechaSeleccionada && mostrar) {
-                const fechaParts = fechaTexto.split(' ')[0].split('/');
-                const fechaIncidencia = new Date(fechaParts[2], fechaParts[1] - 1, fechaParts[0]);
-                const hoy = new Date();
+        if (typeof L !== 'undefined') {
+            try {
+                var map = L.map('map').setView([-6.7714, -79.8409], 13); // Centro en Chiclayo, Perú
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '© OpenStreetMap contributors'
+                }).addTo(map);
                 
-                switch(fechaSeleccionada) {
-                    case 'hoy':
-                        if (fechaIncidencia.toDateString() !== hoy.toDateString()) {
-                            mostrar = false;
-                        }
-                        break;
-                    case 'semana':
-                        const unaSemana = new Date(hoy.getTime() - 7 * 24 * 60 * 60 * 1000);
-                        if (fechaIncidencia < unaSemana) {
-                            mostrar = false;
-                        }
-                        break;
-                    case 'mes':
-                        const unMes = new Date(hoy.getTime() - 30 * 24 * 60 * 60 * 1000);
-                        if (fechaIncidencia < unMes) {
-                            mostrar = false;
-                        }
-                        break;
-                }
+                // Añadir marcador de prueba
+                L.marker([-6.7714, -79.8409]).addTo(map)
+                    .bindPopup('Centro de Chiclayo - Mapa funcionando')
+                    .openPopup();
+                
+                // Añadir incidencias reales
+                @foreach($incidencias as $incidencia)
+                    @if($incidencia->latitud && $incidencia->longitud)
+                        console.log('Añadiendo incidencia: {{ $incidencia->codigo_incidencia }}');
+                        
+                        // Crear marcador con datos de PHP
+                        var markerData = {
+                            lat: {{ $incidencia->latitud }},
+                            lng: {{ $incidencia->longitud }},
+                            codigo: '{{ $incidencia->codigo_incidencia }}',
+                            tipo: '{{ $incidencia->tipoIncidencia->nombre ?? 'N/A' }}',
+                            estado: '{{ $incidencia->estado }}',
+                            fecha: '{{ $incidencia->fecha_registro ? $incidencia->fecha_registro->format('d/m/Y H:i') : 'N/A' }}'
+                        };
+                        
+                        // Definir color según estado
+                        var markerColor = 'red'; // Default para pendiente
+                        @if($incidencia->estado === 'asignado')
+                            markerColor = 'blue';
+                        @elseif($incidencia->estado === 'en_proceso')
+                            markerColor = 'purple';
+                        @elseif($incidencia->estado === 'atendido')
+                            markerColor = 'green';
+                        @endif
+                        
+                        // Crear icono personalizado
+                        var incidentIcon = L.divIcon({
+                            className: 'custom-icon',
+                            html: '<div style="background-color: ' + markerColor + '; width: 24px; height: 24px; border-radius: 50%; border: 2px solid white; display: flex; align-items: center; justify-content: center; color: white; font-size: 12px; font-weight: bold;">!</div>',
+                            iconSize: [24, 24],
+                            iconAnchor: [12, 12]
+                        });
+                        
+                        // Añadir marcador al mapa
+                        L.marker([markerData.lat, markerData.lng], {icon: incidentIcon})
+                            .addTo(map)
+                            .bindPopup('<b>' + markerData.codigo + '</b><br>' + markerData.tipo + '<br>Estado: ' + markerData.estado.replace(/_/g, ' ').charAt(0).toUpperCase() + markerData.estado.replace(/_/g, ' ').slice(1) + '<br>Fecha: ' + markerData.fecha);
+                    @endif
+                @endforeach
+                    
+                console.log('Mapa con incidencias creado exitosamente');
+            } catch (error) {
+                console.error('Error creando mapa:', error);
+                document.getElementById('map').innerHTML = '<div class="p-4 bg-red-100 text-red-600">Error: ' + error.message + '</div>';
             }
-            
-            fila.style.display = mostrar ? '' : 'none';
-        });
-    }
-    
-    filterTipo.addEventListener('change', aplicarFiltros);
-    filterFecha.addEventListener('change', aplicarFiltros);
-    
-    // Auto-refresh data every 30 seconds
-    function refreshData() {
-        // In real implementation, this would fetch fresh data via AJAX
-        console.log('Refreshing incident data...');
-        
-        // Update statistics
-        // Update map markers
-        // Update unit status
-    }
-    
-    initializeMap();
-    setInterval(refreshData, 30000); // Refresh every 30 seconds
+        } else {
+            console.error('Leaflet no está disponible después de timeout');
+            document.getElementById('map').innerHTML = '<div class="p-4 bg-yellow-100 text-yellow-600">Leaflet no se pudo cargar. Verifica la conexión a internet.</div>';
+        }
+    }, 1000);
+}
+
+// Iniciar cuando el DOM esté listo
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('DOM cargado - iniciando mapa...');
+    initSimpleMap();
 });
+
+// También intentar con window.onload por si acaso
+window.onload = function() {
+    console.log('Window loaded - verificando mapa...');
+    if (typeof L === 'undefined') {
+        console.log('Intentando inicializar mapa con window.onload...');
+        initSimpleMap();
+    }
+};
 
 // Modal functions
 function mostrarModalAsignacionAvanzada(incidenciaId, codigoIncidencia) {
@@ -588,6 +581,7 @@ document.addEventListener('keydown', function(event) {
     }
 });
 </script>
+@endpush
 
 <!-- Custom Confirmation Modal -->
 <div id="customConfirmModal" class="fixed inset-0 z-50 hidden overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
