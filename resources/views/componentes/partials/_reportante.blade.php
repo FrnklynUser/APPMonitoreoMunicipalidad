@@ -64,8 +64,8 @@
                     required
                     class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4"
                     placeholder="Nombres completos"
-                    value="{{ auth()->user() ? auth()->user()->nombres : old('nombres') }}"
-                    {{ auth()->user() && auth()->user()->nombres ? 'readonly' : '' }}
+                    value="{{ auth()->user() ? auth()->user()->name : old('nombres') }}"
+                    {{ auth()->user() && auth()->user()->name ? 'readonly' : '' }}
                 >
             </div>
 

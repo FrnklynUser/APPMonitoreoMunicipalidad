@@ -48,12 +48,16 @@ class RegisterController extends Controller
     {
         return Validator::make($data, [
             'name' => ['required', 'string', 'max:255'],
+            'apellidos' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users', 'ends_with:.pe,.com,.org'],
-            'dni' => ['required', 'string', 'size:8', 'regex:/^[0-9]{8}$/'],
+            'dni' => ['required', 'string', 'size:8', 'regex:/^[0-9]{8}$/', 'unique:users'],
+            'domicilio' => ['nullable', 'string', 'max:255'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
         ], [
             'name.required' => 'El nombre es obligatorio.',
+            'apellidos.required' => 'Los apellidos son obligatorios.',
             'name.max' => 'El nombre no puede exceder 255 caracteres.',
+            'apellidos.max' => 'Los apellidos no pueden exceder 255 caracteres.',
             'email.required' => 'El correo electrónico es obligatorio.',
             'email.email' => 'Ingrese un correo electrónico válido.',
             'email.unique' => 'Este correo electrónico ya está registrado.',
@@ -61,7 +65,8 @@ class RegisterController extends Controller
             'dni.required' => 'El DNI es obligatorio.',
             'dni.size' => 'El DNI debe tener exactamente 8 dígitos.',
             'dni.regex' => 'El DNI debe contener solo números.',
-            'password.required' => 'La contraseña es obligatoria.',
+            'dni.unique' => 'Este DNI ya está registrado.',
+            'password.required' => 'La contraseña es obligatoria.',    
             'password.min' => 'La contraseña debe tener al menos 8 caracteres.',
             'password.confirmed' => 'Las contraseñas no coinciden.',
         ]);
@@ -74,7 +79,10 @@ class RegisterController extends Controller
     {
         return User::create([
             'name' => $data['name'],
+            'apellidos' => $data['apellidos'],
+            'dni' => $data['dni'],
             'email' => $data['email'],
+            'domicilio' => $data['domicilio'] ?? null,
             'password' => Hash::make($data['password']),
             'rol' => 'ciudadano', // Ciudadanos se registran automáticamente como ciudadanos
             'email_verified_at' => now(),
