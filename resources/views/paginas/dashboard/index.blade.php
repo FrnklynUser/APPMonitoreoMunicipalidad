@@ -14,8 +14,8 @@
             <h1 class="text-3xl font-bold text-gray-900">Seguimiento de Mis Incidencias</h1>
             <p class="mt-2 text-gray-600">Consulta el estado, progreso y atención de las incidencias que has reportado.</p>
         @elseif($isSerenazgo)
-            <h1 class="text-3xl font-bold text-gray-900">Operaciones de Campo</h1>
-            <p class="mt-2 text-gray-600">Gestiona las incidencias asignadas a tu unidad</p>
+            <h1 class="text-3xl font-bold text-gray-900">Incidencias Asignadas para Intervención</h1>
+            <p class="mt-2 text-gray-600">Visualice y atienda las incidencias asignadas a su unidad operativa.</p>
         @elseif($isControlMunicipal)
             <div class="flex justify-between items-center">
                 <div>
@@ -98,7 +98,7 @@
         <div class="px-4 py-5 sm:p-6">
             <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">Panel de Gestión y Clasificación</h3>
             <form action="{{ route('dashboard') }}" method="GET" id="filterForm">
-                <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
                     <!-- Estado -->
                     <div>
                         <label for="estado" class="block text-sm font-medium text-gray-700">Estado de Gestión</label>
@@ -172,42 +172,85 @@
         </div>
     </div>
     @else
-    {{-- Filtros para otros roles (serenazgo) --}}
-    <div class="bg-white shadow rounded-lg mb-8">
+    {{-- Panel Operativo de Atención (Solo Serenazgo) --}}
+    <div class="bg-white shadow sm:rounded-lg mb-8">
         <div class="px-4 py-5 sm:p-6">
-            <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">Filtros de Búsqueda</h3>
-            <form id="filterForm" class="grid grid-cols-1 md:grid-cols-4 gap-4">
-                <div>
-                    <label for="distancia" class="block text-sm font-medium text-gray-700">Distancia (km)</label>
-                    <select name="distancia" id="distancia" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md border shadow-sm border">
-                        <option value="">Todas las distancias</option>
-                        <option value="1">Hasta 1 km</option>
-                        <option value="2">Hasta 2 km</option>
-                        <option value="5">Hasta 5 km</option>
-                        <option value="10">Hasta 10 km</option>
-                        <option value="20">Hasta 20 km</option>
-                    </select>
+            <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">Panel Operativo de Atención</h3>
+            <form action="{{ route('dashboard') }}" method="GET" id="filterForm">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+                    {{-- 1. Estado Operativo --}}
+                    <div>
+                        <label for="estado_op" class="block text-sm font-medium text-gray-700">Estado Operativo</label>
+                        <select name="estado_op" id="estado_op" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md shadow-sm border">
+                            <option value="">Todos</option>
+                            <option value="pendiente_atencion" {{ request('estado_op') == 'pendiente_atencion' ? 'selected' : '' }}>Pendiente de atención</option>
+                            <option value="en_desplazamiento" {{ request('estado_op') == 'en_desplazamiento' ? 'selected' : '' }}>En desplazamiento</option>
+                            <option value="en_intervencion" {{ request('estado_op') == 'en_intervencion' ? 'selected' : '' }}>En intervención</option>
+                            <option value="atendida" {{ request('estado_op') == 'atendida' ? 'selected' : '' }}>Atendida</option>
+                            <option value="cerrada" {{ request('estado_op') == 'cerrada' ? 'selected' : '' }}>Cerrada</option>
+                        </select>
+                    </div>
+
+                    {{-- 2. Nivel de Urgencia --}}
+                    <div>
+                        <label for="urgencia" class="block text-sm font-medium text-gray-700">Nivel de Urgencia</label>
+                        <select name="urgencia" id="urgencia" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md shadow-sm border">
+                            <option value="">Todos</option>
+                            <option value="baja" {{ request('urgencia') == 'baja' ? 'selected' : '' }}>Baja</option>
+                            <option value="media" {{ request('urgencia') == 'media' ? 'selected' : '' }}>Media</option>
+                            <option value="alta" {{ request('urgencia') == 'alta' ? 'selected' : '' }}>Alta</option>
+                            <option value="urgente" {{ request('urgencia') == 'urgente' ? 'selected' : '' }}>Crítica</option>
+                        </select>
+                    </div>
+
+                    {{-- 3. Fecha de Asignación --}}
+                    <div>
+                        <label for="fecha_asignacion" class="block text-sm font-medium text-gray-700">Fecha de Asignación</label>
+                        <select name="fecha_asignacion" id="fecha_asignacion" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md shadow-sm border" onchange="toggleRangoSerenazgo(this.value)">
+                            <option value="">Todas las fechas</option>
+                            <option value="hoy" {{ request('fecha_asignacion') == 'hoy' ? 'selected' : '' }}>Hoy</option>
+                            <option value="3dias" {{ request('fecha_asignacion') == '3dias' ? 'selected' : '' }}>Últimos 3 días</option>
+                            <option value="personalizado" {{ request('fecha_asignacion') == 'personalizado' ? 'selected' : '' }}>Rango personalizado</option>
+                        </select>
+                    </div>
+
+                    {{-- 4. Tipo de Incidencia --}}
+                    <div>
+                        <label for="tipo_incidencia_id" class="block text-sm font-medium text-gray-700">Tipo de Incidencia</label>
+                        <select name="tipo_incidencia_id" id="tipo_incidencia_id" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md shadow-sm border">
+                            <option value="">Todos los tipos</option>
+                            @foreach($tiposIncidencia as $tipo)
+                                <option value="{{ $tipo->id }}" {{ request('tipo_incidencia_id') == $tipo->id ? 'selected' : '' }}>{{ $tipo->nombre }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    {{-- Acciones --}}
+                    <div class="flex items-end space-x-2">
+                        <button type="submit" class="flex-1 inline-flex justify-center items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-700 hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors">
+                            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                            </svg>
+                            Actualizar Vista
+                        </button>
+                        <a href="{{ route('dashboard') }}" class="inline-flex items-center px-3 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors" title="Limpiar filtros">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                            </svg>
+                        </a>
+                    </div>
                 </div>
-                <div>
-                    <label for="ubicacion" class="block text-sm font-medium text-gray-700">Ubicación de Referencia</label>
-                    <input type="text" name="ubicacion" id="ubicacion" placeholder="Ej: Plaza de Armas" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-2 px-3 border shadow-sm border">
-                </div>
-                <div>
-                    <label for="estado_serenazgo" class="block text-sm font-medium text-gray-700">Estado</label>
-                    <select name="estado" id="estado_serenazgo" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md border shadow-sm border">
-                        <option value="">Todos los estados</option>
-                        <option value="pendiente">Pendiente</option>
-                        <option value="en_proceso">En Proceso</option>
-                        <option value="cerrado">Cerrado</option>
-                    </select>
-                </div>
-                <div class="flex items-end space-x-2">
-                    <button type="submit" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none">
-                        Filtrar
-                    </button>
-                    <a href="{{ route('dashboard') }}" class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none">
-                        Limpiar
-                    </a>
+
+                {{-- Rango personalizado (hidden by default) --}}
+                <div id="rangoPersonalizadoSerenazgo" class="{{ request('fecha_asignacion') === 'personalizado' ? '' : 'hidden' }} mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-sm">
+                    <div>
+                        <label for="fecha_desde" class="block text-xs font-medium text-gray-500">Desde</label>
+                        <input type="date" name="fecha_desde" id="fecha_desde" value="{{ request('fecha_desde') }}" class="block w-full py-2 text-sm border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label for="fecha_hasta" class="block text-xs font-medium text-gray-500">Hasta</label>
+                        <input type="date" name="fecha_hasta" id="fecha_hasta" value="{{ request('fecha_hasta') }}" class="block w-full py-2 text-sm border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500">
+                    </div>
                 </div>
             </form>
         </div>
@@ -632,6 +675,12 @@ document.addEventListener('keydown', function(e) {
     }
 });
 
+// Global toggle for Serenazgo custom date range
+function toggleRangoSerenazgo(value) {
+    const rango = document.getElementById('rangoPersonalizadoSerenazgo');
+    if (rango) rango.classList.toggle('hidden', value !== 'personalizado');
+}
+
 document.addEventListener('DOMContentLoaded', function() {
     @if($isCiudadano)
     // Mostrar/ocultar rango de fechas personalizado (ciudadano)
@@ -643,33 +692,6 @@ document.addEventListener('DOMContentLoaded', function() {
         }
         fechaSelect.addEventListener('change', toggleRangoPersonalizado);
         toggleRangoPersonalizado();
-    }
-    @else
-    const filterForm = document.getElementById('filterForm');
-    const clearFiltersBtn = document.getElementById('clearFilters');
-    if (filterForm) {
-        filterForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-            const formData = new FormData(this);
-            const params = new URLSearchParams();
-            for (let [key, value] of formData.entries()) {
-                if (value) params.append(key, value);
-            }
-            applyFilters(params);
-        });
-    }
-    if (clearFiltersBtn) {
-        clearFiltersBtn.addEventListener('click', function() {
-            if (filterForm) filterForm.reset();
-            applyFilters(new URLSearchParams());
-        });
-    }
-    function applyFilters(params) {
-        console.log('Applying filters:', Object.fromEntries(params));
-        if (typeof Toast !== 'undefined') {
-            if (params.toString()) Toast.success('Filtros aplicados correctamente');
-            else Toast.info('Filtros limpiados');
-        }
     }
     @endif
 });

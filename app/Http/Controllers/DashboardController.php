@@ -122,24 +122,73 @@ class DashboardController extends Controller
             
             $tiposIncidencia = TipoIncidencia::orderBy('nombre')->get();
         } else {
-            // Serenazgo and other roles
-            $totalIncidencias = Incidencia::count();
-            $incidenciasActivas = Incidencia::whereIn('estado', ['pendiente', 'en_proceso'])->count();
-            $incidenciasAsignadas = Incidencia::whereHas('asignaciones')->count();
-            $incidenciasCerradas = Incidencia::where('estado', 'cerrado')->count();
-            
-            // Get all recent incidents
-            $incidenciasRecientes = Incidencia::with(['tipoIncidencia', 'usuario', 'asignaciones.unidad'])
-                ->orderBy('created_at', 'desc')
-                ->take(5)
-                ->get();
-                
-            // Get available units for assignment
+            // Serenazgo - Panel Operativo de Atención
+            $query = Incidencia::with(['tipoIncidencia', 'usuario', 'asignaciones.unidad'])
+                ->whereIn('estado', ['asignado', 'en_proceso', 'pendiente', 'atendido', 'cerrado']);
+
+            // Filtro: Estado Operativo
+            if ($request->filled('estado_op')) {
+                $estadoMap = [
+                    'pendiente_atencion' => 'asignado',
+                    'en_desplazamiento'  => 'en_proceso',
+                    'en_intervencion'    => 'en_proceso',
+                    'atendida'           => 'atendido',
+                    'cerrada'            => 'cerrado',
+                ];
+                $estadoDB = $estadoMap[$request->estado_op] ?? $request->estado_op;
+                $query->where('estado', $estadoDB);
+            }
+
+            // Filtro: Nivel de Urgencia (prioridad)
+            if ($request->filled('urgencia')) {
+                $query->where('prioridad', $request->urgencia);
+            }
+
+            // Filtro: Fecha de Asignación
+            if ($request->filled('fecha_asignacion')) {
+                switch ($request->fecha_asignacion) {
+                    case 'hoy':
+                        $query->whereHas('asignaciones', function ($q) {
+                            $q->whereDate('fecha_asignacion', today());
+                        });
+                        break;
+                    case '3dias':
+                        $query->whereHas('asignaciones', function ($q) {
+                            $q->where('fecha_asignacion', '>=', now()->subDays(3));
+                        });
+                        break;
+                    case 'personalizado':
+                        if ($request->filled('fecha_desde')) {
+                            $query->whereHas('asignaciones', function ($q) use ($request) {
+                                $q->whereDate('fecha_asignacion', '>=', $request->fecha_desde);
+                            });
+                        }
+                        if ($request->filled('fecha_hasta')) {
+                            $query->whereHas('asignaciones', function ($q) use ($request) {
+                                $q->whereDate('fecha_asignacion', '<=', $request->fecha_hasta);
+                            });
+                        }
+                        break;
+                }
+            }
+
+            // Filtro: Tipo de Incidencia
+            if ($request->filled('tipo_incidencia_id')) {
+                $query->where('tipo_incidencia_id', $request->tipo_incidencia_id);
+            }
+
+            $incidenciasRecientes = $query->latest()->paginate(10)->withQueryString();
+
+            $totalIncidencias = Incidencia::whereHas('asignaciones')->count();
+            $incidenciasActivas = Incidencia::whereIn('estado', ['asignado', 'en_proceso'])->count();
+            $incidenciasAsignadas = Incidencia::where('estado', 'asignado')->count();
+            $incidenciasCerradas = Incidencia::whereIn('estado', ['atendido', 'cerrado'])->count();
+
             $unidades = Unidad::where('disponible', true)->get();
             $unidadesDisponibles = $unidades->count();
             $unidadesOcupadas = Unidad::where('disponible', false)->count();
             $unidadesFueraServicio = Unidad::where('estado_actual', 'fuera_servicio')->count();
-            $tiposIncidencia = collect();
+            $tiposIncidencia = TipoIncidencia::orderBy('nombre')->get();
         }
 
         return view('paginas.dashboard.index', compact(
