@@ -48,7 +48,7 @@
                         <div class="hidden md:block">
                             <div class="ml-4 flex items-center md:ml-6">
                                 <span class="text-white text-sm mr-4">Rol: {{ Str::title(str_replace('_', ' ', auth()->user()->rol)) }}</span>
-                                <span class="text-white text-sm mr-4">Hola, {{ Auth::user()->name }}</span>
+                                <span class="text-white text-sm mr-4">{{ Auth::user()->name }}</span>
                                 <form method="POST" action="{{ route('logout') }}" class="ml-3">
                                     @csrf
                                     <button type="submit" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Cerrar Sesión</button>
@@ -93,7 +93,7 @@
                         @endif
                         
                         <span class="text-gray-300 block px-3 py-2 rounded-md text-base font-medium">Rol: {{ Str::title(str_replace('_', ' ', auth()->user()->rol)) }}</span>
-                        <span class="text-gray-300 block px-3 py-2 rounded-md text-base font-medium">Hola, {{ Auth::user()->name }}</span>
+                        <span class="text-gray-300 block px-3 py-2 rounded-md text-base font-medium">{{ Auth::user()->name }}</span>
                         <form method="POST" action="{{ route('logout') }}" class="mt-1">
                             @csrf
                             <button type="submit" class="text-gray-300 hover:bg-gray-700 hover:text-white block w-full text-left px-3 py-2 rounded-md text-base font-medium">Cerrar Sesión</button>
