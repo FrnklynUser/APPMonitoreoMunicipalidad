@@ -16,9 +16,18 @@
         @elseif($isSerenazgo)
             <h1 class="text-3xl font-bold text-gray-900">Operaciones de Campo</h1>
             <p class="mt-2 text-gray-600">Gestiona las incidencias asignadas a tu unidad</p>
+        @elseif($isControlMunicipal)
+            <div class="flex justify-between items-center">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-900">Centro de Monitoreo</h1>
+                    <p class="mt-2 text-gray-600">Panel de control y coordinación de incidencias municipales</p>
+                </div>
+                <div class="flex space-x-3">
+                </div>
+            </div>
         @else
-            <h1 class="text-3xl font-bold text-gray-900">Centro de Monitoreo</h1>
-            <p class="mt-2 text-gray-600">Panel de control y coordinación de incidencias municipales</p>
+            <h1 class="text-3xl font-bold text-gray-900">Operaciones de Campo</h1>
+            <p class="mt-2 text-gray-600">Panel de control y coordinación</p>
         @endif
     </div>
 
@@ -83,15 +92,91 @@
             </form>
         </div>
     </div>
+    @elseif($isControlMunicipal)
+    {{-- Panel de Gestión y Clasificación (Solo Control Municipal) --}}
+    <div class="bg-white shadow sm:rounded-lg mb-8">
+        <div class="px-4 py-5 sm:p-6">
+            <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">Panel de Gestión y Clasificación</h3>
+            <form action="{{ route('dashboard') }}" method="GET" id="filterForm">
+                <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                    <!-- Estado -->
+                    <div>
+                        <label for="estado" class="block text-sm font-medium text-gray-700">Estado de Gestión</label>
+                        <select name="estado" id="estado" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md shadow-sm border">
+                            <option value="todas">Todas las incidencias</option>
+                            <option value="pendiente" {{ request('estado') == 'pendiente' ? 'selected' : '' }}>Pendientes de revisión</option>
+                            <option value="en_evaluacion" {{ request('estado') == 'en_evaluacion' ? 'selected' : '' }}>En evaluación</option>
+                            <option value="asignado" {{ request('estado') == 'asignado' ? 'selected' : '' }}>Derivadas</option>
+                            <option value="en_proceso" {{ request('estado') == 'en_proceso' ? 'selected' : '' }}>En proceso</option>
+                            <option value="cerradas" {{ request('estado') == 'cerradas' ? 'selected' : '' }}>Cerradas</option>
+                        </select>
+                    </div>
+
+                    <!-- Tipo -->
+                    <div>
+                        <label for="tipo_incidencia_id" class="block text-sm font-medium text-gray-700">Tipo de Incidencia</label>
+                        <select name="tipo_incidencia_id" id="tipo_incidencia_id" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md shadow-sm border">
+                            <option value="">Todos los tipos</option>
+                            @foreach($tiposIncidencia as $tipo)
+                                <option value="{{ $tipo->id }}" {{ request('tipo_incidencia_id') == $tipo->id ? 'selected' : '' }}>{{ $tipo->nombre }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <!-- Prioridad -->
+                    <div>
+                        <label for="prioridad" class="block text-sm font-medium text-gray-700">Prioridad</label>
+                        <select name="prioridad" id="prioridad" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md shadow-sm border">
+                            <option value="">Todas</option>
+                            <option value="baja" {{ request('prioridad') == 'baja' ? 'selected' : '' }}>Baja</option>
+                            <option value="media" {{ request('prioridad') == 'media' ? 'selected' : '' }}>Media</option>
+                            <option value="alta" {{ request('prioridad') == 'alta' ? 'selected' : '' }}>Alta</option>
+                            <option value="urgente" {{ request('prioridad') == 'urgente' ? 'selected' : '' }}>Urgente</option>
+                        </select>
+                    </div>
+
+                    <!-- Fecha -->
+                    <div>
+                        <label for="fecha" class="block text-sm font-medium text-gray-700">Fecha de Registro</label>
+                        <select name="fecha" id="fecha" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md shadow-sm border">
+                            <option value="">Todas las fechas</option>
+                            <option value="hoy" {{ request('fecha') == 'hoy' ? 'selected' : '' }}>Hoy</option>
+                            <option value="semana" {{ request('fecha') == 'semana' ? 'selected' : '' }}>Últimos 7 días</option>
+                            <option value="mes" {{ request('fecha') == 'mes' ? 'selected' : '' }}>Este mes</option>
+                        </select>
+                    </div>
+
+
+                    <!-- Reportante -->
+                    <div>
+                        <label for="reportante" class="block text-sm font-medium text-gray-700">Reportante</label>
+                        <input type="text" name="reportante" id="reportante" value="{{ request('reportante') }}" placeholder="DNI o Nombre" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm py-2 px-3 border">
+                    </div>
+                </div>
+
+                <div class="mt-4 flex justify-end space-x-3">
+                    <a href="{{ route('dashboard') }}" class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors">
+                        Limpiar
+                    </a>
+                    <button type="submit" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.207A1 1 0 013 6.5V4z"></path>
+                        </svg>
+                        Aplicar Filtros
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
     @else
-    {{-- Filtros para otros roles (control municipal / serenazgo) --}}
+    {{-- Filtros para otros roles (serenazgo) --}}
     <div class="bg-white shadow rounded-lg mb-8">
         <div class="px-4 py-5 sm:p-6">
             <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">Filtros de Búsqueda</h3>
             <form id="filterForm" class="grid grid-cols-1 md:grid-cols-4 gap-4">
                 <div>
                     <label for="distancia" class="block text-sm font-medium text-gray-700">Distancia (km)</label>
-                    <select name="distancia" id="distancia" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md">
+                    <select name="distancia" id="distancia" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md border shadow-sm border">
                         <option value="">Todas las distancias</option>
                         <option value="1">Hasta 1 km</option>
                         <option value="2">Hasta 2 km</option>
@@ -102,11 +187,11 @@
                 </div>
                 <div>
                     <label for="ubicacion" class="block text-sm font-medium text-gray-700">Ubicación de Referencia</label>
-                    <input type="text" name="ubicacion" id="ubicacion" placeholder="Ej: Plaza de Armas" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-2 px-3">
+                    <input type="text" name="ubicacion" id="ubicacion" placeholder="Ej: Plaza de Armas" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-2 px-3 border shadow-sm border">
                 </div>
                 <div>
-                    <label for="estado" class="block text-sm font-medium text-gray-700">Estado</label>
-                    <select name="estado" id="estado" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md">
+                    <label for="estado_serenazgo" class="block text-sm font-medium text-gray-700">Estado</label>
+                    <select name="estado" id="estado_serenazgo" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md border shadow-sm border">
                         <option value="">Todos los estados</option>
                         <option value="pendiente">Pendiente</option>
                         <option value="en_proceso">En Proceso</option>
@@ -114,15 +199,12 @@
                     </select>
                 </div>
                 <div class="flex items-end space-x-2">
-                    <button type="submit" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
-                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.207A1 1 0 013 6.5V4z"></path>
-                        </svg>
+                    <button type="submit" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none">
                         Filtrar
                     </button>
-                    <button type="button" id="clearFilters" class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                    <a href="{{ route('dashboard') }}" class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none">
                         Limpiar
-                    </button>
+                    </a>
                 </div>
             </form>
         </div>
@@ -227,8 +309,13 @@
                     <thead class="bg-gray-50">
                         <tr>
                             <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Código</th>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tipo</th>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Fecha</th>
+                            @if($isControlMunicipal)
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tipo / Prioridad</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Ubicación / Zona</th>
+                            @else
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tipo</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Fecha</th>
+                            @endif
                             @if($isCiudadano)
                                 <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tiempo transcurrido</th>
                             @endif
@@ -239,9 +326,49 @@
                     <tbody class="bg-white divide-y divide-gray-200">
                         @forelse($incidenciasRecientes as $incidencia)
                         <tr>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $incidencia->codigo_incidencia }}</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $incidencia->tipoIncidencia ? $incidencia->tipoIncidencia->nombre : 'N/A' }}</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $incidencia->fecha_registro ? $incidencia->fecha_registro->format('d/m/Y H:i') : $incidencia->created_at->format('d/m/Y') }}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 font-bold">{{ $incidencia->codigo_incidencia }}</td>
+                            
+                            @if($isControlMunicipal)
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="text-sm text-gray-900 font-medium">{{ $incidencia->tipoIncidencia->nombre ?? 'N/A' }}</div>
+                                    @php
+                                        $prioridadColors = [
+                                            'baja' => 'text-blue-600 bg-blue-50',
+                                            'media' => 'text-yellow-600 bg-yellow-50',
+                                            'alta' => 'text-orange-600 bg-orange-50',
+                                            'urgente' => 'text-red-600 bg-red-50',
+                                        ];
+                                        $pColor = $prioridadColors[$incidencia->prioridad] ?? 'text-gray-600 bg-gray-50';
+                                    @endphp
+                                    <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium {{ $pColor }} mt-1">
+                                        {{ ucfirst($incidencia->prioridad ?? 'No asignada') }}
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="text-sm text-gray-900 font-medium">
+                                        @if($incidencia->latitud && $incidencia->longitud)
+                                            <a href="https://www.google.com/maps?q={{ $incidencia->latitud }},{{ $incidencia->longitud }}" 
+                                               target="_blank" 
+                                               class="text-blue-600 hover:text-blue-900 flex items-center">
+                                                <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                                </svg>
+                                                {{ $incidencia->zona ?? 'Sector General' }}
+                                            </a>
+                                        @else
+                                            {{ $incidencia->zona ?? 'N/A' }}
+                                        @endif
+                                    </div>
+                                    <div class="text-xs text-gray-500 mt-1">
+                                        {{ $incidencia->fecha_registro ? $incidencia->fecha_registro->format('d/m/Y H:i') : $incidencia->created_at->format('d/m/Y') }}
+                                    </div>
+                                </td>
+                            @else
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $incidencia->tipoIncidencia ? $incidencia->tipoIncidencia->nombre : 'N/A' }}</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $incidencia->fecha_registro ? $incidencia->fecha_registro->format('d/m/Y H:i') : $incidencia->created_at->format('d/m/Y') }}</td>
+                            @endif
+
                             @if($isCiudadano)
                                 @php
                                     $inicio = $incidencia->fecha_registro ?? $incidencia->created_at;
@@ -315,14 +442,26 @@
                         </tr>
                         @empty
                         <tr>
-                            <td colspan="{{ $isCiudadano ? 6 : 5 }}" class="px-6 py-4 text-center text-sm text-gray-500">
-                                No hay incidentes registrados aún.
+                            <td colspan="{{ $isControlMunicipal ? 7 : ($isCiudadano ? 6 : 5) }}" class="px-6 py-12 text-center text-sm text-gray-500">
+                                <div class="flex flex-col items-center">
+                                    <svg class="w-12 h-12 text-gray-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                    </svg>
+                                    <p class="text-sm font-medium text-gray-500">No se encontraron incidencias con los criterios aplicados.</p>
+                                    <a href="{{ route('dashboard') }}" class="mt-2 text-blue-600 hover:underline">Limpiar filtros</a>
+                                </div>
                             </td>
                         </tr>
                         @endforelse
                     </tbody>
                 </table>
             </div>
+            
+            @if($incidenciasRecientes instanceof \Illuminate\Pagination\LengthAwarePaginator && $incidenciasRecientes->hasPages())
+                <div class="mt-4 px-4 py-3 border-t border-gray-200">
+                    {{ $incidenciasRecientes->links() }}
+                </div>
+            @endif
         </div>
     </div>
 </div>

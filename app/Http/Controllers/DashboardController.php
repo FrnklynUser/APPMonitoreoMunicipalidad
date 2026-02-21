@@ -63,8 +63,66 @@ class DashboardController extends Controller
             $unidadesDisponibles = 0;
             $unidadesOcupadas = 0;
             $unidadesFueraServicio = 0;
+        } elseif ($user->rol === 'control_municipal') {
+            // Control municipal logic with management filters
+            $query = Incidencia::with(['tipoIncidencia', 'usuario', 'asignaciones.unidad', 'evidencias']);
+
+            // Apply Management Filters
+            if ($request->filled('estado')) {
+                if ($request->estado === 'cerradas') {
+                    $query->whereIn('estado', ['atendido', 'no_procede', 'cerrado']);
+                } else if ($request->estado !== 'todas') {
+                    $query->where('estado', $request->estado);
+                }
+            }
+
+            if ($request->filled('tipo_incidencia_id')) {
+                $query->where('tipo_incidencia_id', $request->tipo_incidencia_id);
+            }
+
+            if ($request->filled('prioridad')) {
+                $query->where('prioridad', $request->prioridad);
+            }
+
+
+            if ($request->filled('reportante')) {
+                $search = $request->reportante;
+                $query->whereHas('usuario', function($q) use ($search) {
+                    $q->where('name', 'like', "%$search%")
+                      ->orWhere('dni', 'like', "%$search%");
+                });
+            }
+
+            if ($request->filled('fecha')) {
+                switch ($request->fecha) {
+                    case 'hoy':
+                        $query->whereDate('fecha_registro', today());
+                        break;
+                    case 'semana':
+                        $query->whereBetween('fecha_registro', [now()->startOfWeek(), now()->endOfWeek()]);
+                        break;
+                    case 'mes':
+                        $query->whereMonth('fecha_registro', now()->month);
+                        break;
+                }
+            }
+
+            // Paginated list for dashboard
+            $incidenciasRecientes = $query->latest()->paginate(10)->withQueryString();
+
+            $totalIncidencias = Incidencia::count();
+            $incidenciasActivas = Incidencia::whereIn('estado', ['pendiente', 'en_proceso'])->count();
+            $incidenciasAsignadas = Incidencia::whereHas('asignaciones')->count();
+            $incidenciasCerradas = Incidencia::whereIn('estado', ['atendido', 'no_procede', 'cerrado'])->count();
+
+            $unidades = Unidad::where('disponible', true)->get();
+            $unidadesDisponibles = $unidades->count();
+            $unidadesOcupadas = Unidad::where('disponible', false)->count();
+            $unidadesFueraServicio = Unidad::where('estado_actual', 'fuera_servicio')->count();
+            
+            $tiposIncidencia = TipoIncidencia::orderBy('nombre')->get();
         } else {
-            // Control Municipal and Serenazgo see all incidents
+            // Serenazgo and other roles
             $totalIncidencias = Incidencia::count();
             $incidenciasActivas = Incidencia::whereIn('estado', ['pendiente', 'en_proceso'])->count();
             $incidenciasAsignadas = Incidencia::whereHas('asignaciones')->count();

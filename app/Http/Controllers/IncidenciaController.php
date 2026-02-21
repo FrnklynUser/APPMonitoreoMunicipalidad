@@ -16,7 +16,7 @@ class IncidenciaController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
         $this->authorize('viewAny', Incidencia::class);
         $user = Auth::user();
@@ -29,11 +29,65 @@ class IncidenciaController extends Controller
                 ->paginate(10);
             return view('paginas.incidencias.index', compact('incidencias'));
         } elseif ($user->rol === 'control_municipal') {
-            // Control municipal can see all incidents with real-time data
-            $incidencias = Incidencia::with(['tipoIncidencia', 'usuario', 'asignaciones.unidad', 'evidencias'])
-                ->latest()
-                ->paginate(10);
+            // Control municipal can see all incidents with real-time data and management filters
+            $query = Incidencia::with(['tipoIncidencia', 'usuario', 'asignaciones.unidad', 'evidencias']);
             
+            // Apply Management Filters
+            if ($request->filled('estado')) {
+                if ($request->estado === 'cerradas') {
+                    $query->whereIn('estado', ['atendido', 'no_procede']);
+                } else if ($request->estado !== 'todas') {
+                    $query->where('estado', $request->estado);
+                }
+            }
+            
+            if ($request->filled('tipo_incidencia_id')) {
+                $query->where('tipo_incidencia_id', $request->tipo_incidencia_id);
+            }
+            
+            if ($request->filled('prioridad')) {
+                $query->where('prioridad', $request->prioridad);
+            }
+            
+            if ($request->filled('zona')) {
+                $query->where('zona', 'like', '%' . $request->zona . '%');
+            }
+            
+            if ($request->filled('reportante')) {
+                $search = $request->reportante;
+                $query->whereHas('usuario', function($q) use ($search) {
+                    $q->where('name', 'like', "%$search%")
+                      ->orWhere('dni', 'like', "%$search%");
+                });
+            }
+            
+            if ($request->filled('fecha')) {
+                switch ($request->fecha) {
+                    case 'hoy':
+                        $query->whereDate('fecha_registro', today());
+                        break;
+                    case 'semana':
+                        $query->whereBetween('fecha_registro', [now()->startOfWeek(), now()->endOfWeek()]);
+                        break;
+                    case 'mes':
+                        $query->whereMonth('fecha_registro', now()->month);
+                        break;
+                }
+            }
+
+            // For the map, we want more markers than the paginated table (top 50 filtered)
+            $incidenciasMapa = (clone $query)->latest()->take(50)->get();
+
+            $incidencias = $query->latest()->paginate(10)->withQueryString();
+            
+            // Get incident counts for statistics cards (ignoring filters for overall status)
+            $counts = [
+                'pendientes' => Incidencia::where('estado', 'pendiente')->count(),
+                'asignados' => Incidencia::where('estado', 'asignado')->count(),
+                'en_proceso' => Incidencia::where('estado', 'en_proceso')->count(),
+                'atendidos' => Incidencia::where('estado', 'atendido')->count(),
+            ];
+
             // Get unit statistics for real-time monitoring
             $unidadesDisponibles = Unidad::where('disponible', true)->count();
             $unidadesOcupadas = Unidad::where('disponible', false)->count();
@@ -42,11 +96,13 @@ class IncidenciaController extends Controller
             // Get all incident types for filters
             $tiposIncidencia = TipoIncidencia::all();
             
-            // Get all units for assignment and map display (available and unavailable)
-            $unidades = Unidad::all();  // Changed from just available units
+            // Get all units for assignment and map display
+            $unidades = Unidad::all();
             
             return view('paginas.control-municipal.index', compact(
                 'incidencias', 
+                'incidenciasMapa',
+                'counts',
                 'unidadesDisponibles', 
                 'unidadesOcupadas', 
                 'unidadesFueraServicio',
