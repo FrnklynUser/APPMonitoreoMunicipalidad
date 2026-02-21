@@ -145,6 +145,7 @@
                             <option value="mes" {{ request('fecha') == 'mes' ? 'selected' : '' }}>Este mes</option>
                         </select>
                     </div>
+                    
 
                     <!-- Reportante -->
                     <div>
