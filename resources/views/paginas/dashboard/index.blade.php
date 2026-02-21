@@ -364,12 +364,12 @@
                                         @endif
                                     </div>
                                     <div class="text-xs text-gray-500 mt-1">
-                                        {{ $incidencia->fecha_registro ? $incidencia->fecha_registro->setTimezone('America/Lima')->format('d/m/Y H:i') . ' min' : $incidencia->created_at->setTimezone('America/Lima')->format('d/m/Y H:i') . ' min' }}
+                                        {{ $incidencia->fecha_registro ? $incidencia->fecha_registro->setTimezone('America/Lima')->format('d/m/Y h:i A') : $incidencia->created_at->setTimezone('America/Lima')->format('d/m/Y h:i A') }}
                                     </div>
                                 </td>
                             @else
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $incidencia->tipoIncidencia ? $incidencia->tipoIncidencia->nombre : 'N/A' }}</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $incidencia->fecha_registro ? $incidencia->fecha_registro->setTimezone('America/Lima')->format('d/m/Y H:i') . ' min' : $incidencia->created_at->setTimezone('America/Lima')->format('d/m/Y H:i') . ' min' }}</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $incidencia->fecha_registro ? $incidencia->fecha_registro->setTimezone('America/Lima')->format('d/m/Y h:i A') : $incidencia->created_at->setTimezone('America/Lima')->format('d/m/Y h:i A') }}</td>
                             @endif
 
                             @if($isCiudadano)
