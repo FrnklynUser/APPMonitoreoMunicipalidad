@@ -43,7 +43,7 @@
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">Fecha de Asignación</h4>
                     <p class="mt-1 text-sm text-gray-500">
-                        {{ $asignacion->fecha_asignacion ? $asignacion->fecha_asignacion->format('d/m/Y H:i') : 'N/A' }}
+                        {{ $asignacion->fecha_asignacion ? $asignacion->fecha_asignacion->setTimezone('America/Lima')->format('d/m/Y h:i A') : 'N/A' }}
                     </p>
                 </div>
                 <div>
