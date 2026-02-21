@@ -190,9 +190,8 @@ class Incidencia extends Model
         if ($h > 0) {
             $partes[] = $h . ' ' . ($h === 1 ? 'hora' : 'horas');
         }
-        if ($m > 0 || empty($partes)) {
-            $partes[] = $m . ' ' . ($m === 1 ? 'minuto' : 'minutos');
-        }
+        
+        $partes[] = $m . ' ' . ($m === 1 ? 'minuto' : 'minutos');
 
         if (count($partes) === 1) {
             return $partes[0];

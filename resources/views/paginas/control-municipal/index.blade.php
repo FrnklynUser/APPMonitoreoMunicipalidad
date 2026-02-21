@@ -122,8 +122,8 @@
                                 </span>
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                                <div class="text-xs">{{ $incidencia->fecha_registro ? $incidencia->fecha_registro->format('d/m/Y') : '—' }}</div>
-                                <div class="text-sm font-medium">{{ $incidencia->fecha_registro ? $incidencia->fecha_registro->format('H:i') : '—' }}</div>
+                                <div class="text-xs">{{ $incidencia->fecha_registro ? $incidencia->fecha_registro->setTimezone('America/Lima')->format('d/m/Y') : ($incidencia->created_at ? $incidencia->created_at->setTimezone('America/Lima')->format('d/m/Y') : '—') }}</div>
+                                <div class="text-sm font-medium">{{ $incidencia->fecha_registro ? $incidencia->fecha_registro->setTimezone('America/Lima')->format('H:i') . ' min' : ($incidencia->created_at ? $incidencia->created_at->setTimezone('America/Lima')->format('H:i') . ' min' : '—') }}</div>
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
                                 <div class="flex items-center space-x-3">
