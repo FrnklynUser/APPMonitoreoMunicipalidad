@@ -679,24 +679,46 @@ class IncidenciaController extends Controller
             abort(403, 'Acceso no autorizado');
         }
         
-        // Verificar que la incidencia esté asignada a una unidad del usuario
+        // Verificar que la incidencia esté en estado 'asignado'
+        if ($incidencia->estado !== 'asignado') {
+            return redirect()->back()->with('error', 'Solo se puede iniciar la atención de incidencias en estado Asignado.');
+        }
+
+        // Buscar la asignación activa de esta incidencia
+        // Primero intentamos por unidades del usuario, y si no, por cualquier asignación activa
         $unidadIds = Unidad::where('usuario_id', $user->id)->pluck('id');
-        $asignacion = $incidencia->asignaciones()->whereIn('unidad_id', $unidadIds)->first();
+        
+        if ($unidadIds->isNotEmpty()) {
+            $asignacion = $incidencia->asignaciones()->whereIn('unidad_id', $unidadIds)->first();
+        } else {
+            // Si el usuario no tiene unidades asignadas en la tabla unidades,
+            // buscamos cualquier asignación activa de la incidencia
+            $asignacion = $incidencia->asignaciones()->latest()->first();
+        }
         
         if (!$asignacion) {
-            return redirect()->back()->with('error', 'Esta incidencia no está asignada a su unidad.');
+            return redirect()->back()->with('error', 'Esta incidencia no tiene ninguna asignación activa.');
         }
         
         // Actualizar estado de la incidencia y registrar fecha de inicio de intervención
         $incidencia->update([
-            'estado' => 'en_proceso',
+            'estado'        => 'en_proceso',
             'fecha_llegada' => now(),
         ]);
 
-        // Actualizar estado de la asignación
-        $asignacion->update(['estado_actual' => 'en_proceso']);
+        // Actualizar estado de la asignación y línea de tiempo
+        $lineaTiempo = $asignacion->linea_tiempo ?? [];
+        if (is_string($lineaTiempo)) {
+            $lineaTiempo = json_decode($lineaTiempo, true) ?? [];
+        }
+        $lineaTiempo['inicio_atencion'] = now()->toISOString();
 
-        return redirect()->back()->with('success', 'Atención iniciada. La incidencia ahora está en proceso.');
+        $asignacion->update([
+            'estado_actual' => 'en_proceso',
+            'linea_tiempo'  => json_encode($lineaTiempo),
+        ]);
+
+        return redirect()->back()->with('success', '✅ Atención iniciada correctamente. La incidencia ahora está en proceso.');
     }
     
     /**
@@ -716,26 +738,42 @@ class IncidenciaController extends Controller
             return redirect()->back()->with('error', 'La incidencia debe estar en proceso para finalizarse.');
         }
         
-        // Verificar que la incidencia esté asignada a una unidad del usuario
+        // Buscar la asignación activa
         $unidadIds = Unidad::where('usuario_id', $user->id)->pluck('id');
-        $asignacion = $incidencia->asignaciones()->whereIn('unidad_id', $unidadIds)->first();
+        
+        if ($unidadIds->isNotEmpty()) {
+            $asignacion = $incidencia->asignaciones()->whereIn('unidad_id', $unidadIds)->first();
+        } else {
+            $asignacion = $incidencia->asignaciones()->latest()->first();
+        }
         
         if (!$asignacion) {
-            return redirect()->back()->with('error', 'Esta incidencia no está asignada a su unidad.');
+            return redirect()->back()->with('error', 'Esta incidencia no tiene ninguna asignación activa.');
         }
         
         // Actualizar estado de la incidencia y registrar fecha de cierre
         $incidencia->update([
-            'estado' => 'atendido',
+            'estado'       => 'atendido',
             'fecha_cierre' => now(),
         ]);
 
-        // Actualizar estado de la asignación
-        $asignacion->update(['estado_actual' => 'atendido']);
+        // Actualizar estado y línea de tiempo de la asignación
+        $lineaTiempo = $asignacion->linea_tiempo ?? [];
+        if (is_string($lineaTiempo)) {
+            $lineaTiempo = json_decode($lineaTiempo, true) ?? [];
+        }
+        $lineaTiempo['cierre'] = now()->toISOString();
+
+        $asignacion->update([
+            'estado_actual' => 'atendido',
+            'linea_tiempo'  => json_encode($lineaTiempo),
+        ]);
 
         // Marcar unidad como disponible
-        $asignacion->unidad->update(['disponible' => true]);
+        if ($asignacion->unidad) {
+            $asignacion->unidad->update(['disponible' => true]);
+        }
 
-        return redirect()->back()->with('success', 'Intervención finalizada correctamente. La incidencia ha sido atendida.');
+        return redirect()->back()->with('success', '✅ Intervención finalizada correctamente. La incidencia ha sido atendida.');
     }
 }

@@ -336,6 +336,25 @@
     </div>
 
     <!-- Recent {{ $isCiudadano ? 'Reportes' : ($isSerenazgo ? 'Incidencias Asignadas' : 'Incidencias') }} Table -->
+
+    {{-- ── Mensajes flash de sesión (success / error) ── --}}
+    @if(session('success'))
+    <div class="mb-4 flex items-center gap-3 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-green-800 shadow-sm" role="alert">
+        <svg class="h-5 w-5 flex-shrink-0 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+        </svg>
+        <span class="text-sm font-medium">{{ session('success') }}</span>
+    </div>
+    @endif
+    @if(session('error'))
+    <div class="mb-4 flex items-center gap-3 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-red-800 shadow-sm" role="alert">
+        <svg class="h-5 w-5 flex-shrink-0 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        <span class="text-sm font-medium">{{ session('error') }}</span>
+    </div>
+    @endif
+
     <div class="bg-white shadow overflow-hidden sm:rounded-lg">
         <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
             @if($isCiudadano)
