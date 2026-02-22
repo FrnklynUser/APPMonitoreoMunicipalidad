@@ -25,7 +25,7 @@
             <h3 class="text-lg leading-6 font-medium text-gray-900">Información General</h3>
         </div>
         <div class="px-4 py-5 sm:p-6">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">Código de Seguimiento</h4>
                     <p class="mt-1 text-sm text-gray-500 font-mono bg-gray-50 px-2 py-1 rounded">{{ $incidencia->codigo_incidencia }}</p>
@@ -163,7 +163,7 @@
         <div class="px-4 py-5 sm:p-6">
             <!-- Descripción del Incidente -->
             <div class="mb-6">
-                <h4 class="text-sm font-medium text-gray-500 mb-2">Descripción del Incidente</h4>
+                <h4 class="text-sm font-medium text-gray-500 mb-2">Detalles del incidente reportado</h4>
                 <div class="bg-gray-50 rounded-lg p-4 border border-gray-200">
                     <p class="text-sm text-gray-500">{{ $incidencia->descripcion }}</p>
                 </div>

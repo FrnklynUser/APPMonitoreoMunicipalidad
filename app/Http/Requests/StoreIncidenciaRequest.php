@@ -77,7 +77,7 @@ class StoreIncidenciaRequest extends FormRequest
     {
         return [
             'tipo_incidencia_id' => 'tipo de incidencia',
-            'descripcion' => 'descripción del incidente',
+            'descripcion' => 'detalles del incidente reportado',
             'latitud' => 'latitud',
             'longitud' => 'longitud',
             'precision_gps' => 'precisión GPS',

@@ -80,7 +80,7 @@
         <div class="px-4 py-5 sm:p-6">
             <!-- Descripción del Incidente -->
             <div class="mb-6">
-                <h4 class="text-sm font-medium text-gray-500 mb-2">Descripción del Incidente</h4>
+                <h4 class="text-sm font-medium text-gray-500 mb-2">Detalles del incidente reportado</h4>
                 <div class="bg-gray-50 rounded-lg p-4 border border-gray-200">
                     <p class="text-sm text-gray-500">{{ $asignacion->incidencia->descripcion ?? 'N/A' }}</p>
                 </div>

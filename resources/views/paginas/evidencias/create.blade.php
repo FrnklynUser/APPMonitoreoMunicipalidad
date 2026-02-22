@@ -133,7 +133,7 @@
                             <p id="email-ciudadano" class="mt-1 text-sm text-gray-900">-</p>
                         </div>
                         <div class="md:col-span-2">
-                            <h4 class="text-sm font-medium text-gray-500">Descripción del Incidente</h4>
+                            <h4 class="text-sm font-medium text-gray-500">Detalles del incidente reportado</h4>
                             <p id="descripcion-incidencia" class="mt-1 text-sm text-gray-900">-</p>
                         </div>
                     </div>

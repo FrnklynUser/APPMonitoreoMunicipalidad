@@ -3,14 +3,11 @@
         <h3 class="text-xl leading-6 font-bold text-gray-900">
             Información del Incidente
         </h3>
-        <p class="mt-2 text-base text-gray-500">
-            Detalles del incidente reportado
-        </p>
     </div>
     <div class="px-6 py-6 sm:p-8">
         <!-- Description -->
         <div class="mb-6">
-            <label for="descripcion" class="block text-sm font-medium text-gray-700">Descripción del Incidente</label>
+            <label for="descripcion" class="block text-sm font-medium text-gray-700">Detalles del incidente reportado</label>
             <textarea name="descripcion" id="descripcion" rows="4" required placeholder="Describa detalladamente lo que está sucediendo, incluyendo información relevante como personas involucradas, objetos, circunstancias, etc." class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4">{{ old('descripcion') }}</textarea>
             @error('descripcion')
                 <p class="mt-2 text-sm text-red-600">{{ $message }}</p>

@@ -80,7 +80,7 @@
                     </div>
                 </div>
                 <div class="md:col-span-2">
-                    <label class="block text-sm font-medium text-gray-700">Descripción del Incidente</label>
+                    <label class="block text-sm font-medium text-gray-700">Detalles del incidente reportado</label>
                     <div class="mt-1 bg-gray-50 rounded-lg p-4 border border-gray-200">
                         <p class="text-sm text-gray-500">{{ $asignacion->incidencia->descripcion ?? 'Sin descripción' }}</p>
                     </div>
