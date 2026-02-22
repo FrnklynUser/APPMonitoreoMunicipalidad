@@ -80,7 +80,7 @@
             <div class="px-6 py-6 sm:p-8">
                 <!-- Description -->
                 <div class="mb-6">
-                    <label for="descripcion" class="block text-sm font-medium text-gray-700">Detalles del incidente reportado</label>
+                    <label for="descripcion" class="block text-sm font-medium text-gray-700">Detalles del incidente reportado @if(auth()->user()->rol === 'ciudadano') <span class="text-red-500">*</span> @else (opcional) @endif</label>
                     <textarea name="descripcion" id="descripcion" rows="4" required placeholder="Describa detalladamente lo que está sucediendo..." class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4 {{ auth()->user()->rol === 'control_municipal' ? 'bg-gray-50 text-gray-500' : '' }}" {{ auth()->user()->rol === 'control_municipal' ? 'readonly' : '' }}>{{ old('descripcion', $incidencia->descripcion) }}</textarea>
                     @error('descripcion')
                         <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
@@ -97,7 +97,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                     <!-- Incident Type -->
                     <div>
-                        <label for="tipo_incidencia_id" class="block text-sm font-medium text-gray-700">Tipo de Incidencia</label>
+                        <label for="tipo_incidencia_id" class="block text-sm font-medium text-gray-700">Tipo de Incidencia @if(auth()->user()->rol === 'ciudadano') <span class="text-red-500">*</span> @else (opcional) @endif</label>
                         @if(auth()->user()->rol === 'control_municipal')
                             <input type="text" readonly class="mt-1 block w-full border-gray-200 bg-gray-50 rounded-md shadow-sm text-base py-3 px-4 text-gray-500" value="{{ $incidencia->tipoIncidencia->nombre ?? '—' }}">
                             <input type="hidden" name="tipo_incidencia_id" value="{{ $incidencia->tipo_incidencia_id }}">
@@ -118,7 +118,7 @@
 
                     <!-- Status -->
                     <div>
-                        <label for="estado" class="block text-sm font-medium text-gray-700">Estado</label>
+                        <label for="estado" class="block text-sm font-medium text-gray-700">Estado <span class="text-red-500">*</span></label>
                         @if(auth()->user()->rol === 'control_municipal')
                             <select name="estado" id="estado" required class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md">
                                 @if($incidencia->estado === 'pendiente')
@@ -140,7 +140,7 @@
 
                     <!-- GPS Precision (Auto-calculated) -->
                     <div>
-                        <label for="precision_gps" class="block text-sm font-medium text-gray-700">Precisión GPS</label>
+                        <label for="precision_gps" class="block text-sm font-medium text-gray-700">Precisión GPS @if(auth()->user()->rol === 'ciudadano') <span class="text-red-500">*</span> @else (opcional) @endif</label>
                         <input type="text" id="precision_gps_display" readonly class="mt-1 block w-full border-gray-200 bg-gray-50 rounded-md shadow-sm text-base py-3 px-4 text-gray-500" value="{{ $incidencia->precision_gps ? ucfirst($incidencia->precision_gps) . ' (Calculada automáticamente)' : 'Se calculará al actualizar ubicación' }}">
                         <input type="hidden" name="precision_gps" id="precision_gps" value="{{ $incidencia->precision_gps }}">
                         @error('precision_gps')
@@ -151,7 +151,7 @@
                     <!-- GPS Location - Botón solo para Control Municipal -->
                     <div class="md:col-span-2">
                         <div class="flex items-center justify-between mb-2">
-                            <label class="block text-sm font-medium text-gray-700">Ubicación GPS</label>
+                            <label class="block text-sm font-medium text-gray-700">Ubicación GPS @if(auth()->user()->rol === 'ciudadano') <span class="text-red-500">*</span> @else (opcional) @endif</label>
                         </div>
                         <div class="grid grid-cols-2 gap-4">
                             <div>

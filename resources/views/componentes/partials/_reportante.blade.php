@@ -106,7 +106,7 @@
             <!-- Domicilio -->
             <div class="md:col-span-2">
                 <label for="domicilio" class="block text-base font-medium text-gray-700">
-                    Domicilio
+                    Domicilio (opcional)
                 </label>
                 <input 
                     type="text" 

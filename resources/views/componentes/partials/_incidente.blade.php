@@ -3,11 +3,14 @@
         <h3 class="text-xl leading-6 font-bold text-gray-900">
             Información del Incidente
         </h3>
+        <p class="mt-2 text-sm text-gray-500">
+            Los campos marcados con <span class="text-red-500">*</span> son obligatorios.
+        </p>
     </div>
     <div class="px-6 py-6 sm:p-8">
         <!-- Description -->
         <div class="mb-6">
-            <label for="descripcion" class="block text-sm font-medium text-gray-700">Detalles del incidente reportado</label>
+            <label for="descripcion" class="block text-sm font-medium text-gray-700">Detalles del incidente reportado <span class="text-red-500">*</span></label>
             <textarea name="descripcion" id="descripcion" rows="4" required placeholder="Describa detalladamente lo que está sucediendo, incluyendo información relevante como personas involucradas, objetos, circunstancias, etc." class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4">{{ old('descripcion') }}</textarea>
             @error('descripcion')
                 <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
@@ -17,7 +20,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
             <!-- Incident Type -->
             <div>
-                <label for="tipo_incidencia_id" class="block text-sm font-medium text-gray-700">Tipo de Incidencia</label>
+                <label for="tipo_incidencia_id" class="block text-sm font-medium text-gray-700">Tipo de Incidencia <span class="text-red-500">*</span></label>
                 <select name="tipo_incidencia_id" id="tipo_incidencia_id" required class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md">
                     <option value="">Seleccione...</option>
                     @foreach($tiposIncidencia as $tipo)
@@ -31,7 +34,7 @@
 
             <!-- GPS Precision (Auto-calculated) -->
             <div>
-                <label for="precision_gps" class="block text-sm font-medium text-gray-700">Precisión GPS</label>
+                <label for="precision_gps" class="block text-sm font-medium text-gray-700">Precisión GPS (opcional)</label>
                 <input type="text" id="precision_gps_display" readonly class="mt-1 block w-full border-gray-200 bg-gray-50 rounded-md shadow-sm text-base py-3 px-4" value="Se calculará automáticamente">
                 <input type="hidden" name="precision_gps" id="precision_gps" value="">
                 @error('precision_gps')
@@ -42,7 +45,7 @@
             <!-- GPS Location (Auto-obtained) -->
             <div class="md:col-span-2">
                 <div class="flex items-center justify-between mb-2">
-                    <label class="block text-sm font-medium text-gray-700">Ubicación GPS</label>
+                    <label class="block text-sm font-medium text-gray-700">Ubicación GPS <span class="text-red-500">*</span></label>
                     <div class="flex space-x-2">
                         <button type="button" id="getLocationBtn" class="inline-flex items-center px-3 py-1 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
                             <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">

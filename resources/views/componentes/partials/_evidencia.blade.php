@@ -4,7 +4,7 @@
             Evidencia del Incidente
         </h3>
         <p class="mt-2 text-base text-gray-500">
-            Suba imágenes y videos relacionados con el incidente
+            Suba imágenes y videos relacionados con el incidente. <strong class="text-red-600">Mínimo 1 foto o video requerido</strong>.
         </p>
     </div>
     <div class="px-6 py-6 sm:p-8">
