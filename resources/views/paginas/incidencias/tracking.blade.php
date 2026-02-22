@@ -218,6 +218,10 @@
             </div>
             
             <!-- Map Visualization -->
+            <div class="mt-4">
+                <h4 class="text-sm font-medium text-gray-500 mb-3">Visualización en Mapa</h4>
+                <div id="map" style="height: 350px; width: 100%; border-radius: 0.5rem; border: 1px solid #e5e7eb;" data-lat="{{ $incidencia->latitud }}" data-lng="{{ $incidencia->longitud }}" data-codigo="{{ $incidencia->codigo_incidencia }}" data-tipo="{{ $incidencia->tipoIncidencia->nombre ?? 'N/A' }}" data-estado="{{ $incidencia->estado }}" data-precision="{{ $incidencia->precision_gps }}"></div>
+            </div>
         </div>
     </div>
 
