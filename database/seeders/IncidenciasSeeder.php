@@ -9,140 +9,226 @@ class IncidenciasSeeder extends Seeder
 {
     public function run(): void
     {
-        // Obtener usuario ciudadano (cualquiera)
-        $ciudadano = DB::table('users')->where('rol', 'ciudadano')->first();
-        
-        if (!$ciudadano) {
-            $this->command->warn('❌ No se encontró el usuario ciudadano. Ejecute UserSeeder primero:');
+        // ── Obtener ciudadanos de prueba ─────────────────────────────────────
+        $ciudadanos = DB::table('users')->where('rol', 'ciudadano')->get();
+
+        if ($ciudadanos->isEmpty()) {
+            $this->command->warn('❌ No se encontraron usuarios ciudadano. Ejecute UserSeeder primero:');
             $this->command->warn('   php artisan db:seed --class=UserSeeder');
             return;
         }
 
-        // Obtener tipo de incidencia (Robo/Hurto)
-        $tipoRobo = DB::table('tipos_incidencias')->where('nombre', 'Robo / Hurto')->first();
-        
+        // Ciudadanos individuales (para asignar reportante por incidencia)
+        $ciudadano1 = $ciudadanos->first();
+        $ciudadano2 = $ciudadanos->count() > 1 ? $ciudadanos[1] : $ciudadano1;
+        $ciudadano3 = $ciudadanos->count() > 2 ? $ciudadanos[2] : $ciudadano1;
+
+        // ── Tipos de incidencia ──────────────────────────────────────────────
+        $tipoRobo      = DB::table('tipos_incidencias')->where('nombre', 'Robo / Hurto')->first();
+        $tipoViolencia = DB::table('tipos_incidencias')->where('nombre', 'Violencia / Agresión')->first();
+        $tipoDisturbio = DB::table('tipos_incidencias')->where('nombre', 'Disturbios')->first();
+        $tipoAccidente = DB::table('tipos_incidencias')->where('nombre', 'Accidente de Tránsito')->first();
+        $tipoVandalismo= DB::table('tipos_incidencias')->where('nombre', 'Vandalismo')->first();
+
         if (!$tipoRobo) {
-            $this->command->warn('❌ No se encontró el tipo de incidencia. Ejecute TiposIncidenciasSeeder primero:');
+            $this->command->warn('❌ No se encontraron tipos de incidencia. Ejecute TiposIncidenciasSeeder primero:');
             $this->command->warn('   php artisan db:seed --class=TiposIncidenciasSeeder');
             return;
         }
 
-        // Obtener una unidad disponible
-        $unidad = DB::table('unidades')->where('disponible', true)->first();
-        
-        if (!$unidad) {
-            $this->command->warn('❌ No se encontró unidad disponible. Ejecute UnidadesSeeder primero:');
+        // Fallback: si no existen algunos tipos, usar el primero disponible
+        $tipoViolencia  = $tipoViolencia  ?? $tipoRobo;
+        $tipoDisturbio  = $tipoDisturbio  ?? $tipoRobo;
+        $tipoAccidente  = $tipoAccidente  ?? $tipoRobo;
+        $tipoVandalismo = $tipoVandalismo ?? $tipoRobo;
+
+        // ── Unidades disponibles ─────────────────────────────────────────────
+        $unidades = DB::table('unidades')->where('disponible', true)->get();
+
+        if ($unidades->isEmpty()) {
+            $this->command->warn('❌ No se encontraron unidades disponibles. Ejecute UnidadesSeeder primero:');
             $this->command->warn('   php artisan db:seed --class=UnidadesSeeder');
             return;
         }
 
-        // Obtener usuario control municipal para registrar asignación
+        $unidad1 = $unidades->first();
+        $unidad2 = $unidades->count() > 1 ? $unidades[1] : $unidad1;
+
+        // ── Usuario Control Municipal ────────────────────────────────────────
         $controlMunicipal = DB::table('users')->where('rol', 'control_municipal')->first();
 
-        // Coordenadas de Chiclayo
-        $latitud = -6.7731;
-        $longitud = -79.8409;
+        $fecha = now();
+        $prefijo = 'INC-' . $fecha->format('Ymd');
 
-        // Crear incidencia de prueba 1 (pendiente - sin asignar)
-        $incidenciaId1 = DB::table('incidencias')->insertGetId([
-            'codigo_incidencia' => 'INC-' . date('Ymd') . '-001',
-            'usuario_id' => $ciudadano->id,
-            'tipo_incidencia_id' => $tipoRobo->id,
-            'estado' => 'pendiente',
-            'descripcion' => 'Se reporta un intento de robo en la zona. Un sujeto en motocicleta intentó arrebatar el celular a un transeúnte cerca de la Plaza de Armas.',
-            'latitud' => $latitud,
-            'longitud' => $longitud,
-            'precision_gps' => 'alta',
-            'fecha_registro' => now(),
-            'created_at' => now(),
-            'updated_at' => now(),
+        // ════════════════════════════════════════════════════════════════════
+        // INCIDENCIA 1 — Pendiente (recién reportada, sin evaluar)
+        // ════════════════════════════════════════════════════════════════════
+        DB::table('incidencias')->insert([
+            'codigo_incidencia' => $prefijo . '-001',
+            'tipo_usuario'      => 'ciudadano',
+            'codigo_usuario'    => 'CIU-' . str_pad($ciudadano1->id, 5, '0', STR_PAD_LEFT),
+            'usuario_id'        => $ciudadano1->id,
+            'tipo_incidencia_id'=> $tipoRobo->id,
+            'estado'            => 'pendiente',
+            'prioridad'         => 'alta',
+            'zona'              => 'Centro Histórico',
+            'descripcion'       => 'Se reporta intento de robo cerca de la Plaza de Armas. Un sujeto en motocicleta intentó arrebatar el celular a un transeúnte. La víctima fue el Sr. ' . $ciudadano1->name . ' ' . $ciudadano1->apellidos . ' (DNI: ' . $ciudadano1->dni . ').',
+            'latitud'           => -6.7731,
+            'longitud'          => -79.8409,
+            'precision_gps'     => 'alta',
+            'fecha_registro'    => $fecha,
+            'created_at'        => $fecha,
+            'updated_at'        => $fecha,
         ]);
 
-        // Crear incidencia de prueba 2 (asignada - para serenazgo)
-        $incidenciaId2 = DB::table('incidencias')->insertGetId([
-            'codigo_incidencia' => 'INC-' . date('Ymd') . '-002',
-            'usuario_id' => $ciudadano->id,
-            'tipo_incidencia_id' => $tipoRobo->id,
-            'estado' => 'asignado',
-            'descripcion' => 'Reporte de actividad sospechosa en la zona del mercado. Se requiere verificación de serenazgo.',
-            'latitud' => -6.7715,
-            'longitud' => -79.8390,
-            'precision_gps' => 'media',
-            'fecha_registro' => now(),
-            'created_at' => now(),
-            'updated_at' => now(),
+        // ════════════════════════════════════════════════════════════════════
+        // INCIDENCIA 2 — En Evaluación (Control Municipal la está revisando)
+        // ════════════════════════════════════════════════════════════════════
+        DB::table('incidencias')->insert([
+            'codigo_incidencia' => $prefijo . '-002',
+            'tipo_usuario'      => 'ciudadano',
+            'codigo_usuario'    => 'CIU-' . str_pad($ciudadano2->id, 5, '0', STR_PAD_LEFT),
+            'usuario_id'        => $ciudadano2->id,
+            'tipo_incidencia_id'=> $tipoViolencia->id,
+            'estado'            => 'en_evaluacion',
+            'prioridad'         => 'urgente',
+            'zona'              => 'Mercado Moshoqueque',
+            'descripcion'       => 'Reporte de pelea en la zona del mercado. Ciudadana ' . $ciudadano2->name . ' ' . ($ciudadano2->apellidos ?? '') . ' reporta agresión verbal y física entre dos personas. Se está verificando la información antes de despachar unidad.',
+            'latitud'           => -6.7510,
+            'longitud'          => -79.8290,
+            'precision_gps'     => 'media',
+            'fecha_registro'    => $fecha->copy()->subMinutes(25),
+            'created_at'        => $fecha->copy()->subMinutes(25),
+            'updated_at'        => $fecha,
         ]);
 
-        // Crear incidencia de prueba 3 (en_proceso - para serenazgo)
+        // ════════════════════════════════════════════════════════════════════
+        // INCIDENCIA 3 — Asignada (despachada a serenazgo, pendiente llegada)
+        // ════════════════════════════════════════════════════════════════════
         $incidenciaId3 = DB::table('incidencias')->insertGetId([
-            'codigo_incidencia' => 'INC-' . date('Ymd') . '-003',
-            'usuario_id' => $ciudadano->id,
-            'tipo_incidencia_id' => $tipoRobo->id,
-            'estado' => 'en_proceso',
-            'descripcion' => 'Ruido excesivo en la vía pública. Vecinos reportan música alta en horario nocturno.',
-            'latitud' => -6.7750,
-            'longitud' => -79.8420,
-            'precision_gps' => 'alta',
-            'fecha_registro' => now(),
-            'created_at' => now(),
-            'updated_at' => now(),
+            'codigo_incidencia' => $prefijo . '-003',
+            'tipo_usuario'      => 'ciudadano',
+            'codigo_usuario'    => 'CIU-' . str_pad($ciudadano3->id, 5, '0', STR_PAD_LEFT),
+            'usuario_id'        => $ciudadano3->id,
+            'tipo_incidencia_id'=> $tipoDisturbio->id,
+            'estado'            => 'asignado',
+            'prioridad'         => 'media',
+            'zona'              => 'Av. Augusto B. Leguía',
+            'descripcion'       => 'Ruido excesivo en vía pública. Vecinos del sector reportan música a alto volumen en horario nocturno. El ciudadano ' . $ciudadano3->name . ' (correo: ' . $ciudadano3->email . ') solicita intervención inmediata.',
+            'latitud'           => -6.7750,
+            'longitud'          => -79.8420,
+            'precision_gps'     => 'alta',
+            'fecha_registro'    => $fecha->copy()->subMinutes(40),
+            'fecha_asignacion'  => $fecha->copy()->subMinutes(15),
+            'created_at'        => $fecha->copy()->subMinutes(40),
+            'updated_at'        => $fecha->copy()->subMinutes(15),
         ]);
 
-        // Crear asignaciones para las incidencias 2 y 3
+        // ════════════════════════════════════════════════════════════════════
+        // INCIDENCIA 4 — En Proceso (serenazgo ya está en el lugar)
+        // ════════════════════════════════════════════════════════════════════
+        $incidenciaId4 = DB::table('incidencias')->insertGetId([
+            'codigo_incidencia' => $prefijo . '-004',
+            'tipo_usuario'      => 'ciudadano',
+            'codigo_usuario'    => 'CIU-' . str_pad($ciudadano1->id, 5, '0', STR_PAD_LEFT),
+            'usuario_id'        => $ciudadano1->id,
+            'tipo_incidencia_id'=> $tipoAccidente->id,
+            'estado'            => 'en_proceso',
+            'prioridad'         => 'alta',
+            'zona'              => 'Ovalo Real Plaza',
+            'descripcion'       => 'Accidente de tránsito entre mototaxi y automóvil. Hay un herido leve. La unidad ya está en el lugar atendiendo a los involucrados y coordinando con el SAMU.',
+            'latitud'           => -6.7688,
+            'longitud'          => -79.8450,
+            'precision_gps'     => 'alta',
+            'fecha_registro'    => $fecha->copy()->subMinutes(60),
+            'fecha_asignacion'  => $fecha->copy()->subMinutes(50),
+            'fecha_llegada'     => $fecha->copy()->subMinutes(42),
+            'created_at'        => $fecha->copy()->subMinutes(60),
+            'updated_at'        => $fecha->copy()->subMinutes(42),
+        ]);
+
+        // ════════════════════════════════════════════════════════════════════
+        // INCIDENCIA 5 — Atendida (caso cerrado exitosamente)
+        // ════════════════════════════════════════════════════════════════════
+        DB::table('incidencias')->insert([
+            'codigo_incidencia' => $prefijo . '-005',
+            'tipo_usuario'      => 'ciudadano',
+            'codigo_usuario'    => 'CIU-' . str_pad($ciudadano2->id, 5, '0', STR_PAD_LEFT),
+            'usuario_id'        => $ciudadano2->id,
+            'tipo_incidencia_id'=> $tipoVandalismo->id,
+            'estado'            => 'atendido',
+            'prioridad'         => 'baja',
+            'zona'              => 'Parque Las Musas',
+            'descripcion'       => 'Vandalismo en bancas del parque. Grafitis en muros del área pública. La unidad de serenazgo identificó a los responsables y notificó a la fiscalía. Caso cerrado.',
+            'latitud'           => -6.7800,
+            'longitud'          => -79.8350,
+            'precision_gps'     => 'media',
+            'fecha_registro'    => $fecha->copy()->subHours(3),
+            'fecha_asignacion'  => $fecha->copy()->subHours(2)->subMinutes(45),
+            'fecha_llegada'     => $fecha->copy()->subHours(2)->subMinutes(30),
+            'fecha_cierre'      => $fecha->copy()->subHours(1),
+            'created_at'        => $fecha->copy()->subHours(3),
+            'updated_at'        => $fecha->copy()->subHours(1),
+        ]);
+
+        // ════════════════════════════════════════════════════════════════════
+        // ASIGNACIONES para incidencias 3 y 4
+        // ════════════════════════════════════════════════════════════════════
         if ($controlMunicipal) {
-            // Asignar incidencia 2 a una unidad
+            // Asignación para INC-003 (asignado)
             DB::table('asignaciones')->insert([
-                'incidencia_id' => $incidenciaId2,
-                'unidad_id' => $unidad->id,
+                'incidencia_id'       => $incidenciaId3,
+                'unidad_id'           => $unidad1->id,
                 'usuario_registro_id' => $controlMunicipal->id,
-                'mensaje' => 'Se requiere verificación inmediata en la zona reportada.',
-                'fecha_asignacion' => now(),
-                'hora_asignacion' => now(),
-                'estado_actual' => 'asignado',
-                'linea_tiempo' => json_encode([
-                    'registro' => now()->toISOString(),
-                    'asignacion' => now()->toISOString(),
+                'mensaje'             => 'Se requiere intervención por disturbio sonoro en zona residencial. Verificar y solicitar cese de ruidos.',
+                'fecha_asignacion'    => $fecha->copy()->subMinutes(15),
+                'hora_asignacion'     => $fecha->copy()->subMinutes(15),
+                'estado_actual'       => 'asignado',
+                'linea_tiempo'        => json_encode([
+                    'registro'   => $fecha->copy()->subMinutes(40)->toISOString(),
+                    'asignacion' => $fecha->copy()->subMinutes(15)->toISOString(),
                 ]),
-                'created_at' => now(),
-                'updated_at' => now(),
+                'created_at'          => $fecha->copy()->subMinutes(15),
+                'updated_at'          => $fecha->copy()->subMinutes(15),
             ]);
 
-            // Asignar incidencia 3 a otra unidad si existe
-            $unidad2 = DB::table('unidades')->where('id', '!=', $unidad->id)->where('disponible', true)->first();
-            if ($unidad2) {
-                DB::table('asignaciones')->insert([
-                    'incidencia_id' => $incidenciaId3,
-                    'unidad_id' => $unidad2->id,
-                    'usuario_registro_id' => $controlMunicipal->id,
-                    'mensaje' => 'Verificación de ruido en zona residencial.',
-                    'fecha_asignacion' => now(),
-                    'hora_asignacion' => now(),
-                    'estado_actual' => 'en_proceso',
-                    'linea_tiempo' => json_encode([
-                        'registro' => now()->toISOString(),
-                        'asignacion' => now()->toISOString(),
-                        'inicio_atencion' => now()->toISOString(),
-                    ]),
-                    'created_at' => now(),
-                    'updated_at' => now(),
-                ]);
-                
-                // Marcar unidad 2 como no disponible
-                DB::table('unidades')->where('id', $unidad2->id)->update(['disponible' => false]);
-            }
-            
-            // Marcar unidad 1 como no disponible
-            DB::table('unidades')->where('id', $unidad->id)->update(['disponible' => false]);
+            // Asignación para INC-004 (en_proceso)
+            DB::table('asignaciones')->insert([
+                'incidencia_id'       => $incidenciaId4,
+                'unidad_id'           => $unidad2->id,
+                'usuario_registro_id' => $controlMunicipal->id,
+                'mensaje'             => 'Accidente con herido. Coordinar con SAMU. Asegurar el perímetro y elaborar informe.',
+                'fecha_asignacion'    => $fecha->copy()->subMinutes(50),
+                'hora_asignacion'     => $fecha->copy()->subMinutes(50),
+                'estado_actual'       => 'en_proceso',
+                'linea_tiempo'        => json_encode([
+                    'registro'        => $fecha->copy()->subMinutes(60)->toISOString(),
+                    'asignacion'      => $fecha->copy()->subMinutes(50)->toISOString(),
+                    'inicio_atencion' => $fecha->copy()->subMinutes(42)->toISOString(),
+                ]),
+                'created_at'          => $fecha->copy()->subMinutes(50),
+                'updated_at'          => $fecha->copy()->subMinutes(42),
+            ]);
+
+            // Marcar unidades como no disponibles (están ocupadas)
+            DB::table('unidades')->where('id', $unidad1->id)->update(['disponible' => false]);
+            DB::table('unidades')->where('id', $unidad2->id)->update(['disponible' => false]);
         }
 
+        // ── Resumen en consola ───────────────────────────────────────────────
         $this->command->info('');
-        $this->command->info('✅ Incidencias de prueba creadas exitosamente:');
-        $this->command->info('   📋 INC-' . date('Ymd') . '-001 - Estado: Pendiente (sin asignar)');
-        $this->command->info('   📋 INC-' . date('Ymd') . '-002 - Estado: Asignado (para serenazgo)');
-        $this->command->info('   📋 INC-' . date('Ymd') . '-003 - Estado: En Proceso (para serenazgo)');
+        $this->command->info('✅ IncidenciasSeeder: Incidencias de prueba creadas exitosamente');
+        $this->command->info('');
+        $this->command->info('   📋 ' . $prefijo . '-001 → Estado: Pendiente    | Prioridad: Alta    | Zona: Centro Histórico');
+        $this->command->info('   📋 ' . $prefijo . '-002 → Estado: En Evaluación| Prioridad: Urgente | Zona: Mercado Moshoqueque');
+        $this->command->info('   📋 ' . $prefijo . '-003 → Estado: Asignado     | Prioridad: Media   | Zona: Av. Leguía');
+        $this->command->info('   📋 ' . $prefijo . '-004 → Estado: En Proceso   | Prioridad: Alta    | Zona: Ovalo Real Plaza');
+        $this->command->info('   📋 ' . $prefijo . '-005 → Estado: Atendido     | Prioridad: Baja    | Zona: Parque Las Musas');
         $this->command->info('');
         $this->command->info('🔑 Credenciales de prueba:');
-        $this->command->info('   👤 Ciudadano: ' . $ciudadano->email);
-        $this->command->info('   🖥️ Control Municipal: ' . ($controlMunicipal ? $controlMunicipal->email : 'N/A'));
+        $this->command->info('   👤 Ciudadano 1 : ' . $ciudadano1->email . ' / ciudadano123');
+        $this->command->info('   👤 Ciudadano 2 : ' . $ciudadano2->email . ' / ciudadano456');
+        $this->command->info('   👤 Ciudadano 3 : ' . $ciudadano3->email . ' / ciudadano789');
+        $this->command->info('   🏛️  Control Mun.: ' . ($controlMunicipal ? $controlMunicipal->email : 'N/A') . ' / control123');
     }
 }
