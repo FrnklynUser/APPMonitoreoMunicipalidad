@@ -104,11 +104,11 @@
                         <label for="estado" class="block text-sm font-medium text-gray-700">Estado de Gestión</label>
                         <select name="estado" id="estado" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md shadow-sm border">
                             <option value="todas">Todas las incidencias</option>
-                            <option value="pendiente" {{ request('estado') == 'pendiente' ? 'selected' : '' }}>Pendientes de revisión</option>
+                            <option value="pendiente" {{ request('estado') == 'pendiente' ? 'selected' : '' }}>Pendientes</option>
                             <option value="en_evaluacion" {{ request('estado') == 'en_evaluacion' ? 'selected' : '' }}>En evaluación</option>
-                            <option value="asignado" {{ request('estado') == 'asignado' ? 'selected' : '' }}>Derivadas</option>
+                            <option value="asignado" {{ request('estado') == 'asignado' ? 'selected' : '' }}>Asignadas</option>
                             <option value="en_proceso" {{ request('estado') == 'en_proceso' ? 'selected' : '' }}>En proceso</option>
-                            <option value="cerradas" {{ request('estado') == 'cerradas' ? 'selected' : '' }}>Cerradas</option>
+                            <option value="cerradas" {{ request('estado') == 'cerradas' ? 'selected' : '' }}>Atendidas</option>
                         </select>
                     </div>
 
@@ -326,7 +326,7 @@
                     </div>
                     <div class="ml-5 w-0 flex-1">
                         <dl>
-                            <dt class="text-sm font-medium text-gray-500 truncate">Cerrados</dt>
+                            <dt class="text-sm font-medium text-gray-500 truncate">Atendidos</dt>
                             <dd class="text-2xl font-semibold text-gray-900">{{ $incidenciasCerradas }}</dd>
                         </dl>
                     </div>

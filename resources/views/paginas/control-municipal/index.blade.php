@@ -107,9 +107,9 @@
                                         'no_procede' => 'bg-gray-100 text-gray-800',
                                     ];
                                     $estadoLabels = [
-                                        'pendiente' => 'Por Revisar',
+                                        'pendiente' => 'Pendiente',
                                         'en_evaluacion' => 'En Evaluación',
-                                        'asignado' => 'Derivada',
+                                        'asignado' => 'Asignada',
                                         'en_proceso' => 'En Proceso',
                                         'atendido' => 'Atendida',
                                         'no_procede' => 'Cerrada (NP)',
@@ -184,7 +184,7 @@
                     </div>
                     <div class="flex items-center">
                         <div class="w-3 h-3 bg-blue-500 rounded-full mr-2"></div>
-                        <span class="text-gray-700">Derivada</span>
+                        <span class="text-gray-700">Asignada</span>
                     </div>
                     <div class="flex items-center">
                         <div class="w-3 h-3 bg-purple-500 rounded-full mr-2"></div>
