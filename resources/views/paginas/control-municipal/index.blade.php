@@ -32,23 +32,23 @@
                 <table class="min-w-full divide-y divide-gray-200">
                     <thead class="bg-gray-50">
                         <tr>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Código</th>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tipo / Prioridad</th>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Ciudadano</th>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Ubicación / Zona</th>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Estado</th>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Fecha</th>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Acciones</th>
+                            <th scope="col" class="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Código</th>
+                            <th scope="col" class="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tipo / Prioridad</th>
+                            <th scope="col" class="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Ciudadano</th>
+                            <th scope="col" class="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Ubicación / Zona</th>
+                            <th scope="col" class="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Estado</th>
+                            <th scope="col" class="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Fecha</th>
+                            <th scope="col" class="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Acciones</th>
                         </tr>
                     </thead>
                     <tbody class="bg-white divide-y divide-gray-200" id="tablaIncidencias">
                         @forelse($incidencias as $incidencia)
                         <tr class="hover:bg-gray-50" data-tipo="{{ $incidencia->tipo_incidencia_id }}">
-                            <td class="px-6 py-4 whitespace-nowrap">
+                            <td class="px-3 py-4 whitespace-nowrap">
                                 <div class="text-sm font-bold text-blue-600">{{ $incidencia->codigo_incidencia }}</div>
                                 <div class="text-xs text-gray-500">ID: #{{ $incidencia->id }}</div>
                             </td>
-                            <td class="px-6 py-4 whitespace-nowrap">
+                            <td class="px-3 py-4 whitespace-nowrap">
                                 <div class="text-sm text-gray-900">{{ $incidencia->tipoIncidencia->nombre ?? 'N/A' }}</div>
                                 <div class="mt-1">
                                     @php
@@ -65,19 +65,12 @@
                                     </span>
                                 </div>
                             </td>
-                            <td class="px-6 py-4 whitespace-nowrap">
-                                <div class="flex items-center">
-                                    <div class="flex-shrink-0 h-8 w-8 bg-gray-200 rounded-full flex items-center justify-center">
-                                        <span class="text-xs font-medium text-gray-600">{{ substr($incidencia->usuario->name ?? 'N', 0, 1) }}</span>
-                                    </div>
-                                    <div class="ml-4">
-                                        <div class="text-sm font-medium text-gray-900">{{ $incidencia->usuario->name ?? 'N/A' }}</div>
-                                        <div class="text-xs text-gray-500">{{ $incidencia->usuario->email ?? 'N/A' }}</div>
-                                        <div class="text-xs text-gray-400">DNI: {{ $incidencia->usuario->dni ?? 'Pendiente' }}</div>
-                                    </div>
-                                </div>
+                            <td class="px-3 py-4 whitespace-nowrap">
+                                <div class="text-sm font-medium text-gray-900">{{ $incidencia->usuario->name ?? 'N/A' }}</div>
+                                <div class="text-xs text-gray-500">{{ $incidencia->usuario->email ?? 'N/A' }}</div>
+                                <div class="text-xs text-gray-400">DNI: {{ $incidencia->usuario->dni ?? 'Pendiente' }}</div>
                             </td>
-                            <td class="px-6 py-4 whitespace-nowrap">
+                            <td class="px-3 py-4 whitespace-nowrap">
                                 <div class="text-sm text-gray-900 font-medium">
                                     <a href="https://www.google.com/maps?q={{ $incidencia->latitud }},{{ $incidencia->longitud }}" 
                                        target="_blank" 
@@ -89,11 +82,8 @@
                                         {{ $incidencia->zona ?? 'Sector General' }}
                                     </a>
                                 </div>
-                                <div class="text-xs text-gray-500 mt-1">
-                                    {{ number_format($incidencia->latitud, 4) }}, {{ number_format($incidencia->longitud, 4) }}
-                                </div>
                             </td>
-                            <td class="px-6 py-4 whitespace-nowrap">
+                            <td class="px-3 py-4 whitespace-nowrap">
                                 @php
                                     $estadoColors = [
                                         'pendiente' => 'bg-yellow-100 text-yellow-800',
@@ -114,23 +104,23 @@
                                     $eColor = $estadoColors[$incidencia->estado] ?? 'bg-gray-100 text-gray-800';
                                     $eLabel = $estadoLabels[$incidencia->estado] ?? ucfirst($incidencia->estado);
                                 @endphp
-                                <span class="px-3 py-1 inline-flex text-xs leading-5 font-bold rounded-full {{ $eColor }}">
+                                <span class="px-2 py-0.5 inline-flex text-xs leading-4 font-bold rounded-md {{ $eColor }}">
                                     {{ $eLabel }}
                                 </span>
                             </td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                                <div class="text-xs">{{ $incidencia->fecha_registro ? $incidencia->fecha_registro->setTimezone('America/Lima')->format('d/m/Y') : ($incidencia->created_at ? $incidencia->created_at->setTimezone('America/Lima')->format('d/m/Y') : '—') }}</div>
-                                <div class="text-sm font-medium">{{ $incidencia->fecha_registro ? $incidencia->fecha_registro->setTimezone('America/Lima')->format('h:i A') : ($incidencia->created_at ? $incidencia->created_at->setTimezone('America/Lima')->format('h:i A') : '—') }}</div>
+                            <td class="px-3 py-4 whitespace-nowrap">
+                                <div class="font-medium text-gray-900">{{ $incidencia->fecha_registro ? $incidencia->fecha_registro->setTimezone('America/Lima')->format('d/m/Y') : ($incidencia->created_at ? $incidencia->created_at->setTimezone('America/Lima')->format('d/m/Y') : '—') }}</div>
+                                <div class="text-gray-500">{{ $incidencia->fecha_registro ? $incidencia->fecha_registro->setTimezone('America/Lima')->format('h:i A') : ($incidencia->created_at ? $incidencia->created_at->setTimezone('America/Lima')->format('h:i A') : '—') }}</div>
                             </td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                                <div class="flex items-center space-x-3">
+                            <td class="px-3 py-4 whitespace-nowrap text-sm font-medium">
+                                <div class="flex items-center space-x-1">
                                     <a href="{{ route('control-municipal.incidencias.show', $incidencia->id) }}" 
-                                       class="text-blue-600 hover:text-blue-900 bg-blue-50 px-3 py-1.5 rounded-md transition-colors">
+                                       class="text-blue-600 hover:text-blue-900 bg-blue-50 px-2 py-1 rounded-md transition-colors border border-blue-100">
                                         Gestionar
                                     </a>
                                     @if($incidencia->estado === 'pendiente')
                                     <button onclick="mostrarModalAsignacionAvanzada({{ $incidencia->id }}, '{{ $incidencia->codigo_incidencia }}')" 
-                                            class="text-green-600 hover:text-green-900 bg-green-50 px-3 py-1.5 rounded-md transition-colors">
+                                            class="text-green-600 hover:text-green-900 bg-green-50 px-2 py-1 rounded-md transition-colors border border-green-100">
                                         Derivar
                                     </button>
                                     @endif
