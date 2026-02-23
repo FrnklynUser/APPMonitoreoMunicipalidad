@@ -522,11 +522,17 @@
                 </table>
             </div>
             
-            @if($incidenciasRecientes instanceof \Illuminate\Pagination\LengthAwarePaginator && $incidenciasRecientes->hasPages())
-                <div class="mt-4 px-4 py-3 border-t border-gray-200">
-                    {{ $incidenciasRecientes->links() }}
+            <!-- Pagination and Summary -->
+            <div class="mt-4 px-4 py-4 border-t border-gray-100">
+                <div class="flex flex-col sm:flex-row justify-between items-center text-sm text-gray-600">
+                    <div class="mb-3 sm:mb-0">
+                        Mostrando <span class="inline-flex items-center justify-center px-2 py-0.5 min-w-[2rem] rounded-md text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200 shadow-sm mx-1">{{ $incidenciasRecientes->total() }}</span> registros en total
+                    </div>
+                    @if($incidenciasRecientes instanceof \Illuminate\Pagination\LengthAwarePaginator)
+                        {{ $incidenciasRecientes->links('vendor.pagination.tailwind_custom') }}
+                    @endif
                 </div>
-            @endif
+            </div>
         </div>
     </div>
 </div>

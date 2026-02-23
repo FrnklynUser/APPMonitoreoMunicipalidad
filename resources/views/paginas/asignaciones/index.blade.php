@@ -66,9 +66,14 @@
                 </table>
             </div>
 
-            <!-- Pagination -->
-            <div class="mt-6">
-                {{ $asignaciones->links() }}
+            <!-- Pagination and Summary -->
+            <div class="mt-6 border-t border-gray-100 pt-5">
+                <div class="flex flex-col sm:flex-row justify-between items-center text-sm text-gray-600">
+                    <div class="mb-3 sm:mb-0">
+                            Mostrando <span class="inline-flex items-center justify-center px-2 py-0.5 min-w-[2rem] rounded-md text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200 shadow-sm mx-1">{{ $asignaciones->total() }}</span> registros en total
+                    </div>
+                    {{ $asignaciones->links('vendor.pagination.tailwind_custom') }}
+                </div>
             </div>
         </div>
     </div>

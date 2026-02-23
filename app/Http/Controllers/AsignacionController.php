@@ -18,7 +18,7 @@ class AsignacionController extends Controller
         $this->authorize('viewAny', Asignacion::class);
         $user = Auth::user();
         
-        $asignaciones = Asignacion::with(['incidencia.tipoIncidencia', 'unidad', 'usuarioRegistro'])->latest()->paginate(10);
+        $asignaciones = Asignacion::with(['incidencia.tipoIncidencia', 'unidad', 'usuarioRegistro'])->latest()->paginate(5);
         return view('paginas.asignaciones.index', compact('asignaciones'));
     }
 

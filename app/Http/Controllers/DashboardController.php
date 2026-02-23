@@ -55,8 +55,7 @@ class DashboardController extends Controller
 
             $incidenciasRecientes = $baseQuery->with(['tipoIncidencia', 'asignaciones.unidad'])
                 ->orderBy('created_at', 'desc')
-                ->take(10)
-                ->get();
+                ->paginate(5);
 
             $tiposIncidencia = TipoIncidencia::orderBy('nombre')->get();
             $unidades = collect();
@@ -108,7 +107,7 @@ class DashboardController extends Controller
             }
 
             // Paginated list for dashboard
-            $incidenciasRecientes = $query->latest()->paginate(10)->withQueryString();
+            $incidenciasRecientes = $query->latest()->paginate(5)->withQueryString();
 
             $totalIncidencias = Incidencia::count();
             $incidenciasActivas = Incidencia::whereIn('estado', ['pendiente', 'en_proceso'])->count();
@@ -177,7 +176,7 @@ class DashboardController extends Controller
                 $query->where('tipo_incidencia_id', $request->tipo_incidencia_id);
             }
 
-            $incidenciasRecientes = $query->latest()->paginate(10)->withQueryString();
+            $incidenciasRecientes = $query->latest()->paginate(5)->withQueryString();
 
             $totalIncidencias = Incidencia::whereHas('asignaciones')->count();
             $incidenciasActivas = Incidencia::whereIn('estado', ['asignado', 'en_proceso'])->count();

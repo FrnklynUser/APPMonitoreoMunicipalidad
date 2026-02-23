@@ -25,9 +25,6 @@
                     <h3 class="text-lg leading-6 font-medium text-gray-900">Listado de Incidencias Municipales</h3>
                     <p class="mt-1 text-sm text-gray-500">Vista general para control y seguimiento institucional</p>
                 </div>
-                <div class="text-sm text-gray-500">
-                    Mostrando {{ $incidencias->firstItem() }}-{{ $incidencias->lastItem() }} de {{ $incidencias->total() }} resultados
-                </div>
             </div>
             
             <!-- Incidents Table -->
@@ -157,12 +154,17 @@
                 </table>
             </div>
 
-            <!-- Pagination Links -->
-            @if($incidencias->hasPages())
-            <div class="bg-white px-4 py-3 border-t border-gray-200 sm:px-6">
-                {{ $incidencias->links() }}
+            <!-- Pagination Links and Summary -->
+            <div class="bg-gray-50 px-4 py-4 border-t border-gray-200 sm:px-6">
+                <div class="flex flex-col sm:flex-row justify-between items-center space-y-3 sm:space-y-0 text-sm text-gray-700">
+                    <div class="font-medium">
+                        Mostrando <span class="inline-flex items-center justify-center px-2 py-0.5 min-w-[2rem] rounded-md text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200 shadow-sm mx-1">{{ $incidencias->total() }}</span> registros en total
+                    </div>
+                    <div class="w-full sm:w-auto">
+                        {{ $incidencias->links('vendor.pagination.tailwind_custom') }}
+                    </div>
+                </div>
             </div>
-            @endif
         </div>
     </div>
     <!-- Main Content - Layout Vertical: Mapa arriba, Unidades debajo -->

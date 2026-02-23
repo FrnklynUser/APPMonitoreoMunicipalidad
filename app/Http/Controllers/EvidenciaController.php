@@ -27,7 +27,7 @@ class EvidenciaController extends Controller
         $unidadIds = Unidad::where('usuario_id', $user->id)->pluck('id');
         $evidencias = Evidencia::whereHas('incidencia.asignaciones', function($query) use ($unidadIds) {
             $query->whereIn('unidad_id', $unidadIds);
-        })->with(['incidencia.tipoIncidencia'])->latest()->paginate(10);
+        })->with(['incidencia.tipoIncidencia'])->latest()->paginate(5);
         return view('paginas.evidencias.index', compact('evidencias'));
     }
 
