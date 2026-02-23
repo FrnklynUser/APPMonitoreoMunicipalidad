@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registro - Gestor de Reportes</title>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen bg-gradient-to-br from-indigo-50 via-purple-50 to-blue-100 p-4 relative overflow-auto">
@@ -211,8 +212,8 @@
                     </a>
                 </div>
             </form>
-
         </div>
+    </div>
         
         <!-- Footer con información -->
         <div class="mt-auto pt-8 pb-4 text-center text-sm text-gray-600 animate-fade-in-delay">
@@ -265,6 +266,68 @@
                 passwordInput.type = 'password';
                 eyeIcon.classList.add('hidden');
                 eyeOffIcon.classList.remove('hidden');
+            }
+        }
+
+        let dniLookupTimeout = null;
+
+        function consultarDni(dni) {
+            const nameInput = document.getElementById('name');
+            const apellidosInput = document.getElementById('apellidos');
+            const dniLoading = document.getElementById('dni-loading');
+            const dniMessage = document.getElementById('dni-message');
+
+            // Reset validation state if DNI changes
+            if (dni.length < 8) {
+                dniMessage.textContent = 'Ingrese su número de DNI de 8 dígitos para autocompletar';
+                dniMessage.className = 'mt-1 text-xs text-gray-500';
+                dniLoading.style.display = 'none';
+                return;
+            }
+
+            if (dni.length === 8 && /^\d{8}$/.test(dni)) {
+                clearTimeout(dniLookupTimeout);
+                dniLookupTimeout = setTimeout(() => {
+                    // Show loading state
+                    dniLoading.style.display = 'flex';
+                    dniMessage.textContent = 'Consultando datos en RENIEC...';
+                    dniMessage.className = 'mt-1 text-xs text-indigo-600 animate-pulse';
+
+                    fetch(`/api/reniec/${dni}`, {
+                        method: 'GET',
+                        headers: {
+                            'Accept': 'application/json',
+                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
+                        }
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        dniLoading.style.display = 'none';
+                        if (data.success && data.data) {
+                            nameInput.value = data.data.nombres || '';
+                            apellidosInput.value = `${data.data.apellido_paterno || ''} ${data.data.apellido_materno || ''}`.trim();
+                            
+                            dniMessage.innerHTML = '<span class="text-green-600 font-medium">✓ DNI verificado correctamente</span>';
+                            dniMessage.className = 'mt-1 text-xs';
+                            
+                            // Visual feedback for autocompleted fields
+                            nameInput.classList.add('bg-green-50/50');
+                            apellidosInput.classList.add('bg-green-50/50');
+                        } else {
+                            dniMessage.innerHTML = '<span class="text-red-500 font-medium">' + (data.message || 'No se encontraron datos') + '</span>';
+                            dniMessage.className = 'mt-1 text-xs';
+                        }
+                    })
+                    .catch(error => {
+                        dniLoading.style.display = 'none';
+                        console.error('Error:', error);
+                        dniMessage.innerHTML = '<span class="text-amber-600 font-medium">Error de conexión. Ingrese los datos manualmente.</span>';
+                        dniMessage.className = 'mt-1 text-xs';
+                        // Fallback: allow manual entry if API fails
+                        nameInput.readOnly = false;
+                        apellidosInput.readOnly = false;
+                    });
+                }, 500);
             }
         }
     </script>
