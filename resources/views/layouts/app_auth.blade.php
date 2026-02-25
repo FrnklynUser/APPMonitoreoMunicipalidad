@@ -23,10 +23,7 @@
                                     <a href="{{ route('dashboard') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Mis Incidencias</a>
                                     
                                     @if(auth()->user()->rol === 'ciudadano')
-                                    @can('create', App\Models\Incidencia::class)
-                                    <a href="{{ route('ciudadano.incidencias.create') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Registrar</a>
-                                    @endcan
-                                    <a href="{{ route('ciudadano.incidencias.index') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Reportes</a>
+                                    <a href="{{ route('ciudadano.incidencias.create') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Registrar Incidencia</a>
                                     @endif
                                     
                                     @if(auth()->user()->rol === 'control_municipal')
@@ -72,10 +69,7 @@
                         <a href="{{ route('dashboard') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Panel</a>
                         
                         @if(auth()->user()->rol === 'ciudadano')
-                        @can('create', App\Models\Incidencia::class)
                         <a href="{{ route('ciudadano.incidencias.create') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Registrar Incidencia</a>
-                        @endcan
-                        <a href="{{ route('ciudadano.incidencias.index') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Mis Reportes</a>
                         @endif
                         
                         @if(auth()->user()->rol === 'control_municipal')

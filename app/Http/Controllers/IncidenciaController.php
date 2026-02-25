@@ -132,19 +132,8 @@ class IncidenciaController extends Controller
      */
     public function misIncidencias()
     {
-        // This method allows citizens to view only their own incidents
-        $user = Auth::user();
-        
-        if ($user->rol !== 'ciudadano') {
-            abort(403, 'Acceso no autorizado');
-        }
-        
-        $incidencias = Incidencia::where('usuario_id', $user->id)
-            ->with(['tipoIncidencia', 'usuario', 'asignaciones.unidad'])
-            ->latest()
-            ->paginate(5);
-        
-        return view('paginas.incidencias.index', compact('incidencias'));
+        // Redirect citizens to the unified dashboard view
+        return redirect()->route('dashboard');
     }
 
     /**
@@ -441,9 +430,9 @@ class IncidenciaController extends Controller
         $this->authorize('update', $incidencia);
         $user = Auth::user();
         
-        // Ciudadano users can only edit their own incidents
-        if ($user->rol === 'ciudadano' && $incidencia->usuario_id != $user->id) {
-            abort(403, 'Acceso no autorizado');
+        // Ciudadano users are not allowed to edit their incidents after registration
+        if ($user->rol === 'ciudadano') {
+            abort(403, 'Los ciudadanos no pueden editar incidencias registradas. Si desea cancelar el reporte, utilice la opción Eliminar (solo disponible para incidencias pendientes).');
         }
         
         // Control municipal can edit incidents
@@ -638,9 +627,16 @@ class IncidenciaController extends Controller
         $this->authorize('delete', $incidencia);
         $user = Auth::user();
         
-        // Ciudadano users can only delete their own incidents
-        if ($user->rol === 'ciudadano' && $incidencia->usuario_id != $user->id) {
-            abort(403, 'Acceso no autorizado');
+        // Ciudadano users can only delete their own incidents and only if they are not yet processed
+        if ($user->rol === 'ciudadano') {
+            if ($incidencia->usuario_id != $user->id) {
+                abort(403, 'Acceso no autorizado');
+            }
+            
+            // Security Rule: Only delete if not assigned or in process
+            if (!in_array($incidencia->estado, ['pendiente', 'en_evaluacion'])) {
+                return redirect()->back()->with('error', 'No se puede eliminar una incidencia que ya está siendo procesada o ha sido resuelta.');
+            }
         }
         
         // Control municipal can delete incidents
