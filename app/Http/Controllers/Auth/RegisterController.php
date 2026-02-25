@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
@@ -65,7 +66,9 @@ class RegisterController extends Controller
 
         $user = $this->create($validator->validated());
 
-        return redirect()->to('/register?status=success&message=' . urlencode('¡Cuenta creada correctamente! Redirigiendo al inicio de sesión...'));
+        Auth::login($user);
+
+        return redirect()->to('/register?status=success&message=' . urlencode('¡Cuenta creada correctamente! Haz clic en Continuar para acceder a tu dashboard.'));
     }
 
     /**

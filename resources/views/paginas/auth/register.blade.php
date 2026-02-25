@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registro - Gestor de Reportes</title>
+    <title>Registro - Reportes de Incidencias</title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -226,7 +226,7 @@
                 <div id="countdownContainer" class="mb-4 hidden">
                     <p class="text-sm text-gray-500">Redirigiendo en <span id="countdown" class="font-bold text-indigo-600">5</span> segundos...</p>
                 </div>
-                <button onclick="closeModal()" class="bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-600 text-white font-bold py-3 px-6 rounded-xl hover:shadow-lg transition-all duration-300">
+                <button id="modalButton" class="bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-600 text-white font-bold py-3 px-6 rounded-xl hover:shadow-lg transition-all duration-300">
                     Entendido
                 </button>
             </div>
@@ -377,6 +377,9 @@
             const countdownContainer = document.getElementById('countdownContainer');
             const countdown = document.getElementById('countdown');
             
+            let buttonText = 'Entendido';
+            let buttonOnClick = 'closeModal()';
+            
             // Clear any existing countdown
             if (countdownInterval) {
                 clearInterval(countdownInterval);
@@ -393,20 +396,10 @@
                 `;
                 modalTitle.className = 'text-2xl font-bold mb-2 text-green-600';
                 
-                // Show countdown and start auto-close for success
-                countdownContainer.classList.remove('hidden');
-                let seconds = 5;
-                countdown.textContent = seconds;
-                
-                countdownInterval = setInterval(() => {
-                    seconds--;
-                    countdown.textContent = seconds;
-                    
-                    if (seconds <= 0) {
-                        clearInterval(countdownInterval);
-                        closeModal();
-                    }
-                }, 1000);
+                // Hide countdown for success
+                countdownContainer.classList.add('hidden');
+                buttonText = 'Continuar';
+                buttonOnClick = "window.location.href = '/dashboard'";
             } else if (type === 'error') {
                 modalIcon.innerHTML = `
                     <div class="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center">
@@ -423,6 +416,14 @@
             
             modalTitle.textContent = title;
             modalMessage.textContent = message;
+            
+            const modalButton = document.getElementById('modalButton');
+            modalButton.textContent = buttonText;
+            if (type === 'success') {
+                modalButton.onclick = () => window.location.href = '/dashboard';
+            } else {
+                modalButton.onclick = closeModal;
+            }
             
             // Show modal with animation
             modal.classList.remove('hidden');
@@ -449,11 +450,6 @@
             setTimeout(() => {
                 modal.classList.add('hidden');
                 modal.classList.remove('flex');
-                
-                // Redirect to login on success
-                if (modalTitle.classList.contains('text-green-600')) {
-                    window.location.href = '/login';
-                }
             }, 300);
         }
         
