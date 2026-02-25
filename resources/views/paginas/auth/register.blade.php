@@ -214,6 +214,20 @@
             </form>
         </div>
     </div>
+    
+    <!-- Notification Modal -->
+    <div id="notificationModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4 transform transition-all duration-300 scale-95 opacity-0" id="modalContent">
+            <div class="text-center">
+                <div id="modalIcon" class="mx-auto mb-4"></div>
+                <h3 id="modalTitle" class="text-2xl font-bold mb-2"></h3>
+                <p id="modalMessage" class="text-gray-600 mb-6"></p>
+                <button onclick="closeModal()" class="bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-600 text-white font-bold py-3 px-6 rounded-xl hover:shadow-lg transition-all duration-300">
+                    Entendido
+                </button>
+            </div>
+        </div>
+    </div>
         
         <!-- Footer con información -->
         <div class="mt-auto pt-8 pb-4 text-center text-sm text-gray-600 animate-fade-in-delay">
@@ -316,6 +330,85 @@
                         } else {
                             dniMessage.innerHTML = '<span class="text-red-500 font-medium">' + (data.message || 'No se encontraron datos') + '</span>';
                             dniMessage.className = 'mt-1 text-xs';
+        
+        // Notification Modal Functions
+        function showModal(title, message, type = 'success') {
+            const modal = document.getElementById('notificationModal');
+            const modalContent = document.getElementById('modalContent');
+            const modalIcon = document.getElementById('modalIcon');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalMessage = document.getElementById('modalMessage');
+            
+            // Set icon based on type
+            if (type === 'success') {
+                modalIcon.innerHTML = `
+                    <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center">
+                        <svg class="w-10 h-10 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                `;
+                modalTitle.className = 'text-2xl font-bold mb-2 text-green-600';
+            } else if (type === 'error') {
+                modalIcon.innerHTML = `
+                    <div class="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center">
+                        <svg class="w-10 h-10 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                        </svg>
+                    </div>
+                `;
+                modalTitle.className = 'text-2xl font-bold mb-2 text-red-600';
+            }
+            
+            modalTitle.textContent = title;
+            modalMessage.textContent = message;
+            
+            // Show modal with animation
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => {
+                modalContent.classList.remove('scale-95', 'opacity-0');
+                modalContent.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+        
+        function closeModal() {
+            const modal = document.getElementById('notificationModal');
+            const modalContent = document.getElementById('modalContent');
+            
+            modalContent.classList.remove('scale-100', 'opacity-100');
+            modalContent.classList.add('scale-95', 'opacity-0');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                
+                // Redirect to login on success
+                if (modalTitle.classList.contains('text-green-600')) {
+                    window.location.href = '/login';
+                }
+            }, 300);
+        }
+        
+        // Check URL parameters for notifications
+        function checkUrlParams() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const status = urlParams.get('status');
+            const message = urlParams.get('message');
+            
+            if (status && message) {
+                if (status === 'success') {
+                    showModal('¡Cuenta Creada Exitosamente!', decodeURIComponent(message), 'success');
+                } else if (status === 'error') {
+                    showModal('Error en el Registro', decodeURIComponent(message), 'error');
+                }
+            }
+        }
+        
+        // Check for notifications when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            checkUrlParams();
+        });
                         }
                     })
                     .catch(error => {

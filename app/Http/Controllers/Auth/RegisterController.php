@@ -34,18 +34,21 @@ class RegisterController extends Controller
                     'errors' => $validator->errors()
                 ], 422);
             }
-            return redirect()->back()
-                ->withErrors($validator)
+            
+            // Get the first error message
+            $firstError = collect($validator->errors()->messages())->flatten()->first();
+            
+            return redirect()->route('register')
+                ->with('status', 'error')
+                ->with('message', $firstError)
                 ->withInput();
         }
 
         $user = $this->create($validator->validated());
 
-        // Auto-login the user
-        \Illuminate\Support\Facades\Auth::login($user);
-
-        return redirect()->route('dashboard')
-            ->with('success', '¡Bienvenido! Tu cuenta ha sido creada exitosamente.');
+        return redirect()->route('register')
+            ->with('status', 'success')
+            ->with('message', '¡Cuenta creada exitosamente! Ahora puedes iniciar sesión.');
     }
 
     /**
