@@ -1,31 +1,75 @@
 <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-6">
     <div class="px-6 py-5 sm:px-8 border-b border-gray-200">
-        <h3 class="text-xl leading-6 font-bold text-gray-900">
-            Evidencia del Incidente
+        <h3 class="text-xl leading-6 font-bold text-gray-900 uppercase">
+            SECCIÓN 4: EVIDENCIA DIGITAL
         </h3>
-        <p class="mt-2 text-base text-gray-500">
-            Suba imágenes y videos relacionados con el incidente. <strong class="text-red-600">Mínimo 1 foto o video requerido</strong>.
-        </p>
     </div>
     <div class="px-6 py-6 sm:p-8">
+        <div class="mb-6">
+            <h4 class="text-lg font-semibold text-gray-800">Evidencia del Incidente</h4>
+            <p class="mt-1 text-sm text-gray-600">
+                Adjunte fotografías o videos que respalden el reporte. <br>
+                <strong class="text-red-600">Se requiere mínimo un archivo (imagen o video).</strong>
+            </p>
+        </div>
+
         <!-- Evidence Requirements Notice -->
-        <div class="mb-6 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
-            <div class="flex items-start">
-                <svg class="h-4 w-4 text-yellow-500 mt-0.5 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor">
-                    <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
-                <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
-                </svg>
-                <div class="ml-2.5">
-                    <h4 class="text-xs font-bold text-yellow-800 uppercase tracking-wide">Requisitos de Evidencia</h4>
-                    <div class="mt-1 text-xs text-yellow-700 leading-tight">
-                        <ul class="list-disc list-inside space-y-0.5">
-                            <li><strong>Fotos:</strong> JPG/PNG, min 400px, máx 10MB</li>
-                            <li><strong>Videos:</strong> MP4/MOV, máx 50MB, grabación real</li>
-                            <li><strong>Calidad:</strong> Imágenes claras y enfocadas</li>
-                            <li><strong>Relevancia:</strong> Relacionada al incidente</li>
-                            <li><strong>Prohibido:</strong> Contenido borroso o manipulado</li>
-                        </ul>
+        <div class="mb-8 overflow-hidden bg-gray-50 border border-gray-200 rounded-xl shadow-sm">
+            <div class="px-4 py-3 bg-gray-100 border-b border-gray-200 flex items-center">
+                <span class="text-sm font-bold text-gray-700 uppercase tracking-wider">📋 Requisitos</span>
+            </div>
+            <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Photo Requirements -->
+                <div class="space-y-3">
+                    <div class="flex items-center space-x-2 text-blue-600">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                        <h5 class="text-sm font-bold uppercase">Fotografías</h5>
                     </div>
+                    <ul class="space-y-2 text-xs text-gray-600">
+                        <li class="flex items-start">
+                            <span class="mr-2 text-blue-500">•</span>
+                            <span><strong>Formato:</strong> JPG / PNG</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="mr-2 text-blue-500">•</span>
+                            <span><strong>Tamaño máximo:</strong> 10MB por archivo</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="mr-2 text-blue-500">•</span>
+                            <span><strong>Resolución mínima:</strong> 400x300 píxeles</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="mr-2 text-blue-500">•</span>
+                            <span><strong>Imagen clara:</strong> Sin desenfoque ni alteraciones</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Video Requirements -->
+                <div class="space-y-3">
+                    <div class="flex items-center space-x-2 text-indigo-600">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                        </svg>
+                        <h5 class="text-sm font-bold uppercase">Videos</h5>
+                    </div>
+                    <ul class="space-y-2 text-xs text-gray-600">
+                        <li class="flex items-start">
+                            <span class="mr-2 text-indigo-500">•</span>
+                            <span><strong>Formato:</strong> MP4 / MOV</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="mr-2 text-indigo-500">•</span>
+                            <span><strong>Tamaño máximo:</strong> 50MB</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="mr-2 text-indigo-500">•</span>
+                            <span><strong>Original:</strong> Grabación real del incidente</span>
+                        </li>
+                    </ul>
                 </div>
             </div>
         </div>
@@ -35,7 +79,7 @@
             <div>
                 <!-- Photos Preview -->
                 <div class="mb-4">
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Vista Previa de Fotos</label>
+                    <label class="block text-sm font-medium text-gray-700 mb-2"><strong>Vista previa de fotografías</strong></label>
                     <div id="fotos-preview" class="grid grid-cols-2 md:grid-cols-4 gap-2 mb-2 min-h-[100px] bg-gray-50 rounded border border-gray-200 p-2">
                         <p class="text-xs text-gray-400 col-span-full text-center py-8">No hay fotos seleccionadas</p>
                     </div>
@@ -69,7 +113,7 @@
             <div>
                 <!-- Videos Preview -->
                 <div class="mb-4">
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Vista Previa de Videos</label>
+                    <label class="block text-sm font-medium text-gray-700 mb-2"><strong>Vista previa de videos</strong></label>
                     <div id="videos-preview" class="grid grid-cols-1 md:grid-cols-2 gap-2 mb-2 min-h-[100px] bg-gray-50 rounded border border-gray-200 p-2">
                         <p class="text-xs text-gray-400 col-span-full text-center py-8">No hay videos seleccionados</p>
                     </div>

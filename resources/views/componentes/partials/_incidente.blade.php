@@ -6,12 +6,20 @@
     </div>
     <div class="px-6 py-6 sm:p-8">
         <h4 class="text-lg font-semibold text-gray-800 mb-4">Detalles del Reporte</h4>
+<!-- Description -->
+<div class="mb-6">
+    <label for="descripcion" class="block text-sm font-medium text-gray-700"><strong>Descripción del incidente <span class="text-red-500">*</span></strong></label>
+    <textarea name="descripcion" id="descripcion" rows="4" required placeholder="Redacte detalladamente lo sucedido, incluyendo información relevante como personas involucradas, ubicación exacta, circunstancias y cualquier dato adicional que facilite la atención." class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4">{{ old('descripcion') }}</textarea>
+    @error('descripcion')
+        <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+    @enderror
+</div>
 
         
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
             <!-- Incident Type -->
             <div>
-                <label for="tipo_incidencia_id" class="block text-sm font-medium text-gray-700">Tipo de Incidencia <span class="text-red-500">*</span></label>
+                <label for="tipo_incidencia_id" class="block text-sm font-medium text-gray-700"><strong>Tipo de Incidencia <span class="text-red-500">*</span></strong></label>
                 <select name="tipo_incidencia_id" id="tipo_incidencia_id" required class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md">
                     <option value="">Seleccione...</option>
                     @foreach($tiposIncidencia as $tipo)
@@ -22,78 +30,80 @@
                     <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
                 @enderror
             </div>
+        </div>
+    </div>
+</div>
 
-            <!-- GPS Precision (Auto-calculated) -->
-            <div>
-                <label for="precision_gps" class="block text-sm font-medium text-gray-700">Precisión GPS <span class="text-red-500">*</span></label>
-                <input type="text" id="precision_gps_display" readonly class="mt-1 block w-full border-gray-200 bg-gray-50 rounded-md shadow-sm text-base py-3 px-4" value="Se calculará automáticamente">
-                <input type="hidden" name="precision_gps" id="precision_gps" value="">
-                @error('precision_gps')
-                    <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                @enderror
-            </div>
-
-            <!-- GPS Location (Auto-obtained) -->
-            <div class="md:col-span-2">
-                <div class="flex items-center justify-between mb-2">
-                    <label class="block text-sm font-medium text-gray-700">Ubicación GPS <span class="text-red-500">*</span></label>
-                    <div class="flex space-x-2">
-                        <button type="button" id="getLocationBtn" class="inline-flex items-center px-3 py-1 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
-                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                            </svg>
-                            Obtener Ubicación
-                        </button>
-                        <button type="button" id="updateLocationBtn" class="inline-flex items-center px-3 py-1 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 hidden">
-                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
-                            </svg>
-                            Actualizar
-                        </button>
-                    </div>
-                </div>
-                <div class="grid grid-cols-2 gap-4">
-                    <div>
-                        <label for="latitud" class="block text-xs font-medium text-gray-500 mb-1">Latitud</label>
-                        <input type="number" name="latitud" id="latitud" required step="any" readonly placeholder="Latitud (automática)" class="mt-1 block w-full border-gray-200 bg-gray-50 rounded-md shadow-sm text-base py-3 px-4">
-                        @error('latitud')
-                            <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                        @enderror
-                    </div>
-                    <div>
-                        <label for="longitud" class="block text-xs font-medium text-gray-500 mb-1">Longitud</label>
-                        <input type="number" name="longitud" id="longitud" required step="any" readonly placeholder="Longitud (automática)" class="mt-1 block w-full border-gray-200 bg-gray-50 rounded-md shadow-sm text-base py-3 px-4">
-                        @error('longitud')
-                            <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                        @enderror
-                    </div>
-                </div>
-                <div id="locationStatus" class="mt-2 text-sm hidden"></div>
-            </div>
-            
-            <!-- Interactive Map -->
-            <div class="md:col-span-2 mt-4">
-                <label class="block text-sm font-medium text-gray-700 mb-2">Ubicación en el Mapa</label>
-                <div id="map-container" class="h-64 bg-gray-200 rounded-lg border-2 border-gray-300 flex items-center justify-center">
-                    <div class="text-center text-gray-500">
-                        <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<div class="bg-white shadow overflow-hidden sm:rounded-lg mb-6">
+    <div class="px-6 py-5 sm:px-8 border-b border-gray-200">
+        <h3 class="text-xl leading-6 font-bold text-gray-900">
+            SECCIÓN 3: UBICACIÓN DEL INCIDENTE
+        </h3>
+    </div>
+    <div class="px-6 py-6 sm:p-8">
+        <h4 class="text-lg font-semibold text-gray-800 mb-4">Localización Geográfica</h4>
+        <!-- GPS Location (Auto-obtained) -->
+        <div>
+            <div class="flex items-center justify-between mb-2">
+                <label class="block text-sm font-medium text-gray-700"><strong>Ubicación GPS <span class="text-red-500">*</span></strong></label>
+                <div class="flex space-x-2">
+                    <button type="button" id="getLocationBtn" class="inline-flex items-center px-3 py-1 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
                         </svg>
-                        <p class="mt-2 text-sm">Haga clic en "Obtener Ubicación" para ver el mapa</p>
-                    </div>
+                        Obtener Ubicación
+                    </button>
+                    <button type="button" id="updateLocationBtn" class="inline-flex items-center px-3 py-1 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 hidden">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                        </svg>
+                        Actualizar
+                    </button>
                 </div>
-                <p class="mt-2 text-xs text-gray-500">El punto rojo indica la ubicación exacta de la incidencia reportada</p>
             </div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label for="latitud" class="block text-xs font-medium text-gray-500 mb-1">Latitud</label>
+                    <input type="number" name="latitud" id="latitud" required step="any" readonly placeholder="Latitud (automática)" class="mt-1 block w-full border-gray-200 bg-gray-50 rounded-md shadow-sm text-base py-3 px-4">
+                    @error('latitud')
+                        <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                    @enderror
+                </div>
+                <div>
+                    <label for="longitud" class="block text-xs font-medium text-gray-500 mb-1">Longitud</label>
+                    <input type="number" name="longitud" id="longitud" required step="any" readonly placeholder="Longitud (automática)" class="mt-1 block w-full border-gray-200 bg-gray-50 rounded-md shadow-sm text-base py-3 px-4">
+                    @error('longitud')
+                        <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                    @enderror
+                </div>
+            </div>
+            <div id="locationStatus" class="mt-2 text-sm hidden"></div>
         </div>
-                <!-- Description -->
-        <div class="mb-6">
-            <label for="descripcion" class="block text-sm font-medium text-gray-700">Descripción del incidente <span class="text-red-500">*</span></label>
-            <textarea name="descripcion" id="descripcion" rows="4" required placeholder="Redacte detalladamente lo sucedido, incluyendo información relevante como personas involucradas, ubicación exacta, circunstancias y cualquier dato adicional que facilite la atención." class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4">{{ old('descripcion') }}</textarea>
-            @error('descripcion')
+
+        <!-- GPS Precision (Auto-calculated) -->
+        <div class="mt-4">
+            <label for="precision_gps" class="block text-sm font-medium text-gray-700">Precisión GPS <span class="text-red-500">*</span></label>
+            <input type="text" id="precision_gps_display" readonly class="mt-1 block w-full border-gray-200 bg-gray-50 rounded-md shadow-sm text-base py-3 px-4" value="Se calculará automáticamente">
+            <input type="hidden" name="precision_gps" id="precision_gps" value="">
+            @error('precision_gps')
                 <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
             @enderror
+        </div>
+
+        <!-- Interactive Map -->
+        <div class="mt-4">
+            <label class="block text-sm font-medium text-gray-700 mb-2">Ubicación en el Mapa</label>
+            <div id="map-container" class="h-64 bg-gray-200 rounded-lg border-2 border-gray-300 flex items-center justify-center">
+                <div class="text-center text-gray-500">
+                    <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                    <p class="mt-2 text-sm">Haga clic en "Obtener Ubicación" para ver el mapa</p>
+                </div>
+            </div>
+            <p class="mt-2 text-xs text-gray-500">El punto rojo indica la ubicación exacta de la incidencia reportada</p>
         </div>
     </div>
 </div>
