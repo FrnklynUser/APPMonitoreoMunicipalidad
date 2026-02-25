@@ -105,7 +105,7 @@
                 </div>
 
                 <div>
-                    <label for="domicilio" class="block text-sm font-semibold text-gray-700 mb-2">Domicilio (Opcional)</label>
+                    <label for="domicilio" class="block text-sm font-semibold text-gray-700 mb-2">Domicilio</label>
                     <div class="relative">
                         <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none z-10">
                             <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -116,6 +116,7 @@
                             type="text" 
                             id="domicilio" 
                             name="domicilio" 
+                            required
                             placeholder="Av. Principal 123"
                             class="block w-full pl-12 pr-4 py-4 border border-gray-200 rounded-xl focus:ring-4 focus:ring-indigo-100 focus:border-indigo-500 transition-all duration-300 bg-white/50 backdrop-blur-sm hover:bg-white hover:shadow-md relative z-0"
                         >

@@ -78,7 +78,7 @@ class RegisterController extends Controller
             'apellidos' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users', 'ends_with:.pe,.com,.org'],
             'dni' => ['required', 'string', 'size:8', 'regex:/^[0-9]{8}$/', 'unique:users'],
-            'domicilio' => ['nullable', 'string', 'max:255'],
+            'domicilio' => ['required', 'string', 'max:255'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
         ], [
             'name.required' => 'El nombre es obligatorio.',
@@ -96,6 +96,7 @@ class RegisterController extends Controller
             'password.required' => 'La contraseña es obligatoria.',    
             'password.min' => 'La contraseña debe tener al menos 8 caracteres.',
             'password.confirmed' => 'Las contraseñas no coinciden.',
+            'domicilio.required' => 'El domicilio es obligatorio.',
         ]);
     }
 

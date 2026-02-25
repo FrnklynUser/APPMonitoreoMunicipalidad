@@ -28,7 +28,7 @@ class StoreUsuarioRequest extends FormRequest
             'email' => 'required|email|max:255|unique:users,email',
             'password' => 'required|string|min:8|confirmed',
             'telefono' => 'nullable|string|max:20',
-            'domicilio' => 'nullable|string|max:255',
+            'domicilio' => 'required|string|max:255',
         ];
     }
 
