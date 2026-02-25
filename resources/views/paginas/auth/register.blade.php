@@ -221,7 +221,10 @@
             <div class="text-center">
                 <div id="modalIcon" class="mx-auto mb-4"></div>
                 <h3 id="modalTitle" class="text-2xl font-bold mb-2"></h3>
-                <p id="modalMessage" class="text-gray-600 mb-6"></p>
+                <p id="modalMessage" class="text-gray-600 mb-4"></p>
+                <div id="countdownContainer" class="mb-4 hidden">
+                    <p class="text-sm text-gray-500">Redirigiendo en <span id="countdown" class="font-bold text-indigo-600">5</span> segundos...</p>
+                </div>
                 <button onclick="closeModal()" class="bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-600 text-white font-bold py-3 px-6 rounded-xl hover:shadow-lg transition-all duration-300">
                     Entendido
                 </button>
@@ -285,11 +288,14 @@
 
         let dniLookupTimeout = null;
 
-        function consultarDni(dni) {
+        function consultarDni(val) {
+            const dni = val.trim();
             const nameInput = document.getElementById('name');
             const apellidosInput = document.getElementById('apellidos');
             const dniLoading = document.getElementById('dni-loading');
             const dniMessage = document.getElementById('dni-message');
+
+            console.log('ConsultarDni triggered with:', dni); // Debug log
 
             // Reset validation state if DNI changes
             if (dni.length < 8) {
@@ -300,6 +306,7 @@
             }
 
             if (dni.length === 8 && /^\d{8}$/.test(dni)) {
+                console.log('Valid DNI detected:', dni);
                 clearTimeout(dniLookupTimeout);
                 dniLookupTimeout = setTimeout(() => {
                     // Show loading state
@@ -307,29 +314,57 @@
                     dniMessage.textContent = 'Consultando datos en RENIEC...';
                     dniMessage.className = 'mt-1 text-xs text-indigo-600 animate-pulse';
 
+                    console.log('Fetching from API:', `/api/reniec/${dni}`);
+
                     fetch(`/api/reniec/${dni}`, {
                         method: 'GET',
                         headers: {
-                            'Accept': 'application/json',
-                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
+                            'Accept': 'application/json'
                         }
                     })
-                    .then(response => response.json())
+                    .then(response => {
+                        console.log('HTTP Status:', response.status);
+                        if (!response.ok) {
+                            throw new Error('Network response was not ok: ' + response.status);
+                        }
+                        return response.json();
+                    })
                     .then(data => {
+                        console.log('API Data received:', data);
                         dniLoading.style.display = 'none';
                         if (data.success && data.data) {
                             nameInput.value = data.data.nombres || '';
                             apellidosInput.value = `${data.data.apellido_paterno || ''} ${data.data.apellido_materno || ''}`.trim();
                             
+                            console.log('Fields updated with:', nameInput.value, apellidosInput.value);
+                            
                             dniMessage.innerHTML = '<span class="text-green-600 font-medium">✓ DNI verificado correctamente</span>';
                             dniMessage.className = 'mt-1 text-xs';
                             
-                            // Visual feedback for autocompleted fields
                             nameInput.classList.add('bg-green-50/50');
                             apellidosInput.classList.add('bg-green-50/50');
                         } else {
+                            console.warn('API returned success:false or missing data', data);
                             dniMessage.innerHTML = '<span class="text-red-500 font-medium">' + (data.message || 'No se encontraron datos') + '</span>';
                             dniMessage.className = 'mt-1 text-xs';
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Fetch Error:', error);
+                        dniLoading.style.display = 'none';
+                        dniMessage.innerHTML = '<span class="text-amber-600 font-medium">Error de conexión. Ingrese los datos manualmente.</span>';
+                        dniMessage.className = 'mt-1 text-xs';
+                        // Fallback: allow manual entry if API fails
+                        nameInput.readOnly = false;
+                        apellidosInput.readOnly = false;
+                    });
+                }, 500);
+            } else {
+                console.log('DNI not valid (regex failed):', dni);
+            }
+        }
+        
+        let countdownInterval = null;
         
         // Notification Modal Functions
         function showModal(title, message, type = 'success') {
@@ -338,6 +373,13 @@
             const modalIcon = document.getElementById('modalIcon');
             const modalTitle = document.getElementById('modalTitle');
             const modalMessage = document.getElementById('modalMessage');
+            const countdownContainer = document.getElementById('countdownContainer');
+            const countdown = document.getElementById('countdown');
+            
+            // Clear any existing countdown
+            if (countdownInterval) {
+                clearInterval(countdownInterval);
+            }
             
             // Set icon based on type
             if (type === 'success') {
@@ -349,6 +391,21 @@
                     </div>
                 `;
                 modalTitle.className = 'text-2xl font-bold mb-2 text-green-600';
+                
+                // Show countdown and start auto-close for success
+                countdownContainer.classList.remove('hidden');
+                let seconds = 5;
+                countdown.textContent = seconds;
+                
+                countdownInterval = setInterval(() => {
+                    seconds--;
+                    countdown.textContent = seconds;
+                    
+                    if (seconds <= 0) {
+                        clearInterval(countdownInterval);
+                        closeModal();
+                    }
+                }, 1000);
             } else if (type === 'error') {
                 modalIcon.innerHTML = `
                     <div class="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center">
@@ -358,6 +415,9 @@
                     </div>
                 `;
                 modalTitle.className = 'text-2xl font-bold mb-2 text-red-600';
+                
+                // Hide countdown for errors
+                countdownContainer.classList.add('hidden');
             }
             
             modalTitle.textContent = title;
@@ -375,6 +435,12 @@
         function closeModal() {
             const modal = document.getElementById('notificationModal');
             const modalContent = document.getElementById('modalContent');
+            const modalTitle = document.getElementById('modalTitle');
+            
+            // Clear countdown
+            if (countdownInterval) {
+                clearInterval(countdownInterval);
+            }
             
             modalContent.classList.remove('scale-100', 'opacity-100');
             modalContent.classList.add('scale-95', 'opacity-0');
@@ -396,7 +462,10 @@
             const status = urlParams.get('status');
             const message = urlParams.get('message');
             
+            console.log('URL Parameters:', { status, message }); // Debug log
+            
             if (status && message) {
+                console.log('Showing modal with:', status, message); // Debug log
                 if (status === 'success') {
                     showModal('¡Cuenta Creada Exitosamente!', decodeURIComponent(message), 'success');
                 } else if (status === 'error') {
@@ -407,22 +476,9 @@
         
         // Check for notifications when page loads
         document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM loaded, checking URL params'); // Debug log
             checkUrlParams();
         });
-                        }
-                    })
-                    .catch(error => {
-                        dniLoading.style.display = 'none';
-                        console.error('Error:', error);
-                        dniMessage.innerHTML = '<span class="text-amber-600 font-medium">Error de conexión. Ingrese los datos manualmente.</span>';
-                        dniMessage.className = 'mt-1 text-xs';
-                        // Fallback: allow manual entry if API fails
-                        nameInput.readOnly = false;
-                        apellidosInput.readOnly = false;
-                    });
-                }, 500);
-            }
-        }
     </script>
 
 </body>

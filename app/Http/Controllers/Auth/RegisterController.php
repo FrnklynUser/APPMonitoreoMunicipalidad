@@ -35,20 +35,37 @@ class RegisterController extends Controller
                 ], 422);
             }
             
-            // Get the first error message
-            $firstError = collect($validator->errors()->messages())->flatten()->first();
+            // Get specific error messages
+            $errors = $validator->errors()->messages();
+            $message = 'Error al crear cuenta';
             
-            return redirect()->route('register')
-                ->with('status', 'error')
-                ->with('message', $firstError)
+            if (isset($errors['email'])) {
+                if (str_contains($errors['email'][0], 'ya está registrado')) {
+                    $message = 'Este correo electrónico ya está registrado. Intenta con otro o inicia sesión.';
+                } else {
+                    $message = 'El correo electrónico no es válido.';
+                }
+            } elseif (isset($errors['dni'])) {
+                if (str_contains($errors['dni'][0], 'ya está registrado')) {
+                    $message = 'Este DNI ya está registrado. Cada persona debe tener una cuenta única.';
+                } else {
+                    $message = 'El DNI debe tener exactamente 8 dígitos numéricos.';
+                }
+            } elseif (isset($errors['password'])) {
+                $message = 'Las contraseñas no coinciden o son muy cortas (mínimo 8 caracteres).';
+            } else {
+                // Get the first general error
+                $firstError = collect($errors)->flatten()->first();
+                $message = $firstError;
+            }
+            
+            return redirect()->to('/register?status=error&message=' . urlencode($message))
                 ->withInput();
         }
 
         $user = $this->create($validator->validated());
 
-        return redirect()->route('register')
-            ->with('status', 'success')
-            ->with('message', '¡Cuenta creada exitosamente! Ahora puedes iniciar sesión.');
+        return redirect()->to('/register?status=success&message=' . urlencode('¡Cuenta creada correctamente! Redirigiendo al inicio de sesión...'));
     }
 
     /**
