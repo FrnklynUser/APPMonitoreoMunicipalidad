@@ -170,6 +170,50 @@ class IncidenciasSeeder extends Seeder
             'created_at'        => $fecha->copy()->subHours(3),
             'updated_at'        => $fecha->copy()->subHours(1),
         ]);
+        // ════════════════════════════════════════════════════════════════════
+        // INCIDENCIA 6 — No Procede (evaluada y rechazada)
+        // ════════════════════════════════════════════════════════════════════
+        DB::table('incidencias')->insert([
+            'codigo_incidencia' => $prefijo . '-006',
+            'tipo_usuario'      => 'ciudadano',
+            'codigo_usuario'    => 'CIU-' . str_pad($ciudadano3->id, 5, '0', STR_PAD_LEFT),
+            'usuario_id'        => $ciudadano3->id,
+            'tipo_incidencia_id'=> $tipoDisturbio->id,
+            'estado'            => 'no_procede',
+            'prioridad'         => 'baja',
+            'zona'              => 'Urbanización Santa Victoria',
+            'descripcion'       => 'Reporte de ruidos molestos. Tras la evaluación se determinó que el nivel de ruido está dentro de los límites permitidos para la zona industrial adyacente. El reporte no procede para intervención de serenazgo.',
+            'latitud'           => -6.7820,
+            'longitud'          => -79.8480,
+            'precision_gps'     => 'alta',
+            'fecha_registro'    => $fecha->copy()->subHours(5),
+            'created_at'        => $fecha->copy()->subHours(5),
+            'updated_at'        => $fecha->copy()->subHours(4),
+        ]);
+
+        // ════════════════════════════════════════════════════════════════════
+        // INCIDENCIA 7 — Cerrado (atención finalizada y archivada)
+        // ════════════════════════════════════════════════════════════════════
+        DB::table('incidencias')->insert([
+            'codigo_incidencia' => $prefijo . '-007',
+            'tipo_usuario'      => 'ciudadano',
+            'codigo_usuario'    => 'CIU-' . str_pad($ciudadano1->id, 5, '0', STR_PAD_LEFT),
+            'usuario_id'        => $ciudadano1->id,
+            'tipo_incidencia_id'=> $tipoRobo->id,
+            'estado'            => 'cerrado',
+            'prioridad'         => 'media',
+            'zona'              => 'Pueblo Joven San Antonio',
+            'descripcion'       => 'Robo de autopartes. La unidad de serenazgo llegó al lugar, brindó apoyo al ciudadano y se coordinó con la PNP de la Comisaría de Campodónico. El caso ha sido transferido a la policía y se ha cerrado en el sistema municipal.',
+            'latitud'           => -6.7620,
+            'longitud'          => -79.8250,
+            'precision_gps'     => 'alta',
+            'fecha_registro'    => $fecha->copy()->subDays(1)->subHours(2),
+            'fecha_asignacion'  => $fecha->copy()->subDays(1)->subHours(1)->subMinutes(45),
+            'fecha_llegada'     => $fecha->copy()->subDays(1)->subHours(1)->subMinutes(30),
+            'fecha_cierre'      => $fecha->copy()->subDays(1)->subMinutes(30),
+            'created_at'        => $fecha->copy()->subDays(1)->subHours(2),
+            'updated_at'        => $fecha->copy()->subDays(1)->subMinutes(30),
+        ]);
 
         // ════════════════════════════════════════════════════════════════════
         // ASIGNACIONES para incidencias 3 y 4
@@ -224,6 +268,8 @@ class IncidenciasSeeder extends Seeder
         $this->command->info('   📋 ' . $prefijo . '-003 → Estado: Asignado     | Prioridad: Media   | Zona: Av. Leguía');
         $this->command->info('   📋 ' . $prefijo . '-004 → Estado: En Proceso   | Prioridad: Alta    | Zona: Ovalo Real Plaza');
         $this->command->info('   📋 ' . $prefijo . '-005 → Estado: Atendido     | Prioridad: Baja    | Zona: Parque Las Musas');
+        $this->command->info('   📋 ' . $prefijo . '-006 → Estado: No Procede    | Prioridad: Baja    | Zona: Urb. Santa Victoria');
+        $this->command->info('   📋 ' . $prefijo . '-007 → Estado: Cerrado       | Prioridad: Media   | Zona: P.J. San Antonio');
         $this->command->info('');
         $this->command->info('🔑 Credenciales de prueba:');
         $this->command->info('   👤 Ciudadano 1 : ' . $ciudadano1->email . ' / ciudadano123');

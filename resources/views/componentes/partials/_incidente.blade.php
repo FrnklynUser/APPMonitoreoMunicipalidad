@@ -1,21 +1,12 @@
 <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-6">
     <div class="px-6 py-5 sm:px-8 border-b border-gray-200">
         <h3 class="text-xl leading-6 font-bold text-gray-900">
-            Información del Incidente
+            SECCIÓN 2: INFORMACIÓN DE LA INCIDENCIA <span class="text-sm font-normal text-gray-500 ml-4">Los campos marcados con <span class="text-red-500">*</span> son obligatorios.</span>
         </h3>
-        <p class="mt-2 text-sm text-gray-500">
-            Los campos marcados con <span class="text-red-500">*</span> son obligatorios.
-        </p>
     </div>
     <div class="px-6 py-6 sm:p-8">
-        <!-- Description -->
-        <div class="mb-6">
-            <label for="descripcion" class="block text-sm font-medium text-gray-700">Detalles del incidente reportado <span class="text-red-500">*</span></label>
-            <textarea name="descripcion" id="descripcion" rows="4" required placeholder="Describa detalladamente lo que está sucediendo, incluyendo información relevante como personas involucradas, objetos, circunstancias, etc." class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4">{{ old('descripcion') }}</textarea>
-            @error('descripcion')
-                <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-            @enderror
-        </div>
+        <h4 class="text-lg font-semibold text-gray-800 mb-4">Detalles del Reporte</h4>
+
         
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
             <!-- Incident Type -->
@@ -34,7 +25,7 @@
 
             <!-- GPS Precision (Auto-calculated) -->
             <div>
-                <label for="precision_gps" class="block text-sm font-medium text-gray-700">Precisión GPS (opcional)</label>
+                <label for="precision_gps" class="block text-sm font-medium text-gray-700">Precisión GPS <span class="text-red-500">*</span></label>
                 <input type="text" id="precision_gps_display" readonly class="mt-1 block w-full border-gray-200 bg-gray-50 rounded-md shadow-sm text-base py-3 px-4" value="Se calculará automáticamente">
                 <input type="hidden" name="precision_gps" id="precision_gps" value="">
                 @error('precision_gps')
@@ -64,12 +55,14 @@
                 </div>
                 <div class="grid grid-cols-2 gap-4">
                     <div>
+                        <label for="latitud" class="block text-xs font-medium text-gray-500 mb-1">Latitud</label>
                         <input type="number" name="latitud" id="latitud" required step="any" readonly placeholder="Latitud (automática)" class="mt-1 block w-full border-gray-200 bg-gray-50 rounded-md shadow-sm text-base py-3 px-4">
                         @error('latitud')
                             <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
                         @enderror
                     </div>
                     <div>
+                        <label for="longitud" class="block text-xs font-medium text-gray-500 mb-1">Longitud</label>
                         <input type="number" name="longitud" id="longitud" required step="any" readonly placeholder="Longitud (automática)" class="mt-1 block w-full border-gray-200 bg-gray-50 rounded-md shadow-sm text-base py-3 px-4">
                         @error('longitud')
                             <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
@@ -93,6 +86,14 @@
                 </div>
                 <p class="mt-2 text-xs text-gray-500">El punto rojo indica la ubicación exacta de la incidencia reportada</p>
             </div>
+        </div>
+                <!-- Description -->
+        <div class="mb-6">
+            <label for="descripcion" class="block text-sm font-medium text-gray-700">Descripción del incidente <span class="text-red-500">*</span></label>
+            <textarea name="descripcion" id="descripcion" rows="4" required placeholder="Redacte detalladamente lo sucedido, incluyendo información relevante como personas involucradas, ubicación exacta, circunstancias y cualquier dato adicional que facilite la atención." class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4">{{ old('descripcion') }}</textarea>
+            @error('descripcion')
+                <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+            @enderror
         </div>
     </div>
 </div>

@@ -44,10 +44,9 @@
                         <label for="estado" class="block text-sm font-medium text-gray-700">Estado</label>
                         <select name="estado" id="estado" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md">
                             <option value="">Todas</option>
-                            <option value="pendiente" {{ request('estado') === 'pendiente' ? 'selected' : '' }}>Pendiente</option>
+                            <option value="en_evaluacion" {{ request('estado') === 'en_evaluacion' ? 'selected' : '' }}>En Evaluación</option>
                             <option value="en_proceso" {{ request('estado') === 'en_proceso' ? 'selected' : '' }}>En Proceso</option>
-                            <option value="atendido" {{ request('estado') === 'atendido' ? 'selected' : '' }}>Atendida</option>
-                            <option value="cerrado" {{ request('estado') === 'cerrado' ? 'selected' : '' }}>Cerrada</option>
+                            <option value="resuelto" {{ request('estado') === 'resuelto' ? 'selected' : '' }}>Resueltas</option>
                         </select>
                     </div>
                     <div>
@@ -306,7 +305,7 @@
                     </div>
                     <div class="ml-5 w-0 flex-1">
                         <dl>
-                            <dt class="text-sm font-medium text-gray-500 truncate">En Atención</dt>
+                            <dt class="text-sm font-medium text-gray-500 truncate">{{ $isCiudadano ? 'En Evaluación' : 'En Atención' }}</dt>
                             <dd class="text-2xl font-semibold text-gray-900">{{ $incidenciasAsignadas }}</dd>
                         </dl>
                     </div>
@@ -325,7 +324,7 @@
                     </div>
                     <div class="ml-5 w-0 flex-1">
                         <dl>
-                            <dt class="text-sm font-medium text-gray-500 truncate">Cerradas</dt>
+                            <dt class="text-sm font-medium text-gray-500 truncate">{{ $isCiudadano ? 'Resueltas' : 'Cerradas' }}</dt>
                             <dd class="text-2xl font-semibold text-gray-900">{{ $incidenciasCerradas }}</dd>
                         </dl>
                     </div>
@@ -443,18 +442,30 @@
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700 font-medium">{{ $tiempoTranscurrido }}</td>
                             @endif
                             <td class="px-6 py-4 whitespace-nowrap">
-                                @if($incidencia->estado == 'pendiente')
-                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Pendiente</span>
-                                @elseif($incidencia->estado == 'asignado')
-                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">Asignado</span>
-                                @elseif($incidencia->estado == 'en_proceso')
-                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-purple-100 text-purple-800">En Proceso</span>
-                                @elseif($incidencia->estado == 'atendido')
-                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Atendida</span>
-                                @elseif($incidencia->estado == 'cerrado')
-                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">Cerrada</span>
+                                @if($isCiudadano)
+                                    @if($incidencia->estado == 'pendiente' || $incidencia->estado == 'en_evaluacion')
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">En Evaluación</span>
+                                    @elseif($incidencia->estado == 'asignado')
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">Asignado</span>
+                                    @elseif($incidencia->estado == 'en_proceso')
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-purple-100 text-purple-800">En Proceso</span>
+                                    @elseif($incidencia->estado == 'atendido' || $incidencia->estado == 'cerrado')
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Resuelto</span>
+                                    @else
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">{{ ucfirst($incidencia->estado) }}</span>
+                                    @endif
                                 @else
-                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">{{ ucfirst($incidencia->estado) }}</span>
+                                    @if($incidencia->estado == 'pendiente')
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Pendiente</span>
+                                    @elseif($incidencia->estado == 'en_proceso')
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-purple-100 text-purple-800">En Proceso</span>
+                                    @elseif($incidencia->estado == 'atendido')
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Atendida</span>
+                                    @elseif($incidencia->estado == 'cerrado')
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">Cerrada</span>
+                                    @else
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">{{ ucfirst($incidencia->estado) }}</span>
+                                    @endif
                                 @endif
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">

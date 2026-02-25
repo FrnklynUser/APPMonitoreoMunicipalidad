@@ -20,7 +20,16 @@ class DashboardController extends Controller
 
             // Aplicar filtros (Refinar Mis Incidencias)
             if ($request->filled('estado')) {
-                $baseQuery->where('estado', $request->estado);
+                $estado = $request->estado;
+                if ($estado === 'en_evaluacion') {
+                    $baseQuery->whereIn('estado', ['pendiente', 'en_evaluacion']);
+                } elseif ($estado === 'en_proceso') {
+                    $baseQuery->whereIn('estado', ['asignado', 'en_proceso']);
+                } elseif ($estado === 'resuelto') {
+                    $baseQuery->whereIn('estado', ['atendido', 'cerrado', 'no_procede']);
+                } else {
+                    $baseQuery->where('estado', $estado);
+                }
             }
             if ($request->filled('tipo_incidencia_id')) {
                 $baseQuery->where('tipo_incidencia_id', $request->tipo_incidencia_id);
@@ -48,10 +57,11 @@ class DashboardController extends Controller
                 }
             }
 
-            $totalIncidencias = (clone $baseQuery)->count();
-            $incidenciasActivas = (clone $baseQuery)->whereIn('estado', ['pendiente', 'en_proceso'])->count();
-            $incidenciasAsignadas = (clone $baseQuery)->whereHas('asignaciones')->count();
-            $incidenciasCerradas = (clone $baseQuery)->where('estado', 'cerrado')->count();
+            $queryForStats = Incidencia::where('usuario_id', $user->id);
+            $totalIncidencias = (clone $queryForStats)->count();
+            $incidenciasActivas = (clone $queryForStats)->whereIn('estado', ['asignado', 'en_proceso'])->count();
+            $incidenciasAsignadas = (clone $queryForStats)->whereIn('estado', ['pendiente', 'en_evaluacion'])->count();
+            $incidenciasCerradas = (clone $queryForStats)->whereIn('estado', ['atendido', 'cerrado', 'no_procede'])->count();
 
             $incidenciasRecientes = $baseQuery->with(['tipoIncidencia', 'asignaciones.unidad'])
                 ->orderBy('created_at', 'desc')
