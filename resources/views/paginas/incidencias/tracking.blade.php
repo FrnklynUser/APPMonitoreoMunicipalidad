@@ -19,164 +19,85 @@
             </div>
         </div>
     </div>
-    <!-- Basic Information -->
+    <!-- SECCIÓN 1: DATOS DEL REPORTANTE -->
     <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8">
-        <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
-            <h3 class="text-lg leading-6 font-medium text-gray-900">Información General</h3>
+        <div class="px-6 py-5 sm:px-8 border-b border-gray-200">
+            <h3 class="text-xl leading-6 font-bold text-gray-900">
+                SECCIÓN 1: DATOS DEL REPORTANTE
+            </h3>
         </div>
-        <div class="px-4 py-5 sm:p-6">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <div class="px-6 py-6 sm:p-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                    <h4 class="text-sm font-medium text-gray-500">Código de Seguimiento</h4>
-                    <p class="mt-1 text-sm text-gray-500 font-mono bg-gray-50 px-2 py-1 rounded">{{ $incidencia->codigo_incidencia }}</p>
+                    <h4 class="text-sm font-medium text-gray-500">Número de DNI</h4>
+                    <p class="mt-1 text-base text-gray-900 font-medium">{{ $incidencia->usuario->dni ?? '—' }}</p>
                 </div>
                 <div>
-                    <h4 class="text-sm font-medium text-gray-500">Fecha de Reporte</h4>
-                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->created_at->format('d/m/Y h:i:s A') }}</p>
+                    <h4 class="text-sm font-medium text-gray-500">Nombres y Apellidos</h4>
+                    <p class="mt-1 text-base text-gray-900 font-medium">
+                        {{ $incidencia->usuario->nombres ?? $incidencia->usuario->name ?? '—' }} 
+                        {{ $incidencia->usuario->apellidos ?? '' }}
+                    </p>
                 </div>
                 <div>
-                    <h4 class="text-sm font-medium text-gray-500">Tipo de Incidente</h4>
-                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->tipoIncidencia->nombre ?? 'N/A' }}</p>
+                    <h4 class="text-sm font-medium text-gray-500">Correo Electrónico</h4>
+                    <p class="mt-1 text-base text-gray-900">{{ $incidencia->usuario->email ?? '—' }}</p>
                 </div>
-                <div>
-                    <h4 class="text-sm font-medium text-gray-500">Última Actualización</h4>
-                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->updated_at->format('d/m/Y h:i:s A') }}</p>
+                <div class="md:col-span-2">
+                    <h4 class="text-sm font-medium text-gray-500">Domicilio</h4>
+                    <p class="mt-1 text-base text-gray-900">{{ $incidencia->usuario->domicilio ?? '—' }}</p>
                 </div>
             </div>
         </div>
     </div>
-    <!-- Cronómetro y Estado de Seguimiento (Ciudadano) -->
+
+    <!-- SECCIÓN 2: INFORMACIÓN DE LA INCIDENCIA -->
     <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8">
-        <div class="px-4 py-4 sm:px-6 border-b border-gray-200 bg-gray-50/50">
-            <h3 class="text-lg font-semibold text-gray-900">Estado de Seguimiento</h3>
-            <p class="mt-1 text-sm text-gray-500">Avance y fechas clave de tu reporte</p>
+        <div class="px-6 py-5 sm:px-8 border-b border-gray-200">
+            <h3 class="text-xl leading-6 font-bold text-gray-900">
+                SECCIÓN 2: INFORMACIÓN DE LA INCIDENCIA
+            </h3>
         </div>
-        <div class="p-6">
-            {{-- Cronómetro: tiempo transcurrido desde el reporte --}}
-            <div class="mb-6 flex flex-wrap items-center gap-4 p-4 rounded-lg bg-blue-50 border border-blue-100">
-                <span class="text-sm font-medium text-gray-700">Tiempo transcurrido desde el reporte:</span>
-                <span id="cronometro-incidencia" class="text-xl font-bold text-blue-800" data-fecha-registro-iso="{{ $tiempos['fecha_registro_iso'] ?? '' }}" data-cerrada="{{ $incidencia->fecha_cierre ? '1' : '0' }}">
-                    {{ $tiempos['tiempo_transcurrido_formato'] ?? '—' }}
-                </span>
-                <span class="text-xs text-gray-500">(zona horaria Perú)</span>
-            </div>
-
-            @if($incidencia->fecha_cierre && !empty($tiempos['tiempo_total_resolucion']))
-            <div class="mb-6 p-3 rounded-lg bg-green-50 border border-green-100">
-                <p class="text-sm text-gray-700">Tiempo total de resolución</p>
-                <p class="text-lg font-semibold text-green-800">{{ $tiempos['tiempo_total_resolucion'] }}</p>
-            </div>
-            @endif
-
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <!-- Estado actual y asignación -->
-                <div>
-                    <h4 class="text-sm font-medium text-gray-500">Estado Actual</h4>
-                    <p class="text-base font-bold mt-0.5">
-                        @if($incidencia->estado == 'pendiente')
-                            <span class="text-yellow-600">En Evaluación</span>
-                        @elseif($incidencia->estado == 'asignado')
-                            <span class="text-blue-600">Asignado</span>
-                        @elseif($incidencia->estado == 'en_proceso')
-                            <span class="text-purple-600">En Proceso</span>
-                        @elseif($incidencia->estado == 'atendido' || $incidencia->estado == 'cerrado')
-                            <span class="text-green-600">Resuelto</span>
-                        @else
-                            <span class="text-gray-600">{{ ucfirst($incidencia->estado) }}</span>
-                        @endif
-                    </p>
-                    <p class="mt-1 text-xs text-gray-500">
-                        @if($incidencia->estado == 'pendiente')
-                            Su reporte ha sido recibido y está en evaluación.
-                        @elseif($incidencia->estado == 'en_proceso')
-                            Su reporte está siendo atendido en campo.
-                        @elseif($incidencia->estado == 'atendido' || $incidencia->estado == 'cerrado')
-                            Su reporte ha sido atendido. Gracias por su colaboración.
-                        @else
-                            El reporte está en proceso de revisión.
-                        @endif
-                    </p>
-
-                    @if($incidencia->asignaciones->count() > 0)
-                    @php $asignacion = $incidencia->asignaciones->first(); @endphp
-                    <div class="mt-4 pt-4 border-t border-gray-200">
-                        <h4 class="text-sm font-medium text-gray-500">Unidad asignada</h4>
-                        <div class="mt-2 space-y-1 text-sm text-gray-700">
-                            <p><span class="text-gray-500">Unidad:</span> {{ $asignacion->unidad->nombre ?? 'Unidad asignada' }}</p>
-                            <p><span class="text-gray-500">Fecha asignación:</span> {{ $asignacion->fecha_asignacion->format('d/m/Y h:i:s A') }}</p>
-                        </div>
-                    </div>
-                    @endif
-                </div>
-
-                <!-- Línea de tiempo simplificada -->
-                <div class="border-l border-gray-200 pl-6">
-                    <h4 class="text-sm font-semibold text-gray-900 mb-3">Línea de tiempo</h4>
-                    @if(count($timelineEvents ?? []) > 0)
-                    <ul class="space-y-0">
-                        @foreach($timelineEvents as $event)
-                        <li class="flex gap-3 py-2 border-b border-gray-100 last:border-0">
-                            <div class="flex-shrink-0 w-6 h-6 rounded-full bg-green-100 flex items-center justify-center mt-0.5">
-                                <svg class="w-3.5 h-3.5 text-green-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                            </div>
-                            <div>
-                                <p class="text-sm font-medium text-gray-900">{{ $event['label'] }}</p>
-                                <p class="text-xs text-gray-500">{{ $event['fecha'] }}</p>
-                                @if(!empty($event['duracion_anterior']))
-                                    <p class="text-xs text-gray-400">+ {{ $event['duracion_anterior'] }}</p>
-                                @endif
-                            </div>
-                        </li>
-                        @endforeach
-                    </ul>
-                    @else
-                    <ul class="relative border-l border-gray-200 ml-2 space-y-2">
-                        <li class="ml-5">
-                            <div class="absolute -left-1.5 mt-1 h-2.5 w-2.5 rounded-full border border-white bg-blue-500"></div>
-                            <time class="text-xs text-gray-400">{{ $incidencia->fecha_registro ? $incidencia->fecha_registro->format('d/m/Y h:i:s A') : $incidencia->created_at->format('d/m/Y h:i:s A') }}</time>
-                            <h5 class="text-sm font-semibold text-gray-900">Reporte registrado</h5>
-                        </li>
-                        @if($incidencia->asignaciones->count() > 0)
-                        <li class="ml-5">
-                            <div class="absolute -left-1.5 mt-1 h-2.5 w-2.5 rounded-full border border-white bg-indigo-500"></div>
-                            <time class="text-xs text-gray-400">{{ $incidencia->asignaciones->first()->fecha_asignacion->format('d/m/Y h:i:s A') }}</time>
-                            <h5 class="text-sm font-semibold text-gray-900">Unidad asignada</h5>
-                        </li>
-                        @endif
-                        @if($incidencia->fecha_cierre)
-                        <li class="ml-5">
-                            <div class="absolute -left-1.5 mt-1 h-2.5 w-2.5 rounded-full border border-white bg-green-500"></div>
-                            <time class="text-xs text-gray-400">{{ $incidencia->fecha_cierre->format('d/m/Y h:i:s A') }}</time>
-                            <h5 class="text-sm font-semibold text-gray-900">Resuelto</h5>
-                        </li>
-                        @endif
-                    </ul>
-                    @endif
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8">
-        <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
-            <h3 class="text-lg leading-6 font-medium text-gray-900">Ubicación del Reporte</h3>
-        </div>
-        <div class="px-4 py-5 sm:p-6">
-            <!-- Descripción del Incidente -->
+        <div class="px-6 py-6 sm:p-8">
             <div class="mb-6">
-                <h4 class="text-sm font-medium text-gray-500 mb-2">Detalles del incidente reportado</h4>
+                <h4 class="text-sm font-medium text-gray-500 mb-2">Descripción del incidente</h4>
                 <div class="bg-gray-50 rounded-lg p-4 border border-gray-200">
-                    <p class="text-sm text-gray-500">{{ $incidencia->descripcion }}</p>
+                    <p class="text-base text-gray-800 leading-relaxed">{{ $incidencia->descripcion }}</p>
                 </div>
             </div>
-            
-            <!-- Dirección -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <h4 class="text-sm font-medium text-gray-500">Tipo de Incidencia</h4>
+                    <p class="mt-1">
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold bg-blue-100 text-blue-800">
+                            {{ $incidencia->tipoIncidencia->nombre ?? 'N/A' }}
+                        </span>
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-sm font-medium text-gray-500">Fecha de Registro</h4>
+                    <p class="mt-1 text-base text-gray-900">{{ $incidencia->fecha_registro ? $incidencia->fecha_registro->format('d/m/Y h:i:s A') : $incidencia->created_at->format('d/m/Y h:i:s A') }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECCIÓN 3: UBICACIÓN DEL INCIDENTE -->
+    <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8">
+        <div class="px-6 py-5 sm:px-8 border-b border-gray-200">
+            <h3 class="text-xl leading-6 font-bold text-gray-900">
+                SECCIÓN 3: UBICACIÓN DEL INCIDENTE
+            </h3>
+        </div>
+        <div class="px-6 py-6 sm:p-8">
+            <!-- Dirección aproximada -->
             <div class="mb-6">
                 <h4 class="text-sm font-medium text-gray-500 mb-2 flex items-center gap-2">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
                     </svg>
-                    Dirección Aproximada
+                    Dirección Aproximada (Obtenida por GPS)
                 </h4>
                 <div id="direccion-container" class="bg-blue-50 rounded-lg p-4 border border-blue-200">
                     <p id="direccion-texto" class="text-sm text-blue-900 font-medium">
@@ -188,28 +109,29 @@
                     </p>
                 </div>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">Latitud</h4>
-                    <p class="mt-1 text-sm text-gray-500 font-mono">{{ $incidencia->latitud }}</p>
+                    <p class="mt-1 text-sm text-gray-700 font-mono">{{ $incidencia->latitud }}</p>
                 </div>
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">Longitud</h4>
-                    <p class="mt-1 text-sm text-gray-500 font-mono">{{ $incidencia->longitud }}</p>
+                    <p class="mt-1 text-sm text-gray-700 font-mono">{{ $incidencia->longitud }}</p>
                 </div>
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">Precisión GPS</h4>
-                    <p class="mt-1 text-sm text-gray-900">
+                    <p class="mt-1">
                         @if($incidencia->precision_gps == 'alta')
-                            <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-green-100 text-green-800">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-green-100 text-green-800">
                                 ✓ Alta (1-10 mts)
                             </span>
                         @elseif($incidencia->precision_gps == 'media')
-                            <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-yellow-100 text-yellow-800">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-yellow-100 text-yellow-800">
                                 ~ Media (11-50 mts)
                             </span>
                         @else
-                            <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-red-100 text-red-800">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-100 text-red-800">
                                 ⚠ Baja (>50 mts)
                             </span>
                         @endif
@@ -218,9 +140,114 @@
             </div>
             
             <!-- Map Visualization -->
-            <div class="mt-4">
+            <div>
                 <h4 class="text-sm font-medium text-gray-500 mb-3">Visualización en Mapa</h4>
-                <div id="map" style="height: 350px; width: 100%; border-radius: 0.5rem; border: 1px solid #e5e7eb;" data-lat="{{ $incidencia->latitud }}" data-lng="{{ $incidencia->longitud }}" data-codigo="{{ $incidencia->codigo_incidencia }}" data-tipo="{{ $incidencia->tipoIncidencia->nombre ?? 'N/A' }}" data-estado="{{ $incidencia->estado }}" data-precision="{{ $incidencia->precision_gps }}"></div>
+                <div id="map" style="height: 400px; width: 100%; border-radius: 0.75rem; border: 1px solid #e5e7eb; z-index: 1;" data-lat="{{ $incidencia->latitud }}" data-lng="{{ $incidencia->longitud }}" data-codigo="{{ $incidencia->codigo_incidencia }}" data-tipo="{{ $incidencia->tipoIncidencia->nombre ?? 'N/A' }}" data-estado="{{ $incidencia->estado }}" data-precision="{{ $incidencia->precision_gps }}"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECCIÓN 4: EVIDENCIA DIGITAL -->
+    <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8">
+        <div class="px-6 py-5 sm:px-8 border-b border-gray-200">
+            <h3 class="text-xl leading-6 font-bold text-gray-900">
+                SECCIÓN 4: EVIDENCIA DIGITAL
+            </h3>
+        </div>
+        <div class="px-6 py-6 sm:p-8">
+            @if($incidencia->evidencias->count() > 0)
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                    @foreach($incidencia->evidencias as $evidencia)
+                    <div class="group border border-gray-200 rounded-xl overflow-hidden hover:shadow-xl transition-all duration-300 cursor-pointer bg-gray-50" onclick="openMediaModal('{{ asset('storage/' . $evidencia->ruta_archivo) }}', '{{ $evidencia->tipo }}', '{{ $evidencia->descripcion }}')">
+                        <div class="aspect-w-16 aspect-h-12 bg-gray-200 relative">
+                            @if(in_array($evidencia->tipo, ['foto']))
+                                <img src="{{ asset('storage/' . $evidencia->ruta_archivo) }}" alt="{{ $evidencia->descripcion }}" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500">
+                            @elseif($evidencia->tipo == 'video')
+                                <div class="relative w-full h-56 bg-black flex items-center justify-center overflow-hidden">
+                                    <video src="{{ asset('storage/' . $evidencia->ruta_archivo) }}" class="w-full h-56 object-cover opacity-80" preload="metadata" muted></video>
+                                    <div class="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/40 transition-colors">
+                                        <div class="bg-white/90 rounded-full p-4 shadow-lg group-hover:scale-110 transition-transform">
+                                            <svg class="h-8 w-8 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
+                                                <path d="M8 5v14l11-7z"/>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            @else
+                                <div class="w-full h-56 flex items-center justify-center bg-gray-100">
+                                    <svg class="h-16 w-16 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                    </svg>
+                                </div>
+                            @endif
+                            <div class="absolute top-3 right-3">
+                                <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-black/50 text-white backdrop-blur-md uppercase tracking-wider">
+                                    {{ $evidencia->tipo }}
+                                </span>
+                            </div>
+                        </div>
+                        <div class="p-4 bg-white border-t border-gray-100">
+                            <p class="text-sm text-gray-600 line-clamp-2 italic">"{{ $evidencia->descripcion ?: 'Sin descripción' }}"</p>
+                            <div class="mt-3 flex items-center text-xs text-gray-400">
+                                <svg class="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                </svg>
+                                {{ $evidencia->created_at->format('d/m/Y') }}
+                            </div>
+                        </div>
+                    </div>
+                    @endforeach
+                </div>
+            @else
+                <div class="text-center py-16 bg-gray-50 rounded-2xl border-2 border-dashed border-gray-200">
+                    <div class="bg-gray-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="h-10 w-10 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <h4 class="text-lg font-medium text-gray-900">Sin evidencias registradas</h4>
+                    <p class="mt-1 text-sm text-gray-500">No se adjuntaron archivos multimedia en el reporte original.</p>
+                </div>
+            @endif
+        </div>
+    </div>
+
+    <!-- Media Modal -->
+    <div id="mediaModal" class="fixed inset-0 z-[100] hidden overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="flex items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <div class="fixed inset-0 bg-gray-900/90 backdrop-blur-sm transition-opacity" aria-hidden="true" onclick="closeMediaModal()"></div>
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+            <div class="inline-block align-bottom bg-white rounded-2xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-4xl sm:w-full border border-gray-200">
+                <div class="bg-white">
+                    <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100">
+                        <h3 class="text-lg font-bold text-gray-900" id="modal-title">Vista previa de evidencia</h3>
+                        <button onclick="closeMediaModal()" class="text-gray-400 hover:text-gray-500 transition-colors">
+                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <div id="modalContent" class="w-full flex justify-center bg-gray-50 rounded-xl overflow-hidden min-h-[300px] items-center">
+                            <!-- Content will be inserted here -->
+                        </div>
+                        <div class="mt-6 bg-blue-50 p-4 rounded-xl border border-blue-100">
+                            <h4 class="text-xs font-bold text-blue-800 uppercase tracking-widest mb-1">Descripción de la evidencia</h4>
+                            <p id="modalDescription" class="text-sm text-blue-900 leading-relaxed italic"></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-50 px-6 py-4 flex flex-col sm:flex-row-reverse gap-3">
+                    <a id="modalDownload" href="#" target="_blank" class="inline-flex justify-center items-center px-6 py-2.5 border border-transparent text-sm font-bold rounded-xl shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a2 2 0 002 2h12a2 2 0 002-2v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                        </svg>
+                        Descargar Archivo
+                    </a>
+                    <button type="button" onclick="closeMediaModal()" class="inline-flex justify-center items-center px-6 py-2.5 border border-gray-300 text-sm font-bold rounded-xl text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all">
+                        Cerrar
+                    </button>
+                </div>
             </div>
         </div>
     </div>
@@ -230,6 +257,43 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
     <script>
+        // Media Modal functions
+        function openMediaModal(src, type, description) {
+            const modal = document.getElementById('mediaModal');
+            const content = document.getElementById('modalContent');
+            const title = document.getElementById('modal-title');
+            const desc = document.getElementById('modalDescription');
+            const download = document.getElementById('modalDownload');
+            
+            download.href = src;
+            desc.textContent = description || 'Sin descripción adicional';
+            
+            if (type === 'foto') {
+                title.textContent = 'Vista previa de imagen';
+                content.innerHTML = `<img src="${src}" alt="Evidencia" class="max-w-full max-h-[60vh] object-contain shadow-sm">`;
+            } else if (type === 'video') {
+                title.textContent = 'Reproducción de video';
+                content.innerHTML = `<video src="${src}" controls autoplay class="max-w-full max-h-[60vh] rounded-lg shadow-sm"><p class="text-red-600">Tu navegador no soporta la reproducción de este video.</p></video>`;
+            } else {
+                title.textContent = 'Archivo adjunto';
+                content.innerHTML = `<div class="text-center py-12"><svg class="h-20 w-20 text-gray-400 mx-auto mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg><p class="text-gray-600">Este tipo de archivo no tiene vista previa disponible</p></div>`;
+            }
+            
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // Prevent scrolling
+        }
+        
+        function closeMediaModal() {
+            document.getElementById('mediaModal').classList.add('hidden');
+            document.getElementById('modalContent').innerHTML = '';
+            document.body.style.overflow = ''; // Restore scrolling
+        }
+        
+        // Close modal on Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeMediaModal();
+        });
+
         document.addEventListener('DOMContentLoaded', function() {
             // Cronómetro dinámico (ciudadano)
             const cronoEl = document.getElementById('cronometro-incidencia');
