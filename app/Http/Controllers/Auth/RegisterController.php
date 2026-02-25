@@ -60,15 +60,14 @@ class RegisterController extends Controller
                 $message = $firstError;
             }
             
-            return redirect()->to('/register?status=error&message=' . urlencode($message))
-                ->withInput();
+            return redirect()->route('register')->withErrors(['general' => $message])->withInput();
         }
 
         $user = $this->create($validator->validated());
 
         Auth::login($user);
 
-        return redirect()->to('/register?status=success&message=' . urlencode('¡Cuenta creada correctamente! Haz clic en Continuar para acceder a tu dashboard.'));
+        return redirect()->route('register')->with('success', '¡Cuenta creada correctamente! Haz clic en Continuar para acceder a tu dashboard.');
     }
 
     /**

@@ -218,7 +218,7 @@
     
     <!-- Notification Modal -->
     <div id="notificationModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
-        <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4 transform transition-all duration-300 scale-95 opacity-0" id="modalContent">
+        <div class="bg-white rounded-2xl p-8 max-w-lg w-full mx-4 transform transition-all duration-300 scale-95 opacity-0" id="modalContent">
             <div class="text-center">
                 <div id="modalIcon" class="mx-auto mb-4"></div>
                 <h3 id="modalTitle" class="text-2xl font-bold mb-2"></h3>
@@ -453,28 +453,15 @@
             }, 300);
         }
         
-        // Check URL parameters for notifications
-        function checkUrlParams() {
-            const urlParams = new URLSearchParams(window.location.search);
-            const status = urlParams.get('status');
-            const message = urlParams.get('message');
-            
-            console.log('URL Parameters:', { status, message }); // Debug log
-            
-            if (status && message) {
-                console.log('Showing modal with:', status, message); // Debug log
-                if (status === 'success') {
-                    showModal('¡Cuenta Creada Exitosamente!', decodeURIComponent(message), 'success');
-                } else if (status === 'error') {
-                    showModal('Error en el Registro', decodeURIComponent(message), 'error');
-                }
-            }
-        }
-        
-        // Check for notifications when page loads
+        // Check for notifications on page load
         document.addEventListener('DOMContentLoaded', function() {
-            console.log('DOM loaded, checking URL params'); // Debug log
-            checkUrlParams();
+            console.log('DOM loaded, checking for flash messages');
+            @if(session('success'))
+                showModal('¡Cuenta Creada Exitosamente!', '{{ session('success') }}', 'success');
+            @endif
+            @if($errors->has('general'))
+                showModal('Error en el Registro', '{{ $errors->first('general') }}', 'error');
+            @endif
         });
     </script>
 
