@@ -20,7 +20,7 @@
                             <div class="hidden md:block">
                                 <div class="ml-10 flex items-baseline space-x-4">
                                     <!-- Navigation Links -->
-                                    <a href="{{ route('dashboard') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Seguimiento</a>
+                                    <a href="{{ route('dashboard') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Mis Incidencias</a>
                                     
                                     @if(auth()->user()->rol === 'ciudadano')
                                     @can('create', App\Models\Incidencia::class)

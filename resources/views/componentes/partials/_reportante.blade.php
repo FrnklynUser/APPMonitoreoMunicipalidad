@@ -3,9 +3,6 @@
         <h3 class="text-xl leading-6 font-bold text-gray-900">
             Información del Reportante
         </h3>
-        <p class="mt-2 text-base text-gray-500">
-            Ingrese su número de DNI para validar sus datos automáticamente
-        </p>
     </div>
     <div class="px-6 py-6 sm:p-8">
         <!-- Privacy Notice -->

@@ -12,7 +12,7 @@
     <div class="mb-8">
         @if($isCiudadano)
             <h1 class="text-3xl font-bold text-gray-900">Seguimiento de Mis Incidencias</h1>
-            <p class="mt-2 text-gray-600">Consulta el estado, progreso y atención de las incidencias que has reportado.</p>
+            <p class="mt-2 text-gray-600">Consulta el estado y avance de las incidencias que has registrado.</p>
         @elseif($isSerenazgo)
             <h1 class="text-3xl font-bold text-gray-900">Incidencias Asignadas para Intervención</h1>
             <p class="mt-2 text-gray-600">Visualice y atienda las incidencias asignadas a su unidad operativa.</p>
@@ -35,7 +35,7 @@
     {{-- Bloque Refinar Mis Incidencias (solo ciudadano) --}}
     <div class="bg-white shadow rounded-lg mb-8">
         <div class="px-4 py-4 sm:px-6 border-b border-gray-200">
-            <h3 class="text-base font-medium text-gray-900">Refinar Mis Incidencias</h3>
+            <h3 class="text-base font-medium text-gray-900">Refinar Resultados</h3>
         </div>
         <div class="px-4 py-4 sm:p-6">
             <form method="GET" action="{{ route('dashboard') }}" id="filterForm" class="flex flex-col sm:flex-row sm:items-end gap-4">
@@ -45,16 +45,15 @@
                         <select name="estado" id="estado" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md">
                             <option value="">Todas</option>
                             <option value="pendiente" {{ request('estado') === 'pendiente' ? 'selected' : '' }}>Pendiente</option>
-                            <option value="asignado" {{ request('estado') === 'asignado' ? 'selected' : '' }}>Asignado</option>
                             <option value="en_proceso" {{ request('estado') === 'en_proceso' ? 'selected' : '' }}>En Proceso</option>
                             <option value="atendido" {{ request('estado') === 'atendido' ? 'selected' : '' }}>Atendida</option>
                             <option value="cerrado" {{ request('estado') === 'cerrado' ? 'selected' : '' }}>Cerrada</option>
                         </select>
                     </div>
                     <div>
-                        <label for="fecha" class="block text-sm font-medium text-gray-700">Fecha</label>
+                        <label for="fecha" class="block text-sm font-medium text-gray-700">Fecha de Registro</label>
                         <select name="fecha" id="fecha" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md">
-                            <option value="">—</option>
+                            <option value="">Seleccionar rango</option>
                             <option value="hoy" {{ request('fecha') === 'hoy' ? 'selected' : '' }}>Hoy</option>
                             <option value="7" {{ request('fecha') === '7' ? 'selected' : '' }}>Últimos 7 días</option>
                             <option value="30" {{ request('fecha') === '30' ? 'selected' : '' }}>Últimos 30 días</option>
@@ -104,11 +103,11 @@
                         <label for="estado" class="block text-sm font-medium text-gray-700">Estado de Gestión</label>
                         <select name="estado" id="estado" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md shadow-sm border">
                             <option value="todas">Todas las incidencias</option>
-                            <option value="pendiente" {{ request('estado') == 'pendiente' ? 'selected' : '' }}>Pendientes</option>
-                            <option value="en_evaluacion" {{ request('estado') == 'en_evaluacion' ? 'selected' : '' }}>En evaluación</option>
-                            <option value="asignado" {{ request('estado') == 'asignado' ? 'selected' : '' }}>Asignadas</option>
+                            <option value="pendiente" {{ request('estado') == 'pendiente' ? 'selected' : '' }}>Pendiente</option>
+                            <option value="en_evaluacion" {{ request('estado') == 'en_evaluacion' ? 'selected' : '' }}>En Proceso</option>
+                            <option value="asignado" {{ request('estado') == 'asignado' ? 'selected' : '' }}>Atendida</option>
                             <option value="en_proceso" {{ request('estado') == 'en_proceso' ? 'selected' : '' }}>En proceso</option>
-                            <option value="cerradas" {{ request('estado') == 'cerradas' ? 'selected' : '' }}>Atendidas</option>
+                            <option value="cerradas" {{ request('estado') == 'cerradas' ? 'selected' : '' }}>Cerrada</option>
                         </select>
                     </div>
 
@@ -269,7 +268,7 @@
                     </div>
                     <div class="ml-5 w-0 flex-1">
                         <dl>
-                            <dt class="text-sm font-medium text-gray-500 truncate">Total Incidencias</dt>
+                            <dt class="text-sm font-medium text-gray-500 truncate">Total Reportadas</dt>
                             <dd class="text-2xl font-semibold text-gray-900">{{ $totalIncidencias }}</dd>
                         </dl>
                     </div>
@@ -288,7 +287,7 @@
                     </div>
                     <div class="ml-5 w-0 flex-1">
                         <dl>
-                            <dt class="text-sm font-medium text-gray-500 truncate">Incidentes Activos</dt>
+                            <dt class="text-sm font-medium text-gray-500 truncate">En Proceso</dt>
                             <dd class="text-2xl font-semibold text-gray-900">{{ $incidenciasActivas }}</dd>
                         </dl>
                     </div>
@@ -307,7 +306,7 @@
                     </div>
                     <div class="ml-5 w-0 flex-1">
                         <dl>
-                            <dt class="text-sm font-medium text-gray-500 truncate">Asignados</dt>
+                            <dt class="text-sm font-medium text-gray-500 truncate">En Atención</dt>
                             <dd class="text-2xl font-semibold text-gray-900">{{ $incidenciasAsignadas }}</dd>
                         </dl>
                     </div>
@@ -326,7 +325,7 @@
                     </div>
                     <div class="ml-5 w-0 flex-1">
                         <dl>
-                            <dt class="text-sm font-medium text-gray-500 truncate">Atendidos</dt>
+                            <dt class="text-sm font-medium text-gray-500 truncate">Cerradas</dt>
                             <dd class="text-2xl font-semibold text-gray-900">{{ $incidenciasCerradas }}</dd>
                         </dl>
                     </div>
@@ -358,8 +357,8 @@
     <div class="bg-white shadow overflow-hidden sm:rounded-lg">
         <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
             @if($isCiudadano)
-                <h3 class="text-lg leading-6 font-medium text-gray-900">Mis Incidencias Reportadas</h3>
-                <p class="mt-1 max-w-2xl text-sm text-gray-500">Lista de tus reportes de incidencias</p>
+                <h3 class="text-lg leading-6 font-medium text-gray-900">Mis Incidencias Registradas</h3>
+                <p class="mt-1 max-w-2xl text-sm text-gray-500">Historial completo de tus reportes</p>
             @elseif($isSerenazgo)
                 <h3 class="text-lg leading-6 font-medium text-gray-900">Incidencias Asignadas</h3>
                 <p class="mt-1 max-w-2xl text-sm text-gray-500">Incidencias pendientes de atención por tu unidad</p>
@@ -379,13 +378,13 @@
                                 <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Ubicación / Zona</th>
                             @else
                                 <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tipo</th>
-                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Fecha</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Fecha de Registro</th>
                             @endif
                             @if($isCiudadano)
                                 <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tiempo transcurrido</th>
                             @endif
                             <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Estado</th>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{{ $isCiudadano ? 'Seguimiento' : 'Acciones' }}</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{{ $isCiudadano ? 'Ver Detalle' : 'Acciones' }}</th>
                         </tr>
                     </thead>
                     <tbody class="bg-white divide-y divide-gray-200">
