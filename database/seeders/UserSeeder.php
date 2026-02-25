@@ -27,22 +27,6 @@ class UserSeeder extends Seeder
                 'dni'       => '45678901',
                 'domicilio' => 'Jr. Bolognesi 245, Chiclayo',
             ],
-            [
-                'name'      => 'María',
-                'apellidos' => 'Torres Llontop',
-                'email'     => 'maria.torres@gmail.com',
-                'password'  => Hash::make('ciudadano456'),
-                'dni'       => '47891234',
-                'domicilio' => 'Av. Balta 890, Chiclayo',
-            ],
-            [
-                'name'      => 'Carlos',
-                'apellidos' => 'Mendoza Ríos',
-                'email'     => 'carlos.mendoza@hotmail.com',
-                'password'  => Hash::make('ciudadano789'),
-                'dni'       => '43215678',
-                'domicilio' => 'Calle Los Incas 123, Chiclayo',
-            ],
         ];
 
         foreach ($citizens as $citizen) {
