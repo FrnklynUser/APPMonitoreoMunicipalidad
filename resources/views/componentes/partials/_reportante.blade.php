@@ -1,21 +1,23 @@
 <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-6">
     <div class="px-6 py-5 sm:px-8 border-b border-gray-200">
         <h3 class="text-xl leading-6 font-bold text-gray-900">
-            Información del Reportante
+            SECCIÓN 1: DATOS DEL REPORTANTE
         </h3>
     </div>
     <div class="px-6 py-6 sm:p-8">
-        <!-- Privacy Notice -->
+                <!-- Privacy Notice -->
         <div class="mb-4 bg-blue-50 border border-blue-200 rounded-lg p-4">
             <div class="flex items-start">
                 <svg class="h-5 w-5 text-blue-600 mr-3 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
                 <div class="text-sm text-blue-800 leading-relaxed">
-                    <span class="font-semibold">Aviso:</span> Los datos ingresados serán validados mediante fuentes oficiales (RENIEC) conforme a la normativa de protección de datos. Uso exclusivo para procesar su reporte.
+                    <span class="font-semibold">Aviso:</span> Los datos ingresados serán verificados mediante fuentes oficiales (RENIEC) conforme a la normativa de protección de datos personales. La información será utilizada únicamente para la gestión del presente reporte.
                 </div>
             </div>
         </div>
+        <h4 class="text-lg font-semibold text-gray-800 mb-4">Información del Ciudadano</h4>
+
         
         <!-- DNI Validation Section -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
