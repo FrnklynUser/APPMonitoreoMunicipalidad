@@ -54,16 +54,25 @@
                 <label for="nombres" class="block text-base font-medium text-gray-700">
                     Nombres <span class="text-red-500">*</span>
                 </label>
-                <input 
-                    type="text" 
-                    name="nombres" 
-                    id="nombres" 
-                    required
-                    class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4"
-                    placeholder="Nombres completos"
-                    value="{{ auth()->user() ? auth()->user()->name : old('nombres') }}"
-                    {{ auth()->user() && auth()->user()->name ? 'readonly' : '' }}
-                >
+                <div class="mt-1 relative rounded-md shadow-sm">
+                    <input 
+                        type="text" 
+                        name="nombres" 
+                        id="nombres" 
+                        required
+                        class="block w-full pr-12 border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4 {{ auth()->user() && auth()->user()->name ? 'bg-gray-50' : '' }}"
+                        placeholder="Nombres completos"
+                        value="{{ auth()->user() ? auth()->user()->name : old('nombres') }}"
+                        {{ auth()->user() && auth()->user()->name ? 'readonly' : '' }}
+                    >
+                    <div class="absolute inset-y-0 right-0 pr-3 flex items-center" id="nombres-status">
+                        @if(auth()->user() && auth()->user()->name)
+                            <svg class="h-5 w-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                            </svg>
+                        @endif
+                    </div>
+                </div>
             </div>
 
             <!-- Apellidos -->
@@ -71,16 +80,25 @@
                 <label for="apellidos" class="block text-base font-medium text-gray-700">
                     Apellidos <span class="text-red-500">*</span>
                 </label>
-                <input 
-                    type="text" 
-                    name="apellidos" 
-                    id="apellidos" 
-                    required
-                    class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4"
-                    placeholder="Apellido paterno y materno"
-                    value="{{ auth()->user() ? auth()->user()->apellidos : old('apellidos') }}"
-                    {{ auth()->user() && auth()->user()->apellidos ? 'readonly' : '' }}
-                >
+                <div class="mt-1 relative rounded-md shadow-sm">
+                    <input 
+                        type="text" 
+                        name="apellidos" 
+                        id="apellidos" 
+                        required
+                        class="block w-full pr-12 border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4 {{ auth()->user() && auth()->user()->apellidos ? 'bg-gray-50' : '' }}"
+                        placeholder="Apellido paterno y materno"
+                        value="{{ auth()->user() ? auth()->user()->apellidos : old('apellidos') }}"
+                        {{ auth()->user() && auth()->user()->apellidos ? 'readonly' : '' }}
+                    >
+                    <div class="absolute inset-y-0 right-0 pr-3 flex items-center" id="apellidos-status">
+                        @if(auth()->user() && auth()->user()->apellidos)
+                            <svg class="h-5 w-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                            </svg>
+                        @endif
+                    </div>
+                </div>
             </div>
 
             <!-- Email -->
@@ -88,31 +106,51 @@
                 <label for="email" class="block text-base font-medium text-gray-700">
                     Correo Electrónico <span class="text-red-500">*</span>
                 </label>
-                <input 
-                    type="email" 
-                    name="email" 
-                    id="email" 
-                    required
-                    class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4"
-                    placeholder="correo@ejemplo.com"
-                    value="{{ auth()->user() ? auth()->user()->email : old('email') }}"
-                    {{ auth()->user() ? 'readonly' : '' }}
-                >
+                <div class="mt-1 relative rounded-md shadow-sm">
+                    <input 
+                        type="email" 
+                        name="email" 
+                        id="email" 
+                        required
+                        class="block w-full pr-12 border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4 {{ auth()->user() ? 'bg-gray-50' : '' }}"
+                        placeholder="correo@ejemplo.com"
+                        value="{{ auth()->user() ? auth()->user()->email : old('email') }}"
+                        {{ auth()->user() ? 'readonly' : '' }}
+                    >
+                    <div class="absolute inset-y-0 right-0 pr-3 flex items-center" id="email-status">
+                        @if(auth()->user() && auth()->user()->email)
+                            <svg class="h-5 w-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                            </svg>
+                        @endif
+                    </div>
+                </div>
             </div>
 
             <!-- Domicilio -->
             <div class="md:col-span-2">
                 <label for="domicilio" class="block text-base font-medium text-gray-700">
-                    Domicilio (opcional)
+                    Domicilio <span class="text-red-500">*</span>
                 </label>
-                <input 
-                    type="text" 
-                    name="domicilio" 
-                    id="domicilio" 
-                    class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4"
-                    placeholder="Dirección de residencia"
-                    value="{{ auth()->user() ? auth()->user()->domicilio : old('domicilio') }}"
-                >
+                <div class="mt-1 relative rounded-md shadow-sm">
+                    <input 
+                        type="text" 
+                        name="domicilio" 
+                        id="domicilio" 
+                        {{ auth()->user() && auth()->user()->domicilio ? 'required' : 'required' }}
+                        class="block w-full pr-12 border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4 {{ auth()->user() && auth()->user()->domicilio ? 'bg-gray-50' : '' }}"
+                        placeholder="Dirección de residencia"
+                        value="{{ auth()->user() ? auth()->user()->domicilio : old('domicilio') }}"
+                        {{ auth()->user() && auth()->user()->domicilio ? 'readonly' : '' }}
+                    >
+                    <div class="absolute inset-y-0 right-0 pr-3 flex items-center" id="domicilio-status">
+                        @if(auth()->user() && auth()->user()->domicilio)
+                            <svg class="h-5 w-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                            </svg>
+                        @endif
+                    </div>
+                </div>
             </div>
         </div>
     </div>
