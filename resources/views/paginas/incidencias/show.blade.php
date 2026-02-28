@@ -341,20 +341,33 @@
         </div>
     </div>
 
-    <!-- GPS Location -->
+    <!-- GPS Location - MODIFIED BY CASCADE AT 2026-02-27 -->
     <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8">
         <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
             <h3 class="text-lg leading-6 font-medium text-gray-900">Ubicación GPS</h3>
-        </div>
         <div class="px-4 py-5 sm:p-6">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">Latitud</h4>
-                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->latitud }}</p>
+                    <div class="mt-1 relative">
+                        <input type="text" readonly value="{{ $incidencia->latitud }}" style="background-color: #f9fafb !important; border: 2px solid #3b82f6 !important; border-radius: 0.375rem !important; box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important; color: #111827 !important; padding: 0.5rem 2.5rem 0.5rem 0.75rem !important; font-size: 0.875rem !important; width: 100% !important; display: block !important; visibility: visible !important; position: relative !important; z-index: 10 !important;" class="text-sm py-2 px-3">
+                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                            <svg class="h-4 w-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                    </div>
                 </div>
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">Longitud</h4>
-                    <p class="mt-1 text-sm text-gray-500">{{ $incidencia->longitud }}</p>
+                    <div class="mt-1 relative">
+                        <input type="text" readonly value="{{ $incidencia->longitud }}" style="background-color: #f9fafb !important; border: 2px solid #3b82f6 !important; border-radius: 0.375rem !important; box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important; color: #111827 !important; padding: 0.5rem 2.5rem 0.5rem 0.75rem !important; font-size: 0.875rem !important; width: 100% !important; display: block !important; visibility: visible !important; position: relative !important; z-index: 10 !important;" class="text-sm py-2 px-3">
+                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                            <svg class="h-4 w-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                    </div>
                 </div>
                 <div>
                     <h4 class="text-sm font-medium text-gray-500 flex items-center">
