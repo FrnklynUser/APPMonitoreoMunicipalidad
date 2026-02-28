@@ -102,8 +102,7 @@ class IncidenciasSeeder extends Seeder
             'updated_at'        => $fecha,
         ]);
 
-        // ════════════════════════════════════════════════════════════════════
-        // INCIDENCIA 3 — Asignada (despachada a serenazgo, pendiente llegada)
+        // INCIDENCIA 3 — En Proceso (despachada a serenazgo, en camino)
         // ════════════════════════════════════════════════════════════════════
         $incidenciaId3 = DB::table('incidencias')->insertGetId([
             'codigo_incidencia' => $prefijo . '-003',
@@ -111,17 +110,18 @@ class IncidenciasSeeder extends Seeder
             'codigo_usuario'    => 'CIU-' . str_pad($ciudadano3->id, 5, '0', STR_PAD_LEFT),
             'usuario_id'        => $ciudadano3->id,
             'tipo_incidencia_id'=> $tipoDisturbio->id,
-            'estado'            => 'asignado',
+            'estado'            => 'en_proceso',
             'prioridad'         => 'media',
             'zona'              => 'Av. Augusto B. Leguía',
-            'descripcion'       => 'Ruido excesivo en vía pública. Vecinos del sector reportan música a alto volumen en horario nocturno. El ciudadano ' . $ciudadano3->name . ' (correo: ' . $ciudadano3->email . ') solicita intervención inmediata.',
+            'descripcion'       => 'Ruido excesivo en vía pública. Vecinos del sector reportan música a alto volumen en horario nocturno. La unidad de serenazgo ya está en camino para verificar y solicitar cese de ruidos.',
             'latitud'           => -6.7750,
             'longitud'          => -79.8420,
             'precision_gps'     => 'alta',
             'fecha_registro'    => $fecha->copy()->subMinutes(40),
             'fecha_asignacion'  => $fecha->copy()->subMinutes(15),
+            'fecha_llegada'     => $fecha->copy()->subMinutes(5),
             'created_at'        => $fecha->copy()->subMinutes(40),
-            'updated_at'        => $fecha->copy()->subMinutes(15),
+            'updated_at'        => $fecha->copy()->subMinutes(5),
         ]);
 
         // ════════════════════════════════════════════════════════════════════
@@ -148,7 +148,7 @@ class IncidenciasSeeder extends Seeder
         ]);
 
         // ════════════════════════════════════════════════════════════════════
-        // INCIDENCIA 5 — Atendida (caso cerrado exitosamente)
+        // INCIDENCIA 5 — Cerrado (caso cerrado exitosamente)
         // ════════════════════════════════════════════════════════════════════
         DB::table('incidencias')->insert([
             'codigo_incidencia' => $prefijo . '-005',
@@ -156,7 +156,7 @@ class IncidenciasSeeder extends Seeder
             'codigo_usuario'    => 'CIU-' . str_pad($ciudadano2->id, 5, '0', STR_PAD_LEFT),
             'usuario_id'        => $ciudadano2->id,
             'tipo_incidencia_id'=> $tipoVandalismo->id,
-            'estado'            => 'atendido',
+            'estado'            => 'cerrado',
             'prioridad'         => 'baja',
             'zona'              => 'Parque Las Musas',
             'descripcion'       => 'Vandalismo en bancas del parque. Grafitis en muros del área pública. La unidad de serenazgo identificó a los responsables y notificó a la fiscalía. Caso cerrado.',
@@ -200,7 +200,7 @@ class IncidenciasSeeder extends Seeder
             'codigo_usuario'    => 'CIU-' . str_pad($ciudadano1->id, 5, '0', STR_PAD_LEFT),
             'usuario_id'        => $ciudadano1->id,
             'tipo_incidencia_id'=> $tipoRobo->id,
-            'estado'            => 'atendido',
+            'estado'            => 'cerrado',
             'prioridad'         => 'media',
             'zona'              => 'Pueblo Joven San Antonio',
             'descripcion'       => 'Robo de autopartes. La unidad de serenazgo llegó al lugar, brindó apoyo al ciudadano y se coordinó con la PNP de la Comisaría de Campodónico. El caso ha sido transferido a la policía y se ha cerrado en el sistema municipal.',
@@ -219,7 +219,7 @@ class IncidenciasSeeder extends Seeder
         // ASIGNACIONES para incidencias 3 y 4
         // ════════════════════════════════════════════════════════════════════
         if ($controlMunicipal) {
-            // Asignación para INC-003 (asignado)
+            // Asignación para INC-003 (en_proceso)
             DB::table('asignaciones')->insert([
                 'incidencia_id'       => $incidenciaId3,
                 'unidad_id'           => $unidad1->id,
@@ -227,13 +227,14 @@ class IncidenciasSeeder extends Seeder
                 'mensaje'             => 'Se requiere intervención por disturbio sonoro en zona residencial. Verificar y solicitar cese de ruidos.',
                 'fecha_asignacion'    => $fecha->copy()->subMinutes(15),
                 'hora_asignacion'     => $fecha->copy()->subMinutes(15),
-                'estado_actual'       => 'asignado',
+                'estado_actual'       => 'en_proceso',
                 'linea_tiempo'        => json_encode([
-                    'registro'   => $fecha->copy()->subMinutes(40)->toISOString(),
-                    'asignacion' => $fecha->copy()->subMinutes(15)->toISOString(),
+                    'registro'        => $fecha->copy()->subMinutes(40)->toISOString(),
+                    'asignacion'      => $fecha->copy()->subMinutes(15)->toISOString(),
+                    'inicio_atencion' => $fecha->copy()->subMinutes(5)->toISOString(),
                 ]),
                 'created_at'          => $fecha->copy()->subMinutes(15),
-                'updated_at'          => $fecha->copy()->subMinutes(15),
+                'updated_at'          => $fecha->copy()->subMinutes(5),
             ]);
 
             // Asignación para INC-004 (en_proceso)
@@ -265,11 +266,11 @@ class IncidenciasSeeder extends Seeder
         $this->command->info('');
         $this->command->info('   📋 ' . $prefijo . '-001 → Estado: Pendiente    | Prioridad: Alta    | Zona: Centro Histórico');
         $this->command->info('   📋 ' . $prefijo . '-002 → Estado: En Evaluación| Prioridad: Urgente | Zona: Mercado Moshoqueque');
-        $this->command->info('   📋 ' . $prefijo . '-003 → Estado: Asignado     | Prioridad: Media   | Zona: Av. Leguía');
+        $this->command->info('   📋 ' . $prefijo . '-003 → Estado: En Proceso   | Prioridad: Media   | Zona: Av. Leguía');
         $this->command->info('   📋 ' . $prefijo . '-004 → Estado: En Proceso   | Prioridad: Alta    | Zona: Ovalo Real Plaza');
-        $this->command->info('   📋 ' . $prefijo . '-005 → Estado: Atendido     | Prioridad: Baja    | Zona: Parque Las Musas');
+        $this->command->info('   📋 ' . $prefijo . '-005 → Estado: Cerrado      | Prioridad: Baja    | Zona: Parque Las Musas');
         $this->command->info('   📋 ' . $prefijo . '-006 → Estado: No Procede    | Prioridad: Baja    | Zona: Urb. Santa Victoria');
-        $this->command->info('   📋 ' . $prefijo . '-007 → Estado: Atendido     | Prioridad: Media   | Zona: P.J. San Antonio');
+        $this->command->info('   📋 ' . $prefijo . '-007 → Estado: Cerrado      | Prioridad: Media   | Zona: P.J. San Antonio');
         $this->command->info('');
         $this->command->info('🔑 Credenciales de prueba:');
         $this->command->info('   👤 Ciudadano 1 : ' . $ciudadano1->email . ' / ciudadano123');
