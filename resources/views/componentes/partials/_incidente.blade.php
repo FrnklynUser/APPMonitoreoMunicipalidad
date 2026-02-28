@@ -221,45 +221,65 @@ document.addEventListener('DOMContentLoaded', function() {
             mapContainer.innerHTML = '';
             mapContainer.className = 'h-64 rounded-lg border-2 border-gray-300';
             
-            // Initialize Leaflet map
-            const map = L.map('map-container').setView([lat, lng], 15);
-            
-            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                attribution: '© OpenStreetMap contributors'
-            }).addTo(map);
-            
-            // Add marker for incident location
-            const marker = L.marker([lat, lng]).addTo(map);
-            
-            // Add circle to show GPS accuracy
-            L.circle([lat, lng], {
-                radius: accuracy,
-                color: accuracy <= 50 ? 'green' : accuracy <= 100 ? 'yellow' : 'red',
-                fillOpacity: 0.1
-            }).addTo(map);
-            
-            marker.bindPopup(`
-                <strong>Ubicación de la Incidencia</strong><br>
-                Lat: ${lat.toFixed(6)}<br>
-                Lng: ${lng.toFixed(6)}<br>
-                Precisión: ${Math.round(accuracy)}m
-            `).openPopup();
+            // Small delay to ensure container has proper dimensions
+            setTimeout(() => {
+                try {
+                    // Initialize Leaflet map
+                    const map = L.map('map-container').setView([lat, lng], 16);
+                    
+                    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                        attribution: '© OpenStreetMap contributors'
+                    }).addTo(map);
+                    
+                    // Add marker for incident location
+                    const marker = L.marker([lat, lng]).addTo(map);
+                    
+                    // Add circle to show GPS accuracy
+                    L.circle([lat, lng], {
+                        radius: accuracy,
+                        color: accuracy <= 50 ? 'green' : accuracy <= 100 ? 'yellow' : 'red',
+                        fillOpacity: 0.1
+                    }).addTo(map);
+                    
+                    marker.bindPopup(`
+                        <strong>Ubicación de la Incidencia</strong><br>
+                        Lat: ${lat.toFixed(6)}<br>
+                        Lng: ${lng.toFixed(6)}<br>
+                        Precisión: ${Math.round(accuracy)}m
+                    `).openPopup();
+                    
+                    // Force map to redraw
+                    setTimeout(() => {
+                        map.invalidateSize();
+                    }, 100);
+                } catch (error) {
+                    console.error('Error initializing map:', error);
+                    // Fallback to static map
+                    showStaticMap(lat, lng, accuracy);
+                }
+            }, 100);
         } else {
             // Fallback: Static map with coordinates
-            mapContainer.innerHTML = `
-                <div class="w-full h-full bg-gray-200 rounded-lg flex items-center justify-center relative">
-                    <div class="absolute inset-0 bg-gradient-to-br from-blue-100 to-green-100 rounded-lg"></div>
-                    <div class="relative z-10 text-center">
-                        <div class="w-8 h-8 bg-red-500 rounded-full border-4 border-white shadow-lg mb-2 mx-auto animate-pulse"></div>
-                        <p class="text-sm font-medium text-gray-700">Ubicación: ${lat.toFixed(6)}, ${lng.toFixed(6)}</p>
-                        <p class="text-xs text-gray-500">Precisión: ${Math.round(accuracy)}m</p>
-                        <p class="text-xs ${accuracy <= 50 ? 'text-green-600' : accuracy <= 100 ? 'text-yellow-600' : 'text-red-600'}">
-                            Precisión ${accuracy <= 50 ? 'Excelente' : accuracy <= 100 ? 'Buena' : 'Regular'}
-                        </p>
-                    </div>
-                </div>
-            `;
+            showStaticMap(lat, lng, accuracy);
         }
+    }
+    
+    // Fallback function for static map
+    function showStaticMap(lat, lng, accuracy) {
+        const mapContainer = document.getElementById('map-container');
+        mapContainer.innerHTML = `
+            <div class="w-full h-full bg-gray-200 rounded-lg flex items-center justify-center relative">
+                <div class="absolute inset-0 bg-gradient-to-br from-blue-100 to-green-100 rounded-lg"></div>
+                <div class="relative z-10 text-center">
+                    <div class="w-8 h-8 bg-red-500 rounded-full border-4 border-white shadow-lg mb-2 mx-auto animate-pulse"></div>
+                    <p class="text-sm font-medium text-gray-700">Ubicación: ${lat.toFixed(6)}, ${lng.toFixed(6)}</p>
+                    <p class="text-xs text-gray-500">Precisión: ${Math.round(accuracy)}m</p>
+                    <p class="text-xs ${accuracy <= 50 ? 'text-green-600' : accuracy <= 100 ? 'text-yellow-600' : 'text-red-600'}">
+                        Precisión ${accuracy <= 50 ? 'Excelente' : accuracy <= 100 ? 'Buena' : 'Regular'}
+                    </p>
+                </div>
+            </div>
+        `;
     }
     
     // Function to show approximate address based on coordinates
