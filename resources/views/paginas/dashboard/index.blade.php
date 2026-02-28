@@ -19,8 +19,8 @@
         @elseif($isControlMunicipal)
             <div class="flex justify-between items-center">
                 <div>
-                    <h1 class="text-3xl font-bold text-gray-900">Centro de Monitoreo</h1>
-                    <p class="mt-2 text-gray-600">Panel de control y coordinación de incidencias municipales</p>
+                    <h1 class="text-3xl font-bold text-gray-900">Centro de Supervisión y Coordinación</h1>
+                    <p class="mt-2 text-gray-600">Supervisión, clasificación y derivación de incidencias registradas en el sistema.</p>
                 </div>
                 <div class="flex space-x-3">
                 </div>
@@ -94,7 +94,7 @@
     {{-- Panel de Gestión y Clasificación (Solo Control Municipal) --}}
     <div class="bg-white shadow sm:rounded-lg mb-8">
         <div class="px-4 py-5 sm:p-6">
-            <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">Panel de Gestión y Clasificación</h3>
+            <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">Panel de Supervisión y Clasificación</h3>
             <form action="{{ route('dashboard') }}" method="GET" id="filterForm">
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
                     <!-- Estado -->
