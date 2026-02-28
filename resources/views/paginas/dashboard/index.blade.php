@@ -101,12 +101,12 @@
                     <div>
                         <label for="estado" class="block text-sm font-medium text-gray-700">Estado de Gestión</label>
                         <select name="estado" id="estado" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md shadow-sm border">
-                            <option value="todas">Todas las incidencias</option>
-                            <option value="pendiente" {{ request('estado') == 'pendiente' ? 'selected' : '' }}>Pendiente</option>
-                            <option value="en_evaluacion" {{ request('estado') == 'en_evaluacion' ? 'selected' : '' }}>En Proceso</option>
-                            <option value="asignado" {{ request('estado') == 'asignado' ? 'selected' : '' }}>Atendida</option>
+                            <option value="">Todas</option>
+                            <option value="pendiente" {{ request('estado') == 'pendiente' ? 'selected' : '' }}>Pendiente de revisión</option>
+                            <option value="en_evaluacion" {{ request('estado') == 'en_evaluacion' ? 'selected' : '' }}>En evaluación</option>
+                            <option value="asignado" {{ request('estado') == 'asignado' ? 'selected' : '' }}>Derivada</option>
                             <option value="en_proceso" {{ request('estado') == 'en_proceso' ? 'selected' : '' }}>En proceso</option>
-                            <option value="cerradas" {{ request('estado') == 'cerradas' ? 'selected' : '' }}>Cerrada</option>
+                            <option value="atendido" {{ request('estado') == 'atendido' ? 'selected' : '' }}>Cerrada</option>
                         </select>
                     </div>
 
@@ -141,22 +141,17 @@
                             <option value="hoy" {{ request('fecha') == 'hoy' ? 'selected' : '' }}>Hoy</option>
                             <option value="semana" {{ request('fecha') == 'semana' ? 'selected' : '' }}>Últimos 7 días</option>
                             <option value="mes" {{ request('fecha') == 'mes' ? 'selected' : '' }}>Este mes</option>
+                            <option value="personalizado" {{ request('fecha') == 'personalizado' ? 'selected' : '' }}>Rango personalizado</option>
                         </select>
                     </div>
-                    
 
                     <!-- Acciones -->
                     <div class="flex items-end space-x-2">
                         <button type="submit" class="flex-1 inline-flex justify-center items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors">
-                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.207A1 1 0 013 6.5V4z"></path>
-                            </svg>
-                            Filtrar
+                            Aplicar Filtros
                         </button>
-                        <a href="{{ route('dashboard') }}" class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors" title="Limpiar filtros">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
-                            </svg>
+                        <a href="{{ route('dashboard') }}" class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors">
+                            Limpiar
                         </a>
                     </div>
                 </div>
@@ -261,7 +256,7 @@
                     </div>
                     <div class="ml-5 w-0 flex-1">
                         <dl>
-                            <dt class="text-sm font-medium text-gray-500 truncate">Total Reportadas</dt>
+                            <dt class="text-sm font-medium text-gray-500 truncate">{{ $isControlMunicipal ? 'Total Registradas' : 'Total Reportadas' }}</dt>
                             <dd class="text-2xl font-semibold text-gray-900">{{ $totalIncidencias }}</dd>
                         </dl>
                     </div>
@@ -280,7 +275,7 @@
                     </div>
                     <div class="ml-5 w-0 flex-1">
                         <dl>
-                            <dt class="text-sm font-medium text-gray-500 truncate">En Proceso</dt>
+                            <dt class="text-sm font-medium text-gray-500 truncate">{{ $isControlMunicipal ? 'Pendientes de Revisión' : 'En Proceso' }}</dt>
                             <dd class="text-2xl font-semibold text-gray-900">{{ $incidenciasActivas }}</dd>
                         </dl>
                     </div>
@@ -299,7 +294,7 @@
                     </div>
                     <div class="ml-5 w-0 flex-1">
                         <dl>
-                            <dt class="text-sm font-medium text-gray-500 truncate">{{ $isCiudadano ? 'En Evaluación' : 'En Atención' }}</dt>
+                            <dt class="text-sm font-medium text-gray-500 truncate">{{ $isControlMunicipal ? 'Derivadas a Serenazgo' : ($isCiudadano ? 'En Evaluación' : 'En Atención') }}</dt>
                             <dd class="text-2xl font-semibold text-gray-900">{{ $incidenciasAsignadas }}</dd>
                         </dl>
                     </div>
@@ -356,8 +351,8 @@
                 <h3 class="text-lg leading-6 font-medium text-gray-900">Incidencias Asignadas</h3>
                 <p class="mt-1 max-w-2xl text-sm text-gray-500">Incidencias pendientes de atención por tu unidad</p>
             @else
-                <h3 class="text-lg leading-6 font-medium text-gray-900">Estado Operativo</h3>
-                <p class="mt-1 max-w-2xl text-sm text-gray-500">Resumen de todas las incidencias del sistema</p>
+                <h3 class="text-lg leading-6 font-medium text-gray-900">{{ $isControlMunicipal ? 'Listado General de Incidencias' : ($isCiudadano ? 'Mis Incidencias Registradas' : ($isSerenazgo ? 'Incidencias Asignadas' : 'Estado Operativo')) }}</h3>
+                <p class="mt-1 max-w-2xl text-sm text-gray-500">{{ $isControlMunicipal ? 'Visualización y control de incidencias registradas en el sistema.' : ($isCiudadano ? 'Historial completo de tus reportes' : ($isSerenazgo ? 'Incidencias pendientes de atención por tu unidad' : 'Resumen de todas las incidencias del sistema')) }}</p>
             @endif
         </div>
         <div class="px-4 py-5 sm:p-6">
@@ -368,8 +363,10 @@
                             <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Código</th>
                             @if($isControlMunicipal)
                                 <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Reportante</th>
-                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tipo / Prioridad</th>
-                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Ubicación / Zona</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tipo</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Prioridad</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Zona</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Fecha de Registro</th>
                             @else
                                 <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tipo</th>
                                 <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Fecha de Registro</th>
@@ -377,7 +374,7 @@
                             @if($isCiudadano)
                                 <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tiempo transcurrido</th>
                             @endif
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Estado</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Estado de Gestión</th>
                             <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{{ $isCiudadano ? 'Ver Detalle' : 'Acciones' }}</th>
                         </tr>
                     </thead>
@@ -388,8 +385,8 @@
                             
                             @if($isControlMunicipal)
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $incidencia->usuario->apellidos ?? 'N/A' }}</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ $incidencia->tipoIncidencia->nombre ?? 'N/A' }}</td>
                                 <td class="px-6 py-4 whitespace-nowrap">
-                                    <div class="text-sm text-gray-900 font-medium">{{ $incidencia->tipoIncidencia->nombre ?? 'N/A' }}</div>
                                     @php
                                         $prioridadColors = [
                                             'baja' => 'text-blue-600 bg-blue-50',
@@ -399,7 +396,7 @@
                                         ];
                                         $pColor = $prioridadColors[$incidencia->prioridad] ?? 'text-gray-600 bg-gray-50';
                                     @endphp
-                                    <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium {{ $pColor }} mt-1">
+                                    <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium {{ $pColor }}">
                                         {{ ucfirst($incidencia->prioridad ?? 'No asignada') }}
                                     </span>
                                 </td>
@@ -419,9 +416,9 @@
                                             {{ $incidencia->zona ?? 'N/A' }}
                                         @endif
                                     </div>
-                                    <div class="text-xs text-gray-500 mt-1">
-                                        {{ $incidencia->fecha_registro ? $incidencia->fecha_registro->setTimezone('America/Lima')->format('d/m/Y h:i A') : $incidencia->created_at->setTimezone('America/Lima')->format('d/m/Y h:i A') }}
-                                    </div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                    {{ $incidencia->fecha_registro ? $incidencia->fecha_registro->setTimezone('America/Lima')->format('d/m/Y h:i A') : $incidencia->created_at->setTimezone('America/Lima')->format('d/m/Y h:i A') }}
                                 </td>
                             @else
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $incidencia->tipoIncidencia ? $incidencia->tipoIncidencia->nombre : 'N/A' }}</td>
@@ -452,13 +449,15 @@
                                     @endif
                                 @else
                                     @if($incidencia->estado == 'pendiente')
-                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Pendiente</span>
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Pendiente de Revisión</span>
+                                    @elseif($incidencia->estado == 'en_evaluacion')
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">En Evaluación</span>
+                                    @elseif($incidencia->estado == 'asignado')
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-purple-100 text-purple-800">Derivada</span>
                                     @elseif($incidencia->estado == 'en_proceso')
-                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-purple-100 text-purple-800">En Proceso</span>
-                                    @elseif($incidencia->estado == 'atendido')
-                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Atendida</span>
-                                    @elseif($incidencia->estado == 'cerrado')
-                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">Cerrada</span>
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-orange-100 text-orange-800">En Intervención</span>
+                                    @elseif($incidencia->estado == 'atendido' || $incidencia->estado == 'cerrado')
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Cerrada</span>
                                     @else
                                         <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">{{ ucfirst($incidencia->estado) }}</span>
                                     @endif
@@ -515,7 +514,7 @@
                                 @else
                                     <div class="flex items-center space-x-1">
                                         <a href="{{ route('control-municipal.incidencias.show', $incidencia->id) }}" class="text-blue-600 hover:text-blue-900 bg-blue-50 px-2 py-1 rounded-md transition-colors border border-blue-100">
-                                            Gestionar
+                                            Ver Gestión
                                         </a>
                                         @if($incidencia->estado === 'pendiente')
                                         <button onclick="mostrarModalAsignacionAvanzada({{ $incidencia->id }}, '{{ $incidencia->codigo_incidencia }}')" 
@@ -529,7 +528,7 @@
                         </tr>
                         @empty
                         <tr>
-                            <td colspan="{{ $isControlMunicipal ? 6 : ($isCiudadano ? 6 : 5) }}" class="px-6 py-12 text-center text-sm text-gray-500">
+                            <td colspan="{{ $isControlMunicipal ? 8 : ($isCiudadano ? 6 : 5) }}" class="px-6 py-12 text-center text-sm text-gray-500">
                                 <div class="flex flex-col items-center">
                                     <svg class="w-12 h-12 text-gray-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
