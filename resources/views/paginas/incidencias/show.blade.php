@@ -66,14 +66,83 @@
             </div>
             {{-- Datos del reportante (resumen) --}}
             <div class="mt-6 pt-4 border-t border-gray-100">
-                <p class="text-xs font-medium text-gray-500 uppercase tracking-wide mb-3">Reportante</p>
-                <div class="flex flex-wrap gap-x-6 gap-y-1 text-sm text-gray-700">
-                    <span><strong>Nombre:</strong> {{ $incidencia->usuario->nombres ?? $incidencia->usuario->name ?? '—' }} {{ $incidencia->usuario->apellidos ?? '' }}</span>
-                    <span><strong>DNI:</strong> {{ $incidencia->usuario->dni ?? '—' }}</span>
-                    <span><strong>Email:</strong> {{ $incidencia->usuario->email ?? '—' }}</span>
-                    @if($incidencia->usuario->domicilio ?? null)
-                        <span><strong>Domicilio:</strong> {{ $incidencia->usuario->domicilio }}</span>
-                    @endif
+                <div class="bg-white shadow overflow-hidden sm:rounded-lg">
+                    <div class="px-6 py-5 sm:px-8 border-b border-gray-200">
+                        <h3 class="text-xl leading-6 font-bold text-gray-900">
+                            SECCIÓN 1: DATOS DEL REPORTANTE
+                        </h3>
+                    </div>
+                    <div class="px-6 py-6 sm:p-8">
+                        <h4 class="text-lg font-semibold text-gray-800 mb-4">Información del Ciudadano</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <!-- DNI -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">Número de DNI</label>
+                                <div class="mt-1 relative rounded-md shadow-sm">
+                                    <input type="text" readonly value="{{ $incidencia->usuario->dni ?? '—' }}" class="block w-full pr-12 border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4 bg-gray-50">
+                                    <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                                        <svg class="h-5 w-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Nombres -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">Nombres</label>
+                                <div class="mt-1 relative rounded-md shadow-sm">
+                                    <input type="text" readonly value="{{ $incidencia->usuario->nombres ?? $incidencia->usuario->name ?? '—' }}" class="block w-full pr-12 border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4 bg-gray-50">
+                                    <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                                        <svg class="h-5 w-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Apellidos -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">Apellidos</label>
+                                <div class="mt-1 relative rounded-md shadow-sm">
+                                    <input type="text" readonly value="{{ $incidencia->usuario->apellidos ?? '—' }}" class="block w-full pr-12 border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4 bg-gray-50">
+                                    <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                                        <svg class="h-5 w-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Email -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">Correo Electrónico</label>
+                                <div class="mt-1 relative rounded-md shadow-sm">
+                                    <input type="text" readonly value="{{ $incidencia->usuario->email ?? '—' }}" class="block w-full pr-12 border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4 bg-gray-50">
+                                    <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                                        <svg class="h-5 w-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Domicilio -->
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-medium text-gray-700">Domicilio</label>
+                                <div class="mt-1 relative rounded-md shadow-sm">
+                                    <input type="text" readonly value="{{ $incidencia->usuario->domicilio ?? '—' }}" class="block w-full pr-12 border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4 bg-gray-50">
+                                    <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                                        @if($incidencia->usuario->domicilio)
+                                            <svg class="h-5 w-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                                            </svg>
+                                        @endif
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
