@@ -54,14 +54,6 @@ class IncidenciaController extends Controller
                 $query->where('zona', 'like', '%' . $request->zona . '%');
             }
             
-            if ($request->filled('reportante')) {
-                $search = $request->reportante;
-                $query->whereHas('usuario', function($q) use ($search) {
-                    $q->where('name', 'like', "%$search%")
-                      ->orWhere('dni', 'like', "%$search%");
-                });
-            }
-            
             if ($request->filled('fecha')) {
                 switch ($request->fecha) {
                     case 'hoy':
