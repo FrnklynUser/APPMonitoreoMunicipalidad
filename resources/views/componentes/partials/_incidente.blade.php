@@ -6,16 +6,15 @@
     </div>
     <div class="px-6 py-6 sm:p-8">
         <h4 class="text-lg font-semibold text-gray-800 mb-4">Detalles del Reporte</h4>
-<!-- Description -->
-<div class="mb-6">
-    <label for="descripcion" class="block text-sm font-medium text-gray-700"><strong>Descripción del incidente <span class="text-red-500">*</span></strong></label>
-    <textarea name="descripcion" id="descripcion" rows="4" required placeholder="Redacte detalladamente lo sucedido, incluyendo información relevante como personas involucradas, ubicación exacta, circunstancias y cualquier dato adicional que facilite la atención." class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4">{{ old('descripcion') }}</textarea>
-    @error('descripcion')
-        <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-    @enderror
-</div>
+        <!-- Description -->
+        <div class="mb-6">
+            <label for="descripcion" class="block text-sm font-medium text-gray-700"><strong>Descripción del incidente <span class="text-red-500">*</span></strong></label>
+            <textarea name="descripcion" id="descripcion" rows="4" required placeholder="Redacte detalladamente lo sucedido, incluyendo información relevante como personas involucradas, ubicación exacta, circunstancias y cualquier dato adicional que facilite la atención." class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4">{{ old('descripcion') }}</textarea>
+            @error('descripcion')
+                <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+            @enderror
+        </div>
 
-        
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
             <!-- Incident Type -->
             <div>
@@ -42,6 +41,7 @@
     </div>
     <div class="px-6 py-6 sm:p-8">
         <h4 class="text-lg font-semibold text-gray-800 mb-4">Localización Geográfica</h4>
+        
         <!-- GPS Location (Auto-obtained) -->
         <div>
             <div class="flex items-center justify-between mb-2">
@@ -62,38 +62,58 @@
                     </button>
                 </div>
             </div>
-            <div class="grid grid-cols-2 gap-4">
-                <div>
-                    <label for="latitud" class="block text-xs font-medium text-gray-500 mb-1">Latitud</label>
-                    <input type="number" name="latitud" id="latitud" required step="any" readonly placeholder="Latitud (automática)" class="mt-1 block w-full border-gray-200 bg-gray-50 rounded-md shadow-sm text-base py-3 px-4">
-                    @error('latitud')
-                        <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                    @enderror
-                </div>
-                <div>
-                    <label for="longitud" class="block text-xs font-medium text-gray-500 mb-1">Longitud</label>
-                    <input type="number" name="longitud" id="longitud" required step="any" readonly placeholder="Longitud (automática)" class="mt-1 block w-full border-gray-200 bg-gray-50 rounded-md shadow-sm text-base py-3 px-4">
-                    @error('longitud')
-                        <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                    @enderror
-                </div>
-            </div>
+            
+            <!-- Hidden inputs for form submission -->
+            <input type="hidden" name="latitud" id="latitud" required>
+            <input type="hidden" name="longitud" id="longitud" required>
+            <input type="hidden" name="precision_gps" id="precision_gps" required>
+            
             <div id="locationStatus" class="mt-2 text-sm hidden"></div>
         </div>
 
-        <!-- GPS Precision (Auto-calculated) -->
-        <div class="mt-4">
-            <label for="precision_gps" class="block text-sm font-medium text-gray-700">Precisión GPS <span class="text-red-500">*</span></label>
-            <input type="text" id="precision_gps_display" readonly class="mt-1 block w-full border-gray-200 bg-gray-50 rounded-md shadow-sm text-base py-3 px-4" value="Se calculará automáticamente">
-            <input type="hidden" name="precision_gps" id="precision_gps" value="">
-            @error('precision_gps')
-                <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-            @enderror
+        <!-- Dirección aproximada (igual que tracking) -->
+        <div class="mt-6">
+            <h4 class="text-sm font-medium text-gray-500 mb-2 flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                </svg>
+                Dirección Aproximada (Obtenida por GPS)
+            </h4>
+            <div id="direccion-container" class="bg-blue-50 rounded-lg p-4 border border-blue-200">
+                <p id="direccion-texto" class="text-sm text-blue-900 font-medium">
+                    <svg class="w-4 h-4 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                    Esperando obtener ubicación...
+                </p>
+            </div>
+        </div>
+
+        <!-- Coordenadas y precisión (igual que tracking) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+            <div>
+                <h4 class="text-sm font-medium text-gray-500">Latitud</h4>
+                <p class="mt-1 text-sm text-gray-700 font-mono" id="latitud-display">—</p>
+            </div>
+            <div>
+                <h4 class="text-sm font-medium text-gray-500">Longitud</h4>
+                <p class="mt-1 text-sm text-gray-700 font-mono" id="longitud-display">—</p>
+            </div>
+            <div>
+                <h4 class="text-sm font-medium text-gray-500">Precisión GPS</h4>
+                <p class="mt-1" id="precision-display">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-800">
+                        —
+                    </span>
+                </p>
+            </div>
         </div>
 
         <!-- Interactive Map -->
-        <div class="mt-4">
-            <label class="block text-sm font-medium text-gray-700 mb-2">Ubicación en el Mapa</label>
+        <div class="mt-8">
+            <h4 class="text-sm font-medium text-gray-500 mb-3">Visualización en Mapa</h4>
             <div id="map-container" style="height: 400px; width: 100%; border-radius: 0.75rem; border: 1px solid #e5e7eb; z-index: 1;" class="bg-gray-200 flex items-center justify-center">
                 <div class="text-center text-gray-500">
                     <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -115,7 +135,6 @@ document.addEventListener('DOMContentLoaded', function() {
     const lngInput = document.getElementById('longitud');
     const statusDiv = document.getElementById('locationStatus');
     const precisionInput = document.getElementById('precision_gps');
-    const precisionDisplay = document.getElementById('precision_gps_display');
     const submitBtn = document.getElementById('submitBtn');
     let locationObtained = false;
 
@@ -150,7 +169,20 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
                 
                 precisionInput.value = precision;
-                precisionDisplay.value = `${precision.toUpperCase()} (${Math.round(accuracy)}m de precisión)`;
+                
+                // Update display elements
+                document.getElementById('latitud-display').textContent = position.coords.latitude.toFixed(6);
+                document.getElementById('longitud-display').textContent = position.coords.longitude.toFixed(6);
+                
+                // Update precision badge
+                const precisionDisplay = document.getElementById('precision-display');
+                if (precision === 'alta') {
+                    precisionDisplay.innerHTML = '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-green-100 text-green-800">✓ Alta (1-10 mts)</span>';
+                } else if (precision === 'media') {
+                    precisionDisplay.innerHTML = '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-yellow-100 text-yellow-800">~ Media (11-50 mts)</span>';
+                } else {
+                    precisionDisplay.innerHTML = '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-100 text-red-800">⚠ Baja (>50 mts)</span>';
+                }
                 
                 statusDiv.innerHTML = `✅ Ubicación obtenida: ${position.coords.latitude.toFixed(6)}, ${position.coords.longitude.toFixed(6)} | Precisión: ${Math.round(accuracy)}m`;
                 statusDiv.className = 'mt-2 text-sm text-green-600';
@@ -325,46 +357,52 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Function to show approximate address based on coordinates
     function showApproximateAddress(lat, lng) {
-        // Create a div to display the address if it doesn't exist
-        let addressDiv = document.getElementById('approximate-address');
-        if (!addressDiv) {
-            // Insert after the location status div
-            const locationStatus = document.getElementById('locationStatus');
-            addressDiv = document.createElement('div');
-            addressDiv.id = 'approximate-address';
-            addressDiv.className = 'mt-2 text-sm text-gray-600';
-            locationStatus.parentNode.insertBefore(addressDiv, locationStatus.nextSibling);
-        }
+        const direccionContainer = document.getElementById('direccion-container');
+        const direccionTexto = document.getElementById('direccion-texto');
         
-        addressDiv.innerHTML = '📍 Obteniendo ubicación aproximada...';
-        addressDiv.className = 'mt-2 text-sm text-blue-600';
+        direccionTexto.innerHTML = `
+            <svg class="w-4 h-4 inline mr-2 animate-spin" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            Obteniendo dirección...
+        `;
         
         // Use OpenStreetMap Nominatim API for reverse geocoding
-        fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&accept-language=es`)
-            .then(response => response.json())
-            .then(data => {
-                if (data.display_name) {
-                    // Extract the most relevant parts of the address
-                    const address = data.display_name;
-                    
-                    // Limit the length of the address to avoid overflow
-                    let shortAddress = address;
-                    if (address.length > 100) {
-                        shortAddress = address.substring(0, 100) + '...';
-                    }
-                    
-                    addressDiv.innerHTML = `<strong>📍 Ubicación aproximada:</strong> ${shortAddress}`;
-                    addressDiv.className = 'mt-2 text-sm text-gray-700';
-                } else {
-                    addressDiv.innerHTML = '📍 No se pudo obtener la ubicación aproximada';
-                    addressDiv.className = 'mt-2 text-sm text-gray-500';
-                }
-            })
-            .catch(error => {
-                console.warn('Error getting address:', error);
-                addressDiv.innerHTML = '📍 Servicio de ubicación no disponible';
-                addressDiv.className = 'mt-2 text-sm text-gray-500';
-            });
+        fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=18&addressdetails=1`, {
+            headers: {
+                'Accept-Language': 'es'
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data && data.display_name) {
+                let direccion = data.display_name;
+                direccion = direccion.replace(/,\s*\d{5,}\s*,/g, ',');
+                direccion = direccion.replace(/,\s*Peru/g, '');
+                
+                direccionTexto.innerHTML = `
+                    <svg class="w-4 h-4 inline mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                    ${direccion}
+                `;
+            } else {
+                throw new Error('No se encontró dirección');
+            }
+        })
+        .catch(error => {
+            console.error('Error obteniendo dirección:', error);
+            direccionContainer.classList.remove('bg-blue-50', 'border-blue-200');
+            direccionContainer.classList.add('bg-gray-50', 'border-gray-200');
+            direccionTexto.innerHTML = `
+                <svg class="w-4 h-4 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                </svg>
+                Coordenadas: ${lat.toFixed(6)}, ${lng.toFixed(6)}
+            `;
+        });
     }
 
     function checkFormValidity() {
