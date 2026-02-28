@@ -166,6 +166,7 @@ class Incidencia extends Model
             'tiempo_revision_control' => $tiempo_revision_control !== null ? $this->formatDuracion($tiempo_revision_control) : null,
             'tiempo_hasta_inicio_intervencion' => $tiempo_hasta_inicio_intervencion !== null ? $this->formatDuracion($tiempo_hasta_inicio_intervencion) : null,
             'tiempo_total_resolucion' => $tiempo_total_resolucion !== null ? $this->formatDuracion($tiempo_total_resolucion) : null,
+            'tiempo_empleado' => $tiempo_total_resolucion !== null ? $this->formatDuracion($tiempo_total_resolucion) : $this->formatDuracion($tiempo_desde_registro),
         ];
     }
 

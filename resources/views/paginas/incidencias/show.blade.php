@@ -38,7 +38,7 @@
             @endif
         </div>
         <div class="px-4 py-5 sm:p-6">
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
                 <div class="pl-3 border-l-2 border-blue-200">
                     <p class="text-xs font-medium text-gray-500 uppercase tracking-wide">Código</p>
                     <p class="mt-1 text-base font-medium text-gray-900">{{ $incidencia->codigo_incidencia }}</p>
@@ -46,6 +46,10 @@
                 <div class="pl-3 border-l-2 border-blue-200">
                     <p class="text-xs font-medium text-gray-500 uppercase tracking-wide">Fecha y hora</p>
                     <p class="mt-1 text-base text-gray-900">{{ $incidencia->fecha_registro ? $incidencia->fecha_registro->format('d/m/Y H:i') : '—' }}</p>
+                </div>
+                <div class="pl-3 border-l-2 border-blue-200">
+                    <p class="text-xs font-medium text-gray-500 uppercase tracking-wide">Tiempo empleado</p>
+                    <p class="mt-1 text-base text-gray-900">{{ $tiempos['tiempo_empleado'] ?? '—' }}</p>
                 </div>
                 <div class="pl-3 border-l-2 border-blue-200">
                     <p class="text-xs font-medium text-gray-500 uppercase tracking-wide">Tipo</p>
