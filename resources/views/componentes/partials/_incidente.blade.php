@@ -68,7 +68,13 @@
             <input type="hidden" name="longitud" id="longitud" required>
             <input type="hidden" name="precision_gps" id="precision_gps" required>
             
-            <div id="locationStatus" class="mt-2 text-sm hidden"></div>
+            <!-- Professional status display -->
+            <div id="locationStatus" class="mt-2 text-sm hidden">
+                <div class="flex items-center p-3 rounded-lg border">
+                    <div id="statusIcon" class="flex-shrink-0 mr-3"></div>
+                    <div id="statusText" class="flex-1"></div>
+                </div>
+            </div>
         </div>
 
         <!-- Dirección aproximada (igual que tracking) -->
@@ -86,7 +92,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
                     </svg>
-                    Esperando obtener ubicación...
+                    Haga clic en "Obtener Ubicación" para mostrar la dirección aproximada
                 </p>
             </div>
         </div>
@@ -95,17 +101,25 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
             <div>
                 <h4 class="text-sm font-medium text-gray-500">Latitud</h4>
-                <p class="mt-1 text-sm text-gray-700 font-mono" id="latitud-display">—</p>
+                <p class="mt-1" id="latitud-display">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-800">
+                        Autocompletado
+                    </span>
+                </p>
             </div>
             <div>
                 <h4 class="text-sm font-medium text-gray-500">Longitud</h4>
-                <p class="mt-1 text-sm text-gray-700 font-mono" id="longitud-display">—</p>
+                <p class="mt-1" id="longitud-display">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-800">
+                        Autocompletado
+                    </span>
+                </p>
             </div>
             <div>
                 <h4 class="text-sm font-medium text-gray-500">Precisión GPS</h4>
                 <p class="mt-1" id="precision-display">
                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-800">
-                        —
+                        Cálculo automático
                     </span>
                 </p>
             </div>
@@ -141,15 +155,11 @@ document.addEventListener('DOMContentLoaded', function() {
     // Get location button handler
     getLocationBtn.addEventListener('click', function() {
         if (!navigator.geolocation) {
-            statusDiv.textContent = '❌ La geolocalización no está soportada por su navegador.';
-            statusDiv.className = 'mt-2 text-sm text-red-600';
-            statusDiv.classList.remove('hidden');
+            showLocationStatus('error', 'La geolocalización no está soportada por su navegador.');
             return;
         }
         
-        statusDiv.textContent = 'Obteniendo ubicación...';
-        statusDiv.className = 'mt-2 text-sm text-yellow-600';
-        statusDiv.classList.remove('hidden');
+        showLocationStatus('loading', 'Obteniendo ubicación...');
         
         navigator.geolocation.getCurrentPosition(
             function(position) {
@@ -184,8 +194,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     precisionDisplay.innerHTML = '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-100 text-red-800">⚠ Baja (>50 mts)</span>';
                 }
                 
-                statusDiv.innerHTML = `✅ Ubicación obtenida: ${position.coords.latitude.toFixed(6)}, ${position.coords.longitude.toFixed(6)} | Precisión: ${Math.round(accuracy)}m`;
-                statusDiv.className = 'mt-2 text-sm text-green-600';
+                showLocationStatus('success', `✅ Ubicación obtenida: ${position.coords.latitude.toFixed(6)}, ${position.coords.longitude.toFixed(6)} | Precisión: ${Math.round(accuracy)}m`);
                 
                 locationObtained = true;
                 checkFormValidity();
@@ -200,26 +209,22 @@ document.addEventListener('DOMContentLoaded', function() {
                 showUpdateButton();
             },
             function(error) {
-                statusDiv.classList.remove('hidden');
-                
+                let errorMessage = '';
                 switch(error.code) {
                     case error.PERMISSION_DENIED:
-                        statusDiv.textContent = '❌ Permiso denegado para acceder a la ubicación. Por favor, habilite la geolocalización en su navegador.';
-                        statusDiv.className = 'mt-2 text-sm text-red-600';
+                        errorMessage = 'Permiso denegado para acceder a la ubicación. Por favor, habilite la geolocalización en su navegador.';
                         break;
                     case error.POSITION_UNAVAILABLE:
-                        statusDiv.textContent = '❌ La información de ubicación no está disponible.';
-                        statusDiv.className = 'mt-2 text-sm text-red-600';
+                        errorMessage = 'La información de ubicación no está disponible.';
                         break;
                     case error.TIMEOUT:
-                        statusDiv.textContent = '❌ Tiempo de espera agotado para obtener la ubicación.';
-                        statusDiv.className = 'mt-2 text-sm text-red-600';
+                        errorMessage = 'Tiempo de espera agotado para obtener la ubicación.';
                         break;
                     default:
-                        statusDiv.textContent = '❌ Error desconocido al obtener la ubicación.';
-                        statusDiv.className = 'mt-2 text-sm text-red-600';
+                        errorMessage = 'Error desconocido al obtener la ubicación.';
                         break;
                 }
+                showLocationStatus('error', errorMessage);
             },
             {
                 enableHighAccuracy: true,
@@ -228,6 +233,32 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         );
     });
+    
+    // Function to show professional location status
+    function showLocationStatus(type, message) {
+        const statusDiv = document.getElementById('locationStatus');
+        const statusIcon = document.getElementById('statusIcon');
+        const statusText = document.getElementById('statusText');
+        const statusContainer = statusDiv.querySelector('div');
+        
+        statusDiv.classList.remove('hidden');
+        
+        if (type === 'loading') {
+            statusContainer.className = 'flex items-center p-3 rounded-lg border bg-yellow-50 border-yellow-200';
+            statusIcon.innerHTML = '<svg class="animate-spin h-5 w-5 text-yellow-600" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>';
+            statusText.className = 'text-yellow-800 font-medium';
+        } else if (type === 'success') {
+            statusContainer.className = 'flex items-center p-3 rounded-lg border bg-green-50 border-green-200';
+            statusIcon.innerHTML = '<svg class="h-5 w-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>';
+            statusText.className = 'text-green-800 font-medium';
+        } else if (type === 'error') {
+            statusContainer.className = 'flex items-center p-3 rounded-lg border bg-red-50 border-red-200';
+            statusIcon.innerHTML = '<svg class="h-5 w-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>';
+            statusText.className = 'text-red-800 font-medium';
+        }
+        
+        statusText.textContent = message;
+    }
     
     // Update location button handler
     document.getElementById('updateLocationBtn').addEventListener('click', function() {
@@ -429,5 +460,120 @@ document.addEventListener('DOMContentLoaded', function() {
     if (document.getElementById('descripcion')) {
         document.getElementById('descripcion').addEventListener('input', checkFormValidity);
     }
+    
+    // Notification Modal Functions
+    let countdownInterval = null;
+    
+    function showModal(title, message, type = 'success') {
+        const modal = document.getElementById('notificationModal');
+        const modalContent = document.getElementById('modalContent');
+        const modalIcon = document.getElementById('modalIcon');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalMessage = document.getElementById('modalMessage');
+        const countdownContainer = document.getElementById('countdownContainer');
+        const countdown = document.getElementById('countdown');
+        
+        let buttonText = 'Entendido';
+        let buttonOnClick = 'closeModal()';
+        
+        // Clear any existing countdown
+        if (countdownInterval) {
+            clearInterval(countdownInterval);
+        }
+        
+        // Set icon based on type
+        if (type === 'success') {
+            modalIcon.innerHTML = `
+                <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center">
+                    <svg class="w-10 h-10 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+            `;
+            modalTitle.className = 'text-2xl font-bold mb-2 text-green-600';
+            
+            // Hide countdown for success
+            countdownContainer.classList.add('hidden');
+            buttonText = 'Ver Reporte';
+            buttonOnClick = "window.location.href = window.location.href.replace('/create', '/show').replace(/\\d+/, (match) => parseInt(match) + 1)";
+        } else if (type === 'error') {
+            modalIcon.innerHTML = `
+                <div class="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center">
+                    <svg class="w-10 h-10 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                    </svg>
+                </div>
+            `;
+            modalTitle.className = 'text-2xl font-bold mb-2 text-red-600';
+            
+            // Hide countdown for errors
+            countdownContainer.classList.add('hidden');
+        }
+        
+        modalTitle.textContent = title;
+        modalMessage.textContent = message;
+        
+        const modalButton = document.getElementById('modalButton');
+        modalButton.textContent = buttonText;
+        if (type === 'success') {
+            modalButton.onclick = () => {
+                // For success, redirect to dashboard or stay on page
+                window.location.href = '/ciudadano/incidencias';
+            };
+        } else {
+            modalButton.onclick = closeModal;
+        }
+        
+        // Show modal with animation
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        setTimeout(() => {
+            modalContent.classList.remove('scale-95', 'opacity-0');
+            modalContent.classList.add('scale-100', 'opacity-100');
+        }, 10);
+    }
+    
+    function closeModal() {
+        const modal = document.getElementById('notificationModal');
+        const modalContent = document.getElementById('modalContent');
+        
+        // Clear countdown
+        if (countdownInterval) {
+            clearInterval(countdownInterval);
+        }
+        
+        modalContent.classList.remove('scale-100', 'opacity-100');
+        modalContent.classList.add('scale-95', 'opacity-0');
+        
+        setTimeout(() => {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }, 300);
+    }
+    
+    // Check for flash messages on page load
+    @if(session('success'))
+        showModal('¡Reporte Enviado Exitosamente!', '{{ session('success') }}', 'success');
+    @endif
+    @if($errors->has('general'))
+        showModal('Error al Registrar Incidente', '{{ $errors->first('general') }}', 'error');
+    @endif
 });
 </script>
+
+<!-- Notification Modal -->
+<div id="notificationModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+    <div class="bg-white rounded-2xl p-8 max-w-lg w-full mx-4 transform transition-all duration-300 scale-95 opacity-0" id="modalContent">
+        <div class="text-center">
+            <div id="modalIcon" class="mx-auto mb-4"></div>
+            <h3 id="modalTitle" class="text-2xl font-bold mb-2"></h3>
+            <p id="modalMessage" class="text-gray-600 mb-4"></p>
+            <div id="countdownContainer" class="mb-4 hidden">
+                <p class="text-sm text-gray-500">Redirigiendo en <span id="countdown" class="font-bold text-indigo-600">5</span> segundos...</p>
+            </div>
+            <button id="modalButton" class="bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-600 text-white font-bold py-3 px-6 rounded-xl hover:shadow-lg transition-all duration-300">
+                Entendido
+            </button>
+        </div>
+    </div>
+</div>

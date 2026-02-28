@@ -345,66 +345,73 @@ class IncidenciaController extends Controller
 
         // Validate GPS coordinates
         if (!$request->latitud || !$request->longitud) {
-            return redirect()->back()
-                ->withErrors(['gps' => 'Debe obtener la ubicación GPS para reportar la incidencia'])
+            return redirect()->route('ciudadano.incidencias.create')
+                ->withErrors(['general' => 'Debe obtener la ubicación GPS para reportar la incidencia'])
                 ->withInput();
         }
 
-        // Generate unique incident code
-        $codigoIncidencia = 'INC-' . date('Ymd') . '-' . str_pad(Incidencia::whereDate('created_at', today())->count() + 1, 4, '0', STR_PAD_LEFT);
+        try {
+            // Generate unique incident code
+            $codigoIncidencia = 'INC-' . date('Ymd') . '-' . str_pad(Incidencia::whereDate('created_at', today())->count() + 1, 4, '0', STR_PAD_LEFT);
 
-        // Create incident with automatic user data
-        $incidencia = Incidencia::create([
-            'codigo_incidencia' => $codigoIncidencia,
-            'tipo_incidencia_id' => $request->tipo_incidencia_id,
-            'descripcion' => $request->descripcion,
-            'latitud' => $request->latitud,
-            'longitud' => $request->longitud,
-            'precision_gps' => $request->precision_gps,
-            'tipo_usuario' => 'ciudadano', // Always citizen for this form
-            'codigo_usuario' => Auth::user()->email, // Use email as identifier
-            'estado' => 'pendiente',
-            'fecha_registro' => now(),
-            'usuario_id' => Auth::id(),
-        ]);
+            // Create incident with automatic user data
+            $incidencia = Incidencia::create([
+                'codigo_incidencia' => $codigoIncidencia,
+                'tipo_incidencia_id' => $request->tipo_incidencia_id,
+                'descripcion' => $request->descripcion,
+                'latitud' => $request->latitud,
+                'longitud' => $request->longitud,
+                'precision_gps' => $request->precision_gps,
+                'tipo_usuario' => 'ciudadano', // Always citizen for this form
+                'codigo_usuario' => Auth::user()->email, // Use email as identifier
+                'estado' => 'pendiente',
+                'fecha_registro' => now(),
+                'usuario_id' => Auth::id(),
+            ]);
 
-        // Handle photos upload
-        if ($request->hasFile('fotos')) {
-            foreach ($request->file('fotos') as $index => $foto) {
-                $path = $foto->store('incidencias/fotos', 'public');
-                
-                // Create evidence record
-                Evidencia::create([
-                    'incidencia_id' => $incidencia->id,
-                    'usuario_id' => Auth::id(),
-                    'unidad_id' => null,
-                    'tipo' => 'foto',
-                    'ruta_archivo' => $path,
-                    'descripcion' => "Foto de evidencia #" . ($index + 1),
-                    'fecha_registro' => now(),
-                ]);
+            // Handle photos upload
+            if ($request->hasFile('fotos')) {
+                foreach ($request->file('fotos') as $index => $foto) {
+                    $path = $foto->store('incidencias/fotos', 'public');
+                    
+                    // Create evidence record
+                    Evidencia::create([
+                        'incidencia_id' => $incidencia->id,
+                        'usuario_id' => Auth::id(),
+                        'unidad_id' => null,
+                        'tipo' => 'foto',
+                        'ruta_archivo' => $path,
+                        'descripcion' => "Foto de evidencia #" . ($index + 1),
+                        'fecha_registro' => now(),
+                    ]);
+                }
             }
-        }
 
-        // Handle videos upload
-        if ($request->hasFile('videos')) {
-            foreach ($request->file('videos') as $index => $video) {
-                $path = $video->store('incidencias/videos', 'public');
-                
-                // Create evidence record
-                Evidencia::create([
-                    'incidencia_id' => $incidencia->id,
-                    'usuario_id' => Auth::id(),
-                    'unidad_id' => null,
-                    'tipo' => 'video',
-                    'ruta_archivo' => $path,
-                    'descripcion' => "Video de evidencia #" . ($index + 1),
-                    'fecha_registro' => now(),
-                ]);
+            // Handle videos upload
+            if ($request->hasFile('videos')) {
+                foreach ($request->file('videos') as $index => $video) {
+                    $path = $video->store('incidencias/videos', 'public');
+                    
+                    // Create evidence record
+                    Evidencia::create([
+                        'incidencia_id' => $incidencia->id,
+                        'usuario_id' => Auth::id(),
+                        'unidad_id' => null,
+                        'tipo' => 'video',
+                        'ruta_archivo' => $path,
+                        'descripcion' => "Video de evidencia #" . ($index + 1),
+                        'fecha_registro' => now(),
+                    ]);
+                }
             }
-        }
 
-        return redirect()->route('ciudadano.incidencias.show', $incidencia->id)->with('success', 'Incidencia reportada correctamente. Nos pondremos en contacto pronto.');
+            return redirect()->route('ciudadano.incidencias.create')->with('success', '¡Incidencia reportada correctamente! Tu reporte ha sido registrado con código ' . $incidencia->codigo . '. Nos pondremos en contacto pronto.');
+            
+        } catch (\Exception $e) {
+            return redirect()->route('ciudadano.incidencias.create')
+                ->withErrors(['general' => 'Ha ocurrido un error al registrar la incidencia. Por favor, inténtelo nuevamente.'])
+                ->withInput();
+        }
     }
 
     /**

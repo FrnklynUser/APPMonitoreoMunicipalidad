@@ -8,8 +8,7 @@
         <div class="mb-6">
             <h4 class="text-lg font-semibold text-gray-800">Evidencia del Incidente</h4>
             <p class="mt-1 text-sm text-gray-600">
-                Adjunte fotografías o videos que respalden el reporte. <br>
-                <strong class="text-red-600">Se requiere mínimo un archivo (imagen o video).</strong>
+                Adjunte fotografías o videos que respalden el reporte. <span class="ml-2"><strong class="text-red-600">Se requiere mínimo un archivo (imagen o video).</strong></span>
             </p>
         </div>
 
