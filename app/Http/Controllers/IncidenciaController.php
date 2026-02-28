@@ -6,6 +6,7 @@ use App\Http\Requests\StoreIncidenciaRequest;
 use App\Models\Incidencia;
 use App\Models\TipoIncidencia;
 use App\Models\Unidad;
+use App\Models\Evidencia;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
@@ -369,18 +370,37 @@ class IncidenciaController extends Controller
 
         // Handle photos upload
         if ($request->hasFile('fotos')) {
-            foreach ($request->file('fotos') as $foto) {
+            foreach ($request->file('fotos') as $index => $foto) {
                 $path = $foto->store('incidencias/fotos', 'public');
-                // You might want to create a separate table for incident files
-                // For now, we'll store them in a JSON column or separate table
+                
+                // Create evidence record
+                Evidencia::create([
+                    'incidencia_id' => $incidencia->id,
+                    'usuario_id' => Auth::id(),
+                    'unidad_id' => null,
+                    'tipo' => 'foto',
+                    'ruta_archivo' => $path,
+                    'descripcion' => "Foto de evidencia #" . ($index + 1),
+                    'fecha_registro' => now(),
+                ]);
             }
         }
 
         // Handle videos upload
         if ($request->hasFile('videos')) {
-            foreach ($request->file('videos') as $video) {
+            foreach ($request->file('videos') as $index => $video) {
                 $path = $video->store('incidencias/videos', 'public');
-                // Store video paths similarly
+                
+                // Create evidence record
+                Evidencia::create([
+                    'incidencia_id' => $incidencia->id,
+                    'usuario_id' => Auth::id(),
+                    'unidad_id' => null,
+                    'tipo' => 'video',
+                    'ruta_archivo' => $path,
+                    'descripcion' => "Video de evidencia #" . ($index + 1),
+                    'fecha_registro' => now(),
+                ]);
             }
         }
 
