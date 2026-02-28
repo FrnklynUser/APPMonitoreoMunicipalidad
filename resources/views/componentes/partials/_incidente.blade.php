@@ -94,7 +94,7 @@
         <!-- Interactive Map -->
         <div class="mt-4">
             <label class="block text-sm font-medium text-gray-700 mb-2">Ubicación en el Mapa</label>
-            <div id="map-container" class="h-64 bg-gray-200 rounded-lg border-2 border-gray-300 flex items-center justify-center">
+            <div id="map-container" style="height: 400px; width: 100%; border-radius: 0.75rem; border: 1px solid #e5e7eb; z-index: 1;" class="bg-gray-200 flex items-center justify-center">
                 <div class="text-center text-gray-500">
                     <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
@@ -219,7 +219,7 @@ document.addEventListener('DOMContentLoaded', function() {
         if (typeof L !== 'undefined') {
             // Clear previous map if exists
             mapContainer.innerHTML = '';
-            mapContainer.className = 'h-64 rounded-lg border-2 border-gray-300';
+            mapContainer.style.cssText = 'height: 400px; width: 100%; border-radius: 0.75rem; border: 1px solid #e5e7eb; z-index: 1;';
             
             // Small delay to ensure container has proper dimensions
             setTimeout(() => {
@@ -228,24 +228,65 @@ document.addEventListener('DOMContentLoaded', function() {
                     const map = L.map('map-container').setView([lat, lng], 16);
                     
                     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                        attribution: '© OpenStreetMap contributors'
+                        attribution: '&copy; OpenStreetMap contributors',
+                        maxZoom: 19,
                     }).addTo(map);
                     
-                    // Add marker for incident location
-                    const marker = L.marker([lat, lng]).addTo(map);
+                    // Icono personalizado (igual que tracking)
+                    const createCustomIcon = (color) => {
+                        return L.divIcon({
+                            className: 'custom-marker',
+                            html: `<div style="width: 36px; height: 36px; background: ${color}; border: 3px solid white; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); box-shadow: 0 4px 12px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center;"><svg style="width: 18px; height: 18px; transform: rotate(45deg); fill: white;" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>`,
+                            iconSize: [36, 36],
+                            iconAnchor: [18, 36],
+                            popupAnchor: [0, -36]
+                        });
+                    };
                     
-                    // Add circle to show GPS accuracy
+                    // Color rojo para nuevas incidencias (igual que tracking)
+                    const colorMarcador = '#DC2626';
+                    
+                    // Radio según precisión GPS (igual que tracking)
+                    const radioPrecision = { 'alta': 20, 'media': 50, 'baja': 100 };
+                    const precisionRadio = radioPrecision[precisionInput.value] || 50;
+                    
+                    // Círculo de precisión (igual que tracking)
                     L.circle([lat, lng], {
-                        radius: accuracy,
-                        color: accuracy <= 50 ? 'green' : accuracy <= 100 ? 'yellow' : 'red',
-                        fillOpacity: 0.1
+                        color: colorMarcador,
+                        fillColor: colorMarcador,
+                        fillOpacity: 0.1,
+                        weight: 2,
+                        radius: precisionRadio,
+                        dashArray: '5, 10'
                     }).addTo(map);
                     
+                    // Marcador personalizado (igual que tracking)
+                    const marker = L.marker([lat, lng], { icon: createCustomIcon(colorMarcador) }).addTo(map);
+                    
+                    // Información de precisión (igual que tracking)
+                    const precisionInfo = {
+                        'alta': { text: 'Alta precisión', color: '#10B981' },
+                        'media': { text: 'Precisión media', color: '#F59E0B' },
+                        'baja': { text: 'Baja precisión', color: '#EF4444' }
+                    };
+                    const prec = precisionInfo[precisionInput.value] || { text: precisionInput.value, color: '#6B7280' };
+                    
+                    // Popup con información detallada (igual que tracking)
                     marker.bindPopup(`
-                        <strong>Ubicación de la Incidencia</strong><br>
-                        Lat: ${lat.toFixed(6)}<br>
-                        Lng: ${lng.toFixed(6)}<br>
-                        Precisión: ${Math.round(accuracy)}m
+                        <div style="font-family: system-ui, sans-serif; min-width: 200px; padding: 4px;">
+                            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 2px solid ${colorMarcador};">
+                                <div style="width: 10px; height: 10px; background: ${colorMarcador}; border-radius: 50%;"></div>
+                                <h3 style="margin: 0; font-size: 15px; font-weight: 700; color: #111827;">Nueva Incidencia</h3>
+                            </div>
+                            <div style="margin-bottom: 6px;">
+                                <span style="color: #6B7280; font-size: 11px; font-weight: 600;">UBICACIÓN</span>
+                                <p style="margin: 2px 0 0 0; font-size: 13px; color: #374151;">${lat.toFixed(6)}, ${lng.toFixed(6)}</p>
+                            </div>
+                            <div>
+                                <span style="color: #6B7280; font-size: 11px; font-weight: 600;">GPS</span>
+                                <p style="margin: 2px 0 0 0; font-size: 12px; color: ${prec.color}; font-weight: 600;">${prec.text} (~${Math.round(accuracy)}m)</p>
+                            </div>
+                        </div>
                     `).openPopup();
                     
                     // Force map to redraw
