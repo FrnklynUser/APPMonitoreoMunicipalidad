@@ -15,7 +15,7 @@
                     <div class="flex items-center justify-between h-16">
                         <div class="flex items-center">
                             <div class="flex-shrink-0">
-                                <span class="text-white font-bold text-xl">Sistema de Incidencias</span>
+                                <span class="text-white font-bold text-xl">Sistema de Gestión de Incidencias</span>
                             </div>
                             <div class="hidden md:block">
                                 <div class="ml-10 flex items-baseline space-x-4">
