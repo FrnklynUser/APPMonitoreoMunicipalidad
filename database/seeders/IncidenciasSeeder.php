@@ -200,7 +200,7 @@ class IncidenciasSeeder extends Seeder
             'codigo_usuario'    => 'CIU-' . str_pad($ciudadano1->id, 5, '0', STR_PAD_LEFT),
             'usuario_id'        => $ciudadano1->id,
             'tipo_incidencia_id'=> $tipoRobo->id,
-            'estado'            => 'cerrado',
+            'estado'            => 'atendido',
             'prioridad'         => 'media',
             'zona'              => 'Pueblo Joven San Antonio',
             'descripcion'       => 'Robo de autopartes. La unidad de serenazgo llegó al lugar, brindó apoyo al ciudadano y se coordinó con la PNP de la Comisaría de Campodónico. El caso ha sido transferido a la policía y se ha cerrado en el sistema municipal.',
@@ -269,7 +269,7 @@ class IncidenciasSeeder extends Seeder
         $this->command->info('   📋 ' . $prefijo . '-004 → Estado: En Proceso   | Prioridad: Alta    | Zona: Ovalo Real Plaza');
         $this->command->info('   📋 ' . $prefijo . '-005 → Estado: Atendido     | Prioridad: Baja    | Zona: Parque Las Musas');
         $this->command->info('   📋 ' . $prefijo . '-006 → Estado: No Procede    | Prioridad: Baja    | Zona: Urb. Santa Victoria');
-        $this->command->info('   📋 ' . $prefijo . '-007 → Estado: Cerrado       | Prioridad: Media   | Zona: P.J. San Antonio');
+        $this->command->info('   📋 ' . $prefijo . '-007 → Estado: Atendido     | Prioridad: Media   | Zona: P.J. San Antonio');
         $this->command->info('');
         $this->command->info('🔑 Credenciales de prueba:');
         $this->command->info('   👤 Ciudadano 1 : ' . $ciudadano1->email . ' / ciudadano123');

@@ -28,7 +28,7 @@ return new class extends Migration
     {
         Schema::table('incidencias', function (Blueprint $table) {
             $table->dropColumn(['prioridad', 'zona']);
-            DB::statement("ALTER TABLE incidencias MODIFY COLUMN estado ENUM('pendiente', 'asignado', 'en_proceso', 'atendido', 'no_procede') NOT NULL DEFAULT 'pendiente'");
+            DB::statement("ALTER TABLE incidencias MODIFY COLUMN estado ENUM('pendiente', 'en_evaluacion', 'asignado', 'en_proceso', 'atendido', 'no_procede') NOT NULL DEFAULT 'pendiente'");
         });
     }
 };

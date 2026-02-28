@@ -27,7 +27,7 @@ return new class extends Migration
             $table->enum('precision_gps', ['alta', 'media', 'baja'])->default('media')->change();
             
             // Make sure estado enum includes all required values
-            $table->enum('estado', ['pendiente', 'asignado', 'en_proceso', 'atendido', 'no_procede', 'cerrado'])->default('pendiente')->change();
+            $table->enum('estado', ['pendiente', 'en_evaluacion', 'asignado', 'en_proceso', 'atendido', 'no_procede', 'cerrado'])->default('pendiente')->change();
         });
         
         // Copy data from codigo to codigo_incidencia if needed
@@ -55,7 +55,7 @@ return new class extends Migration
             
             // Revert the enums
             $table->enum('precision_gps', ['alta', 'media', 'baja'])->default('media')->change();
-            $table->enum('estado', ['pendiente', 'asignado', 'en_proceso', 'atendido', 'no_procede'])->default('pendiente')->change();
+            $table->enum('estado', ['pendiente', 'en_evaluacion', 'asignado', 'en_proceso', 'atendido', 'no_procede'])->default('pendiente')->change();
         });
     }
 };
