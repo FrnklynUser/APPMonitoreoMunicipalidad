@@ -5,94 +5,15 @@
     <div class="mb-8">
         <div class="flex justify-between items-center">
             <div>
-                <h1 class="text-3xl font-bold text-gray-900">Gestión de Incidencias Municipales</h1>
-                <p class="mt-2 text-gray-600">Administre, clasifique y supervise las incidencias registradas en el sistema.</p>
+                <h1 class="text-3xl font-bold text-gray-900">Panel de Control Municipal</h1>
+                <p class="mt-2 text-gray-600">Sistema integrado de gestión de incidencias y unidades de serenazgo</p>
             </div>
         </div>
     </div>
 
-
-    <!-- Main Content - Layout Vertical: Mapa arriba, Unidades debajo -->
-    <div class="space-y-8 mt-8">
-        <!-- Real-time Map - Ancho Completo -->
-        <div class="bg-white shadow overflow-hidden sm:rounded-lg">
-            <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
-                <h3 class="text-lg leading-6 font-medium text-gray-900">Mapa de Gestión en Tiempo Real</h3>
-                <p class="mt-1 text-sm text-gray-500">Ubicación de incidencias y unidades de serenazgo para despliegue táctico</p>
-            </div>
-            <div class="p-4">
-                <div id="map" style="height: 400px; width: 100%; background-color: #e5e7eb; border-radius: 0.5rem; position: relative; z-index: 1;"></div>
-                
-                <!-- Map Legend -->
-                <div class="mt-4 grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
-                    <div class="flex items-center">
-                        <div class="w-3 h-3 bg-red-500 rounded-full mr-2"></div>
-                        <span class="text-gray-700">Pendiente</span>
-                    </div>
-                    <div class="flex items-center">
-                        <div class="w-3 h-3 bg-blue-500 rounded-full mr-2"></div>
-                        <span class="text-gray-700">Asignada</span>
-                    </div>
-                    <div class="flex items-center">
-                        <div class="w-3 h-3 bg-purple-500 rounded-full mr-2"></div>
-                        <span class="text-gray-700">En Proceso</span>
-                    </div>
-                    <div class="flex items-center">
-                        <div class="w-3 h-3 bg-green-500 rounded-full mr-2"></div>
-                        <span class="text-gray-700">Unidad Disponible</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Units Status -->
-    <div class="mt-8">
-        <div class="bg-white shadow overflow-hidden sm:rounded-lg">
-            <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
-                <h3 class="text-lg leading-6 font-medium text-gray-900">Estado de Unidades de Serenazgo</h3>
-                <p class="mt-1 text-sm text-gray-500">Estado actual de las unidades disponibles</p>
-            </div>
-            <div class="px-4 py-5 sm:p-6">
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <!-- Available Units -->
-                    <div class="text-center">
-                        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3">
-                            <svg class="w-8 h-8 text-green-600" fill="currentColor" viewBox="0 0 20 20">
-                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                            </svg>
-                        </div>
-                        <h4 class="text-lg font-medium text-gray-900">Disponibles</h4>
-                        <p class="text-3xl font-bold text-green-600 mt-2">{{ $unidadesDisponibles ?? 0 }}</p>
-                    </div>
-
-                    <!-- Busy Units -->
-                    <div class="text-center">
-                        <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-3">
-                            <svg class="w-8 h-8 text-yellow-600" fill="currentColor" viewBox="0 0 20 20">
-                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
-                            </svg>
-                        </div>
-                        <h4 class="text-lg font-medium text-gray-900">Ocupadas</h4>
-                        <p class="text-3xl font-bold text-yellow-600 mt-2">{{ $unidadesOcupadas ?? 0 }}</p>
-                    </div>
-
-                    <!-- Out of Service Units -->
-                    <div class="text-center">
-                        <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-3">
-                            <svg class="w-8 h-8 text-red-600" fill="currentColor" viewBox="0 0 20 20">
-                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
-                            </svg>
-                        </div>
-                        <h4 class="text-lg font-medium text-gray-900">Fuera de Servicio</h4>
-                        <p class="text-3xl font-bold text-red-600 mt-2">{{ $unidadesFueraServicio ?? 0 }}</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-
+    <!-- Include Section Partials -->
+    @include('componentes.partials._control_mapa')
+    @include('componentes.partials._control_unidades')
 
     <!-- Modal de Asignación (z-index alto para quedar por encima del mapa Leaflet) -->
     <div id="modalAsignacion" class="fixed inset-0 overflow-y-auto hidden" style="z-index: 1100;" aria-labelledby="modal-title" role="dialog" aria-modal="true">
