@@ -5,8 +5,8 @@
     <div class="mb-8">
         <div class="flex justify-between items-center">
             <div>
-                <h1 class="text-3xl font-bold text-gray-900">Gestión de Asignaciones</h1>
-                <p class="mt-2 text-gray-600">Listado de todas las asignaciones de unidades</p>
+                <h1 class="text-3xl font-bold text-gray-900">Gestión Estratégica de Asignaciones Operativas</h1>
+                <p class="mt-2 text-gray-600">Administración y supervisión de la asignación de unidades de serenazgo a incidencias registradas en el sistema.</p>
             </div>
             <a href="{{ route('control-municipal.asignaciones.create') }}" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
                 Nueva Asignación
@@ -16,19 +16,20 @@
 
     <div class="bg-white shadow overflow-hidden sm:rounded-lg">
         <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
-            <h3 class="text-lg leading-6 font-medium text-gray-900">Asignaciones Registradas</h3>
+            <h3 class="text-lg leading-6 font-medium text-gray-900">Registro Consolidado de Asignaciones</h3>
+            <p class="mt-1 text-sm text-gray-500">Listado institucional de todas las asignaciones realizadas dentro del sistema.</p>
         </div>
         <div class="px-4 py-5 sm:p-6">
             <div class="overflow-x-auto">
                 <table class="min-w-full divide-y divide-gray-200">
                     <thead class="bg-gray-50">
                         <tr>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Incidente</th>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Unidad</th>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Registrado por</th>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Fecha Asignación</th>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Estado</th>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Acciones</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Código de Incidencia</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Unidad Operativa</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Responsable de Asignación</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Fecha y Hora de Asignación</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Estado Operativo</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Acciones de Gestión</th>
                         </tr>
                     </thead>
                     <tbody class="bg-white divide-y divide-gray-200">
@@ -41,14 +42,40 @@
                                 {{ $asignacion->fecha_asignacion ? $asignacion->fecha_asignacion->setTimezone('America/Lima')->format('d/m/Y h:i A') : 'N/A' }}
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap">
-                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">{{ $asignacion->estado_actual }}</span>
+                                @php
+                                    $estadoLabels = [
+                                        'asignado' => 'Asignada',
+                                        'en_proceso' => 'En Intervención',
+                                        'finalizado' => 'Finalizada',
+                                        'reasignado' => 'Reasignada',
+                                        'cancelado' => 'Cancelada',
+                                    ];
+                                    $estadoColors = [
+                                        'asignado' => 'bg-blue-100 text-blue-800',
+                                        'en_proceso' => 'bg-orange-100 text-orange-800',
+                                        'finalizado' => 'bg-green-100 text-green-800',
+                                        'reasignado' => 'bg-purple-100 text-purple-800',
+                                        'cancelado' => 'bg-red-100 text-red-800',
+                                    ];
+                                    $estadoLabel = $estadoLabels[$asignacion->estado_actual] ?? ucfirst($asignacion->estado_actual);
+                                    $estadoColor = $estadoColors[$asignacion->estado_actual] ?? 'bg-gray-100 text-gray-800';
+                                @endphp
+                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full {{ $estadoColor }}">{{ $estadoLabel }}</span>
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                                <a href="{{ route('control-municipal.asignaciones.show', $asignacion) }}" class="text-indigo-600 hover:text-indigo-900 mr-3">Ver</a>
-                                @if(isset($asignacion) && $asignacion->id)
-                                <a href="{{ route('control-municipal.asignaciones.edit', ['asignacion' => $asignacion->id]) }}" class="text-blue-600 hover:text-blue-900 mr-3">Editar</a>
-                                @endif
-                                <button type="button" onclick="openDeleteModal({{ $asignacion->id }}, '{{ $asignacion->incidencia->codigo_incidencia ?? 'N/A' }}')" class="text-red-600 hover:text-red-900">Eliminar</button>
+                                <div class="flex flex-col sm:flex-row sm:space-x-2 space-y-1 sm:space-y-0">
+                                    <a href="{{ route('control-municipal.asignaciones.show', $asignacion) }}" class="inline-flex items-center px-2 py-1 text-xs font-medium text-indigo-600 bg-indigo-50 border border-indigo-200 rounded hover:bg-indigo-100 transition-colors">
+                                        Ver Detalle
+                                    </a>
+                                    @if(isset($asignacion) && $asignacion->id)
+                                    <a href="{{ route('control-municipal.asignaciones.edit', ['asignacion' => $asignacion->id]) }}" class="inline-flex items-center px-2 py-1 text-xs font-medium text-blue-600 bg-blue-50 border border-blue-200 rounded hover:bg-blue-100 transition-colors">
+                                        Modificar Asignación
+                                    </a>
+                                    @endif
+                                    <button type="button" onclick="openAnularModal('{{ $asignacion->id }}', '{{ $asignacion->incidencia->codigo_incidencia ?? 'N/A' }}')" class="inline-flex items-center px-2 py-1 text-xs font-medium text-red-600 bg-red-50 border border-red-200 rounded hover:bg-red-100 transition-colors">
+                                        Anular Asignación
+                                    </button>
+                                </div>
                                 <form id="delete-form-{{ $asignacion->id }}" action="{{ route('control-municipal.asignaciones.destroy', $asignacion) }}" method="POST" class="hidden">
                                     @csrf
                                     @method('DELETE')
@@ -79,40 +106,34 @@
     </div>
 </div>
 
-<!-- Delete Confirmation Modal -->
-<div id="deleteModal" class="fixed inset-0 z-50 hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
-    <div class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity backdrop-blur-sm"></div>
-    <div class="fixed inset-0 z-10 overflow-y-auto">
-        <div class="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
-            <div class="relative transform overflow-hidden rounded-lg bg-white text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-lg">
-                <div class="bg-white px-4 pb-4 pt-5 sm:p-6 sm:pb-4">
-                    <div class="sm:flex sm:items-start">
-                        <div class="mx-auto flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-red-100 sm:mx-0 sm:h-10 sm:w-10">
-                            <svg class="h-6 w-6 text-red-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
-                            </svg>
-                        </div>
-                        <div class="mt-3 text-center sm:ml-4 sm:mt-0 sm:text-left">
-                            <h3 class="text-base font-semibold leading-6 text-gray-900" id="modal-title">Eliminar Asignación</h3>
-                            <div class="mt-2">
-                                <p class="text-sm text-gray-500">
-                                    ¿Está seguro de que desea eliminar la asignación del incidente <span id="delete-incident-code" class="font-mono font-medium text-gray-700"></span>?
-                                </p>
-                                <p class="mt-2 text-sm text-red-600">
-                                    Esta acción no se puede deshacer. La unidad quedará liberada para otras asignaciones.
-                                </p>
-                            </div>
+<!-- Custom Confirmation Modal -->
+<div id="customConfirmModal" class="fixed inset-0 hidden overflow-y-auto" style="z-index: 1200;" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+    <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+        <div id="modalBackdrop" class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" aria-hidden="true"></div>
+        <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+        <div class="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full">
+            <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                <div class="sm:flex sm:items-start">
+                    <div id="modalIcon" class="mx-auto flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-blue-100 sm:mx-0 sm:h-10 sm:w-10">
+                        <svg class="h-6 w-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left">
+                        <h3 class="text-lg leading-6 font-bold text-gray-900" id="modal-title">Confirmar acción</h3>
+                        <div class="mt-2">
+                            <p id="modalMessage" class="text-sm text-gray-500">¿Está seguro de realizar esta acción?</p>
                         </div>
                     </div>
                 </div>
-                <div class="bg-gray-50 px-4 py-3 sm:flex sm:flex-row-reverse sm:px-6">
-                    <button type="button" id="confirmDeleteBtn" onclick="confirmDelete()" class="inline-flex w-full justify-center rounded-md bg-red-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-red-500 sm:ml-3 sm:w-auto transition-colors">
-                        Eliminar
-                    </button>
-                    <button type="button" onclick="closeDeleteModal()" class="mt-3 inline-flex w-full justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 sm:mt-0 sm:w-auto transition-colors">
-                        Cancelar
-                    </button>
-                </div>
+            </div>
+            <div class="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
+                <button id="modalConfirmBtn" type="button" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-blue-600 text-base font-medium text-white hover:bg-blue-700 focus:outline-none sm:ml-3 sm:w-auto sm:text-sm transition-colors">
+                    Aceptar
+                </button>
+                <button type="button" onclick="closeModal()" class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm transition-colors">
+                    Cancelar
+                </button>
             </div>
         </div>
     </div>
@@ -121,36 +142,84 @@
 <script>
     let currentDeleteId = null;
 
-    function openDeleteModal(id, code) {
+    function openAnularModal(id, codigoIncidencia) {
         currentDeleteId = id;
-        document.getElementById('delete-incident-code').textContent = code;
-        document.getElementById('deleteModal').classList.remove('hidden');
-        document.body.style.overflow = 'hidden';
+        showModal(
+            'Anular Asignación',
+            `¿Está seguro de que desea anular la asignación del incidente ${codigoIncidencia}?<br><br>Esta acción no se puede deshacer. La unidad quedará liberada para otras asignaciones.`,
+            function() {
+                if (currentDeleteId) {
+                    document.getElementById('delete-form-' + currentDeleteId).submit();
+                }
+            },
+            'danger'
+        );
     }
 
-    function closeDeleteModal() {
-        document.getElementById('deleteModal').classList.add('hidden');
-        document.body.style.overflow = '';
-        currentDeleteId = null;
-    }
-
-    function confirmDelete() {
-        if (currentDeleteId) {
-            document.getElementById('delete-form-' + currentDeleteId).submit();
+    function showModal(title, message, callback, type = 'info') {
+        const modal = document.getElementById('customConfirmModal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalMessage = document.getElementById('modalMessage');
+        const modalIcon = document.getElementById('modalIcon');
+        const confirmBtn = document.getElementById('modalConfirmBtn');
+        
+        modalTitle.textContent = title;
+        modalMessage.innerHTML = message;
+        currentActionCallback = callback;
+        
+        // Change icon and button color based on type
+        if (type === 'warning') {
+            modalIcon.innerHTML = `
+                <div class="w-20 h-20 bg-yellow-100 rounded-full flex items-center justify-center mx-auto">
+                    <svg class="w-10 h-10 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+            `;
+            modalTitle.className = 'text-2xl font-bold mb-2 text-yellow-600';
+            confirmBtn.className = 'w-full bg-gradient-to-r from-yellow-600 to-yellow-700 text-white font-bold py-3 px-6 rounded-xl hover:shadow-lg transition-all duration-300 sm:mr-3';
+        } else if (type === 'danger') {
+            modalIcon.innerHTML = `
+                <div class="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center mx-auto">
+                    <svg class="w-10 h-10 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
+                </div>
+            `;
+            modalTitle.className = 'text-2xl font-bold mb-2 text-red-600';
+            confirmBtn.className = 'w-full bg-gradient-to-r from-red-600 to-red-700 text-white font-bold py-3 px-6 rounded-xl hover:shadow-lg transition-all duration-300 sm:mr-3';
+        } else {
+            modalIcon.innerHTML = `
+                <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto">
+                    <svg class="w-10 h-10 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+            `;
+            modalTitle.className = 'text-2xl font-bold mb-2 text-blue-600';
+            confirmBtn.className = 'w-full bg-gradient-to-r from-blue-600 to-blue-700 text-white font-bold py-3 px-6 rounded-xl hover:shadow-lg transition-all duration-300 sm:mr-3';
         }
+        
+        modal.classList.remove('hidden');
     }
 
-    // Close modal on Escape key
+    function closeModal() {
+        const modal = document.getElementById('customConfirmModal');
+        modal.classList.add('hidden');
+        currentActionCallback = null;
+    }
+
+    function confirmAction() {
+        if (currentActionCallback) {
+            currentActionCallback();
+        }
+        closeModal();
+    }
+
+    // Close modal on ESC key
     document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape' && !document.getElementById('deleteModal').classList.contains('hidden')) {
-            closeDeleteModal();
-        }
-    });
-
-    // Close modal on backdrop click
-    document.getElementById('deleteModal').addEventListener('click', function(e) {
-        if (e.target === this || e.target.classList.contains('fixed')) {
-            closeDeleteModal();
+        if (e.key === 'Escape') {
+            closeModal();
         }
     });
 </script>
