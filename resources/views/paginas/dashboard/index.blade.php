@@ -362,11 +362,11 @@
                         <tr>
                             <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Código</th>
                             @if($isControlMunicipal)
-                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Reportante</th>
                                 <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tipo</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Fecha de Registro</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Estado de Gestión</th>
                                 <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Prioridad</th>
                                 <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Zona</th>
-                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Fecha de Registro</th>
                             @else
                                 <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tipo</th>
                                 <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Fecha de Registro</th>
@@ -374,7 +374,6 @@
                             @if($isCiudadano)
                                 <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tiempo transcurrido</th>
                             @endif
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Estado de Gestión</th>
                             <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{{ $isCiudadano ? 'Ver Detalle' : 'Acciones' }}</th>
                         </tr>
                     </thead>
@@ -384,8 +383,25 @@
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 font-bold">{{ $incidencia->codigo_incidencia }}</td>
                             
                             @if($isControlMunicipal)
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $incidencia->usuario->apellidos ?? 'N/A' }}</td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ $incidencia->tipoIncidencia->nombre ?? 'N/A' }}</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                    {{ $incidencia->fecha_registro ? $incidencia->fecha_registro->setTimezone('America/Lima')->format('d/m/Y h:i A') : $incidencia->created_at->setTimezone('America/Lima')->format('d/m/Y h:i A') }}
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    @if($incidencia->estado == 'pendiente')
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Pendiente de Revisión</span>
+                                    @elseif($incidencia->estado == 'en_evaluacion')
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">En Evaluación</span>
+                                    @elseif($incidencia->estado == 'asignado')
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-purple-100 text-purple-800">Derivada</span>
+                                    @elseif($incidencia->estado == 'en_proceso')
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-orange-100 text-orange-800">En Intervención</span>
+                                    @elseif($incidencia->estado == 'atendido' || $incidencia->estado == 'cerrado')
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Cerrada</span>
+                                    @else
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">{{ ucfirst($incidencia->estado) }}</span>
+                                    @endif
+                                </td>
                                 <td class="px-6 py-4 whitespace-nowrap">
                                     @php
                                         $prioridadColors = [
@@ -417,9 +433,6 @@
                                         @endif
                                     </div>
                                 </td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                                    {{ $incidencia->fecha_registro ? $incidencia->fecha_registro->setTimezone('America/Lima')->format('d/m/Y h:i A') : $incidencia->created_at->setTimezone('America/Lima')->format('d/m/Y h:i A') }}
-                                </td>
                             @else
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $incidencia->tipoIncidencia ? $incidencia->tipoIncidencia->nombre : 'N/A' }}</td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $incidencia->fecha_registro ? $incidencia->fecha_registro->setTimezone('America/Lima')->format('d/m/Y h:i A') : $incidencia->created_at->setTimezone('America/Lima')->format('d/m/Y h:i A') }}</td>
@@ -434,6 +447,7 @@
                                 @endphp
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700 font-medium">{{ $tiempoTranscurrido }}</td>
                             @endif
+                            @if(!$isControlMunicipal)
                             <td class="px-6 py-4 whitespace-nowrap">
                                 @if($isCiudadano)
                                     @if($incidencia->estado == 'pendiente' || $incidencia->estado == 'en_evaluacion')
@@ -463,6 +477,7 @@
                                     @endif
                                 @endif
                             </td>
+                            @endif
                             <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
                                 @if($isCiudadano)
                                     <div class="flex items-center space-x-4">
@@ -512,15 +527,22 @@
                                         @endif
                                     </div>
                                 @else
-                                    <div class="flex items-center space-x-1">
-                                        <a href="{{ route('control-municipal.incidencias.show', $incidencia->id) }}" class="text-blue-600 hover:text-blue-900 bg-blue-50 px-2 py-1 rounded-md transition-colors border border-blue-100">
-                                            Ver Gestión
+                                    <div class="flex items-center space-x-2">
+                                        <a href="{{ route('control-municipal.incidencias.show', $incidencia->id) }}" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-blue-600 bg-blue-50 border border-blue-200 rounded-md hover:bg-blue-100 transition-colors">
+                                            <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.543 7-1.274 4.057-5.064 7-9.543 7-4.477 0-8.268-2.943-9.543-7z"></path>
+                                            </svg>
+                                            Ver Detalles
                                         </a>
                                         @if($incidencia->estado === 'pendiente')
-                                        <button onclick="mostrarModalAsignacionAvanzada({{ $incidencia->id }}, '{{ $incidencia->codigo_incidencia }}')" 
-                                                class="text-green-600 hover:text-green-900 bg-green-50 px-2 py-1 rounded-md transition-colors border border-green-100">
-                                            Derivar
-                                        </button>
+                                            <button onclick="mostrarModalAsignacionAvanzada({{ $incidencia->id }}, '{{ $incidencia->codigo_incidencia }}')" 
+                                                    class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-green-600 bg-green-50 border border-green-200 rounded-md hover:bg-green-100 transition-colors">
+                                                <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                                                </svg>
+                                                Asignar Unidad
+                                            </button>
                                         @endif
                                     </div>
                                 @endif
@@ -765,6 +787,20 @@ document.addEventListener('keydown', function(e) {
         closeModal();
     }
 });
+
+@if($isControlMunicipal)
+function mostrarModalAsignacionAvanzada(incidenciaId, codigoIncidencia) {
+    showModal(
+        'Asignar Unidad a Incidencia',
+        `Para asignar una unidad a la incidencia ${codigoIncidencia}, será redirigido al panel de Control Municipal donde podrá completar la asignación.`,
+        function() {
+            // Usar el helper de ruta para asegurar la URL correcta
+            window.location.href = "{{ route('control-municipal.asignaciones.create') }}";
+        },
+        'info'
+    );
+}
+@endif
 
 // Global toggle for Serenazgo custom date range
 function toggleRangoSerenazgo(value) {
