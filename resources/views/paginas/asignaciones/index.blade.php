@@ -64,9 +64,6 @@
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                                 <div class="flex flex-col sm:flex-row sm:space-x-2 space-y-1 sm:space-y-0">
-                                    <a href="{{ route('control-municipal.asignaciones.show', $asignacion) }}" class="inline-flex items-center px-2 py-1 text-xs font-medium text-indigo-600 bg-indigo-50 border border-indigo-200 rounded hover:bg-indigo-100 transition-colors">
-                                        Ver Detalle
-                                    </a>
                                     @if(isset($asignacion) && $asignacion->id)
                                     <a href="{{ route('control-municipal.asignaciones.edit', ['asignacion' => $asignacion->id]) }}" class="inline-flex items-center px-2 py-1 text-xs font-medium text-blue-600 bg-blue-50 border border-blue-200 rounded hover:bg-blue-100 transition-colors">
                                         Modificar Asignación

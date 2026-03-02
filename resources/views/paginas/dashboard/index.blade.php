@@ -373,8 +373,9 @@
                             @endif
                             @if($isCiudadano)
                                 <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tiempo transcurrido</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">Estado de Gestión</th>
                             @endif
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{{ $isCiudadano ? 'Ver Detalle' : 'Acciones' }}</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{{ $isCiudadano ? 'Acciones' : 'Acciones' }}</th>
                         </tr>
                     </thead>
                     <tbody class="bg-white divide-y divide-gray-200">
@@ -490,7 +491,7 @@
                                         </a>
 
                                         @if(in_array($incidencia->estado, ['pendiente', 'en_evaluacion']))
-                                            <button onclick="eliminarIncidencia({{ $incidencia->id }})" class="text-red-600 hover:text-red-900 inline-flex items-center transition-colors">
+                                            <button onclick="openEliminarModal({{ $incidencia->id }}, '{{ $incidencia->codigo_incidencia }}')" class="text-red-600 hover:text-red-900 inline-flex items-center transition-colors">
                                                 <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
                                                 </svg>
@@ -566,15 +567,46 @@
             </div>
             
             <!-- Pagination and Summary -->
-            <div class="mt-4 px-4 py-4 border-t border-gray-100">
+            <div class="mt-6 border-t border-gray-100 pt-5">
                 <div class="flex flex-col sm:flex-row justify-between items-center text-sm text-gray-600">
                     <div class="mb-3 sm:mb-0">
-                        Mostrando <span class="inline-flex items-center justify-center px-2 py-0.5 min-w-[2rem] rounded-md text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200 shadow-sm mx-1">{{ $incidenciasRecientes->total() }}</span> registros en total
+                        Mostrando <span class="font-medium">{{ $incidenciasRecientes->count() }}</span> de <span class="font-medium">{{ $incidenciasRecientes->total() }}</span> incidencias
                     </div>
-                    @if($incidenciasRecientes instanceof \Illuminate\Pagination\LengthAwarePaginator)
-                        {{ $incidenciasRecientes->links('vendor.pagination.tailwind_custom') }}
-                    @endif
+                    {{ $incidenciasRecientes->links('vendor.pagination.tailwind_custom') }}
                 </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Custom Confirmation Modal -->
+<div id="customConfirmModal" class="fixed inset-0 hidden overflow-y-auto" style="z-index: 1200;" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+    <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+        <div id="modalBackdrop" class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" aria-hidden="true"></div>
+        <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+        <div class="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full">
+            <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                <div class="sm:flex sm:items-start">
+                    <div id="modalIcon" class="mx-auto flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-blue-100 sm:mx-0 sm:h-10 sm:w-10">
+                        <svg class="h-6 w-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left">
+                        <h3 class="text-lg leading-6 font-bold text-gray-900" id="modal-title">Confirmar acción</h3>
+                        <div class="mt-2">
+                            <p id="modalMessage" class="text-sm text-gray-500">¿Está seguro de realizar esta acción?</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
+                <button id="modalConfirmBtn" type="button" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-blue-600 text-base font-medium text-white hover:bg-blue-700 focus:outline-none sm:ml-3 sm:w-auto sm:text-sm transition-colors">
+                    Aceptar
+                </button>
+                <button type="button" onclick="closeModal()" class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm transition-colors">
+                    Cancelar
+                </button>
             </div>
         </div>
     </div>
@@ -721,6 +753,25 @@ function eliminarIncidencia(incidenciaId) {
 // Modal functionality
 let currentActionCallback = null;
 
+@if($isCiudadano)
+// Funciones para Ciudadano
+let currentDeleteId = null;
+
+function openEliminarModal(id, codigoIncidencia) {
+    currentDeleteId = id;
+    showModal(
+        'Eliminar Incidencia',
+        `¿Está seguro de que desea eliminar la incidencia ${codigoIncidencia}?<br><br>Esta acción no se puede deshacer.`,
+        function() {
+            if (currentDeleteId) {
+                document.getElementById('delete-form-' + currentDeleteId).submit();
+            }
+        },
+        'danger'
+    );
+}
+@endif
+
 function showModal(title, message, callback, type = 'info') {
     const modal = document.getElementById('customConfirmModal');
     const modalTitle = document.getElementById('modal-title');
@@ -729,7 +780,7 @@ function showModal(title, message, callback, type = 'info') {
     const confirmBtn = document.getElementById('modalConfirmBtn');
     
     modalTitle.textContent = title;
-    modalMessage.textContent = message;
+    modalMessage.innerHTML = message;
     currentActionCallback = callback;
     
     // Change icon and button color based on type
