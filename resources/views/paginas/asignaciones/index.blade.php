@@ -27,7 +27,6 @@
                             <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Código de Incidencia</th>
                             <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Unidad Operativa</th>
                             <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Responsable de Asignación</th>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Fecha y Hora de Asignación</th>
                             <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Estado Operativo</th>
                             <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Acciones de Gestión</th>
                         </tr>
@@ -38,9 +37,6 @@
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $asignacion->incidencia->codigo_incidencia ?? 'N/A' }}</td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $asignacion->unidad->nombre ?? 'N/A' }}</td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $asignacion->usuarioRegistro->name ?? 'N/A' }}</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                                {{ $asignacion->fecha_asignacion ? $asignacion->fecha_asignacion->setTimezone('America/Lima')->format('d/m/Y h:i A') : 'N/A' }}
-                            </td>
                             <td class="px-6 py-4 whitespace-nowrap">
                                 @php
                                     $estadoLabels = [
@@ -66,11 +62,11 @@
                                 <div class="flex flex-col sm:flex-row sm:space-x-2 space-y-1 sm:space-y-0">
                                     @if(isset($asignacion) && $asignacion->id)
                                     <a href="{{ route('control-municipal.asignaciones.edit', ['asignacion' => $asignacion->id]) }}" class="inline-flex items-center px-2 py-1 text-xs font-medium text-blue-600 bg-blue-50 border border-blue-200 rounded hover:bg-blue-100 transition-colors">
-                                        Modificar Asignación
+                                        Modificar
                                     </a>
                                     @endif
                                     <button type="button" onclick="openAnularModal('{{ $asignacion->id }}', '{{ $asignacion->incidencia->codigo_incidencia ?? 'N/A' }}')" class="inline-flex items-center px-2 py-1 text-xs font-medium text-red-600 bg-red-50 border border-red-200 rounded hover:bg-red-100 transition-colors">
-                                        Anular Asignación
+                                        Anular
                                     </button>
                                 </div>
                                 <form id="delete-form-{{ $asignacion->id }}" action="{{ route('control-municipal.asignaciones.destroy', $asignacion) }}" method="POST" class="hidden">
@@ -81,7 +77,7 @@
                         </tr>
                         @empty
                         <tr>
-                            <td colspan="6" class="px-6 py-4 text-center text-sm text-gray-500">
+                            <td colspan="5" class="px-6 py-4 text-center text-sm text-gray-500">
                                 No hay asignaciones registradas aún.
                             </td>
                         </tr>

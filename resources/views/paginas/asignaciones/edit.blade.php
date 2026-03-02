@@ -14,38 +14,6 @@
         </div>
     </div>
 
-    <!-- Información del Ciudadano Reportante (Solo lectura) -->
-    <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-6">
-        <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
-            <h3 class="text-lg leading-6 font-medium text-gray-900">Información del Ciudadano Reportante</h3>
-            <p class="mt-1 text-sm text-gray-500">Datos del ciudadano que registró el incidente</p>
-        </div>
-        <div class="px-4 py-5 sm:p-6">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div>
-                    <label class="block text-sm font-medium text-gray-700">Nombres Completos</label>
-                    <input type="text" readonly class="mt-1 block w-full border-gray-200 bg-gray-50 rounded-md shadow-sm text-base py-3 px-4 text-gray-500" value="{{ $asignacion->incidencia->usuario->nombres ?? $asignacion->incidencia->usuario->name ?? 'N/A' }}">
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700">Apellidos Completos</label>
-                    <input type="text" readonly class="mt-1 block w-full border-gray-200 bg-gray-50 rounded-md shadow-sm text-base py-3 px-4 text-gray-500" value="{{ $asignacion->incidencia->usuario->apellidos ?? 'N/A' }}">
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700">DNI</label>
-                    <input type="text" readonly class="mt-1 block w-full border-gray-200 bg-gray-50 rounded-md shadow-sm text-base py-3 px-4 text-gray-500" value="{{ $asignacion->incidencia->usuario->dni ?? 'Pendiente de validación' }}">
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700">Correo Electrónico</label>
-                    <input type="text" readonly class="mt-1 block w-full border-gray-200 bg-gray-50 rounded-md shadow-sm text-base py-3 px-4 text-gray-500" value="{{ $asignacion->incidencia->usuario->email ?? 'N/A' }}">
-                </div>
-                <div class="md:col-span-2">
-                    <label class="block text-sm font-medium text-gray-700">Domicilio</label>
-                    <input type="text" readonly class="mt-1 block w-full border-gray-200 bg-gray-50 rounded-md shadow-sm text-base py-3 px-4 text-gray-500" value="{{ $asignacion->incidencia->usuario->domicilio ?? 'No registrado' }}">
-                </div>
-            </div>
-            <p class="mt-2 text-xs text-gray-500">Estos datos son de solo lectura y provienen del registro del ciudadano.</p>
-        </div>
-    </div>
 
     <!-- Detalles del Incidente (Solo lectura) -->
     <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-6">
