@@ -17,10 +17,13 @@
         </div>
     </div>
 
-    <!-- Información General -->
+    <!-- SECCIÓN 1: DETALLES DEL INCIDENTE -->
     <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8">
         <div class="px-4 py-4 sm:px-6 border-b border-gray-200 bg-gray-50/50 flex flex-wrap items-center justify-between gap-3">
-            <h3 class="text-lg font-semibold text-gray-900">Información General</h3>
+            <div>
+                <h3 class="text-lg font-semibold text-gray-900">SECCIÓN 1: DETALLES DEL INCIDENTE</h3>
+                <p class="mt-1 text-sm text-gray-500">Información básica y estado del reporte</p>
+            </div>
             @if($incidencia->estado == 'pendiente')
                 <span class="px-3 py-1.5 inline-flex text-sm font-semibold rounded-full bg-yellow-100 text-yellow-800">Pendiente</span>
             @elseif($incidencia->estado == 'asignado')
@@ -38,113 +41,134 @@
             @endif
         </div>
         <div class="px-4 py-5 sm:p-6">
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
-                <div class="pl-3 border-l-2 border-blue-200">
-                    <p class="text-xs font-medium text-gray-500 uppercase tracking-wide">Código</p>
-                    <p class="mt-1 text-base font-medium text-gray-900">{{ $incidencia->codigo_incidencia }}</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+                <!-- Código -->
+                <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg p-4 border border-blue-200">
+                    <div class="flex items-center mb-2">
+                        <svg class="w-5 h-5 text-blue-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
+                        </svg>
+                        <p class="text-xs font-semibold text-blue-700 uppercase tracking-wide">Código</p>
+                    </div>
+                    <p class="text-base font-medium text-blue-900">{{ $incidencia->codigo_incidencia }}</p>
                 </div>
-                <div class="pl-3 border-l-2 border-blue-200">
-                    <p class="text-xs font-medium text-gray-500 uppercase tracking-wide">Fecha y hora</p>
-                    <p class="mt-1 text-base text-gray-900">{{ $incidencia->fecha_registro ? $incidencia->fecha_registro->format('d/m/Y H:i') : '—' }}</p>
+
+                <!-- Fecha y hora -->
+                <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-lg p-4 border border-green-200">
+                    <div class="flex items-center mb-2">
+                        <svg class="w-5 h-5 text-green-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <p class="text-xs font-semibold text-green-700 uppercase tracking-wide">Fecha y hora</p>
+                    </div>
+                    <p class="text-base font-medium text-green-900">{{ $incidencia->fecha_registro ? $incidencia->fecha_registro->format('d/m/Y H:i') : '—' }}</p>
                 </div>
-                <div class="pl-3 border-l-2 border-blue-200">
-                    <p class="text-xs font-medium text-gray-500 uppercase tracking-wide">Tiempo empleado</p>
-                    <p class="mt-1 text-base text-gray-900">{{ $tiempos['tiempo_empleado'] ?? '—' }}</p>
+
+                <!-- Tiempo empleado -->
+                <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-lg p-4 border border-purple-200">
+                    <div class="flex items-center mb-2">
+                        <svg class="w-5 h-5 text-purple-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                        <p class="text-xs font-semibold text-purple-700 uppercase tracking-wide">Tiempo empleado</p>
+                    </div>
+                    <p class="text-base font-medium text-purple-900">{{ $tiempos['tiempo_empleado'] ?? '—' }}</p>
                 </div>
-                <div class="pl-3 border-l-2 border-blue-200">
-                    <p class="text-xs font-medium text-gray-500 uppercase tracking-wide">Tipo</p>
-                    <p class="mt-1">
-                        <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-100 text-blue-800">
+
+                <!-- Tipo -->
+                <div class="bg-gradient-to-br from-orange-50 to-orange-100 rounded-lg p-4 border border-orange-200">
+                    <div class="flex items-center mb-2">
+                        <svg class="w-5 h-5 text-orange-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <p class="text-xs font-semibold text-orange-700 uppercase tracking-wide">Tipo</p>
+                    </div>
+                    <div class="mt-1">
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-base font-medium bg-orange-100 text-orange-800">
                             {{ $incidencia->tipoIncidencia->nombre ?? 'No registrado' }}
                         </span>
-                    </p>
-                </div>
-                <div class="pl-3 border-l-2 border-blue-200 sm:col-span-2 lg:col-span-1">
-                    <p class="text-xs font-medium text-gray-500 uppercase tracking-wide">Precisión GPS</p>
-                    <p class="mt-1 text-sm text-gray-700">{{ $incidencia->precision_gps ? ucfirst($incidencia->precision_gps) : '—' }}</p>
+                    </div>
                 </div>
             </div>
             <div class="mt-6 pt-4 border-t border-gray-100">
                 <p class="text-xs font-medium text-gray-500 uppercase tracking-wide mb-2">Descripción del incidente</p>
                 <p class="text-gray-700 leading-relaxed">{{ $incidencia->descripcion }}</p>
             </div>
-            {{-- Datos del reportante (resumen) --}}
-            <div class="mt-6 pt-4 border-t border-gray-100">
-                <div class="bg-white shadow overflow-hidden sm:rounded-lg">
-                    <div class="px-6 py-5 sm:px-8 border-b border-gray-200">
-                        <h3 class="text-xl leading-6 font-bold text-gray-900">
-                            SECCIÓN 1: DATOS DEL REPORTANTE
-                        </h3>
+        </div>
+    </div>
+
+    <!-- SECCIÓN 2: INFORMACIÓN DEL INCIDENTE -->
+    <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8">
+        <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
+            <h3 class="text-lg leading-6 font-medium text-gray-900">SECCIÓN 2: INFORMACIÓN DEL INCIDENTE</h3>
+            <p class="mt-1 text-sm text-gray-500">Datos del ciudadano reportante</p>
+        </div>
+        <div class="px-4 py-5 sm:p-6">
+            <h4 class="text-lg font-semibold text-gray-800 mb-4">Información del Ciudadano</h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- DNI -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Número de DNI</label>
+                    <div class="mt-1 relative rounded-md shadow-sm">
+                        <input type="text" readonly value="{{ $incidencia->usuario->dni ?? '—' }}" class="block w-full pr-12 border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4 bg-gray-50">
+                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                            <svg class="h-5 w-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
                     </div>
-                    <div class="px-6 py-6 sm:p-8">
-                        <h4 class="text-lg font-semibold text-gray-800 mb-4">Información del Ciudadano</h4>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                            <!-- DNI -->
-                            <div>
-                                <label class="block text-sm font-medium text-gray-700">Número de DNI</label>
-                                <div class="mt-1 relative rounded-md shadow-sm">
-                                    <input type="text" readonly value="{{ $incidencia->usuario->dni ?? '—' }}" class="block w-full pr-12 border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4 bg-gray-50">
-                                    <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
-                                        <svg class="h-5 w-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
-                                        </svg>
-                                    </div>
-                                </div>
-                            </div>
+                </div>
 
-                            <!-- Nombres -->
-                            <div>
-                                <label class="block text-sm font-medium text-gray-700">Nombres</label>
-                                <div class="mt-1 relative rounded-md shadow-sm">
-                                    <input type="text" readonly value="{{ $incidencia->usuario->nombres ?? $incidencia->usuario->name ?? '—' }}" class="block w-full pr-12 border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4 bg-gray-50">
-                                    <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
-                                        <svg class="h-5 w-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
-                                        </svg>
-                                    </div>
-                                </div>
-                            </div>
+                <!-- Nombres -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Nombres</label>
+                    <div class="mt-1 relative rounded-md shadow-sm">
+                        <input type="text" readonly value="{{ $incidencia->usuario->nombres ?? $incidencia->usuario->name ?? '—' }}" class="block w-full pr-12 border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4 bg-gray-50">
+                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                            <svg class="h-5 w-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
 
-                            <!-- Apellidos -->
-                            <div>
-                                <label class="block text-sm font-medium text-gray-700">Apellidos</label>
-                                <div class="mt-1 relative rounded-md shadow-sm">
-                                    <input type="text" readonly value="{{ $incidencia->usuario->apellidos ?? '—' }}" class="block w-full pr-12 border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4 bg-gray-50">
-                                    <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
-                                        <svg class="h-5 w-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
-                                        </svg>
-                                    </div>
-                                </div>
-                            </div>
+                <!-- Apellidos -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Apellidos</label>
+                    <div class="mt-1 relative rounded-md shadow-sm">
+                        <input type="text" readonly value="{{ $incidencia->usuario->apellidos ?? '—' }}" class="block w-full pr-12 border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4 bg-gray-50">
+                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                            <svg class="h-5 w-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
 
-                            <!-- Email -->
-                            <div>
-                                <label class="block text-sm font-medium text-gray-700">Correo Electrónico</label>
-                                <div class="mt-1 relative rounded-md shadow-sm">
-                                    <input type="text" readonly value="{{ $incidencia->usuario->email ?? '—' }}" class="block w-full pr-12 border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4 bg-gray-50">
-                                    <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
-                                        <svg class="h-5 w-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
-                                        </svg>
-                                    </div>
-                                </div>
-                            </div>
+                <!-- Email -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Correo Electrónico</label>
+                    <div class="mt-1 relative rounded-md shadow-sm">
+                        <input type="text" readonly value="{{ $incidencia->usuario->email ?? '—' }}" class="block w-full pr-12 border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4 bg-gray-50">
+                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                            <svg class="h-5 w-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
 
-                            <!-- Domicilio -->
-                            <div class="md:col-span-2">
-                                <label class="block text-sm font-medium text-gray-700">Domicilio</label>
-                                <div class="mt-1 relative rounded-md shadow-sm">
-                                    <input type="text" readonly value="{{ $incidencia->usuario->domicilio ?? '—' }}" class="block w-full pr-12 border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4 bg-gray-50">
-                                    <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
-                                        @if($incidencia->usuario->domicilio)
-                                            <svg class="h-5 w-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
-                                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
-                                            </svg>
-                                        @endif
-                                    </div>
-                                </div>
-                            </div>
+                <!-- Domicilio -->
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-medium text-gray-700">Domicilio</label>
+                    <div class="mt-1 relative rounded-md shadow-sm">
+                        <input type="text" readonly value="{{ $incidencia->usuario->domicilio ?? '—' }}" class="block w-full pr-12 border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4 bg-gray-50">
+                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                            @if($incidencia->usuario->domicilio)
+                                <svg class="h-5 w-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                                </svg>
+                            @endif
                         </div>
                     </div>
                 </div>
@@ -152,10 +176,10 @@
         </div>
     </div>
 
-    <!-- Cronómetro y Estado de Seguimiento -->
+    <!-- SECCIÓN 3: ESTADO DE SEGUIMIENTO -->
     <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8">
-        <div class="px-4 py-4 sm:px-6 border-b border-gray-200 bg-gray-50/50">
-            <h3 class="text-lg font-semibold text-gray-900">Estado de Seguimiento</h3>
+        <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
+            <h3 class="text-lg leading-6 font-medium text-gray-900">SECCIÓN 3: ESTADO DE SEGUIMIENTO</h3>
             <p class="mt-1 text-sm text-gray-500">Avance y fechas clave del reporte</p>
         </div>
         <div class="px-4 py-5 sm:p-6">
@@ -345,10 +369,12 @@
         </div>
     </div>
 
-    <!-- GPS Location - MODIFIED BY CASCADE AT 2026-02-27 -->
+    <!-- SECCIÓN 4: UBICACIÓN GPS -->
     <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8">
         <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
-            <h3 class="text-lg leading-6 font-medium text-gray-900">Ubicación GPS</h3>
+            <h3 class="text-lg leading-6 font-medium text-gray-900">SECCIÓN 4: UBICACIÓN GPS</h3>
+            <p class="mt-1 text-sm text-gray-500">Información de ubicación del incidente reportado</p>
+        </div>
         <div class="px-4 py-5 sm:p-6">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
                 <div>
@@ -436,59 +462,60 @@
     </div>
 
     @if(auth()->user()->rol !== 'ciudadano')
-        <!-- Assignment Section - Solo visible para Control Municipal y Serenazgo -->
-        <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8">
-            <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
-                <div class="flex justify-between items-center">
-                    <h3 class="text-lg leading-6 font-medium text-gray-900">Asignación</h3>
-                    @if(auth()->user()->rol === 'control_municipal')
-                    <a href="{{ route('control-municipal.asignaciones.create') }}?incidencia_id={{ $incidencia->id }}" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
-                        Asignar Unidad
-                    </a>
-                    @endif
+    <!-- SECCIÓN 5: ASIGNACIÓN -->
+    <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8">
+        <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h3 class="text-lg leading-6 font-medium text-gray-900">SECCIÓN 5: ASIGNACIÓN</h3>
+                    <p class="mt-1 text-sm text-gray-500">Gestión de unidades asignadas al incidente</p>
                 </div>
-            </div>
-            <div class="px-4 py-5 sm:p-6">
-                @if($incidencia->asignaciones->count() > 0)
-                    <div class="overflow-x-auto">
-                        <table class="min-w-full divide-y divide-gray-200">
-                            <thead class="bg-gray-50">
-                                <tr>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Unidad Asignada</th>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Asignado Por</th>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Fecha Asignación</th>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Estado Actual</th>
-                                </tr>
-                            </thead>
-                            <tbody class="bg-white divide-y divide-gray-200">
-                                @foreach($incidencia->asignaciones as $asignacion)
-                                <tr>
-                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $asignacion->unidad->nombre ?? 'No registrado' }}</td>
-                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $asignacion->usuario->name ?? $asignacion->usuario->nombres ?? 'No registrado' }}</td>
-                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $asignacion->fecha_asignacion->format('d/m/Y H:i') }}</td>
-                                    <td class="px-6 py-4 whitespace-nowrap">
-                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">{{ $asignacion->estado_actual }}</span>
-                                    </td>
-                                </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
-                    </div>
-                @else
-                    <p class="text-gray-500">No hay unidades asignadas a este incidente.</p>
+                @if(auth()->user()->rol === 'control_municipal')
+                <a href="{{ route('control-municipal.asignaciones.create') }}?incidencia_id={{ $incidencia->id }}" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                    Asignar Unidad
+                </a>
                 @endif
             </div>
         </div>
+        <div class="px-4 py-5 sm:p-6">
+            @if($incidencia->asignaciones->count() > 0)
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Unidad Asignada</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Asignado Por</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Fecha Asignación</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Estado Actual</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        @foreach($incidencia->asignaciones as $asignacion)
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $asignacion->unidad->nombre ?? 'No registrado' }}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $asignacion->usuario->name ?? $asignacion->usuario->nombres ?? 'No registrado' }}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $asignacion->fecha_asignacion->format('d/m/Y H:i') }}</td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">{{ $asignacion->estado_actual }}</span>
+                            </td>
+                        </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+            @else
+            <p class="text-gray-500">No hay unidades asignadas a este incidente.</p>
+            @endif
+        </div>
+    </div>
     @endif
 
-    <!-- Evidence Section -->
+    <!-- SECCIÓN 6: EVIDENCIAS -->
     <div class="bg-white shadow overflow-hidden sm:rounded-lg">
         <div class="px-4 py-5 sm:px-6 border-b border-gray-200 flex justify-between items-center">
             <div>
-                <h3 class="text-lg leading-6 font-medium text-gray-900">Evidencias</h3>
-                <p class="mt-1 text-sm text-gray-500">
-                    {{ $incidencia->evidencias->count() }} archivo(s) adjunto(s)
-                </p>
+                <h3 class="text-lg leading-6 font-medium text-gray-900">SECCIÓN 6: EVIDENCIAS</h3>
+                <p class="mt-1 text-sm text-gray-500">Archivos multimedia adjuntos al reporte</p>
             </div>
             <div class="flex items-center space-x-2">
                 @if($incidencia->evidencias->count() > 0)

@@ -15,10 +15,10 @@
     </div>
 
 
-    <!-- Detalles del Incidente (Solo lectura) -->
+    <!-- SECCIÓN 1: DETALLES DEL INCIDENTE -->
     <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-6">
         <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
-            <h3 class="text-lg leading-6 font-medium text-gray-900">Reporte del Incidente</h3>
+            <h3 class="text-lg leading-6 font-medium text-gray-900">SECCIÓN 1: DETALLES DEL INCIDENTE</h3>
             <p class="mt-1 text-sm text-gray-500">Información del incidente asignado</p>
         </div>
         <div class="px-4 py-5 sm:p-6">
@@ -57,75 +57,81 @@
         </div>
     </div>
 
-    <!-- Formulario de Edición -->
-    <div class="bg-white shadow overflow-hidden sm:rounded-lg p-6">
-        <form action="{{ route('control-municipal.asignaciones.update', $asignacion->id) }}" method="POST">
-            @csrf
-            @method('PUT')
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                <!-- Incident (Disabled) -->
-                <div>
-                    <label for="incidencia_id" class="block text-sm font-medium text-gray-700">Incidente</label>
-                    <select name="incidencia_id" id="incidencia_id" required class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md" disabled>
-                        <option value="{{ $asignacion->incidencia->id }}">
-                            {{ $asignacion->incidencia->codigo_incidencia }} - {{ $asignacion->incidencia->tipoIncidencia->nombre ?? 'N/A' }}
-                        </option>
-                    </select>
-                    <p class="mt-1 text-sm text-gray-500">El incidente no puede modificarse después de crear la asignación.</p>
-                </div>
-
-                <!-- Unit -->
-                <div>
-                    <label for="unidad_id" class="block text-sm font-medium text-gray-700">Unidad Asignada</label>
-                    <select name="unidad_id" id="unidad_id" required class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md">
-                        <option value="">Seleccione una unidad...</option>
-                        @foreach($unidades as $unidad)
-                            <option value="{{ $unidad->id }}" {{ $asignacion->unidad_id == $unidad->id ? 'selected' : '' }}>
-                                {{ $unidad->nombre }} ({{ $unidad->tipo_unidad }})
+    <!-- SECCIÓN 2: DATOS DE LA ASIGNACIÓN -->
+    <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-6">
+        <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
+            <h3 class="text-lg leading-6 font-medium text-gray-900">SECCIÓN 2: DATOS DE LA ASIGNACIÓN</h3>
+            <p class="mt-1 text-sm text-gray-500">Actualice los detalles de la asignación</p>
+        </div>
+        <div class="px-4 py-5 sm:p-6">
+            <form action="{{ route('control-municipal.asignaciones.update', $asignacion->id) }}" method="POST">
+                @csrf
+                @method('PUT')
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <!-- Incident (Disabled) -->
+                    <div>
+                        <label for="incidencia_id" class="block text-sm font-medium text-gray-700">Incidente</label>
+                        <select name="incidencia_id" id="incidencia_id" required class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md" disabled>
+                            <option value="{{ $asignacion->incidencia->id }}">
+                                {{ $asignacion->incidencia->codigo_incidencia }} - {{ $asignacion->incidencia->tipoIncidencia->nombre ?? 'N/A' }}
                             </option>
-                        @endforeach
-                    </select>
-                    @error('unidad_id')
-                        <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                    @enderror
+                        </select>
+                        <p class="mt-1 text-sm text-gray-500">El incidente no puede modificarse después de crear la asignación.</p>
+                    </div>
+
+                    <!-- Unit -->
+                    <div>
+                        <label for="unidad_id" class="block text-sm font-medium text-gray-700">Unidad Asignada</label>
+                        <select name="unidad_id" id="unidad_id" required class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md">
+                            <option value="">Seleccione una unidad...</option>
+                            @foreach($unidades as $unidad)
+                                <option value="{{ $unidad->id }}" {{ $asignacion->unidad_id == $unidad->id ? 'selected' : '' }}>
+                                    {{ $unidad->nombre }} ({{ $unidad->tipo_unidad }})
+                                </option>
+                            @endforeach
+                        </select>
+                        @error('unidad_id')
+                            <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <!-- Status -->
+                    <div>
+                        <label for="estado_actual" class="block text-sm font-medium text-gray-700">Estado Actual</label>
+                        <select name="estado_actual" id="estado_actual" required class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md">
+                            <option value="asignado" {{ $asignacion->estado_actual == 'asignado' ? 'selected' : '' }}>Asignado</option>
+                            <option value="en_proceso" {{ $asignacion->estado_actual == 'en_proceso' ? 'selected' : '' }}>En Proceso</option>
+                            <option value="atendido" {{ $asignacion->estado_actual == 'atendido' ? 'selected' : '' }}>Atendido</option>
+                            <option value="no_procede" {{ $asignacion->estado_actual == 'no_procede' ? 'selected' : '' }}>No Procede</option>
+                            <option value="cerrado" {{ $asignacion->estado_actual == 'cerrado' ? 'selected' : '' }}>Cerrado</option>
+                        </select>
+                        @error('estado_actual')
+                            <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <!-- Message -->
+                    <div class="md:col-span-2">
+                        <label for="mensaje" class="block text-sm font-medium text-gray-700">Mensaje para la Unidad</label>
+                        <textarea name="mensaje" id="mensaje" rows="3" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">{{ old('mensaje', $asignacion->mensaje) }}</textarea>
+                        @error('mensaje')
+                            <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                        @enderror
+                    </div>
                 </div>
 
-                <!-- Status -->
-                <div>
-                    <label for="estado_actual" class="block text-sm font-medium text-gray-700">Estado Actual</label>
-                    <select name="estado_actual" id="estado_actual" required class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md">
-                        <option value="asignado" {{ $asignacion->estado_actual == 'asignado' ? 'selected' : '' }}>Asignado</option>
-                        <option value="en_proceso" {{ $asignacion->estado_actual == 'en_proceso' ? 'selected' : '' }}>En Proceso</option>
-                        <option value="atendido" {{ $asignacion->estado_actual == 'atendido' ? 'selected' : '' }}>Atendido</option>
-                        <option value="no_procede" {{ $asignacion->estado_actual == 'no_procede' ? 'selected' : '' }}>No Procede</option>
-                        <option value="cerrado" {{ $asignacion->estado_actual == 'cerrado' ? 'selected' : '' }}>Cerrado</option>
-                    </select>
-                    @error('estado_actual')
-                        <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                    @enderror
+                <!-- Submit Button -->
+                <div class="flex justify-end space-x-3">
+                    <a href="{{ route('control-municipal.asignaciones.index') }}" class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                        Cancelar
+                    </a>
+                    <button type="submit" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                        Actualizar Asignación
+                    </button>
                 </div>
-
-                <!-- Message -->
-                <div class="md:col-span-2">
-                    <label for="mensaje" class="block text-sm font-medium text-gray-700">Mensaje para la Unidad</label>
-                    <textarea name="mensaje" id="mensaje" rows="3" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">{{ old('mensaje', $asignacion->mensaje) }}</textarea>
-                    @error('mensaje')
-                        <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                    @enderror
-                </div>
-            </div>
-
-            <!-- Submit Button -->
-            <div class="flex justify-end space-x-3">
-                <a href="{{ route('control-municipal.asignaciones.index') }}" class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
-                    Cancelar
-                </a>
-                <button type="submit" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
-                    Actualizar Asignación
-                </button>
-            </div>
-        </form>
+            </form>
+        </div>
     </div>
 </div>
 @endsection
