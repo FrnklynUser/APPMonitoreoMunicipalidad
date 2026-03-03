@@ -24,8 +24,8 @@ class DatabaseSeeder extends Seeder
             IncidenciasSeeder::class,
         ]);
         
-        $this->command->info('✅ Database seeding completed successfully!');
-        $this->command->info('📊 Current user distribution:');
+        $this->command->info('Database seeding completed successfully!');
+        $this->command->info('Current user distribution:');
         $this->command->info('   Ciudadano: ' . User::where('rol', 'ciudadano')->count());
         $this->command->info('   Control Municipal: ' . User::where('rol', 'control_municipal')->count());
         $this->command->info('   Serenazgo: ' . User::where('rol', 'serenazgo')->count());

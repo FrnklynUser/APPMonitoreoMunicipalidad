@@ -10,8 +10,8 @@ class TiposIncidenciasSeeder extends Seeder
     public function run(): void
     {
         $tipos = [
-            ['nombre' => 'Robo / Hurto', 'descripcion' => 'Sustracción de bienes o pertenencias', 'activo' => true],
-            ['nombre' => 'Violencia / Agresión', 'descripcion' => 'Actos de violencia física o verbal', 'activo' => true],
+            ['nombre' => 'Robo', 'descripcion' => 'Sustracción de bienes', 'activo' => true],
+            ['nombre' => 'Violencia', 'descripcion' => 'Actos de violencia física', 'activo' => true],
             ['nombre' => 'Emergencia Médica', 'descripcion' => 'Situaciones que requieren atención médica urgente', 'activo' => true],
             ['nombre' => 'Vandalismo', 'descripcion' => 'Daño intencional a propiedad pública o privada', 'activo' => true],
             ['nombre' => 'Accidente de Tránsito', 'descripcion' => 'Colisiones o incidentes vehiculares', 'activo' => true],

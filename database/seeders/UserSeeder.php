@@ -20,7 +20,7 @@ class UserSeeder extends Seeder
         // ── CIUDADANOS (usuarios que reportan incidencias) ──────────────────
         $citizens = [
             [
-                'name'      => 'Juan',
+                'name'      => 'Juan Carlos',
                 'apellidos' => 'Pérez Gonzales',
                 'email'     => 'juan.perez@outlook.com',
                 'password'  => Hash::make('ciudadano123'),
@@ -42,15 +42,15 @@ class UserSeeder extends Seeder
         // ── CONTROL MUNICIPAL (cuentas creadas por el administrador) ────────
         $controlUsers = [
             [
-                'name'      => 'Administrador',
-                'apellidos' => 'Municipal Chiclayo',
+                'name'      => 'Jose Angel',
+                'apellidos' => 'Rodriguez Vargas',
                 'email'     => 'admin@municipalidad-chiclayo.gob.pe',
                 'password'  => Hash::make('control123'),
                 'dni'       => '10203040',
                 'domicilio' => 'Municipalidad de Chiclayo, Plaza de Armas s/n',
             ],
             [
-                'name'      => 'Ricardo',
+                'name'      => 'Ricardo Andres',
                 'apellidos' => 'Vásquez Saavedra',
                 'email'     => 'supervisor.seguridad@municipalidad.gob.pe',
                 'password'  => Hash::make('control456'),
@@ -58,7 +58,7 @@ class UserSeeder extends Seeder
                 'domicilio' => 'Av. Salaverry 1200, Chiclayo',
             ],
             [
-                'name'      => 'Lucía',
+                'name'      => 'Lucía Beatriz',
                 'apellidos' => 'Fernández Bustamante',
                 'email'     => 'coordinador.incidentes@munichiclayo.pe',
                 'password'  => Hash::make('control789'),
@@ -80,7 +80,7 @@ class UserSeeder extends Seeder
         // ── SERENAZGO (cuentas creadas por el administrador) ────────────────
         $serenazgoUsers = [
             [
-                'name'      => 'Jorge',
+                'name'      => 'Jorge Javier',
                 'apellidos' => 'Huamán Díaz',
                 'email'     => 'oficial1@serenazgo-chiclayo.gob.pe',
                 'password'  => Hash::make('serenazgo123'),
@@ -88,7 +88,7 @@ class UserSeeder extends Seeder
                 'domicilio' => 'Av. Pedro Ruiz 780, Chiclayo',
             ],
             [
-                'name'      => 'Pedro',
+                'name'      => 'Pedro Manuel',
                 'apellidos' => 'Salazar Campos',
                 'email'     => 'oficial2@serenazgo.gob.pe',
                 'password'  => Hash::make('serenazgo456'),
@@ -96,7 +96,7 @@ class UserSeeder extends Seeder
                 'domicilio' => 'Jr. Manuel María Izaga 340, Chiclayo',
             ],
             [
-                'name'      => 'Esteban',
+                'name'      => 'Esteban Felipe',
                 'apellidos' => 'Quispe Llanos',
                 'email'     => 'sargento.guardia@serenazgochiclayo.pe',
                 'password'  => Hash::make('serenazgo789'),
@@ -117,9 +117,9 @@ class UserSeeder extends Seeder
 
         $this->command->info('');
         $this->command->info('✅ UserSeeder: Usuarios creados exitosamente');
-        $this->command->info('   👤 Ciudadanos     : 3  (juan.perez / maria.torres / carlos.mendoza)');
-        $this->command->info('   🏛️  Control Mun.  : 3  (admin / supervisor / coordinador)');
-        $this->command->info('   🚔 Serenazgo      : 3  (oficial1 / oficial2 / sargento)');
+        $this->command->info('   Ciudadanos     : 1  (juan.carlos)');
+        $this->command->info('   Control Mun.  : 3  (jose.angel / ricardo.andres / lucia.beatriz)');
+        $this->command->info('   Serenazgo      : 3  (jorge.javier / pedro.manuel / esteban.felipe)');
         $this->command->info('');
         $this->command->info('📋 Nota: En producción, las cuentas de Control Municipal y Serenazgo');
         $this->command->info('         deben crearse mediante el panel de administración.');
