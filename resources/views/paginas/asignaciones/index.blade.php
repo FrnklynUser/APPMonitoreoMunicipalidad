@@ -68,6 +68,11 @@
                                     <button type="button" onclick="openAnularModal('{{ $asignacion->id }}', '{{ $asignacion->incidencia->codigo_incidencia ?? 'N/A' }}')" class="inline-flex items-center px-2 py-1 text-xs font-medium text-red-600 bg-red-50 border border-red-200 rounded hover:bg-red-100 transition-colors">
                                         Anular
                                     </button>
+                                    @if(auth()->user()->rol === 'control_municipal')
+                                    <a href="{{ route('control-municipal.asignaciones.create') }}" class="inline-flex items-center px-2 py-1 text-xs font-medium text-green-600 bg-green-50 border border-green-200 rounded hover:bg-green-100 transition-colors">
+                                        Asignar Unidad
+                                    </a>
+                                    @endif
                                 </div>
                                 <form id="delete-form-{{ $asignacion->id }}" action="{{ route('control-municipal.asignaciones.destroy', $asignacion) }}" method="POST" class="hidden">
                                     @csrf
