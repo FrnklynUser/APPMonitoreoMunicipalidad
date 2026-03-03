@@ -8,9 +8,6 @@
                 <h1 class="text-3xl font-bold text-gray-900">Gestión Estratégica de Asignaciones Operativas</h1>
                 <p class="mt-2 text-gray-600">Administración y supervisión de la asignación de unidades de serenazgo a incidencias registradas en el sistema.</p>
             </div>
-            <a href="{{ route('control-municipal.asignaciones.create') }}" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
-                Nueva Asignación
-            </a>
         </div>
     </div>
 
@@ -60,19 +57,14 @@
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                                 <div class="flex flex-col sm:flex-row sm:space-x-2 space-y-1 sm:space-y-0">
-                                    @if(isset($asignacion) && $asignacion->id)
-                                    <a href="{{ route('control-municipal.asignaciones.edit', ['asignacion' => $asignacion->id]) }}" class="inline-flex items-center px-2 py-1 text-xs font-medium text-blue-600 bg-blue-50 border border-blue-200 rounded hover:bg-blue-100 transition-colors">
-                                        Modificar
-                                    </a>
-                                    @endif
-                                    <button type="button" onclick="openAnularModal('{{ $asignacion->id }}', '{{ $asignacion->incidencia->codigo_incidencia ?? 'N/A' }}')" class="inline-flex items-center px-2 py-1 text-xs font-medium text-red-600 bg-red-50 border border-red-200 rounded hover:bg-red-100 transition-colors">
-                                        Anular
-                                    </button>
                                     @if(auth()->user()->rol === 'control_municipal')
                                     <a href="{{ route('control-municipal.asignaciones.create') }}" class="inline-flex items-center px-2 py-1 text-xs font-medium text-green-600 bg-green-50 border border-green-200 rounded hover:bg-green-100 transition-colors">
                                         Asignar Unidad
                                     </a>
                                     @endif
+                                    <button type="button" onclick="openAnularModal('{{ $asignacion->id }}', '{{ $asignacion->incidencia->codigo_incidencia ?? 'N/A' }}')" class="inline-flex items-center px-2 py-1 text-xs font-medium text-red-600 bg-red-50 border border-red-200 rounded hover:bg-red-100 transition-colors">
+                                        Anular
+                                    </button>
                                 </div>
                                 <form id="delete-form-{{ $asignacion->id }}" action="{{ route('control-municipal.asignaciones.destroy', $asignacion) }}" method="POST" class="hidden">
                                     @csrf
@@ -139,6 +131,7 @@
 
 <script>
     let currentDeleteId = null;
+    let currentActionCallback = null;
 
     function openAnularModal(id, codigoIncidencia) {
         currentDeleteId = id;
@@ -164,6 +157,7 @@
         modalTitle.textContent = title;
         modalMessage.innerHTML = message;
         currentActionCallback = callback;
+        confirmBtn.onclick = confirmAction;
         
         // Change icon and button color based on type
         if (type === 'warning') {

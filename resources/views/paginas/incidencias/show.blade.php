@@ -93,7 +93,7 @@
                 </div>
             </div>
             <div class="mt-6 pt-4 border-t border-gray-100">
-                <p class="text-xs font-medium text-gray-500 uppercase tracking-wide mb-2">Descripción del incidente</p>
+                <p class="text-xs font-medium text-gray-900 uppercase tracking-wide mb-2">Descripción del incidente</p>
                 <p class="text-gray-700 leading-relaxed">{{ $incidencia->descripcion }}</p>
             </div>
         </div>
