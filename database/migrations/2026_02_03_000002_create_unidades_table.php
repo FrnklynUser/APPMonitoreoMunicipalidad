@@ -11,7 +11,7 @@ return new class extends Migration
         Schema::create('unidades', function (Blueprint $table) {
             $table->id();
             $table->string('nombre', 100);
-            $table->enum('tipo', ['patrulla', 'moto', 'sereno_a_pie', 'camara', 'unidad_rapida'])->default('patrulla');
+            $table->enum('tipo', ['patrulla', 'moto', 'unidad rapida', 'sereno a pie', 'camara'])->default('patrulla');
             $table->decimal('latitud', 10, 8)->nullable();
             $table->decimal('longitud', 11, 8)->nullable();
             $table->boolean('disponible')->default(true);
