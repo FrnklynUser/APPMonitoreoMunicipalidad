@@ -24,11 +24,17 @@ class IncidenciasSeeder extends Seeder
         $ciudadano3 = $ciudadanos->count() > 2 ? $ciudadanos[2] : $ciudadano1;
 
         // ── Tipos de incidencia ──────────────────────────────────────────────
-        $tipoRobo      = DB::table('tipos_incidencias')->where('nombre', 'Robo / Hurto')->first();
-        $tipoViolencia = DB::table('tipos_incidencias')->where('nombre', 'Violencia / Agresión')->first();
-        $tipoDisturbio = DB::table('tipos_incidencias')->where('nombre', 'Disturbios')->first();
-        $tipoAccidente = DB::table('tipos_incidencias')->where('nombre', 'Accidente de Tránsito')->first();
-        $tipoVandalismo= DB::table('tipos_incidencias')->where('nombre', 'Vandalismo')->first();
+        $tipoHurto      = DB::table('tipos_incidencias')->where('nombre', 'Hurto')->first();
+        $tipoRobo       = DB::table('tipos_incidencias')->where('nombre', 'Robo')->first();
+        $tipoViolencia  = DB::table('tipos_incidencias')->where('nombre', 'Violencia Familiar')->first();
+        $tipoEmergencia = DB::table('tipos_incidencias')->where('nombre', 'Emergencia Médica')->first();
+        $tipoVandalismo = DB::table('tipos_incidencias')->where('nombre', 'Vandalismo')->first();
+        $tipoAccidente  = DB::table('tipos_incidencias')->where('nombre', 'Accidente de Tránsito')->first();
+        $tipoDisturbios = DB::table('tipos_incidencias')->where('nombre', 'Disturbios')->first();
+        $tipoOcupacion  = DB::table('tipos_incidencias')->where('nombre', 'Ocupación de Vía Pública')->first();
+        $tipoVenta      = DB::table('tipos_incidencias')->where('nombre', 'Venta Ambulante Ilegal')->first();
+        $tipoRuido      = DB::table('tipos_incidencias')->where('nombre', 'Ruido Excesivo')->first();
+        $tipoAnimales   = DB::table('tipos_incidencias')->where('nombre', 'Animales Sueltos')->first();
 
         if (!$tipoRobo) {
             $this->command->warn('❌ No se encontraron tipos de incidencia. Ejecute TiposIncidenciasSeeder primero:');
@@ -37,10 +43,16 @@ class IncidenciasSeeder extends Seeder
         }
 
         // Fallback: si no existen algunos tipos, usar el primero disponible
+        $tipoHurto      = $tipoHurto      ?? $tipoRobo;
         $tipoViolencia  = $tipoViolencia  ?? $tipoRobo;
-        $tipoDisturbio  = $tipoDisturbio  ?? $tipoRobo;
-        $tipoAccidente  = $tipoAccidente  ?? $tipoRobo;
+        $tipoEmergencia = $tipoEmergencia ?? $tipoRobo;
         $tipoVandalismo = $tipoVandalismo ?? $tipoRobo;
+        $tipoAccidente  = $tipoAccidente  ?? $tipoRobo;
+        $tipoDisturbios = $tipoDisturbios ?? $tipoRobo;
+        $tipoOcupacion  = $tipoOcupacion  ?? $tipoRobo;
+        $tipoVenta      = $tipoVenta      ?? $tipoRobo;
+        $tipoRuido      = $tipoRuido      ?? $tipoRobo;
+        $tipoAnimales   = $tipoAnimales   ?? $tipoRobo;
 
         // ── Unidades disponibles ─────────────────────────────────────────────
         $unidades = DB::table('unidades')->where('disponible', true)->get();
@@ -68,11 +80,11 @@ class IncidenciasSeeder extends Seeder
             'tipo_usuario'      => 'ciudadano',
             'codigo_usuario'    => 'CIU-' . str_pad($ciudadano1->id, 5, '0', STR_PAD_LEFT),
             'usuario_id'        => $ciudadano1->id,
-            'tipo_incidencia_id'=> $tipoRobo->id,
+            'tipo_incidencia_id'=> $tipoHurto->id,
             'estado'            => 'pendiente',
             'prioridad'         => 'alta',
             'zona'              => 'Centro Histórico',
-            'descripcion'       => 'Se reporta intento de robo cerca de la Plaza de Armas. Un sujeto en motocicleta intentó arrebatar el celular a un transeúnte. La víctima fue el Sr. ' . $ciudadano1->name . ' ' . $ciudadano1->apellidos . ' (DNI: ' . $ciudadano1->dni . ').',
+            'descripcion'       => 'Se reporta hurto de celular cerca de la Plaza de Armas. Un sujeto desconocido se acercó al transeúnte y le arrebató el dispositivo. La víctima es el Sr. ' . $ciudadano1->name . ' ' . $ciudadano1->apellidos . ' (DNI: ' . $ciudadano1->dni . ').',
             'latitud'           => -6.7731,
             'longitud'          => -79.8409,
             'precision_gps'     => 'alta',
@@ -87,13 +99,13 @@ class IncidenciasSeeder extends Seeder
         DB::table('incidencias')->insert([
             'codigo_incidencia' => $prefijo . '-002',
             'tipo_usuario'      => 'ciudadano',
-            'codigo_usuario'    => 'CIU-' . str_pad($ciudadano2->id, 5, '0', STR_PAD_LEFT),
-            'usuario_id'        => $ciudadano2->id,
+            'codigo_usuario'    => 'CIU-' . str_pad($ciudadano1->id, 5, '0', STR_PAD_LEFT),
+            'usuario_id'        => $ciudadano1->id,
             'tipo_incidencia_id'=> $tipoViolencia->id,
             'estado'            => 'en_evaluacion',
             'prioridad'         => 'urgente',
-            'zona'              => 'Mercado Moshoqueque',
-            'descripcion'       => 'Reporte de pelea en la zona del mercado. Ciudadana ' . $ciudadano2->name . ' ' . ($ciudadano2->apellidos ?? '') . ' reporta agresión verbal y física entre dos personas. Se está verificando la información antes de despachar unidad.',
+            'zona'              => 'Mercado Modelo',
+            'descripcion'       => 'Reporte de violencia familiar en zona residencial. Ciudadano ' . $ciudadano1->name . ' ' . ($ciudadano1->apellidos ?? '') . ' reporta gritos y golpes en vivienda vecina. Se está verificando la información antes de despachar unidad.',
             'latitud'           => -6.7510,
             'longitud'          => -79.8290,
             'precision_gps'     => 'media',
@@ -107,12 +119,12 @@ class IncidenciasSeeder extends Seeder
         $incidenciaId3 = DB::table('incidencias')->insertGetId([
             'codigo_incidencia' => $prefijo . '-003',
             'tipo_usuario'      => 'ciudadano',
-            'codigo_usuario'    => 'CIU-' . str_pad($ciudadano3->id, 5, '0', STR_PAD_LEFT),
-            'usuario_id'        => $ciudadano3->id,
-            'tipo_incidencia_id'=> $tipoDisturbio->id,
+            'codigo_usuario'    => 'CIU-' . str_pad($ciudadano1->id, 5, '0', STR_PAD_LEFT),
+            'usuario_id'        => $ciudadano1->id,
+            'tipo_incidencia_id'=> $tipoRuido->id,
             'estado'            => 'en_proceso',
             'prioridad'         => 'media',
-            'zona'              => 'Av. Augusto B. Leguía',
+            'zona'              => 'Av. Victor Raúl Haya de la Torre',
             'descripcion'       => 'Ruido excesivo en vía pública. Vecinos del sector reportan música a alto volumen en horario nocturno. La unidad de serenazgo ya está en camino para verificar y solicitar cese de ruidos.',
             'latitud'           => -6.7750,
             'longitud'          => -79.8420,
@@ -153,13 +165,13 @@ class IncidenciasSeeder extends Seeder
         DB::table('incidencias')->insert([
             'codigo_incidencia' => $prefijo . '-005',
             'tipo_usuario'      => 'ciudadano',
-            'codigo_usuario'    => 'CIU-' . str_pad($ciudadano2->id, 5, '0', STR_PAD_LEFT),
-            'usuario_id'        => $ciudadano2->id,
+            'codigo_usuario'    => 'CIU-' . str_pad($ciudadano1->id, 5, '0', STR_PAD_LEFT),
+            'usuario_id'        => $ciudadano1->id,
             'tipo_incidencia_id'=> $tipoVandalismo->id,
             'estado'            => 'cerrado',
             'prioridad'         => 'baja',
-            'zona'              => 'Parque Las Musas',
-            'descripcion'       => 'Vandalismo en bancas del parque. Grafitis en muros del área pública. La unidad de serenazgo identificó a los responsables y notificó a la fiscalía. Caso cerrado.',
+            'zona'              => 'Parque Infantil',
+            'descripcion'       => 'Vandalismo en juegos del parque. Grafitis en paredes del área pública. La unidad de serenazgo identificó a los responsables y notificó a la fiscalía. Caso cerrado.',
             'latitud'           => -6.7800,
             'longitud'          => -79.8350,
             'precision_gps'     => 'media',
@@ -176,13 +188,13 @@ class IncidenciasSeeder extends Seeder
         DB::table('incidencias')->insert([
             'codigo_incidencia' => $prefijo . '-006',
             'tipo_usuario'      => 'ciudadano',
-            'codigo_usuario'    => 'CIU-' . str_pad($ciudadano3->id, 5, '0', STR_PAD_LEFT),
-            'usuario_id'        => $ciudadano3->id,
-            'tipo_incidencia_id'=> $tipoDisturbio->id,
+            'codigo_usuario'    => 'CIU-' . str_pad($ciudadano1->id, 5, '0', STR_PAD_LEFT),
+            'usuario_id'        => $ciudadano1->id,
+            'tipo_incidencia_id'=> $tipoOcupacion->id,
             'estado'            => 'no_procede',
             'prioridad'         => 'baja',
             'zona'              => 'Urbanización Santa Victoria',
-            'descripcion'       => 'Reporte de ruidos molestos. Tras la evaluación se determinó que el nivel de ruido está dentro de los límites permitidos para la zona industrial adyacente. El reporte no procede para intervención de serenazgo.',
+            'descripcion'       => 'Reporte de ocupación de vía pública. Tras la evaluación se determinó que se trata de una manifestación autorizada. El reporte no procede para intervención de serenazgo.',
             'latitud'           => -6.7820,
             'longitud'          => -79.8480,
             'precision_gps'     => 'alta',
@@ -199,11 +211,11 @@ class IncidenciasSeeder extends Seeder
             'tipo_usuario'      => 'ciudadano',
             'codigo_usuario'    => 'CIU-' . str_pad($ciudadano1->id, 5, '0', STR_PAD_LEFT),
             'usuario_id'        => $ciudadano1->id,
-            'tipo_incidencia_id'=> $tipoRobo->id,
+            'tipo_incidencia_id'=> $tipoVenta->id,
             'estado'            => 'cerrado',
             'prioridad'         => 'media',
-            'zona'              => 'Pueblo Joven San Antonio',
-            'descripcion'       => 'Robo de autopartes. La unidad de serenazgo llegó al lugar, brindó apoyo al ciudadano y se coordinó con la PNP de la Comisaría de Campodónico. El caso ha sido transferido a la policía y se ha cerrado en el sistema municipal.',
+            'zona'              => 'Mercado Central',
+            'descripcion'       => 'Venta ambulante ilegal en zona peatonal. La unidad de serenazgo llegó al lugar, retiró los puestos no autorizados y se coordinó con la Sub Gerencia de Comercio Ambulatorio. El caso ha sido cerrado en el sistema municipal.',
             'latitud'           => -6.7620,
             'longitud'          => -79.8250,
             'precision_gps'     => 'alta',
@@ -265,17 +277,15 @@ class IncidenciasSeeder extends Seeder
         $this->command->info('✅ IncidenciasSeeder: Incidencias de prueba creadas exitosamente');
         $this->command->info('');
         $this->command->info('   📋 ' . $prefijo . '-001 → Estado: Pendiente    | Prioridad: Alta    | Zona: Centro Histórico');
-        $this->command->info('   📋 ' . $prefijo . '-002 → Estado: En Evaluación| Prioridad: Urgente | Zona: Mercado Moshoqueque');
-        $this->command->info('   📋 ' . $prefijo . '-003 → Estado: En Proceso   | Prioridad: Media   | Zona: Av. Leguía');
+        $this->command->info('   📋 ' . $prefijo . '-002 → Estado: En Evaluación| Prioridad: Urgente | Zona: Mercado Modelo');
+        $this->command->info('   📋 ' . $prefijo . '-003 → Estado: En Proceso   | Prioridad: Media   | Zona: Av. Haya de la Torre');
         $this->command->info('   📋 ' . $prefijo . '-004 → Estado: En Proceso   | Prioridad: Alta    | Zona: Ovalo Real Plaza');
-        $this->command->info('   📋 ' . $prefijo . '-005 → Estado: Cerrado      | Prioridad: Baja    | Zona: Parque Las Musas');
+        $this->command->info('   📋 ' . $prefijo . '-005 → Estado: Cerrado      | Prioridad: Baja    | Zona: Parque Infantil');
         $this->command->info('   📋 ' . $prefijo . '-006 → Estado: No Procede    | Prioridad: Baja    | Zona: Urb. Santa Victoria');
-        $this->command->info('   📋 ' . $prefijo . '-007 → Estado: Cerrado      | Prioridad: Media   | Zona: P.J. San Antonio');
+        $this->command->info('   📋 ' . $prefijo . '-007 → Estado: Cerrado      | Prioridad: Media   | Zona: Mercado Central');
         $this->command->info('');
         $this->command->info('🔑 Credenciales de prueba:');
         $this->command->info('   👤 Ciudadano 1 : ' . $ciudadano1->email . ' / ciudadano123');
-        $this->command->info('   👤 Ciudadano 2 : ' . $ciudadano2->email . ' / ciudadano456');
-        $this->command->info('   👤 Ciudadano 3 : ' . $ciudadano3->email . ' / ciudadano789');
         $this->command->info('   🏛️  Control Mun.: ' . ($controlMunicipal ? $controlMunicipal->email : 'N/A') . ' / control123');
     }
 }

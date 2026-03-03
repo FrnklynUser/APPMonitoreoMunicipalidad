@@ -14,15 +14,21 @@ class UnidadesSeeder extends Seeder
         $serenazgoUsers = User::where('rol', 'serenazgo')->get();
         
         $unidades = [
-            ['nombre' => 'Patrulla 1', 'tipo' => 'patrulla', 'disponible' => true, 'usuario_id' => null],
-            ['nombre' => 'Patrulla 2', 'tipo' => 'patrulla', 'disponible' => true, 'usuario_id' => null],
-            ['nombre' => 'Moto 1', 'tipo' => 'moto', 'disponible' => true, 'usuario_id' => null],
-            ['nombre' => 'Moto 2', 'tipo' => 'moto', 'disponible' => true, 'usuario_id' => null],
-            ['nombre' => 'Unidad de Intervención Rápida', 'tipo' => 'unidad_rapida', 'disponible' => true, 'usuario_id' => null],
-            ['nombre' => 'Sereno a Pie - Zona Centro', 'tipo' => 'sereno_a_pie', 'disponible' => true, 'usuario_id' => null],
-            ['nombre' => 'Sereno a Pie - Zona Norte', 'tipo' => 'sereno_a_pie', 'disponible' => true, 'usuario_id' => null],
-            ['nombre' => 'Cámara de Videovigilancia 1', 'tipo' => 'camara', 'disponible' => true, 'usuario_id' => null],
-            ['nombre' => 'Cámara de Videovigilancia 2', 'tipo' => 'camara', 'disponible' => true, 'usuario_id' => null],
+            ['nombre' => 'Patrulla Plaza de Armas', 'tipo' => 'patrulla', 'disponible' => true, 'usuario_id' => null],
+            ['nombre' => 'Patrulla Mercado Modelo', 'tipo' => 'patrulla', 'disponible' => true, 'usuario_id' => null],
+            ['nombre' => 'Patrulla Chiclayo Norte', 'tipo' => 'patrulla', 'disponible' => true, 'usuario_id' => null],
+            ['nombre' => 'Patrulla Chiclayo Sur', 'tipo' => 'patrulla', 'disponible' => true, 'usuario_id' => null],
+            ['nombre' => 'Moto Centro Histórico', 'tipo' => 'moto', 'disponible' => true, 'usuario_id' => null],
+            ['nombre' => 'Moto José Leonardo Ortiz', 'tipo' => 'moto', 'disponible' => true, 'usuario_id' => null],
+            ['nombre' => 'Moto Victor Raúl Haya de la Torre', 'tipo' => 'moto', 'disponible' => true, 'usuario_id' => null],
+            ['nombre' => 'Unidad de Emergencia Chiclayo', 'tipo' => 'unidad_rapida', 'disponible' => true, 'usuario_id' => null],
+            ['nombre' => 'Unidad de Respuesta Inmediata', 'tipo' => 'unidad_rapida', 'disponible' => true, 'usuario_id' => null],
+            ['nombre' => 'Sereno Plaza Mayor', 'tipo' => 'sereno_a_pie', 'disponible' => true, 'usuario_id' => null],
+            ['nombre' => 'Sereno Terminal Terrestre', 'tipo' => 'sereno_a_pie', 'disponible' => true, 'usuario_id' => null],
+            ['nombre' => 'Sereno Hospital Almanzor Aguinaga', 'tipo' => 'sereno_a_pie', 'disponible' => true, 'usuario_id' => null],
+            ['nombre' => 'Sereno Universidad Pedro Ruiz Gallo', 'tipo' => 'sereno_a_pie', 'disponible' => true, 'usuario_id' => null],
+            ['nombre' => 'Cámara Videovigilancia Plaza de Armas', 'tipo' => 'camara', 'disponible' => true, 'usuario_id' => null],
+            ['nombre' => 'Cámara Videovigilancia Mercado Central', 'tipo' => 'camara', 'disponible' => true, 'usuario_id' => null],
         ];
 
         foreach ($unidades as $index => $unidad) {

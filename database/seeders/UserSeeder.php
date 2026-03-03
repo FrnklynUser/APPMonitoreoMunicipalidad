@@ -65,6 +65,22 @@ class UserSeeder extends Seeder
                 'dni'       => '10405060',
                 'domicilio' => 'Calle San José 450, Chiclayo',
             ],
+            [
+                'name'      => 'Miguel Ángel',
+                'apellidos' => 'Sánchez Rivera',
+                'email'     => 'director.seguridad@municipalidadchiclayo.gob.pe',
+                'password'  => Hash::make('control101'),
+                'dni'       => '10506070',
+                'domicilio' => 'Jr. Libertad 234, Chiclayo',
+            ],
+            [
+                'name'      => 'Carmen Rosa',
+                'apellidos' => 'Díaz Morales',
+                'email'     => 'jefe.patrullas@munichiclayo.pe',
+                'password'  => Hash::make('control202'),
+                'dni'       => '10607080',
+                'domicilio' => 'Av. Bolognesi 789, Chiclayo',
+            ],
         ];
 
         foreach ($controlUsers as $controlUser) {
@@ -103,6 +119,62 @@ class UserSeeder extends Seeder
                 'dni'       => '20506070',
                 'domicilio' => 'Calle Elías Aguirre 560, Chiclayo',
             ],
+            [
+                'name'      => 'Roberto Carlos',
+                'apellidos' => 'Vega Mendoza',
+                'email'     => 'oficial3@serenazgo-chiclayo.gob.pe',
+                'password'  => Hash::make('serenazgo101'),
+                'dni'       => '20607080',
+                'domicilio' => 'Av. José Leonardo Ortiz 920, Chiclayo',
+            ],
+            [
+                'name'      => 'Francisco Javier',
+                'apellidos' => 'Ramos Soto',
+                'email'     => 'oficial4@serenazgo.gob.pe',
+                'password'  => Hash::make('serenazgo202'),
+                'dni'       => '20708090',
+                'domicilio' => 'Jr. Chiclayo 145, Chiclayo',
+            ],
+            [
+                'name'      => 'Antonio José',
+                'apellidos' => 'Gutiérrez León',
+                'email'     => 'suboficial1@serenazgochiclayo.pe',
+                'password'  => Hash::make('serenazgo303'),
+                'dni'       => '20809010',
+                'domicilio' => 'Calle Miguel Grau 678, Chiclayo',
+            ],
+            [
+                'name'      => 'Víctor Hugo',
+                'apellidos' => 'Herrera Ponce',
+                'email'     => 'oficial5@serenazgo-chiclayo.gob.pe',
+                'password'  => Hash::make('serenazgo404'),
+                'dni'       => '20901020',
+                'domicilio' => 'Av. Francisco Bolognesi 1234, Chiclayo',
+            ],
+            [
+                'name'      => 'Raúl Eduardo',
+                'apellidos' => 'Navarro Silva',
+                'email'     => 'suboficial2@serenazgo.gob.pe',
+                'password'  => Hash::make('serenazgo505'),
+                'dni'       => '21002030',
+                'domicilio' => 'Jr. Lambayeque 567, Chiclayo',
+            ],
+            [
+                'name'      => 'Fernando Luis',
+                'apellidos' => 'Castro Ríos',
+                'email'     => 'oficial6@serenazgochiclayo.pe',
+                'password'  => Hash::make('serenazgo606'),
+                'dni'       => '21103040',
+                'domicilio' => 'Av. Víctor Raúl Haya de la Torre 890, Chiclayo',
+            ],
+            [
+                'name'      => 'Héctor Manuel',
+                'apellidos' => 'Ortega Flores',
+                'email'     => 'sargento2@serenazgo-chiclayo.gob.pe',
+                'password'  => Hash::make('serenazgo707'),
+                'dni'       => '21204050',
+                'domicilio' => 'Calle 7 de Enero 234, Chiclayo',
+            ],
         ];
 
         foreach ($serenazgoUsers as $serenazgoUser) {
@@ -118,8 +190,8 @@ class UserSeeder extends Seeder
         $this->command->info('');
         $this->command->info('✅ UserSeeder: Usuarios creados exitosamente');
         $this->command->info('   Ciudadanos     : 1  (juan.carlos)');
-        $this->command->info('   Control Mun.  : 3  (jose.angel / ricardo.andres / lucia.beatriz)');
-        $this->command->info('   Serenazgo      : 3  (jorge.javier / pedro.manuel / esteban.felipe)');
+        $this->command->info('   Control Mun.  : 5  (jose.angel / ricardo.andres / lucia.beatriz / miguel.angel / carmen.rosa)');
+        $this->command->info('   Serenazgo      : 10 (jorge.javier / pedro.manuel / esteban.felipe / roberto.carlos / francisco.javier...)');
         $this->command->info('');
         $this->command->info('📋 Nota: En producción, las cuentas de Control Municipal y Serenazgo');
         $this->command->info('         deben crearse mediante el panel de administración.');
