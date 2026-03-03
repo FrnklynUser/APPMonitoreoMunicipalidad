@@ -25,6 +25,7 @@
             <h3 class="text-xl leading-6 font-bold text-gray-900">
                 SECCIÓN 1: DATOS DEL REPORTANTE
             </h3>
+            <p class="mt-2 text-sm text-gray-600">En esta sección se muestran los datos personales del ciudadano que reportó la incidencia.</p>
         </div>
         <div class="px-6 py-6 sm:p-8">
             <h4 class="text-lg font-semibold text-gray-800 mb-4">Información del Ciudadano</h4>
@@ -105,6 +106,7 @@
             <h3 class="text-xl leading-6 font-bold text-gray-900">
                 SECCIÓN 2: INFORMACIÓN DE LA INCIDENCIA
             </h3>
+            <p class="mt-2 text-sm text-gray-600">En esta sección se detalla la información específica de la incidencia reportada.</p>
         </div>
         <div class="px-6 py-6 sm:p-8">
             <div class="mb-6">
@@ -136,6 +138,7 @@
             <h3 class="text-xl leading-6 font-bold text-gray-900">
                 SECCIÓN 3: UBICACIÓN DEL INCIDENTE
             </h3>
+            <p class="mt-2 text-sm text-gray-600">En esta sección se muestra la ubicación geográfica donde ocurrió el incidente.</p>
         </div>
         <div class="px-6 py-6 sm:p-8">
             <!-- Dirección aproximada -->
@@ -201,6 +204,7 @@
             <h3 class="text-xl leading-6 font-bold text-gray-900">
                 SECCIÓN 4: EVIDENCIA DIGITAL
             </h3>
+            <p class="mt-2 text-sm text-gray-600">En esta sección se presentan las evidencias digitales adjuntas al reporte.</p>
         </div>
         <div class="px-6 py-6 sm:p-8">
             @if($incidencia->evidencias->count() > 0)
