@@ -9,30 +9,74 @@
     <!-- Información del Ciudadano Reportante (Se muestra dinámicamente) -->
     <div id="info-ciudadano" class="bg-white shadow overflow-hidden sm:rounded-lg mb-6 hidden">
         <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
-            <h3 class="text-lg leading-6 font-medium text-gray-900">Información del Ciudadano Reportante</h3>
-            <p class="mt-1 text-sm text-gray-500">Datos del ciudadano que registró el incidente</p>
+            <h3 class="text-xl leading-6 font-bold text-gray-900">SECCIÓN 1: DATOS DEL REPORTANTE</h3>
+            <p class="mt-1 text-sm text-gray-500">Información del ciudadano reportante</p>
         </div>
         <div class="px-4 py-5 sm:p-6">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- DNI -->
                 <div>
-                    <label class="block text-sm font-medium text-gray-700">Nombre Completo</label>
-                    <input type="text" id="ciudadano-nombre" readonly class="mt-1 block w-full border-gray-200 bg-gray-50 rounded-md shadow-sm text-base py-3 px-4 text-gray-500" value="-">
+                    <label class="block text-sm font-medium text-gray-700">Número de DNI</label>
+                    <div class="mt-1 relative rounded-md shadow-sm">
+                        <input type="text" id="ciudadano-dni" readonly class="block w-full pr-12 border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-sm py-2 px-3 bg-gray-50" value="-">
+                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                            <svg class="h-5 w-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                    </div>
                 </div>
+
+                <!-- Nombres -->
                 <div>
-                    <label class="block text-sm font-medium text-gray-700">DNI</label>
-                    <input type="text" id="ciudadano-dni" readonly class="mt-1 block w-full border-gray-200 bg-gray-50 rounded-md shadow-sm text-base py-3 px-4 text-gray-500" value="-">
+                    <label class="block text-sm font-medium text-gray-700">Nombres</label>
+                    <div class="mt-1 relative rounded-md shadow-sm">
+                        <input type="text" id="ciudadano-nombres" readonly class="block w-full pr-12 border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-sm py-2 px-3 bg-gray-50" value="-">
+                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                            <svg class="h-5 w-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                    </div>
                 </div>
+
+                <!-- Apellidos -->
                 <div>
-                    <label class="block text-sm font-medium text-gray-700">Email</label>
-                    <input type="text" id="ciudadano-email" readonly class="mt-1 block w-full border-gray-200 bg-gray-50 rounded-md shadow-sm text-base py-3 px-4 text-gray-500" value="-">
+                    <label class="block text-sm font-medium text-gray-700">Apellidos</label>
+                    <div class="mt-1 relative rounded-md shadow-sm">
+                        <input type="text" id="ciudadano-apellidos" readonly class="block w-full pr-12 border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-sm py-2 px-3 bg-gray-50" value="-">
+                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                            <svg class="h-5 w-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                    </div>
                 </div>
+
+                <!-- Email -->
                 <div>
-                    <label class="block text-sm font-medium text-gray-700">Teléfono</label>
-                    <input type="text" id="ciudadano-telefono" readonly class="mt-1 block w-full border-gray-200 bg-gray-50 rounded-md shadow-sm text-base py-3 px-4 text-gray-500" value="-">
+                    <label class="block text-sm font-medium text-gray-700">Correo Electrónico</label>
+                    <div class="mt-1 relative rounded-md shadow-sm">
+                        <input type="email" id="ciudadano-email" readonly class="block w-full pr-12 border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-sm py-2 px-3 bg-gray-50" value="-">
+                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                            <svg class="h-5 w-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                    </div>
                 </div>
+
+                <!-- Domicilio -->
                 <div class="md:col-span-2">
                     <label class="block text-sm font-medium text-gray-700">Domicilio</label>
-                    <input type="text" id="ciudadano-domicilio" readonly class="mt-1 block w-full border-gray-200 bg-gray-50 rounded-md shadow-sm text-base py-3 px-4 text-gray-500" value="-">
+                    <div class="mt-1 relative rounded-md shadow-sm">
+                        <input type="text" id="ciudadano-domicilio" readonly class="block w-full pr-12 border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-sm py-2 px-3 bg-gray-50" value="-">
+                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                            <svg class="h-5 w-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -40,8 +84,8 @@
     <!-- Información del Incidente Seleccionado (Se muestra dinámicamente) -->
     <div id="info-incidente" class="bg-white shadow overflow-hidden sm:rounded-lg mb-6 hidden">
         <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
-            <h3 class="text-lg leading-6 font-medium text-gray-900">Ubicación GPS del Incidente</h3>
-            <p class="mt-1 text-sm text-gray-500">Información de ubicación del incidente seleccionado</p>
+            <h3 class="text-xl leading-6 font-bold text-gray-900">SECCIÓN 2: DETALLES DEL INCIDENTE</h3>
+            <p class="mt-1 text-sm text-gray-500">Información básica y estado del reporte</p>
         </div>
         <div class="px-4 py-5 sm:p-6">
             <!-- Descripción -->
@@ -98,11 +142,16 @@
 
 
 
-    <div class="bg-white shadow overflow-hidden sm:rounded-lg p-6">
-        <form action="{{ route('control-municipal.asignaciones.store') }}" method="POST">
-            @csrf
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+    <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8">
+        <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
+            <h3 class="text-xl leading-6 font-bold text-gray-900">SECCIÓN 3: ASIGNACIÓN DE UNIDAD</h3>
+            <p class="mt-1 text-sm text-gray-500">Configuración de la asignación de unidad al incidente</p>
+        </div>
+        <div class="p-6">
+            <form action="{{ route('control-municipal.asignaciones.store') }}" method="POST">
+                @csrf
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                 <!-- Incident -->
                 <div>
                     <label for="incidencia_id" class="block text-sm font-medium text-gray-700">Incidente</label>
@@ -155,6 +204,7 @@
                 </button>
             </div>
         </form>
+        </div>
     </div>
 </div>
 
@@ -175,10 +225,10 @@ document.addEventListener('DOMContentLoaded', function() {
     const miniMapaEl = document.getElementById('mini-mapa');
     
     const infoCiudadanoSection = document.getElementById('info-ciudadano');
-    const ciudadanoNombre = document.getElementById('ciudadano-nombre');
+    const ciudadanoNombres = document.getElementById('ciudadano-nombres');
+    const ciudadanoApellidos = document.getElementById('ciudadano-apellidos');
     const ciudadanoDni = document.getElementById('ciudadano-dni');
     const ciudadanoEmail = document.getElementById('ciudadano-email');
-    const ciudadanoTelefono = document.getElementById('ciudadano-telefono');
     const ciudadanoDomicilio = document.getElementById('ciudadano-domicilio');
     
     let miniMap = null;
@@ -226,11 +276,10 @@ document.addEventListener('DOMContentLoaded', function() {
         infoCiudadanoSection.classList.remove('hidden');
         
         // Actualizar datos del ciudadano
-        const nombreCompleto = usuario.nombre + (usuario.apellidos ? ' ' + usuario.apellidos : '');
-        ciudadanoNombre.value = nombreCompleto || 'N/A';
+        ciudadanoNombres.value = usuario.nombre || 'N/A';
+        ciudadanoApellidos.value = usuario.apellidos || 'N/A';
         ciudadanoDni.value = usuario.dni || 'Pendiente de validación';
         ciudadanoEmail.value = usuario.email || 'N/A';
-        ciudadanoTelefono.value = usuario.telefono || 'No registrado';
         ciudadanoDomicilio.value = usuario.domicilio || 'No registrado';
         
         // Actualizar descripción
@@ -348,8 +397,13 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     
     // Si hay un incidente preseleccionado (por query param), mostrar su info
-    if (incidenciaSelect.value) {
-        incidenciaSelect.dispatchEvent(new Event('change'));
+    const urlParams = new URLSearchParams(window.location.search);
+    const incidenciaId = urlParams.get('incidencia_id');
+    if (incidenciaId) {
+        incidenciaSelect.value = incidenciaId;
+        setTimeout(() => {
+            incidenciaSelect.dispatchEvent(new Event('change'));
+        }, 100);
     }
 });
 </script>

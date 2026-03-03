@@ -87,6 +87,9 @@
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                                 <a href="{{ auth()->user()->rol === 'control_municipal' ? route('control-municipal.incidencias.show', $incidencia->id) : (auth()->user()->rol === 'ciudadano' ? route('ciudadano.incidencias.show', $incidencia->id) : (auth()->user()->rol === 'serenazgo' ? route('serenazgo.incidencias.show', $incidencia->id) : '#')) }}" class="text-indigo-600 hover:text-indigo-900 mr-3">Ver</a>
                                 @can('update', $incidencia)<a href="{{ auth()->user()->rol === 'control_municipal' ? route('control-municipal.incidencias.edit', $incidencia->id) : (auth()->user()->rol === 'ciudadano' ? route('ciudadano.incidencias.edit', $incidencia->id) : '#') }}" class="text-blue-600 hover:text-blue-900 mr-3">Editar</a>@endcan
+                                @if(auth()->user()->rol === 'control_municipal')
+                                <a href="{{ route('control-municipal.asignaciones.create', ['incidencia_id' => $incidencia->id]) }}" class="text-green-600 hover:text-green-900 mr-3">Asignar Unidad</a>
+                                @endif
                                 <button type="button" onclick="openDeleteModal({{ $incidencia->id }}, '{{ $incidencia->codigo_incidencia }}')" class="text-red-600 hover:text-red-900">Eliminar</button>
                                 <form id="delete-form-{{ $incidencia->id }}" action="{{ auth()->user()->rol === 'control_municipal' ? route('control-municipal.incidencias.destroy', $incidencia->id) : (auth()->user()->rol === 'ciudadano' ? route('ciudadano.incidencias.destroy', $incidencia->id) : '#') }}" method="POST" class="hidden">
                                     @csrf

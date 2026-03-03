@@ -58,7 +58,7 @@
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                                 <div class="flex flex-col sm:flex-row sm:space-x-2 space-y-1 sm:space-y-0">
                                     @if(auth()->user()->rol === 'control_municipal')
-                                    <a href="{{ route('control-municipal.asignaciones.create') }}" class="inline-flex items-center px-2 py-1 text-xs font-medium text-green-600 bg-green-50 border border-green-200 rounded hover:bg-green-100 transition-colors">
+                                    <a href="{{ route('control-municipal.asignaciones.create', ['incidencia_id' => $asignacion->incidencia->id]) }}" class="inline-flex items-center px-2 py-1 text-xs font-medium text-green-600 bg-green-50 border border-green-200 rounded hover:bg-green-100 transition-colors">
                                         Asignar Unidad
                                     </a>
                                     @endif
