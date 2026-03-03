@@ -21,7 +21,9 @@
     <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8">
         <div class="px-4 py-4 sm:px-6 border-b border-gray-200 bg-gray-50/50 flex flex-wrap items-center justify-between gap-3">
             <div>
-                <h3 class="text-lg font-semibold text-gray-900">SECCIÓN 1: DETALLES DEL INCIDENTE</h3>
+                <h3 class="text-xl leading-6 font-bold text-gray-900">
+                    SECCIÓN 1: DETALLES DEL INCIDENTE
+                </h3>
                 <p class="mt-1 text-sm text-gray-500">Información básica y estado del reporte</p>
             </div>
             @if($incidencia->estado == 'pendiente')
@@ -100,7 +102,9 @@
     <!-- SECCIÓN 2: INFORMACIÓN DEL INCIDENTE -->
     <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8">
         <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
-            <h3 class="text-lg leading-6 font-medium text-gray-900">SECCIÓN 2: INFORMACIÓN DEL INCIDENTE</h3>
+            <h3 class="text-xl leading-6 font-bold text-gray-900">
+                SECCIÓN 2: INFORMACIÓN DEL INCIDENTE
+            </h3>
             <p class="mt-1 text-sm text-gray-500">Información del ciudadano reportante</p>
         </div>
         <div class="px-4 py-5 sm:p-6">
@@ -178,7 +182,9 @@
     <!-- SECCIÓN 3: ESTADO DE SEGUIMIENTO -->
     <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8">
         <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
-            <h3 class="text-lg leading-6 font-medium text-gray-900">SECCIÓN 3: ESTADO DE SEGUIMIENTO</h3>
+            <h3 class="text-xl leading-6 font-bold text-gray-900">
+                SECCIÓN 3: ESTADO DE SEGUIMIENTO
+            </h3>
             <p class="mt-1 text-sm text-gray-500">Detalles del reporte de la incidencia</p>
         </div>
         <div class="px-4 py-5 sm:p-6">
@@ -374,7 +380,9 @@
     <!-- SECCIÓN 4: UBICACIÓN GPS -->
     <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8">
         <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
-            <h3 class="text-lg leading-6 font-medium text-gray-900">SECCIÓN 4: UBICACIÓN GPS</h3>
+            <h3 class="text-xl leading-6 font-bold text-gray-900">
+                SECCIÓN 4: UBICACIÓN GPS
+            </h3>
             <p class="mt-1 text-sm text-gray-500">Localización geográfica del incidente</p>
         </div>
         <div class="px-4 py-5 sm:p-6">
@@ -435,7 +443,9 @@
         <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
             <div class="flex justify-between items-center">
                 <div>
-                    <h3 class="text-lg leading-6 font-medium text-gray-900">SECCIÓN 5: ASIGNACIÓN</h3>
+                    <h3 class="text-xl leading-6 font-bold text-gray-900">
+                        SECCIÓN 5: ASIGNACIÓN
+                    </h3>
                     <p class="mt-1 text-sm text-gray-500">Gestión de unidades asignadas al incidente</p>
                 </div>
                 @if(auth()->user()->rol === 'control_municipal')
@@ -479,7 +489,9 @@
     <div class="bg-white shadow overflow-hidden sm:rounded-lg">
         <div class="px-4 py-5 sm:px-6 border-b border-gray-200 flex justify-between items-center">
             <div>
-                <h3 class="text-lg leading-6 font-medium text-gray-900">SECCIÓN 6: EVIDENCIAS</h3>
+                <h3 class="text-xl leading-6 font-bold text-gray-900">
+                    SECCIÓN 6: EVIDENCIAS
+                </h3>
                 <p class="mt-1 text-sm text-gray-500">Archivos multimedia adjuntos al reporte</p>
             </div>
             <div class="flex items-center space-x-2">
