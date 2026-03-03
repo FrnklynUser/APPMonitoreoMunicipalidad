@@ -1,15 +1,15 @@
 <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-6">
     <div class="px-6 py-5 sm:px-8 border-b border-gray-200">
         <h3 class="text-xl leading-6 font-bold text-gray-900">
-            SECCIÓN 2: INFORMACIÓN DE LA INCIDENCIA <span class="text-sm font-normal text-gray-500 ml-4">Los campos marcados con <span class="text-red-500">*</span> son obligatorios.</span>
+            SECCIÓN 2: INFORMACIÓN DE LA INCIDENCIA 
         </h3>
+        <p class="mt-1 text-sm text-gray-500">Detalles del reporte de la incidencia</p>
     </div>
     <div class="px-6 py-6 sm:p-8">
-        <h4 class="text-lg font-semibold text-gray-800 mb-4">Detalles del Reporte</h4>
         <!-- Description -->
         <div class="mb-6">
             <label for="descripcion" class="block text-sm font-medium text-gray-700"><strong>Descripción del incidente <span class="text-red-500">*</span></strong></label>
-            <textarea name="descripcion" id="descripcion" rows="4" required placeholder="Redacte detalladamente lo sucedido, incluyendo información relevante como personas involucradas, ubicación exacta, circunstancias y cualquier dato adicional que facilite la atención." class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4">{{ old('descripcion') }}</textarea>
+            <textarea name="descripcion" id="descripcion" rows="4" required placeholder="Redacte detalladamente lo sucedido, incluyendo información relevante como personas involucradas, ubicación exacta, circunstancias y cualquier dato adicional que facilite la atención." class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-sm py-2 px-3">{{ old('descripcion') }}</textarea>
             @error('descripcion')
                 <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
             @enderror
@@ -19,7 +19,7 @@
             <!-- Incident Type -->
             <div>
                 <label for="tipo_incidencia_id" class="block text-sm font-medium text-gray-700"><strong>Tipo de Incidencia <span class="text-red-500">*</span></strong></label>
-                <select name="tipo_incidencia_id" id="tipo_incidencia_id" required class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md">
+                <select name="tipo_incidencia_id" id="tipo_incidencia_id" required class="mt-1 block w-full pl-3 pr-10 py-2 text-sm border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md">
                     <option value="">Seleccione...</option>
                     @foreach($tiposIncidencia as $tipo)
                         <option value="{{ $tipo->id }}">{{ $tipo->nombre }}</option>
@@ -38,23 +38,22 @@
         <h3 class="text-xl leading-6 font-bold text-gray-900">
             SECCIÓN 3: UBICACIÓN DEL INCIDENTE
         </h3>
+        <p class="mt-1 text-sm text-gray-500">Localización geográfica del incidente</p>
     </div>
-    <div class="px-6 py-6 sm:p-8">
-        <h4 class="text-lg font-semibold text-gray-800 mb-4">Localización Geográfica</h4>
-        
+    <div class="px-6 py-6 sm:p-8">        
         <!-- GPS Location (Auto-obtained) -->
         <div>
             <div class="flex items-center justify-between mb-2">
                 <label class="block text-sm font-medium text-gray-700"><strong>Ubicación GPS <span class="text-red-500">*</span></strong></label>
                 <div class="flex space-x-2">
-                    <button type="button" id="getLocationBtn" class="inline-flex items-center px-3 py-1 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                    <button type="button" id="getLocationBtn" class="inline-flex items-center px-2 py-0.5 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
                         <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
                         </svg>
                         Obtener Ubicación
                     </button>
-                    <button type="button" id="updateLocationBtn" class="inline-flex items-center px-3 py-1 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 hidden">
+                    <button type="button" id="updateLocationBtn" class="inline-flex items-center px-2 py-0.5 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 hidden">
                         <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
                         </svg>
@@ -84,7 +83,7 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
                 </svg>
-                Dirección Aproximada (Obtenida por GPS)
+                Dirección Aproximada
             </h4>
             <div id="direccion-container" class="bg-blue-50 rounded-lg p-4 border border-blue-200">
                 <p id="direccion-texto" class="text-sm text-blue-900 font-medium">
@@ -100,7 +99,7 @@
         <!-- Coordenadas y precisión (igual que tracking) -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
             <div>
-                <h4 class="text-sm font-medium text-gray-500">Latitud</h4>
+                <h4 class="text-sm font-medium text-gray-700"><strong>Latitud <span class="text-red-500">*</span></strong></h4>
                 <div class="mt-1 relative">
                     <input type="text" readonly id="latitud-display" value="Automático" class="block w-full border-gray-300 rounded-md shadow-sm bg-gray-50 text-gray-900 text-sm py-2 px-3">
                     <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
@@ -111,7 +110,7 @@
                 </div>
             </div>
             <div>
-                <h4 class="text-sm font-medium text-gray-500">Longitud</h4>
+                <h4 class="text-sm font-medium text-gray-700"><strong>Longitud <span class="text-red-500">*</span></strong></h4>
                 <div class="mt-1 relative">
                     <input type="text" readonly id="longitud-display" value="Automático" class="block w-full border-gray-300 rounded-md shadow-sm bg-gray-50 text-gray-900 text-sm py-2 px-3">
                     <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
@@ -122,7 +121,7 @@
                 </div>
             </div>
             <div>
-                <h4 class="text-sm font-medium text-gray-500">Precisión GPS</h4>
+                <h4 class="text-sm font-medium text-gray-700"><strong>Precisión GPS <span class="text-red-500">*</span></strong></h4>
                 <div class="mt-1 relative">
                     <input type="text" readonly id="precision-display" value="Cálculo automático" class="block w-full border-gray-300 rounded-md shadow-sm bg-gray-50 text-gray-900 text-sm py-2 px-3">
                     <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">

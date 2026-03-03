@@ -36,7 +36,7 @@
                         <tr>
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $asignacion->incidencia->codigo_incidencia ?? 'N/A' }}</td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $asignacion->unidad->nombre ?? 'N/A' }}</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $asignacion->usuarioRegistro->name ?? 'N/A' }}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ ($asignacion->usuarioRegistro->name ?? '') . ' ' . ($asignacion->usuarioRegistro->apellidos ?? '') ?: 'N/A' }}</td>
                             <td class="px-6 py-4 whitespace-nowrap">
                                 @php
                                     $estadoLabels = [

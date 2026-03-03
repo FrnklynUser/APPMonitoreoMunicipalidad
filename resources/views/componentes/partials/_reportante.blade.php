@@ -1,8 +1,9 @@
 <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-6">
     <div class="px-6 py-5 sm:px-8 border-b border-gray-200">
         <h3 class="text-xl leading-6 font-bold text-gray-900">
-            SECCIÓN 1: DATOS DEL REPORTANTE
+            SECCIÓN 1: DATOS DEL REPORTANTE 
         </h3>
+        <p class="mt-1 text-sm text-gray-500">Información del ciudadano reportante</p>
     </div>
     <div class="px-6 py-6 sm:p-8">
                 <!-- Privacy Notice -->
@@ -16,14 +17,12 @@
                 </div>
             </div>
         </div>
-        <h4 class="text-lg font-semibold text-gray-800 mb-4">Información del Ciudadano</h4>
-
         
         <!-- DNI Validation Section -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <!-- DNI Input -->
             <div>
-                <label for="dni" class="block text-base font-medium text-gray-700">
+                <label for="dni" class="block text-sm font-medium text-gray-700">
                     Número de DNI <span class="text-red-500">*</span>
                 </label>
                 <div class="mt-1 relative rounded-md shadow-sm">
@@ -35,7 +34,7 @@
                         pattern="\d{8}"
                         required
                         autocomplete="off"
-                        class="block w-full pr-12 border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4 {{ auth()->user() && auth()->user()->dni ? 'bg-gray-50' : '' }}" 
+                        class="block w-full pr-12 border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 text-sm py-2 px-3 {{ auth()->user() && auth()->user()->dni ? 'bg-gray-50' : '' }}" 
                         placeholder="Ingrese 8 dígitos"
                         value="{{ auth()->user() ? auth()->user()->dni : old('dni') }}"
                         {{ auth()->user() && auth()->user()->dni ? 'readonly' : '' }}
@@ -48,12 +47,12 @@
                         @endif
                     </div>
                 </div>
-                <p id="dni-message" class="mt-2 text-base"></p>
+                <p id="dni-message" class="mt-2 text-sm"></p>
             </div>
 
             <!-- Nombres -->
             <div>
-                <label for="nombres" class="block text-base font-medium text-gray-700">
+                <label for="nombres" class="block text-sm font-medium text-gray-700">
                     Nombres <span class="text-red-500">*</span>
                 </label>
                 <div class="mt-1 relative rounded-md shadow-sm">
@@ -62,7 +61,7 @@
                         name="nombres" 
                         id="nombres" 
                         required
-                        class="block w-full pr-12 border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4 {{ auth()->user() && auth()->user()->name ? 'bg-gray-50' : '' }}"
+                        class="block w-full pr-12 border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-sm py-2 px-3 {{ auth()->user() && auth()->user()->name ? 'bg-gray-50' : '' }}"
                         placeholder="Nombres completos"
                         value="{{ auth()->user() ? auth()->user()->name : old('nombres') }}"
                         {{ auth()->user() && auth()->user()->name ? 'readonly' : '' }}
@@ -79,7 +78,7 @@
 
             <!-- Apellidos -->
             <div>
-                <label for="apellidos" class="block text-base font-medium text-gray-700">
+                <label for="apellidos" class="block text-sm font-medium text-gray-700">
                     Apellidos <span class="text-red-500">*</span>
                 </label>
                 <div class="mt-1 relative rounded-md shadow-sm">
@@ -88,7 +87,7 @@
                         name="apellidos" 
                         id="apellidos" 
                         required
-                        class="block w-full pr-12 border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4 {{ auth()->user() && auth()->user()->apellidos ? 'bg-gray-50' : '' }}"
+                        class="block w-full pr-12 border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-sm py-2 px-3 {{ auth()->user() && auth()->user()->apellidos ? 'bg-gray-50' : '' }}"
                         placeholder="Apellido paterno y materno"
                         value="{{ auth()->user() ? auth()->user()->apellidos : old('apellidos') }}"
                         {{ auth()->user() && auth()->user()->apellidos ? 'readonly' : '' }}
@@ -105,7 +104,7 @@
 
             <!-- Email -->
             <div>
-                <label for="email" class="block text-base font-medium text-gray-700">
+                <label for="email" class="block text-sm font-medium text-gray-700">
                     Correo Electrónico <span class="text-red-500">*</span>
                 </label>
                 <div class="mt-1 relative rounded-md shadow-sm">
@@ -114,7 +113,7 @@
                         name="email" 
                         id="email" 
                         required
-                        class="block w-full pr-12 border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4 {{ auth()->user() ? 'bg-gray-50' : '' }}"
+                        class="block w-full pr-12 border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-sm py-2 px-3 {{ auth()->user() ? 'bg-gray-50' : '' }}"
                         placeholder="correo@ejemplo.com"
                         value="{{ auth()->user() ? auth()->user()->email : old('email') }}"
                         {{ auth()->user() ? 'readonly' : '' }}
@@ -131,7 +130,7 @@
 
             <!-- Domicilio -->
             <div class="md:col-span-2">
-                <label for="domicilio" class="block text-base font-medium text-gray-700">
+                <label for="domicilio" class="block text-sm font-medium text-gray-700">
                     Domicilio <span class="text-red-500">*</span>
                 </label>
                 <div class="mt-1 relative rounded-md shadow-sm">
@@ -140,7 +139,7 @@
                         name="domicilio" 
                         id="domicilio" 
                         {{ auth()->user() && auth()->user()->domicilio ? 'required' : 'required' }}
-                        class="block w-full pr-12 border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4 {{ auth()->user() && auth()->user()->domicilio ? 'bg-gray-50' : '' }}"
+                        class="block w-full pr-12 border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 text-sm py-2 px-3 {{ auth()->user() && auth()->user()->domicilio ? 'bg-gray-50' : '' }}"
                         placeholder="Dirección de residencia"
                         value="{{ auth()->user() ? auth()->user()->domicilio : old('domicilio') }}"
                         {{ auth()->user() && auth()->user()->domicilio ? 'readonly' : '' }}

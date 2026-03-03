@@ -3,12 +3,12 @@
         <h3 class="text-xl leading-6 font-bold text-gray-900 uppercase">
             SECCIÓN 4: EVIDENCIA DIGITAL
         </h3>
+        <p class="mt-1 text-sm text-gray-500">Adjunte fotografías o videos que respalden el reporte</p>
     </div>
     <div class="px-6 py-6 sm:p-8">
         <div class="mb-6">
-            <h4 class="text-lg font-semibold text-gray-800">Evidencia del Incidente</h4>
             <p class="mt-1 text-sm text-gray-600">
-                Adjunte fotografías o videos que respalden el reporte. <span class="ml-2"><strong class="text-red-600">Se requiere mínimo un archivo (imagen o video).</strong></span>
+                <span class="ml-2"><strong class="text-red-600">Se requiere mínimo un archivo (imagen o video).</strong></span>
             </p>
         </div>
 
