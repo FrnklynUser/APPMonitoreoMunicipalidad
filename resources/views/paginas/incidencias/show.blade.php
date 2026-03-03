@@ -104,7 +104,6 @@
             <p class="mt-1 text-sm text-gray-500">Información del ciudadano reportante</p>
         </div>
         <div class="px-4 py-5 sm:p-6">
-            <h4 class="text-lg font-semibold text-gray-800 mb-4">Información del Ciudadano</h4>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <!-- DNI -->
                 <div>
@@ -189,7 +188,6 @@
                 <span id="cronometro-incidencia" class="text-xl font-bold text-blue-800" data-fecha-registro-iso="{{ $tiempos['fecha_registro_iso'] ?? '' }}" data-cerrada="{{ $incidencia->fecha_cierre ? '1' : '0' }}">
                     {{ $tiempos['tiempo_transcurrido_formato'] ?? '—' }}
                 </span>
-                <span class="text-xs text-gray-500">(zona horaria Perú)</span>
             </div>
 
             {{-- Métricas por rol --}}
@@ -197,22 +195,24 @@
                 <div class="mb-6 grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
                     <div class="p-3 rounded-lg bg-gray-50 border border-gray-100">
                         <p class="text-gray-500">Tiempo de revisión / derivación</p>
-                        <p class="font-semibold text-gray-900">{{ $tiempos['tiempo_revision_control'] ?? 'Pendiente' }}</p>
+                        <br>
+                        <p class="font-semibold text-gray-900">{{ $tiempos['tiempo_revision_control'] ?? 'Sin revisar' }}</p>
                     </div>
                     <div class="p-3 rounded-lg bg-gray-50 border border-gray-100">
                         <p class="text-gray-500">Tiempo total hasta cierre</p>
-                        <p class="font-semibold text-gray-900">{{ $tiempos['tiempo_total_resolucion'] ?? 'Pendiente' }}</p>
+                        <br>
+                        <p class="font-semibold text-gray-900">{{ $tiempos['tiempo_total_resolucion'] ?? 'Sin cerrar' }}</p>
                     </div>
                 </div>
             @elseif(auth()->user()->rol === 'serenazgo')
                 <div class="mb-6 grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
                     <div class="p-3 rounded-lg bg-gray-50 border border-gray-100">
                         <p class="text-gray-500">Tiempo hasta inicio de intervención</p>
-                        <p class="font-semibold text-gray-900">{{ $tiempos['tiempo_hasta_inicio_intervencion'] ?? 'Pendiente' }}</p>
+                        <p class="font-semibold text-gray-900">{{ $tiempos['tiempo_hasta_inicio_intervencion'] ?? 'Sin iniciar' }}</p>
                     </div>
                     <div class="p-3 rounded-lg bg-gray-50 border border-gray-100">
                         <p class="text-gray-500">Tiempo total de resolución</p>
-                        <p class="font-semibold text-gray-900">{{ $tiempos['tiempo_total_resolucion'] ?? 'Pendiente' }}</p>
+                        <p class="font-semibold text-gray-900">{{ $tiempos['tiempo_total_resolucion'] ?? 'Sin resolver' }}</p>
                     </div>
                 </div>
             @endif
@@ -242,62 +242,62 @@
 
             {{-- Timeline visual (pasos) --}}
             <div class="relative">
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
                     @php
                         $paso1 = true;
                         $paso2 = $incidencia->asignaciones->isNotEmpty();
                         $paso3 = in_array($incidencia->estado, ['en_proceso', 'atendido', 'cerrado']);
                         $paso4 = in_array($incidencia->estado, ['atendido', 'cerrado']);
                     @endphp
-                    <div class="text-center">
-                        <div class="inline-flex items-center justify-center w-12 h-12 rounded-full {{ $paso1 ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-400' }}">
+                    <div class="bg-white border border-gray-200 rounded-lg p-6 text-center shadow-sm hover:shadow-md transition-shadow">
+                        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full mb-4 {{ $paso1 ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-400' }}">
                             @if($paso1)
-                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
                             @else
-                                <span class="text-sm font-bold">1</span>
+                                <span class="text-lg font-bold">1</span>
                             @endif
                         </div>
-                        <p class="mt-2 text-xs font-medium text-gray-500 uppercase whitespace-nowrap">Registro</p>
-                        <p class="text-sm font-medium text-gray-900 whitespace-nowrap">{{ $incidencia->fecha_registro ? $incidencia->fecha_registro->format('d/m/Y H:i') : '—' }}</p>
+                        <p class="text-sm font-semibold text-gray-900 uppercase mb-2">Registro</p>
+                        <p class="text-sm text-gray-600">{{ $incidencia->fecha_registro ? $incidencia->fecha_registro->format('d/m/Y H:i') : '—' }}</p>
                     </div>
-                    <div class="text-center">
-                        <div class="inline-flex items-center justify-center w-12 h-12 rounded-full {{ $paso2 ? 'bg-green-100 text-green-700' : ($paso1 ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-400') }}">
+                    <div class="bg-white border border-gray-200 rounded-lg p-6 text-center shadow-sm hover:shadow-md transition-shadow">
+                        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full mb-4 {{ $paso2 ? 'bg-green-100 text-green-700' : ($paso1 ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-400') }}">
                             @if($paso2)
-                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
                             @else
-                                <span class="text-sm font-bold">2</span>
+                                <span class="text-lg font-bold">2</span>
                             @endif
                         </div>
-                        <p class="mt-2 text-xs font-medium text-gray-500 uppercase whitespace-nowrap">Asignación</p>
-                        <p class="text-sm font-medium text-gray-900 whitespace-nowrap">
+                        <p class="text-sm font-semibold text-gray-900 uppercase mb-2">Asignación</p>
+                        <p class="text-sm text-gray-600">
                             @if($incidencia->asignaciones->first())
                                 {{ $incidencia->asignaciones->first()->fecha_asignacion->format('d/m/Y H:i') }}
                             @else
-                                Pendiente
+                                Sin respuesta
                             @endif
                         </p>
                     </div>
-                    <div class="text-center">
-                        <div class="inline-flex items-center justify-center w-12 h-12 rounded-full {{ $paso3 ? 'bg-green-100 text-green-700' : ($paso2 ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-400') }}">
+                    <div class="bg-white border border-gray-200 rounded-lg p-6 text-center shadow-sm hover:shadow-md transition-shadow">
+                        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full mb-4 {{ $paso3 ? 'bg-green-100 text-green-700' : ($paso2 ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-400') }}">
                             @if($paso3)
-                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
                             @else
-                                <span class="text-sm font-bold">3</span>
+                                <span class="text-lg font-bold">3</span>
                             @endif
                         </div>
-                        <p class="mt-2 text-xs font-medium text-gray-500 uppercase whitespace-nowrap">En proceso</p>
-                        <p class="text-sm text-gray-600 whitespace-nowrap">En atención</p>
+                        <p class="text-sm font-semibold text-gray-900 uppercase mb-2">En proceso</p>
+                        <p class="text-sm text-gray-600">En atención</p>
                     </div>
-                    <div class="text-center">
-                        <div class="inline-flex items-center justify-center w-12 h-12 rounded-full {{ $paso4 ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-400' }}">
+                    <div class="bg-white border border-gray-200 rounded-lg p-6 text-center shadow-sm hover:shadow-md transition-shadow">
+                        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full mb-4 {{ $paso4 ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-400' }}">
                             @if($paso4)
-                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
                             @else
-                                <span class="text-sm font-bold">4</span>
+                                <span class="text-lg font-bold">4</span>
                             @endif
                         </div>
-                        <p class="mt-2 text-xs font-medium text-gray-500 uppercase whitespace-nowrap">Resolución</p>
-                        <p class="text-sm text-gray-600 whitespace-nowrap">{{ $paso4 ? 'Completado' : 'Pendiente' }}</p>
+                        <p class="text-sm font-semibold text-gray-900 uppercase mb-2">Resolución</p>
+                        <p class="text-sm text-gray-600">{{ $paso4 ? 'Completado' : 'Sin resolver' }}</p>
                     </div>
                 </div>
 
@@ -305,6 +305,7 @@
                 <div class="flex flex-wrap gap-6 py-4 px-4 rounded-lg bg-gray-50 border border-gray-100">
                     <div>
                         <p class="text-xs font-medium text-gray-500 uppercase">Tiempo de respuesta</p>
+                        <br>
                         <p class="mt-0.5 text-base font-semibold text-gray-900">
                             @if($incidencia->asignaciones->first())
                                 @php
@@ -321,6 +322,7 @@
                     </div>
                     <div>
                         <p class="text-xs font-medium text-gray-500 uppercase">Estado actual</p>
+                        <br>
                         <p class="mt-0.5">
                             @if($incidencia->estado == 'pendiente')
                                 <span class="px-3 py-1 inline-flex text-sm font-semibold rounded-full bg-yellow-100 text-yellow-800">Pendiente</span>
@@ -385,7 +387,6 @@
                     </svg>
                     Dirección Aproximada
                 </h4>
-                <p class="mt-1 text-sm text-gray-500">Ubicación aproximada obtenida por GPS</p>
                 <div id="direccion-container" class="bg-blue-50 rounded-lg p-4 border border-blue-200">
                     <p id="direccion-texto" class="text-sm text-blue-900 font-medium">
                         <svg class="w-4 h-4 inline mr-2 animate-spin" fill="none" viewBox="0 0 24 24">
@@ -400,17 +401,14 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">Latitud</h4>
-                <p class="mt-1 text-sm text-gray-500">Coordenada geográfica de latitud</p>
                     <p class="text-sm text-gray-900">{{ $incidencia->latitud }}</p>
                 </div>
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">Longitud</h4>
-                    <p class="mt-1 text-sm text-gray-500">Coordenada geográfica de longitud</p>
                     <p class="text-sm text-gray-900">{{ $incidencia->longitud }}</p>
                 </div>
                 <div>
                     <h4 class="text-sm font-medium text-gray-500">Precisión GPS</h4>
-                    <p class="mt-1 text-sm text-gray-500">Nivel de precisión del posicionamiento GPS</p>
                     @if($incidencia->precision_gps == 'alta')
                         <span class="inline bg-green-100 px-1 py-0.5 rounded text-sm text-gray-900">✓ Alta (1-10 mts)</span>
                     @elseif($incidencia->precision_gps == 'media')
@@ -426,7 +424,6 @@
             <!-- Map Visualization -->
             <div class="mt-6">
                 <h4 class="text-sm font-medium text-gray-500 mb-3">Visualización en Mapa</h4>
-                <p class="mt-1 text-sm text-gray-500">Mapa interactivo con la ubicación del incidente</p>
                 <div id="map" style="height: 300px; width: 100%; border-radius: 0.5rem; border: 1px solid #e5e7eb;" data-lat="{{ $incidencia->latitud }}" data-lng="{{ $incidencia->longitud }}" data-codigo="{{ $incidencia->codigo_incidencia }}" data-tipo="{{ $incidencia->tipoIncidencia->nombre ?? 'No registrado' }}" data-estado="{{ $incidencia->estado }}"></div>
             </div>
         </div>
@@ -442,9 +439,6 @@
                     <p class="mt-1 text-sm text-gray-500">Gestión de unidades asignadas al incidente</p>
                 </div>
                 @if(auth()->user()->rol === 'control_municipal')
-                <a href="{{ route('control-municipal.asignaciones.create') }}?incidencia_id={{ $incidencia->id }}" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
-                    Asignar Unidad
-                </a>
                 @endif
             </div>
         </div>
