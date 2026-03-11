@@ -33,25 +33,36 @@
 
     @if($isCiudadano)
     {{-- Bloque Refinar Mis Incidencias (solo ciudadano) --}}
-    <div class="bg-white shadow rounded-lg mb-8">
+    <div class="bg-white shadow sm:rounded-lg mb-8">
         <div class="px-4 py-4 sm:px-6 border-b border-gray-200">
             <h3 class="text-base font-medium text-gray-900">Refinar Resultados</h3>
         </div>
-        <div class="px-4 py-4 sm:p-6">
-            <form method="GET" action="{{ route('dashboard') }}" id="filterForm" class="flex flex-col sm:flex-row sm:items-end gap-4">
-                <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 min-w-0">
+        <div class="px-4 py-5 sm:p-6">
+            <form action="{{ route('dashboard') }}" method="GET" id="filterForm">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
                     <div>
                         <label for="estado" class="block text-sm font-medium text-gray-700">Estado</label>
-                        <select name="estado" id="estado" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md">
+                        <select name="estado" id="estado" class="custom-select mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md shadow-sm border">
                             <option value="">Todas</option>
                             <option value="en_evaluacion" {{ request('estado') === 'en_evaluacion' ? 'selected' : '' }}>En Evaluación</option>
                             <option value="en_proceso" {{ request('estado') === 'en_proceso' ? 'selected' : '' }}>En Proceso</option>
                             <option value="resuelto" {{ request('estado') === 'resuelto' ? 'selected' : '' }}>Resueltas</option>
                         </select>
                     </div>
+
+                    <div>
+                        <label for="tipo_incidencia_id" class="block text-sm font-medium text-gray-700">Tipo de Incidencia</label>
+                        <select name="tipo_incidencia_id" id="tipo_incidencia_id" class="custom-select mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md shadow-sm border">
+                            <option value="">Todas</option>
+                            @foreach($tiposIncidencia ?? [] as $tipo)
+                                <option value="{{ $tipo->id }}" {{ request('tipo_incidencia_id') == $tipo->id ? 'selected' : '' }}>{{ $tipo->nombre }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+
                     <div>
                         <label for="fecha" class="block text-sm font-medium text-gray-700">Fecha de Registro</label>
-                        <select name="fecha" id="fecha" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md">
+                        <select name="fecha" id="fecha" class="custom-select mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md shadow-sm border">
                             <option value="">Seleccionar rango</option>
                             <option value="hoy" {{ request('fecha') === 'hoy' ? 'selected' : '' }}>Hoy</option>
                             <option value="7" {{ request('fecha') === '7' ? 'selected' : '' }}>Últimos 7 días</option>
@@ -59,6 +70,7 @@
                             <option value="personalizado" {{ request('fecha') === 'personalizado' ? 'selected' : '' }}>Personalizado</option>
                         </select>
                     </div>
+
                     <div id="rangoPersonalizado" class="{{ request('fecha') === 'personalizado' ? '' : 'hidden' }} sm:col-span-2 lg:col-span-1 space-y-2">
                         <div>
                             <label for="fecha_desde" class="block text-xs font-medium text-gray-500">Desde</label>
@@ -69,23 +81,15 @@
                             <input type="date" name="fecha_hasta" id="fecha_hasta" value="{{ request('fecha_hasta') }}" class="block w-full py-2 text-sm border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500">
                         </div>
                     </div>
-                    <div>
-                        <label for="tipo_incidencia_id" class="block text-sm font-medium text-gray-700">Tipo de Incidencia</label>
-                        <select name="tipo_incidencia_id" id="tipo_incidencia_id" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md">
-                            <option value="">Todas</option>
-                            @foreach($tiposIncidencia ?? [] as $tipo)
-                                <option value="{{ $tipo->id }}" {{ request('tipo_incidencia_id') == $tipo->id ? 'selected' : '' }}>{{ $tipo->nombre }}</option>
-                            @endforeach
-                        </select>
+
+                    <div class="flex items-end space-x-2">
+                        <button type="submit" class="inline-flex justify-center items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors">
+                            Aplicar Filtros
+                        </button>
+                        <a href="{{ route('dashboard') }}" class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors">
+                            Limpiar
+                        </a>
                     </div>
-                </div>
-                <div class="flex gap-3 flex-shrink-0 sm:ml-2">
-                    <button type="submit" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
-                        Aplicar Filtros
-                    </button>
-                    <a href="{{ route('dashboard') }}" class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
-                        Limpiar
-                    </a>
                 </div>
             </form>
         </div>
@@ -93,14 +97,16 @@
     @elseif($isControlMunicipal)
     {{-- Panel de Gestión y Clasificación (Solo Control Municipal) --}}
     <div class="bg-white shadow sm:rounded-lg mb-8">
+        <div class="px-4 py-4 sm:px-6 border-b border-gray-200">
+            <h3 class="text-base font-medium text-gray-900">Panel de Supervisión</h3>
+        </div>
         <div class="px-4 py-5 sm:p-6">
-            <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">Panel de Supervisión</h3>
             <form action="{{ route('dashboard') }}" method="GET" id="filterForm">
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
                     <!-- Estado -->
                     <div>
                         <label for="estado" class="block text-sm font-medium text-gray-700">Estado de Gestión</label>
-                        <select name="estado" id="estado" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md shadow-sm border">
+                        <select name="estado" id="estado" class="custom-select mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md shadow-sm border">
                             <option value="">Todas</option>
                             <option value="pendiente" {{ request('estado') == 'pendiente' ? 'selected' : '' }}>Pendiente de revisión</option>
                             <option value="en_evaluacion" {{ request('estado') == 'en_evaluacion' ? 'selected' : '' }}>En evaluación</option>
@@ -113,7 +119,7 @@
                     <!-- Tipo -->
                     <div>
                         <label for="tipo_incidencia_id" class="block text-sm font-medium text-gray-700">Tipo de Incidencia</label>
-                        <select name="tipo_incidencia_id" id="tipo_incidencia_id" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md shadow-sm border">
+                        <select name="tipo_incidencia_id" id="tipo_incidencia_id" class="custom-select mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md shadow-sm border">
                             <option value="">Todos los tipos</option>
                             @foreach($tiposIncidencia as $tipo)
                                 <option value="{{ $tipo->id }}" {{ request('tipo_incidencia_id') == $tipo->id ? 'selected' : '' }}>{{ $tipo->nombre }}</option>
@@ -124,7 +130,7 @@
                     <!-- Prioridad -->
                     <div>
                         <label for="prioridad" class="block text-sm font-medium text-gray-700">Prioridad</label>
-                        <select name="prioridad" id="prioridad" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md shadow-sm border">
+                        <select name="prioridad" id="prioridad" class="custom-select mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md shadow-sm border">
                             <option value="">Todas</option>
                             <option value="baja" {{ request('prioridad') == 'baja' ? 'selected' : '' }}>Baja</option>
                             <option value="media" {{ request('prioridad') == 'media' ? 'selected' : '' }}>Media</option>
@@ -136,7 +142,7 @@
                     <!-- Fecha -->
                     <div>
                         <label for="fecha" class="block text-sm font-medium text-gray-700">Fecha de Registro</label>
-                        <select name="fecha" id="fecha" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md shadow-sm border">
+                        <select name="fecha" id="fecha" class="custom-select mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md shadow-sm border">
                             <option value="">Todas las fechas</option>
                             <option value="hoy" {{ request('fecha') == 'hoy' ? 'selected' : '' }}>Hoy</option>
                             <option value="semana" {{ request('fecha') == 'semana' ? 'selected' : '' }}>Últimos 7 días</option>
@@ -168,7 +174,7 @@
                     {{-- 1. Estado Operativo --}}
                     <div>
                         <label for="estado_op" class="block text-sm font-medium text-gray-700">Estado Operativo</label>
-                        <select name="estado_op" id="estado_op" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md shadow-sm border">
+                        <select name="estado_op" id="estado_op" class="custom-select mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md shadow-sm border">
                             <option value="">Todos</option>
                             <option value="pendiente_atencion" {{ request('estado_op') == 'pendiente_atencion' ? 'selected' : '' }}>Pendiente de atención</option>
                             <option value="en_desplazamiento" {{ request('estado_op') == 'en_desplazamiento' ? 'selected' : '' }}>En desplazamiento</option>
@@ -181,7 +187,7 @@
                     {{-- 2. Nivel de Urgencia --}}
                     <div>
                         <label for="urgencia" class="block text-sm font-medium text-gray-700">Nivel de Urgencia</label>
-                        <select name="urgencia" id="urgencia" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md shadow-sm border">
+                        <select name="urgencia" id="urgencia" class="custom-select mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md shadow-sm border">
                             <option value="">Todos</option>
                             <option value="baja" {{ request('urgencia') == 'baja' ? 'selected' : '' }}>Baja</option>
                             <option value="media" {{ request('urgencia') == 'media' ? 'selected' : '' }}>Media</option>
@@ -193,7 +199,7 @@
                     {{-- 3. Fecha de Asignación --}}
                     <div>
                         <label for="fecha_asignacion" class="block text-sm font-medium text-gray-700">Fecha de Asignación</label>
-                        <select name="fecha_asignacion" id="fecha_asignacion" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md shadow-sm border" onchange="toggleRangoSerenazgo(this.value)">
+                        <select name="fecha_asignacion" id="fecha_asignacion" class="custom-select mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md shadow-sm border" onchange="toggleRangoSerenazgo(this.value)">
                             <option value="">Todas las fechas</option>
                             <option value="hoy" {{ request('fecha_asignacion') == 'hoy' ? 'selected' : '' }}>Hoy</option>
                             <option value="3dias" {{ request('fecha_asignacion') == '3dias' ? 'selected' : '' }}>Últimos 3 días</option>
@@ -204,7 +210,7 @@
                     {{-- 4. Tipo de Incidencia --}}
                     <div>
                         <label for="tipo_incidencia_id" class="block text-sm font-medium text-gray-700">Tipo de Incidencia</label>
-                        <select name="tipo_incidencia_id" id="tipo_incidencia_id" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md shadow-sm border">
+                        <select name="tipo_incidencia_id" id="tipo_incidencia_id" class="custom-select mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md shadow-sm border">
                             <option value="">Todos los tipos</option>
                             @foreach($tiposIncidencia as $tipo)
                                 <option value="{{ $tipo->id }}" {{ request('tipo_incidencia_id') == $tipo->id ? 'selected' : '' }}>{{ $tipo->nombre }}</option>
