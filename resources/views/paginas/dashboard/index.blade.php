@@ -82,7 +82,7 @@
                         </div>
                     </div>
 
-                    <div class="flex items-end space-x-2">
+                    <div class="{{ $isCiudadano ? 'lg:col-start-4 lg:col-span-2 lg:pl-60' : '' }} flex items-end space-x-2">
                         <button type="submit" class="inline-flex justify-center items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors">
                             Aplicar Filtros
                         </button>
