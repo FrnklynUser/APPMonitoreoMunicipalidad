@@ -63,22 +63,25 @@
                     <div>
                         <label for="fecha" class="block text-sm font-medium text-gray-700">Fecha de Registro</label>
                         <select name="fecha" id="fecha" class="custom-select mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md shadow-sm border">
-                            <option value="">Seleccionar rango</option>
+                            <option value="">Todas las fechas</option>
                             <option value="hoy" {{ request('fecha') === 'hoy' ? 'selected' : '' }}>Hoy</option>
                             <option value="7" {{ request('fecha') === '7' ? 'selected' : '' }}>Últimos 7 días</option>
                             <option value="30" {{ request('fecha') === '30' ? 'selected' : '' }}>Últimos 30 días</option>
-                            <option value="personalizado" {{ request('fecha') === 'personalizado' ? 'selected' : '' }}>Personalizado</option>
+                            <option value="personalizado" {{ request('fecha') === 'personalizado' ? 'selected' : '' }}>Rango personalizado</option>
                         </select>
-                    </div>
 
-                    <div id="rangoPersonalizado" class="{{ request('fecha') === 'personalizado' ? '' : 'hidden' }} sm:col-span-2 lg:col-span-1 grid grid-cols-2 gap-3 items-end">
-                        <div class="flex flex-col">
-                            <label for="fecha_desde" class="block text-xs font-medium text-gray-500">Desde</label>
-                            <input type="date" name="fecha_desde" id="fecha_desde" value="{{ request('fecha_desde') }}" placeholder="dd/mm/aaaa" class="block w-full py-2 text-sm border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500">
-                        </div>
-                        <div class="flex flex-col">
-                            <label for="fecha_hasta" class="block text-xs font-medium text-gray-500">Hasta</label>
-                            <input type="date" name="fecha_hasta" id="fecha_hasta" value="{{ request('fecha_hasta') }}" placeholder="dd/mm/aaaa" class="block w-full py-2 text-sm border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500">
+                        {{-- Rango personalizado para Ciudadano --}}
+                        <div id="rangoPersonalizado" class="hidden mt-2 p-3 bg-gray-50 rounded-md border">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label for="fecha_desde" class="block text-xs font-medium text-gray-700">Desde</label>
+                                    <input type="date" name="fecha_desde" id="fecha_desde" value="{{ request('fecha_desde') }}" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                                </div>
+                                <div>
+                                    <label for="fecha_hasta" class="block text-xs font-medium text-gray-700">Hasta</label>
+                                    <input type="date" name="fecha_hasta" id="fecha_hasta" value="{{ request('fecha_hasta') }}" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                                </div>
+                            </div>
                         </div>
                     </div>
 
@@ -149,6 +152,20 @@
                             <option value="mes" {{ request('fecha') == 'mes' ? 'selected' : '' }}>Este mes</option>
                             <option value="personalizado" {{ request('fecha') == 'personalizado' ? 'selected' : '' }}>Rango personalizado</option>
                         </select>
+
+                        {{-- Rango personalizado para Control Municipal --}}
+                        <div id="rangoPersonalizado" class="hidden mt-2 p-3 bg-gray-50 rounded-md border">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label for="fecha_desde" class="block text-xs font-medium text-gray-700">Desde</label>
+                                    <input type="date" name="fecha_desde" id="fecha_desde" value="{{ request('fecha_desde') }}" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                                </div>
+                                <div>
+                                    <label for="fecha_hasta" class="block text-xs font-medium text-gray-700">Hasta</label>
+                                    <input type="date" name="fecha_hasta" id="fecha_hasta" value="{{ request('fecha_hasta') }}" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
                     <!-- Acciones -->
@@ -198,18 +215,7 @@
                         </select>
                     </div>
 
-                    {{-- 3. Fecha de Asignación --}}
-                    <div>
-                        <label for="fecha_asignacion" class="block text-sm font-medium text-gray-700">Fecha de Asignación</label>
-                        <select name="fecha_asignacion" id="fecha_asignacion" class="custom-select mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md shadow-sm border" onchange="toggleRangoSerenazgo(this.value)">
-                            <option value="">Todas las fechas</option>
-                            <option value="hoy" {{ request('fecha_asignacion') == 'hoy' ? 'selected' : '' }}>Hoy</option>
-                            <option value="3dias" {{ request('fecha_asignacion') == '3dias' ? 'selected' : '' }}>Últimos 3 días</option>
-                            <option value="personalizado" {{ request('fecha_asignacion') == 'personalizado' ? 'selected' : '' }}>Rango personalizado</option>
-                        </select>
-                    </div>
-
-                    {{-- 4. Tipo de Incidencia --}}
+                    {{-- 3. Tipo de Incidencia --}}
                     <div>
                         <label for="tipo_incidencia_id" class="block text-sm font-medium text-gray-700">Tipo de Incidencia</label>
                         <select name="tipo_incidencia_id" id="tipo_incidencia_id" class="custom-select mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md shadow-sm border">
@@ -219,6 +225,32 @@
                             @endforeach
                         </select>
                     </div>
+                    {{-- 4. Fecha de Asignación --}}
+                    <div>
+                        <label for="fecha_asignacion" class="block text-sm font-medium text-gray-700">Fecha de Asignación</label>
+                        <select name="fecha_asignacion" id="fecha_asignacion" class="custom-select mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md shadow-sm border" onchange="toggleRangoSerenazgo(this.value)">
+                            <option value="">Todas las fechas</option>
+                            <option value="hoy" {{ request('fecha_asignacion') == 'hoy' ? 'selected' : '' }}>Hoy</option>
+                            <option value="3dias" {{ request('fecha_asignacion') == '3dias' ? 'selected' : '' }}>Últimos 3 días</option>
+                            <option value="personalizado" {{ request('fecha_asignacion') == 'personalizado' ? 'selected' : '' }}>Rango personalizado</option>
+                        </select>
+
+                        {{-- Rango personalizado para Serenazgo --}}
+                        <div id="rangoPersonalizadoSerenazgo" class="hidden mt-2 p-3 bg-gray-50 rounded-md border">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label for="fecha_desde_serenazgo" class="block text-xs font-medium text-gray-700">Desde</label>
+                                    <input type="date" name="fecha_desde" id="fecha_desde_serenazgo" value="{{ request('fecha_desde') }}" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                                </div>
+                                <div>
+                                    <label for="fecha_hasta_serenazgo" class="block text-xs font-medium text-gray-700">Hasta</label>
+                                    <input type="date" name="fecha_hasta" id="fecha_hasta_serenazgo" value="{{ request('fecha_hasta') }}" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
 
                     {{-- Acciones --}}
                     <div class="flex items-end space-x-2">
@@ -247,7 +279,7 @@
                     </div>
                     <div class="ml-5 w-0 flex-1">
                         <dl>
-                            <dt class="text-sm font-medium text-gray-500 truncate">{{ $isControlMunicipal ? 'Total Registradas' : 'Total Reportadas' }}</dt>
+                            <dt class="text-sm font-medium text-gray-500 truncate">{{ $isControlMunicipal ? 'Total Registradas' : ($isSerenazgo ? 'Asignadas' : 'Total Reportadas') }}</dt>
                             <dd class="text-2xl font-semibold text-gray-900">{{ $totalIncidencias }}</dd>
                         </dl>
                     </div>
@@ -266,7 +298,7 @@
                     </div>
                     <div class="ml-5 w-0 flex-1">
                         <dl>
-                            <dt class="text-sm font-medium text-gray-500 truncate">{{ $isControlMunicipal ? 'Pendientes de Revisión' : 'En Proceso' }}</dt>
+                            <dt class="text-sm font-medium text-gray-500 truncate">{{ $isControlMunicipal ? 'Pendientes de Revisión' : ($isSerenazgo ? 'Pendientes' : 'En Proceso') }}</dt>
                             <dd class="text-2xl font-semibold text-gray-900">{{ $incidenciasActivas }}</dd>
                         </dl>
                     </div>
@@ -285,7 +317,7 @@
                     </div>
                     <div class="ml-5 w-0 flex-1">
                         <dl>
-                            <dt class="text-sm font-medium text-gray-500 truncate">{{ $isControlMunicipal ? 'Derivadas a Serenazgo' : ($isCiudadano ? 'En Evaluación' : 'En Atención') }}</dt>
+                            <dt class="text-sm font-medium text-gray-500 truncate">{{ $isControlMunicipal ? 'Derivadas a Serenazgo' : ($isSerenazgo ? 'En Intervención' : ($isCiudadano ? 'En Evaluación' : 'En Atención')) }}</dt>
                             <dd class="text-2xl font-semibold text-gray-900">{{ $incidenciasAsignadas }}</dd>
                         </dl>
                     </div>
@@ -304,7 +336,7 @@
                     </div>
                     <div class="ml-5 w-0 flex-1">
                         <dl>
-                            <dt class="text-sm font-medium text-gray-500 truncate">{{ $isCiudadano ? 'Resueltas' : 'Cerradas' }}</dt>
+                            <dt class="text-sm font-medium text-gray-500 truncate">{{ $isSerenazgo ? 'Atendidas Hoy' : ($isCiudadano ? 'Resueltas' : 'Cerradas') }}</dt>
                             <dd class="text-2xl font-semibold text-gray-900">{{ $incidenciasCerradas }}</dd>
                         </dl>
                     </div>
@@ -358,9 +390,13 @@
                                 <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">Estado de Gestión</th>
                                 <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Prioridad</th>
                                 <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Zona</th>
-                            @else
+                            @elseif($isSerenazgo)
                                 <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tipo</th>
-                                <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Fecha de Registro</th>
+                                <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Fecha de Asignación</th>
+                                <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tiempo en Cola</th>
+                                <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Estado Operativo</th>
+                                <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Prioridad</th>
+                                <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Zona</th>
                             @endif
                             @if($isCiudadano)
                                 <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tiempo transcurrido</th>
@@ -427,9 +463,60 @@
                                         @endif
                                     </div>
                                 </td>
-                            @else
+                            @elseif($isSerenazgo)
                                 <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">{{ $incidencia->tipoIncidencia ? $incidencia->tipoIncidencia->nombre : 'N/A' }}</td>
-                                <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">{{ $incidencia->fecha_registro ? $incidencia->fecha_registro->setTimezone('America/Lima')->format('d/m/Y h:i A') : $incidencia->created_at->setTimezone('America/Lima')->format('d/m/Y h:i A') }}</td>
+                                <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">{{ $incidencia->fecha_asignacion ? $incidencia->fecha_asignacion->setTimezone('America/Lima')->format('d/m/Y h:i A') : 'Pendiente' }}</td>
+                                <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-700 font-medium">
+                                    @php
+                                        $inicio = $incidencia->fecha_asignacion ?? $incidencia->fecha_registro ?? $incidencia->created_at;
+                                        $fin = now();
+                                        $minutos = $inicio ? $inicio->diffInMinutes($fin) : 0;
+                                        $tiempoEnCola = \App\Models\Incidencia::formatDuracionLegible($minutos);
+                                    @endphp
+                                    {{ $tiempoEnCola }}
+                                </td>
+                                <td class="px-4 py-4 whitespace-nowrap">
+                                    @if($incidencia->estado == 'asignado')
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Asignado</span>
+                                    @elseif($incidencia->estado == 'en_proceso')
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">En Intervención</span>
+                                    @elseif($incidencia->estado == 'atendido' || $incidencia->estado == 'cerrado')
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Atendido</span>
+                                    @else
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">{{ ucfirst($incidencia->estado) }}</span>
+                                    @endif
+                                </td>
+                                <td class="px-4 py-4 whitespace-nowrap">
+                                    @php
+                                        $prioridadColors = [
+                                            'baja' => 'text-blue-600 bg-blue-50',
+                                            'media' => 'text-yellow-600 bg-yellow-50',
+                                            'alta' => 'text-orange-600 bg-orange-50',
+                                            'urgente' => 'text-red-600 bg-red-50',
+                                        ];
+                                        $pColor = $prioridadColors[$incidencia->prioridad] ?? 'text-gray-600 bg-gray-50';
+                                    @endphp
+                                    <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium {{ $pColor }}">
+                                        {{ ucfirst($incidencia->prioridad ?? 'No asignada') }}
+                                    </span>
+                                </td>
+                                <td class="px-4 py-4 whitespace-nowrap">
+                                    <div class="text-sm text-gray-900 font-medium">
+                                        @if($incidencia->latitud && $incidencia->longitud)
+                                            <a href="https://www.google.com/maps?q={{ $incidencia->latitud }},{{ $incidencia->longitud }}" 
+                                               target="_blank" 
+                                               class="text-blue-600 hover:text-blue-900 flex items-center">
+                                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                                </svg>
+                                                {{ $incidencia->zona ?? 'Sector General' }}
+                                            </a>
+                                        @else
+                                            {{ $incidencia->zona ?? 'N/A' }}
+                                        @endif
+                                    </div>
+                                </td>
                             @endif
 
                             @if($isCiudadano)
@@ -654,6 +741,19 @@ document.addEventListener('DOMContentLoaded', function() {
         }
         fechaSelect.addEventListener('change', toggleRangoPersonalizado);
         toggleRangoPersonalizado();
+    }
+    @endif
+
+    @if($isControlMunicipal)
+    // Mostrar/ocultar rango de fechas personalizado (control municipal)
+    var fechaSelectCM = document.getElementById('fecha');
+    var rangoPersonalizadoCM = document.getElementById('rangoPersonalizado');
+    if (fechaSelectCM && rangoPersonalizadoCM) {
+        function toggleRangoPersonalizadoCM() {
+            rangoPersonalizadoCM.classList.toggle('hidden', fechaSelectCM.value !== 'personalizado');
+        }
+        fechaSelectCM.addEventListener('change', toggleRangoPersonalizadoCM);
+        toggleRangoPersonalizadoCM();
     }
     @endif
 });
