@@ -398,12 +398,13 @@
                                 <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">Fecha de Asignación</th>
                                 <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tiempo transcurrido</th>
                                 <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Área de Intervención</th>
+                                <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">Estado Operativo</th>
                             @endif
                             @if($isCiudadano)
                                 <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tiempo transcurrido</th>
                                 <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">Estado de Gestión</th>
                             @endif
-                            <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{{ $isCiudadano ? 'Monitoreo' : 'Monitoreo' }}</th>
+                            <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{{ $isCiudadano ? 'Monitoreo' : ($isSerenazgo ? 'Acciones de Gestión' : 'Monitoreo') }}</th>
                         </tr>
                     </thead>
                     <tbody class="bg-white divide-y divide-gray-200">
@@ -497,6 +498,32 @@
                                         @endif
                                     </div>
                                 </td>
+                                <td class="px-4 py-4 whitespace-nowrap">
+                                    @if($incidencia->asignaciones->count() > 0)
+                                        @php
+                                            $estadoAsignacion = $incidencia->asignaciones->first()->estado_actual;
+                                            $estadoLabels = [
+                                                'asignado' => 'Asignada',
+                                                'en_proceso' => 'En Intervención',
+                                                'finalizado' => 'Finalizada',
+                                                'reasignado' => 'Reasignada',
+                                                'cancelado' => 'Cancelada',
+                                            ];
+                                            $estadoColors = [
+                                                'asignado' => 'bg-blue-100 text-blue-800',
+                                                'en_proceso' => 'bg-orange-100 text-orange-800',
+                                                'finalizado' => 'bg-green-100 text-green-800',
+                                                'reasignado' => 'bg-purple-100 text-purple-800',
+                                                'cancelado' => 'bg-red-100 text-red-800',
+                                            ];
+                                            $estadoLabel = $estadoLabels[$estadoAsignacion] ?? ucfirst($estadoAsignacion);
+                                            $estadoColor = $estadoColors[$estadoAsignacion] ?? 'bg-gray-100 text-gray-800';
+                                        @endphp
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full {{ $estadoColor }}">{{ $estadoLabel }}</span>
+                                    @else
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">Sin Asignar</span>
+                                    @endif
+                                </td>
                             @endif
 
                             @if($isCiudadano)
@@ -508,7 +535,7 @@
                                 @endphp
                                 <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">{{ $tiempoTranscurrido }}</td>
                             @endif
-                            @if(!$isControlMunicipal)
+                            @if(!$isControlMunicipal && !$isSerenazgo)
                             <td class="px-4 py-4 whitespace-nowrap">
                                 @if($isCiudadano)
                                     @if($incidencia->estado == 'pendiente' || $incidencia->estado == 'en_evaluacion')
