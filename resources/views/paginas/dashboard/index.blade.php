@@ -394,8 +394,6 @@
                                 <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tipo</th>
                                 <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Fecha de Asignación</th>
                                 <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tiempo en Cola</th>
-                                <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Estado Operativo</th>
-                                <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Prioridad</th>
                                 <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Zona</th>
                             @endif
                             @if($isCiudadano)
@@ -474,31 +472,6 @@
                                         $tiempoEnCola = \App\Models\Incidencia::formatDuracionLegible($minutos);
                                     @endphp
                                     {{ $tiempoEnCola }}
-                                </td>
-                                <td class="px-4 py-4 whitespace-nowrap">
-                                    @if($incidencia->estado == 'asignado')
-                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Asignado</span>
-                                    @elseif($incidencia->estado == 'en_proceso')
-                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">En Intervención</span>
-                                    @elseif($incidencia->estado == 'atendido' || $incidencia->estado == 'cerrado')
-                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Atendido</span>
-                                    @else
-                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">{{ ucfirst($incidencia->estado) }}</span>
-                                    @endif
-                                </td>
-                                <td class="px-4 py-4 whitespace-nowrap">
-                                    @php
-                                        $prioridadColors = [
-                                            'baja' => 'text-blue-600 bg-blue-50',
-                                            'media' => 'text-yellow-600 bg-yellow-50',
-                                            'alta' => 'text-orange-600 bg-orange-50',
-                                            'urgente' => 'text-red-600 bg-red-50',
-                                        ];
-                                        $pColor = $prioridadColors[$incidencia->prioridad] ?? 'text-gray-600 bg-gray-50';
-                                    @endphp
-                                    <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium {{ $pColor }}">
-                                        {{ ucfirst($incidencia->prioridad ?? 'No asignada') }}
-                                    </span>
                                 </td>
                                 <td class="px-4 py-4 whitespace-nowrap">
                                     <div class="text-sm text-gray-900 font-medium">

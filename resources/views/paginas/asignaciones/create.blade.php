@@ -81,7 +81,7 @@
                 <!-- Incident -->
                 <div>
                     <label for="incidencia_id" class="block text-sm font-medium text-gray-700">Incidente</label>
-                    <select name="incidencia_id" id="incidencia_id" required class="mt-1 block w-full pl-3 pr-10 py-3 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 rounded-md">
+                    <select name="incidencia_id" id="incidencia_id" required class="mt-1 block w-full pl-3 pr-10 py-3 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 rounded-md {{ request('incidencia_id') ? 'bg-gray-100 cursor-not-allowed' : '' }}" {{ request('incidencia_id') ? 'disabled' : '' }}>
                         <option value="">Seleccione un incidente...</option>
                         @foreach($incidencias as $incidencia)
                             <option value="{{ $incidencia->id }}" {{ request('incidencia_id') == $incidencia->id ? 'selected' : '' }}>
@@ -89,6 +89,9 @@
                             </option>
                         @endforeach
                     </select>
+                    @if(request('incidencia_id'))
+                        <input type="hidden" name="incidencia_id" value="{{ request('incidencia_id') }}">
+                    @endif
                     @error('incidencia_id')
                         <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
                     @enderror
