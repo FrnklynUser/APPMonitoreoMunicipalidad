@@ -506,7 +506,7 @@
                                     $minutos = $inicio ? $inicio->diffInMinutes($fin) : 0;
                                     $tiempoTranscurrido = \App\Models\Incidencia::formatDuracionLegible($minutos);
                                 @endphp
-                                <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-700 font-medium">{{ $tiempoTranscurrido }}</td>
+                                <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">{{ $tiempoTranscurrido }}</td>
                             @endif
                             @if(!$isControlMunicipal)
                             <td class="px-4 py-4 whitespace-nowrap">
