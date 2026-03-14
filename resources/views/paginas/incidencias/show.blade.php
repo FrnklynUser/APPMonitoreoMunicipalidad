@@ -7,7 +7,7 @@
         <div class="flex justify-between items-start">
             <div>
                 <h1 class="text-3xl font-bold text-gray-900">Detalle del Incidente</h1>
-                <p class="mt-2 text-gray-600">Código: {{ $incidencia->codigo_incidencia }}</p>
+                <p class="mt-2 text-gray-600">Nro. Registro: {{ $incidencia->codigo_incidencia }}</p>
             </div>
             <div class="flex space-x-3">
                 <a href="{{ route('dashboard') }}" class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
@@ -43,50 +43,40 @@
             @endif
         </div>
         <div class="px-4 py-5 sm:p-6">
-            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-1">
-                <!-- Código -->
-                <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg p-2 border border-blue-200">
-                    <div class="flex items-center mb-1">
-                        <svg class="w-3 h-3 text-blue-600 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
-                        </svg>
-                        <p class="text-xs font-semibold text-blue-700 uppercase tracking-wide">Código</p>
-                    </div>
-                    <p class="text-xs font-medium text-blue-900">{{ $incidencia->codigo_incidencia }}</p>
-                </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-1">
 
                 <!-- Fecha y hora -->
-                <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-lg p-2 border border-green-200">
-                    <div class="flex items-center mb-1">
+                <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-lg p-2 border border-green-200 text-center">
+                    <div class="flex items-center justify-center mb-1">
                         <svg class="w-3 h-3 text-green-600 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                         </svg>
-                        <p class="text-xs font-semibold text-green-700 uppercase tracking-wide">Fecha y hora</p>
+                        <p class="text-sm font-semibold text-green-700 uppercase tracking-wide">Fecha y hora</p>
                     </div>
-                    <p class="text-xs font-medium text-green-900">{{ $incidencia->fecha_registro ? $incidencia->fecha_registro->format('d/m/Y H:i') : '—' }}</p>
+                    <p class="text-sm font-medium text-green-900">{{ $incidencia->fecha_registro ? $incidencia->fecha_registro->format('d/m/Y H:i') : '—' }}</p>
                 </div>
 
                 <!-- Tiempo empleado -->
-                <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-lg p-2 border border-purple-200">
-                    <div class="flex items-center mb-1">
+                <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-lg p-2 border border-purple-200 text-center">
+                    <div class="flex items-center justify-center mb-1">
                         <svg class="w-3 h-3 text-purple-600 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
                         </svg>
-                        <p class="text-xs font-semibold text-purple-700 uppercase tracking-wide">Tiempo empleado</p>
+                        <p class="text-sm font-semibold text-purple-700 uppercase tracking-wide">Tiempo empleado</p>
                     </div>
-                    <p class="text-xs font-medium text-purple-900">{{ $tiempos['tiempo_empleado'] ?? '—' }}</p>
+                    <p class="text-sm font-medium text-purple-900">{{ $tiempos['tiempo_empleado'] ?? '—' }}</p>
                 </div>
 
                 <!-- Tipo -->
-                <div class="bg-gradient-to-br from-orange-50 to-orange-100 rounded-lg p-2 border border-orange-200">
-                    <div class="flex items-center mb-1">
+                <div class="bg-gradient-to-br from-orange-50 to-orange-100 rounded-lg p-2 border border-orange-200 text-center">
+                    <div class="flex items-center justify-center mb-1">
                         <svg class="w-3 h-3 text-orange-600 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                         </svg>
-                        <p class="text-xs font-semibold text-orange-700 uppercase tracking-wide">Tipo</p>
+                        <p class="text-sm font-semibold text-orange-700 uppercase tracking-wide">Tipo</p>
                     </div>
                     <div class="mt-0.5">
-                        <span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium bg-orange-100 text-orange-800">
+                        <span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-sm font-medium bg-orange-100 text-orange-800">
                             {{ $incidencia->tipoIncidencia->nombre ?? 'No registrado' }}
                         </span>
                     </div>
