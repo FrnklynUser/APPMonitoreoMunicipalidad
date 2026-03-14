@@ -602,12 +602,6 @@
                                                 </svg>
                                                 Registrar Evidencia
                                             </a>
-                                            <button onclick="finalizarIntervencion({{ $incidencia->id }})" class="inline-flex items-center px-3 py-1 border border-transparent text-xs font-medium rounded text-white bg-purple-600 hover:bg-purple-700">
-                                                <svg class="w-3 h-3 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                                </svg>
-                                                Finalizar
-                                            </button>
                                         @else
                                             <span class="text-xs text-gray-500">Sin acciones disponibles</span>
                                         @endif
