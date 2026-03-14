@@ -15,7 +15,7 @@
             <p class="mt-2 text-gray-600">Consulta el estado y avance de las incidencias que has registrado.</p>
         @elseif($isSerenazgo)
             <h1 class="text-3xl font-bold text-gray-900">Incidencias Asignadas para Intervención</h1>
-            <p class="mt-2 text-gray-600">Visualice y atienda las incidencias asignadas a su unidad operativa.</p>
+            <p class="mt-2 text-gray-600">Atienda y registre las acciones realizadas en las incidencias asignadas a su unidad.</p>
         @elseif($isControlMunicipal)
             <div class="flex justify-between items-center">
                 <div>
@@ -167,8 +167,10 @@
     @else
     {{-- Panel Operativo de Atención (Solo Serenazgo) --}}
     <div class="bg-white shadow sm:rounded-lg mb-8">
+        <div class="px-4 py-4 sm:px-6 border-b border-gray-200">
+            <h3 class="text-base font-medium text-gray-900">Panel Operativo de Incidencias Asignadas</h3>
+        </div>
         <div class="px-4 py-5 sm:p-6">
-            <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4">Panel Operativo de Atención</h3>
             <form action="{{ route('dashboard') }}" method="GET" id="filterForm">
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
                     {{-- 1. Estado Operativo --}}
@@ -176,7 +178,7 @@
                         <label for="estado_op" class="block text-sm font-medium text-gray-700">Estado Operativo</label>
                         <select name="estado_op" id="estado_op" class="custom-select mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md shadow-sm border">
                             <option value="">Todos</option>
-                            <option value="pendiente_atencion" {{ request('estado_op') == 'pendiente_atencion' ? 'selected' : '' }}>Pendiente de atención</option>
+                            <option value="pendiente_atencion" {{ request('estado_op') == 'pendiente_atencion' ? 'selected' : '' }}>Pendiente</option>
                             <option value="en_desplazamiento" {{ request('estado_op') == 'en_desplazamiento' ? 'selected' : '' }}>En desplazamiento</option>
                             <option value="en_intervencion" {{ request('estado_op') == 'en_intervencion' ? 'selected' : '' }}>En intervención</option>
                             <option value="atendida" {{ request('estado_op') == 'atendida' ? 'selected' : '' }}>Atendida</option>
@@ -220,16 +222,11 @@
 
                     {{-- Acciones --}}
                     <div class="flex items-end space-x-2">
-                        <button type="submit" class="flex-1 inline-flex justify-center items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-700 hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors">
-                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
-                            </svg>
-                            Actualizar Vista
+                        <button type="submit" class="flex-1 inline-flex justify-center items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors">
+                            Aplicar Filtros
                         </button>
-                        <a href="{{ route('dashboard') }}" class="inline-flex items-center px-3 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors" title="Limpiar filtros">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                            </svg>
+                        <a href="{{ route('dashboard') }}" class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors">
+                            Limpiar
                         </a>
                     </div>
                 </div>
@@ -342,8 +339,8 @@
                 <h3 class="text-lg leading-6 font-medium text-gray-900">Mis Incidencias Registradas</h3>
                 <p class="mt-1 max-w-2xl text-sm text-gray-500">Historial completo de tus reportes</p>
             @elseif($isSerenazgo)
-                <h3 class="text-lg leading-6 font-medium text-gray-900">Incidencias Asignadas</h3>
-                <p class="mt-1 max-w-2xl text-sm text-gray-500">Incidencias pendientes de atención por tu unidad</p>
+                <h3 class="text-lg leading-6 font-medium text-gray-900">Incidencias Asignadas a Mi Unidad</h3>
+                <p class="mt-1 max-w-2xl text-sm text-gray-500">Listado de incidencias pendientes y en atención operativa</p>
             @else
                 <h3 class="text-lg leading-6 font-medium text-gray-900">{{ $isControlMunicipal ? 'Listado General de Incidencias' : ($isCiudadano ? 'Mis Incidencias Registradas' : ($isSerenazgo ? 'Incidencias Asignadas' : 'Estado Operativo')) }}</h3>
                 <p class="mt-1 max-w-2xl text-sm text-gray-500">{{ $isControlMunicipal ? 'Visualización y control de incidencias registradas en el sistema.' : ($isCiudadano ? 'Historial completo de tus reportes' : ($isSerenazgo ? 'Incidencias pendientes de atención por tu unidad' : 'Resumen de todas las incidencias del sistema')) }}</p>
