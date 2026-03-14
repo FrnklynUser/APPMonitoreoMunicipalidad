@@ -395,8 +395,8 @@
                                 <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Zona</th>
                             @elseif($isSerenazgo)
                                 <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tipo de Incidencia</th>
-                                <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Fecha de Asignación</th>
-                                <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tiempo en Cola</th>
+                                <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">Fecha de Asignación</th>
+                                <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tiempo transcurrido</th>
                                 <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Zona</th>
                             @endif
                             @if($isCiudadano)
@@ -471,7 +471,7 @@
                             @elseif($isSerenazgo)
                                 <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">{{ $incidencia->tipoIncidencia ? $incidencia->tipoIncidencia->nombre : 'N/A' }}</td>
                                 <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">{{ $incidencia->fecha_asignacion ? $incidencia->fecha_asignacion->setTimezone('America/Lima')->format('d/m/Y h:i A') : 'Pendiente' }}</td>
-                                <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-700 font-medium">
+                                <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">
                                     @php
                                         $inicio = $incidencia->fecha_asignacion ?? $incidencia->fecha_registro ?? $incidencia->created_at;
                                         $fin = now();
