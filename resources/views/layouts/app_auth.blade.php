@@ -34,9 +34,8 @@
                                     @endif
                                     
                                     @if(auth()->user()->rol === 'serenazgo')
-                                    <a href="{{ route('serenazgo.incidencias.index') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Mis Incidencias</a>
                                     @can('viewAny', App\Models\Evidencia::class)
-                                    <a href="{{ route('serenazgo.evidencias.index') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Evidencias</a>
+                                    <a href="{{ route('serenazgo.evidencias.index') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Registrar Evidencia</a>
                                     @endcan
                                     @endif
                                 </div>
