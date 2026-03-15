@@ -10,6 +10,16 @@ class LoginController extends Controller
 {
     public function showLoginForm()
     {
+        // If user is authenticated but has a success message, show the login page with the modal
+        if (Auth::check() && session('login_success')) {
+            return view('paginas.auth.login');
+        }
+
+        // If user is authenticated, redirect to dashboard
+        if (Auth::check()) {
+            return redirect('/dashboard');
+        }
+
         return view('paginas.auth.login');
     }
 
@@ -22,12 +32,17 @@ class LoginController extends Controller
 
         if (Auth::attempt($credentials, $request->filled('remember'))) {
             $request->session()->regenerate();
-            return redirect()->intended('/dashboard');
+            
+            // Store success message in session for modal
+            $request->session()->flash('login_success', '¡Bienvenido! Has iniciado sesión correctamente.');
+            
+            return redirect('/login');  // Redirect back to login to show success modal
         }
 
-        return back()->withErrors([
-            'email' => 'Las credenciales proporcionadas no coinciden con nuestros registros.',
-        ])->onlyInput('email');
+        // Store error message in session for modal
+        $request->session()->flash('login_error', 'Los datos de acceso son incorrectos. Por favor, verifica tu usuario y contraseña e intenta de nuevo.');
+        
+        return back()->onlyInput('email');
     }
 
     public function logout(Request $request)
