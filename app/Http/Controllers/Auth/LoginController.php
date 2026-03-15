@@ -33,10 +33,7 @@ class LoginController extends Controller
         if (Auth::attempt($credentials, $request->filled('remember'))) {
             $request->session()->regenerate();
             
-            // Store success message in session for modal
-            $request->session()->flash('login_success', '¡Bienvenido! Has iniciado sesión correctamente.');
-            
-            return redirect('/login');  // Redirect back to login to show success modal
+            return redirect('/dashboard');  // Direct redirect to dashboard without modal
         }
 
         // Store error message in session for modal

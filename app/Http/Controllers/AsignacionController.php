@@ -18,8 +18,10 @@ class AsignacionController extends Controller
         $this->authorize('viewAny', Asignacion::class);
         $user = Auth::user();
         
-        $incidenciasPendientes = Incidencia::where('estado', 'pendiente')->with('tipoIncidencia')->latest()->paginate(5);
-        return view('paginas.asignaciones.index', compact('incidenciasPendientes'));
+        // Get all incidents with their assignments
+        $incidencias = Incidencia::with(['tipoIncidencia', 'asignaciones.unidad', 'asignaciones.usuarioRegistro'])->latest()->paginate(10);
+        
+        return view('paginas.asignaciones.index', compact('incidencias'));
     }
 
     /**
@@ -77,13 +79,13 @@ class AsignacionController extends Controller
             ],
         ]);
 
-        // Update incident status to 'asignado'
-        $incidencia->update(['estado' => 'asignado']);
+        // Update incident status to 'en_proceso'
+        $incidencia->update(['estado' => 'en_proceso']);
         
         // Mark unit as not available
         $unidad->update(['disponible' => false]);
 
-        return redirect()->route('control-municipal.asignaciones.show', $asignacion->id)->with('success', 'Asignación creada correctamente.');
+        return redirect()->route('control-municipal.asignaciones.index')->with('success', 'Asignación creada correctamente.');
     }
 
     /**
