@@ -23,10 +23,10 @@
                         <tr>
                             <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nro. Registro</th>
                             <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tipo de Incidencia</th>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Fecha de Registro</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">Tiempo de Asignación</th>
                             <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Unidad Asignada</th>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Estado Asignación</th>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Acciones de Gestión</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">Estado Asignación</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">Acciones de Gestión</th>
                         </tr>
                     </thead>
                     <tbody class="bg-white divide-y divide-gray-200">
@@ -34,7 +34,30 @@
                         <tr>
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 font-bold">{{ $incidencia->codigo_incidencia }}</td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $incidencia->tipoIncidencia->nombre ?? 'N/A' }}</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $incidencia->fecha_registro ? $incidencia->fecha_registro->setTimezone('America/Lima')->format('d/m/Y h:i A') : 'N/A' }}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                @if($incidencia->asignaciones->count() > 0)
+                                    @php
+                                        $fechaRegistro = $incidencia->fecha_registro;
+                                        $fechaAsignacion = $incidencia->asignaciones->first()->fecha_asignacion;
+                                        $horaAsignacion = $incidencia->asignaciones->first()->hora_asignacion;
+
+                                        if ($fechaAsignacion && $horaAsignacion) {
+                                            $fechaAsignacionCompleta = \Carbon\Carbon::createFromFormat('Y-m-d H:i:s', $fechaAsignacion->format('Y-m-d') . ' ' . $horaAsignacion->format('H:i:s'));
+                                            $tiempoTranscurrido = $fechaRegistro->diffForHumans($fechaAsignacionCompleta, true);
+                                        } elseif ($fechaAsignacion) {
+                                            $tiempoTranscurrido = $fechaRegistro->diffForHumans($fechaAsignacion, true);
+                                        } else {
+                                            $tiempoTranscurrido = 'N/A';
+                                        }
+                                    @endphp
+                                    {{ $tiempoTranscurrido }}
+                                @else
+                                    @php
+                                        $tiempoPendiente = $incidencia->fecha_registro->diffForHumans(now(), true);
+                                    @endphp
+                                    <span class="text-orange-600">{{ $tiempoPendiente }} (pendiente)</span>
+                                @endif
+                            </td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                                 @if($incidencia->asignaciones->count() > 0)
                                     {{ $incidencia->asignaciones->first()->unidad->nombre ?? 'N/A' }}
