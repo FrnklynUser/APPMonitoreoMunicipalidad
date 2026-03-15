@@ -13,8 +13,8 @@
 
     <div class="bg-white shadow overflow-hidden sm:rounded-lg">
         <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
-            <h3 class="text-lg leading-6 font-medium text-gray-900">Registro Consolidado de Asignaciones</h3>
-            <p class="mt-1 text-sm text-gray-500">Listado institucional de todas las asignaciones realizadas dentro del sistema.</p>
+            <h3 class="text-lg leading-6 font-medium text-gray-900">Incidencias Pendientes de Asignación</h3>
+            <p class="mt-1 text-sm text-gray-500">Incidencias reportadas por ciudadanos que requieren asignación de unidades operativas.</p>
         </div>
         <div class="px-4 py-5 sm:p-6">
             <div class="overflow-x-auto">
@@ -22,60 +22,57 @@
                     <thead class="bg-gray-50">
                         <tr>
                             <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Código de Incidencia</th>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Unidad Operativa</th>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Responsable de Asignación</th>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Estado Operativo</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tipo de Incidencia</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Fecha de Registro</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Zona</th>
                             <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Acciones de Gestión</th>
                         </tr>
                     </thead>
                     <tbody class="bg-white divide-y divide-gray-200">
-                        @forelse($asignaciones as $asignacion)
+                        @forelse($incidenciasPendientes as $incidencia)
                         <tr>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $asignacion->incidencia->codigo_incidencia ?? 'N/A' }}</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $asignacion->unidad->nombre ?? 'N/A' }}</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ ($asignacion->usuarioRegistro->name ?? '') . ' ' . ($asignacion->usuarioRegistro->apellidos ?? '') ?: 'N/A' }}</td>
-                            <td class="px-6 py-4 whitespace-nowrap">
-                                @php
-                                    $estadoLabels = [
-                                        'asignado' => 'Asignada',
-                                        'en_proceso' => 'En Intervención',
-                                        'finalizado' => 'Finalizada',
-                                        'reasignado' => 'Reasignada',
-                                        'cancelado' => 'Cancelada',
-                                    ];
-                                    $estadoColors = [
-                                        'asignado' => 'bg-blue-100 text-blue-800',
-                                        'en_proceso' => 'bg-orange-100 text-orange-800',
-                                        'finalizado' => 'bg-green-100 text-green-800',
-                                        'reasignado' => 'bg-purple-100 text-purple-800',
-                                        'cancelado' => 'bg-red-100 text-red-800',
-                                    ];
-                                    $estadoLabel = $estadoLabels[$asignacion->estado_actual] ?? ucfirst($asignacion->estado_actual);
-                                    $estadoColor = $estadoColors[$asignacion->estado_actual] ?? 'bg-gray-100 text-gray-800';
-                                @endphp
-                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full {{ $estadoColor }}">{{ $estadoLabel }}</span>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 font-bold">{{ $incidencia->codigo_incidencia }}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $incidencia->tipoIncidencia->nombre ?? 'N/A' }}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $incidencia->fecha_registro ? $incidencia->fecha_registro->setTimezone('America/Lima')->format('d/m/Y h:i A') : 'N/A' }}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                                @if($incidencia->latitud && $incidencia->longitud)
+                                    <a href="https://www.google.com/maps?q={{ $incidencia->latitud }},{{ $incidencia->longitud }}" 
+                                       target="_blank" 
+                                       class="text-blue-600 hover:text-blue-900 flex items-center">
+                                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                        </svg>
+                                        {{ $incidencia->zona ?? 'Sector General' }}
+                                    </a>
+                                @else
+                                    {{ $incidencia->zona ?? 'N/A' }}
+                                @endif
                             </td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                @if(auth()->user()->rol === 'control_municipal')
                                 <div class="flex flex-col sm:flex-row sm:space-x-2 space-y-1 sm:space-y-0">
-                                    @if(auth()->user()->rol === 'control_municipal')
-                                    <a href="{{ route('control-municipal.asignaciones.create', ['incidencia_id' => $asignacion->incidencia->id]) }}" class="inline-flex items-center px-2 py-1 text-xs font-medium text-green-600 bg-green-50 border border-green-200 rounded hover:bg-green-100 transition-colors">
+                                    <a href="{{ route('control-municipal.asignaciones.create', ['incidencia_id' => $incidencia->id]) }}" class="inline-flex items-center px-3 py-1 text-xs font-medium text-green-600 bg-green-50 border border-green-200 rounded hover:bg-green-100 transition-colors">
+                                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"></path>
+                                        </svg>
                                         Asignar Unidad
                                     </a>
-                                    @endif
-                                    <button type="button" onclick="openAnularModal('{{ $asignacion->id }}', '{{ $asignacion->incidencia->codigo_incidencia ?? 'N/A' }}')" class="inline-flex items-center px-2 py-1 text-xs font-medium text-red-600 bg-red-50 border border-red-200 rounded hover:bg-red-100 transition-colors">
-                                        Anular
-                                    </button>
+                                    <a href="{{ route('control-municipal.incidencias.show', $incidencia->id) }}" class="inline-flex items-center px-3 py-1 text-xs font-medium text-blue-600 bg-blue-50 border border-blue-200 rounded hover:bg-blue-100 transition-colors">
+                                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.543 7-1.274 4.057-5.064 7-9.543 7-4.477 0-8.268-2.943-9.543-7z"></path>
+                                        </svg>
+                                        Ver Detalles
+                                    </a>
                                 </div>
-                                <form id="delete-form-{{ $asignacion->id }}" action="{{ route('control-municipal.asignaciones.destroy', $asignacion) }}" method="POST" class="hidden">
-                                    @csrf
-                                    @method('DELETE')
-                                </form>
+                                @endif
                             </td>
                         </tr>
                         @empty
                         <tr>
                             <td colspan="5" class="px-6 py-4 text-center text-sm text-gray-500">
-                                No hay asignaciones registradas aún.
+                                No hay incidencias pendientes de asignación.
                             </td>
                         </tr>
                         @endforelse
@@ -87,9 +84,9 @@
             <div class="mt-6 border-t border-gray-100 pt-5">
                 <div class="flex flex-col sm:flex-row justify-between items-center text-sm text-gray-600">
                     <div class="mb-3 sm:mb-0">
-                        Mostrando <span class="font-medium">{{ $asignaciones->count() }}</span> de <span class="font-medium">{{ $asignaciones->total() }}</span> asignaciones
+                        Mostrando <span class="font-medium">{{ $incidenciasPendientes->count() }}</span> de <span class="font-medium">{{ $incidenciasPendientes->total() }}</span> incidencias pendientes
                     </div>
-                    {{ $asignaciones->links('vendor.pagination.tailwind_custom') }}
+                    {{ $incidenciasPendientes->links('vendor.pagination.tailwind_custom') }}
                 </div>
             </div>
         </div>
