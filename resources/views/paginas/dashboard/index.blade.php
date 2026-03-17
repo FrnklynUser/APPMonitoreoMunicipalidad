@@ -17,14 +17,8 @@
             <h1 class="text-3xl font-bold text-gray-900">Incidencias Asignadas para Intervención</h1>
             <p class="mt-2 text-gray-600">Atienda y registre las acciones realizadas en las incidencias asignadas a su unidad.</p>
         @elseif($isControlMunicipal)
-            <div class="flex justify-between items-center">
-                <div>
-                    <h1 class="text-3xl font-bold text-gray-900">Centro de Supervisión y Coordinación</h1>
-                    <p class="mt-2 text-gray-600">Supervisión y derivación de incidencias registradas en el sistema.</p>
-                </div>
-                <div class="flex space-x-3">
-                </div>
-            </div>
+            <h1 class="text-3xl font-bold text-gray-900">Centro de Supervisión y Coordinación</h1>
+            <p class="mt-2 text-gray-600">Supervisión y derivación de incidencias registradas en el sistema.</p>
         @else
             <h1 class="text-3xl font-bold text-gray-900">Operaciones de Campo</h1>
             <p class="mt-2 text-gray-600">Panel de control y coordinación</p>
@@ -577,11 +571,10 @@
                                     </div>
                                 @elseif($isSerenazgo)
                                     <div class="flex items-center space-x-2">
-                                        @if($incidencia->estado === 'asignado')
-                                            <button onclick="iniciarAtencion({{ $incidencia->id }})" class="inline-flex items-center px-3 py-1 border border-transparent text-xs font-medium rounded text-white bg-green-600 hover:bg-green-700">
+                                        @if($incidencia->estado === 'pendiente')
+                                            <button type="button" onclick="iniciarAtencion({{ $incidencia->id }})" class="inline-flex items-center px-3 py-1 border border-transparent text-xs font-medium rounded text-white bg-green-600 hover:bg-green-700">
                                                 <svg class="w-3 h-3 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                                                 </svg>
                                                 Iniciar Atención
                                             </button>
@@ -597,14 +590,14 @@
                                             <span class="text-xs text-gray-500">Sin acciones disponibles</span>
                                         @endif
                                     </div>
-                                @else
+                                @endif
+                                @if($isControlMunicipal)
                                     <div class="flex items-center space-x-2">
-                                        <a href="{{ route('control-municipal.incidencias.show', $incidencia->id) }}" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-blue-600 bg-blue-50 border border-blue-200 rounded-md hover:bg-blue-100 transition-colors">
+                                        <a href="{{ route('control-municipal.asignaciones.index') }}" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-green-600 bg-green-50 border border-green-200 rounded-md hover:bg-green-100 transition-colors">
                                             <svg class="w-3 h-3 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.543 7-1.274 4.057-5.064 7-9.543 7-4.477 0-8.268-2.943-9.543-7z"></path>
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                                             </svg>
-                                            Seguimiento
+                                            Atender
                                         </a>
                                         @if($incidencia->estado === 'pendiente')
                                         @endif

@@ -102,12 +102,21 @@
                                             Asignar Unidad
                                         </button>
                                     @elseif($incidencia->asignaciones->count() > 0)
-                                        <button type="button" onclick="openAnularModal('{{ $incidencia->asignaciones->first()->id }}', '{{ $incidencia->codigo_incidencia ?? 'N/A' }}')" class="inline-flex items-center px-2 py-1 text-xs font-medium text-red-600 bg-red-50 border border-red-200 rounded hover:bg-red-100 transition-colors">
-                                            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                                            </svg>
-                                            Anular
-                                        </button>
+                                        <div class="flex flex-col sm:flex-row sm:space-x-2 space-y-1 sm:space-y-0">
+                                            <a href="{{ route('control-municipal.incidencias.show', $incidencia->asignaciones->first()->id) }}" class="inline-flex items-center px-2 py-1 text-xs font-medium text-blue-600 bg-blue-50 border border-blue-200 rounded hover:bg-blue-100 transition-colors">
+                                                <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.543 7-1.274 4.057-5.064 7-9.543 7-4.477 0-8.268-2.943-9.543-7z"></path>
+                                                </svg>
+                                                Visualizar
+                                            </a>
+                                            <button type="button" onclick="openAnularModal('{{ $incidencia->asignaciones->first()->id }}', '{{ $incidencia->codigo_incidencia ?? 'N/A' }}')" class="inline-flex items-center px-2 py-1 text-xs font-medium text-red-600 bg-red-50 border border-red-200 rounded hover:bg-red-100 transition-colors">
+                                                <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                                </svg>
+                                                Anular
+                                            </button>
+                                        </div>
                                     @endif
                                 </div>
                                 @endif
