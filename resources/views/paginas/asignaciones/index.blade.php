@@ -303,7 +303,6 @@
 
     function openAnularModal(id, codigoIncidencia) {
         console.log('openAnularModal called with id:', id, 'codigo:', codigoIncidencia);
-        alert('Modal opening for incident: ' + codigoIncidencia); // Temporary debug alert
         currentDeleteId = id;
         showModal(
             'Anular Asignación',

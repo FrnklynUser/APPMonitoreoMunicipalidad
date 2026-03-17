@@ -78,9 +78,14 @@ class DashboardController extends Controller
 
             // Apply Management Filters
             if ($request->filled('estado')) {
-                if ($request->estado === 'cerradas') {
-                    $query->whereIn('estado', ['atendido', 'no_procede', 'cerrado']);
-                } else if ($request->estado !== 'todas') {
+                if ($request->estado === 'pendiente') {
+                    $query->where('estado', 'pendiente');
+                } elseif ($request->estado === 'en_proceso') {
+                    $query->where('estado', 'en_proceso');
+                } elseif ($request->estado === 'atendido' || $request->estado === 'cerrado' || $request->estado === 'no_procede') {
+                    $query->whereIn('estado', ['atendido', 'cerrado', 'no_procede']);
+                } else {
+                    // Handle other states if needed
                     $query->where('estado', $request->estado);
                 }
             }
@@ -120,8 +125,8 @@ class DashboardController extends Controller
             $incidenciasRecientes = $query->latest()->paginate(5)->withQueryString();
 
             $totalIncidencias = Incidencia::count();
-            $incidenciasActivas = Incidencia::whereIn('estado', ['pendiente', 'en_proceso'])->count();
-            $incidenciasAsignadas = Incidencia::whereHas('asignaciones')->count();
+            $incidenciasActivas = Incidencia::where('estado', 'pendiente')->count(); // Pendientes de Revisión
+            $incidenciasAsignadas = Incidencia::where('estado', 'en_proceso')->count(); // Derivadas a Serenazgo
             $incidenciasCerradas = Incidencia::whereIn('estado', ['atendido', 'no_procede', 'cerrado'])->count();
 
             $unidades = Unidad::where('disponible', true)->get();

@@ -94,7 +94,6 @@
                             <option value="">Todas</option>
                             <option value="pendiente" {{ request('estado') == 'pendiente' ? 'selected' : '' }}>Pendiente de revisión</option>
                             <option value="en_evaluacion" {{ request('estado') == 'en_evaluacion' ? 'selected' : '' }}>En evaluación</option>
-                            <option value="asignado" {{ request('estado') == 'asignado' ? 'selected' : '' }}>Derivada</option>
                             <option value="en_proceso" {{ request('estado') == 'en_proceso' ? 'selected' : '' }}>En proceso</option>
                             <option value="atendido" {{ request('estado') == 'atendido' ? 'selected' : '' }}>Cerrada</option>
                         </select>
