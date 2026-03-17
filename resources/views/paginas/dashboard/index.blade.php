@@ -377,7 +377,7 @@
                             @endif
                             @if($isControlMunicipal)
                                 <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tipo de Incidencia</th>
-                                <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Fecha de Registro</th>
+                                <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tiempo transcurrido</th>
                                 <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">Estado de Gestión</th>
                                 <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Prioridad</th>
                                 <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Área de Intervención</th>
@@ -448,7 +448,13 @@
                             @if($isControlMunicipal)
                                 <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">{{ $incidencia->tipoIncidencia->nombre ?? 'N/A' }}</td>
                                 <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">
-                                    {{ $incidencia->fecha_registro ? $incidencia->fecha_registro->setTimezone('America/Lima')->format('d/m/Y h:i A') : $incidencia->created_at->setTimezone('America/Lima')->format('d/m/Y h:i A') }}
+                                    @php
+                                        $inicio = $incidencia->fecha_registro ?? $incidencia->created_at;
+                                        $fin = $incidencia->fecha_cierre ?? now();
+                                        $minutos = $inicio ? $inicio->diffInMinutes($fin) : 0;
+                                        $tiempoTranscurrido = \App\Models\Incidencia::formatDuracionLegible($minutos);
+                                    @endphp
+                                    {{ $tiempoTranscurrido }}
                                 </td>
                                 <td class="px-4 py-4 whitespace-nowrap">
                                     @if($incidencia->estado == 'pendiente')
