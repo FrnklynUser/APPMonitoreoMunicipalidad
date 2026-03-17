@@ -213,10 +213,10 @@
                     <div class="group border border-gray-200 rounded-xl overflow-hidden hover:shadow-xl transition-all duration-300 cursor-pointer bg-gray-50" onclick="openMediaModal('{{ asset('storage/' . $evidencia->ruta_archivo) }}', '{{ $evidencia->tipo }}', '{{ $evidencia->descripcion }}')">
                         <div class="aspect-w-16 aspect-h-12 bg-gray-200 relative">
                             @if(in_array($evidencia->tipo, ['foto']))
-                                <img src="{{ asset('storage/' . $evidencia->ruta_archivo) }}" alt="{{ $evidencia->descripcion }}" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500">
+                                <img src="{{ asset('storage/' . $evidencia->ruta_archivo) }}" alt="{{ $evidencia->descripcion }}" class="w-full h-72 object-cover group-hover:scale-105 transition-transform duration-500">
                             @elseif($evidencia->tipo == 'video')
-                                <div class="relative w-full h-56 bg-black flex items-center justify-center overflow-hidden">
-                                    <video src="{{ asset('storage/' . $evidencia->ruta_archivo) }}" class="w-full h-56 object-cover opacity-80" preload="metadata" muted></video>
+                                <div class="relative w-full h-72 bg-black flex items-center justify-center overflow-hidden">
+                                    <video src="{{ asset('storage/' . $evidencia->ruta_archivo) }}" class="w-full h-72 object-cover opacity-80" preload="metadata" muted></video>
                                     <div class="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/40 transition-colors">
                                         <div class="bg-white/90 rounded-full p-4 shadow-lg group-hover:scale-110 transition-transform">
                                             <svg class="h-8 w-8 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
