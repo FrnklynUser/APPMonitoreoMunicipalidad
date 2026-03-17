@@ -1,13 +1,33 @@
 @extends('layouts.app_auth')
 
 @section('content')
+@if(session('success'))
+    <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-6" role="alert">
+        <div class="flex items-center">
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <span>{{ session('success') }}</span>
+        </div>
+    </div>
+@endif
+
+@if($errors->any())
+    <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-6" role="alert">
+        <div class="flex items-center">
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <span>{{ $errors->first() }}</span>
+        </div>
+    </div>
+@endif
+
 <div class="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
     <div class="mb-8">
-        <div class="flex justify-between items-center">
-            <div>
-                <h1 class="text-3xl font-bold text-gray-900">Gestión Estratégica de Asignaciones Operativas</h1>
-                <p class="mt-2 text-gray-600">Administración y supervisión de la asignación de unidades de serenazgo a incidencias registradas en el sistema.</p>
-            </div>
+        <div>
+            <h1 class="text-3xl font-bold text-gray-900">Gestión Estratégica de Asignaciones Operativas</h1>
+            <p class="mt-2 text-gray-600">Administración y supervisión de la asignación de unidades de serenazgo a incidencias registradas en el sistema.</p>
         </div>
     </div>
 
@@ -70,7 +90,7 @@
                                     @php
                                         $estadoAsignacion = $incidencia->asignaciones->first()->estado_actual;
                                         $estadoLabels = [
-                                            'asignado' => 'Asignada',
+                                            'asignado' => 'Asignado',
                                             'en_proceso' => 'En Intervención',
                                             'finalizado' => 'Finalizada',
                                             'reasignado' => 'Reasignada',
@@ -161,8 +181,8 @@
             <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
                 <div class="sm:flex sm:items-start">
                     <div id="modalIcon" class="mx-auto flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-blue-100 sm:mx-0 sm:h-10 sm:w-10">
-                        <svg class="h-6 w-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        <svg class="h-6 w-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
                     </div>
                     <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left">
@@ -282,6 +302,8 @@
     }
 
     function openAnularModal(id, codigoIncidencia) {
+        console.log('openAnularModal called with id:', id, 'codigo:', codigoIncidencia);
+        alert('Modal opening for incident: ' + codigoIncidencia); // Temporary debug alert
         currentDeleteId = id;
         showModal(
             'Anular Asignación',

@@ -140,7 +140,25 @@ class AsignacionController extends Controller
     public function destroy(Asignacion $asignacion)
     {
         $this->authorize('delete', $asignacion);
+        $user = Auth::user();
+
+        // Get the associated unit and incident
+        $unidad = $asignacion->unidad;
+        $incidencia = $asignacion->incidencia;
+
+        // Delete the assignment
         $asignacion->delete();
-        return redirect()->route('control-municipal.asignaciones.index')->with('success', 'Asignación eliminada correctamente.');
+
+        // Release the unit (make it available again)
+        if ($unidad) {
+            $unidad->update(['disponible' => true]);
+        }
+
+        // Change incident status back to 'pendiente' (pending)
+        if ($incidencia) {
+            $incidencia->update(['estado' => 'pendiente']);
+        }
+
+        return redirect()->route('control-municipal.asignaciones.index')->with('success', 'Asignación anulada correctamente. La unidad ha sido liberada.');
     }
 }
