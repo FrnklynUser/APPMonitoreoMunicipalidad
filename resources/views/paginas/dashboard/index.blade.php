@@ -371,9 +371,9 @@
                             <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nro. Registro</th>
                             @if($isCiudadano)
                                 <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tipo de Incidencia</th>
-                                <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">Tiempo de Respuesta</th>
                                 <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tiempo transcurrido</th>
                                 <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">Estado de Gestión</th>
+                                <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">Tiempo de Respuesta</th>
                             @endif
                             @if($isControlMunicipal)
                                 <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tipo de Incidencia</th>
@@ -398,6 +398,28 @@
                             
                             @if($isCiudadano)
                                 <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">{{ $incidencia->tipoIncidencia->nombre ?? 'N/A' }}</td>
+                                @php
+                                    $inicio = $incidencia->fecha_registro ?? $incidencia->created_at;
+                                    $fin = $incidencia->fecha_cierre ?? now();
+                                    $minutos = $inicio ? $inicio->diffInMinutes($fin) : 0;
+                                    $tiempoTranscurrido = \App\Models\Incidencia::formatDuracionLegible($minutos);
+                                @endphp
+                                <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">{{ $tiempoTranscurrido }}</td>
+                                <td class="px-4 py-4 whitespace-nowrap">
+                                    @if($incidencia->estado == 'pendiente' || $incidencia->estado == 'en_evaluacion')
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">En Evaluación</span>
+                                    @elseif($incidencia->estado == 'asignado')
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">Asignado</span>
+                                    @elseif($incidencia->estado == 'en_proceso')
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-purple-100 text-purple-800">En Proceso</span>
+                                    @elseif($incidencia->estado == 'atendido' || $incidencia->estado == 'cerrado')
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Resuelto</span>
+                                    @elseif($incidencia->estado == 'no_procede')
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">No Procede</span>
+                                    @else
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">{{ ucfirst($incidencia->estado) }}</span>
+                                    @endif
+                                </td>
                                 <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">
                                     @if($incidencia->asignaciones->count() > 0)
                                         @php
@@ -533,50 +555,6 @@
                                 </td>
                             @endif
 
-                            @if($isCiudadano)
-                                @php
-                                    $inicio = $incidencia->fecha_registro ?? $incidencia->created_at;
-                                    $fin = $incidencia->fecha_cierre ?? now();
-                                    $minutos = $inicio ? $inicio->diffInMinutes($fin) : 0;
-                                    $tiempoTranscurrido = \App\Models\Incidencia::formatDuracionLegible($minutos);
-                                @endphp
-                                <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">{{ $tiempoTranscurrido }}</td>
-                            @endif
-                            @if(!$isControlMunicipal && !$isSerenazgo)
-                            <td class="px-4 py-4 whitespace-nowrap">
-                                @if($isCiudadano)
-                                    @if($incidencia->estado == 'pendiente' || $incidencia->estado == 'en_evaluacion')
-                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">En Evaluación</span>
-                                    @elseif($incidencia->estado == 'asignado')
-                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">Asignado</span>
-                                    @elseif($incidencia->estado == 'en_proceso')
-                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-purple-100 text-purple-800">En Proceso</span>
-                                    @elseif($incidencia->estado == 'atendido' || $incidencia->estado == 'cerrado')
-                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Resuelto</span>
-                                    @elseif($incidencia->estado == 'no_procede')
-                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">No Procede</span>
-                                    @else
-                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">{{ ucfirst($incidencia->estado) }}</span>
-                                    @endif
-                                @else
-                                    @if($incidencia->estado == 'pendiente')
-                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Pendiente de Revisión</span>
-                                    @elseif($incidencia->estado == 'en_evaluacion')
-                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">En Evaluación</span>
-                                    @elseif($incidencia->estado == 'asignado')
-                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-purple-100 text-purple-800">Derivada</span>
-                                    @elseif($incidencia->estado == 'en_proceso')
-                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-orange-100 text-orange-800">En Intervención</span>
-                                    @elseif($incidencia->estado == 'atendido' || $incidencia->estado == 'cerrado')
-                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Cerrada</span>
-                                    @elseif($incidencia->estado == 'no_procede')
-                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">No Procede</span>
-                                    @else
-                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">{{ ucfirst($incidencia->estado) }}</span>
-                                    @endif
-                                @endif
-                            </td>
-                            @endif
                             <td class="px-4 py-4 whitespace-nowrap text-sm font-medium">
                                 @if($isCiudadano)
                                     <div class="flex items-center space-x-4">
