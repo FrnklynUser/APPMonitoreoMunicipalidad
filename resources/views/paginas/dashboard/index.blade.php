@@ -35,7 +35,7 @@
     {{-- Bloque Refinar Mis Incidencias (solo ciudadano) --}}
     <div class="bg-white shadow sm:rounded-lg mb-8">
         <div class="px-4 py-4 sm:px-6 border-b border-gray-200">
-            <h3 class="text-base font-medium text-gray-900">Refinar Resultados</h3>
+            <h3 class="text-base font-medium text-gray-900">Búsqueda avanzada</h3>
         </div>
         <div class="px-4 py-5 sm:p-6">
             <form action="{{ route('dashboard') }}" method="GET" id="filterForm">
@@ -67,22 +67,9 @@
                             <option value="hoy" {{ request('fecha') === 'hoy' ? 'selected' : '' }}>Hoy</option>
                             <option value="7" {{ request('fecha') === '7' ? 'selected' : '' }}>Últimos 7 días</option>
                             <option value="30" {{ request('fecha') === '30' ? 'selected' : '' }}>Últimos 30 días</option>
-                            <option value="personalizado" {{ request('fecha') === 'personalizado' ? 'selected' : '' }}>Rango personalizado</option>
                         </select>
 
-                        {{-- Rango personalizado para Ciudadano --}}
-                        <div id="rangoPersonalizado" class="hidden mt-2 p-3 bg-gray-50 rounded-md border">
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <div>
-                                    <label for="fecha_desde" class="block text-xs font-medium text-gray-700">Desde</label>
-                                    <input type="date" name="fecha_desde" id="fecha_desde" value="{{ request('fecha_desde') }}" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
-                                </div>
-                                <div>
-                                    <label for="fecha_hasta" class="block text-xs font-medium text-gray-700">Hasta</label>
-                                    <input type="date" name="fecha_hasta" id="fecha_hasta" value="{{ request('fecha_hasta') }}" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
-                                </div>
-                            </div>
-                        </div>
+                        {{-- Removed: Rango personalizado for Ciudadano --}}
                     </div>
 
                     <div class="{{ $isCiudadano ? 'lg:col-start-4 lg:col-span-2 justify-end' : '' }} flex items-end space-x-3">
@@ -150,7 +137,6 @@
                             <option value="hoy" {{ request('fecha') == 'hoy' ? 'selected' : '' }}>Hoy</option>
                             <option value="semana" {{ request('fecha') == 'semana' ? 'selected' : '' }}>Últimos 7 días</option>
                             <option value="mes" {{ request('fecha') == 'mes' ? 'selected' : '' }}>Este mes</option>
-                            <option value="personalizado" {{ request('fecha') == 'personalizado' ? 'selected' : '' }}>Rango personalizado</option>
                         </select>
 
                         {{-- Rango personalizado para Control Municipal --}}
@@ -232,7 +218,6 @@
                             <option value="">Todas las fechas</option>
                             <option value="hoy" {{ request('fecha_asignacion') == 'hoy' ? 'selected' : '' }}>Hoy</option>
                             <option value="3dias" {{ request('fecha_asignacion') == '3dias' ? 'selected' : '' }}>Últimos 3 días</option>
-                            <option value="personalizado" {{ request('fecha_asignacion') == 'personalizado' ? 'selected' : '' }}>Rango personalizado</option>
                         </select>
 
                         {{-- Rango personalizado para Serenazgo --}}
