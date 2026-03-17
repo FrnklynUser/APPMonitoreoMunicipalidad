@@ -446,8 +446,8 @@
                             @endif
                             
                             @if($isControlMunicipal)
-                                <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">{{ $incidencia->tipoIncidencia->nombre ?? 'N/A' }}</td>
-                                <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">
+                                <td class="px-2 py-4 whitespace-nowrap text-sm text-gray-500">{{ $incidencia->tipoIncidencia->nombre ?? 'N/A' }}</td>
+                                <td class="px-2 py-4 whitespace-nowrap text-sm text-gray-500">
                                     @php
                                         $inicio = $incidencia->fecha_registro ?? $incidencia->created_at;
                                         $fin = $incidencia->fecha_cierre ?? now();
@@ -456,7 +456,7 @@
                                     @endphp
                                     {{ $tiempoTranscurrido }}
                                 </td>
-                                <td class="px-4 py-4 whitespace-nowrap">
+                                <td class="px-2 py-4 whitespace-nowrap">
                                     @if($incidencia->estado == 'pendiente')
                                         <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Pendiente de Revisión</span>
                                     @elseif($incidencia->estado == 'en_evaluacion')
@@ -473,7 +473,7 @@
                                         <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">{{ ucfirst($incidencia->estado) }}</span>
                                     @endif
                                 </td>
-                                <td class="px-4 py-4 whitespace-nowrap">
+                                <td class="px-2 py-4 whitespace-nowrap">
                                     @php
                                         $prioridadColors = [
                                             'baja' => 'text-blue-600 bg-blue-50',
@@ -487,7 +487,7 @@
                                         {{ ucfirst($incidencia->prioridad ?? 'No asignada') }}
                                     </span>
                                 </td>
-                                <td class="px-4 py-4 whitespace-nowrap">
+                                <td class="px-2 py-4 whitespace-nowrap">
                                     <div class="text-sm text-gray-900 font-medium">
                                         @if($incidencia->latitud && $incidencia->longitud)
                                             <a href="https://www.google.com/maps?q={{ $incidencia->latitud }},{{ $incidencia->longitud }}" 
