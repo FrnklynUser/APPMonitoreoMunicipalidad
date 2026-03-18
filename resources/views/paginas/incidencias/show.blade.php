@@ -26,60 +26,53 @@
                 </h3>
                 <p class="mt-1 text-sm text-gray-500">Información básica y estado del reporte</p>
             </div>
-            @if($incidencia->estado == 'pendiente')
-                <span class="px-3 py-1.5 inline-flex text-sm font-semibold rounded-full bg-yellow-100 text-yellow-800">Pendiente</span>
-            @elseif($incidencia->estado == 'asignado')
-                <span class="px-3 py-1.5 inline-flex text-sm font-semibold rounded-full bg-blue-100 text-blue-800">Asignado</span>
-            @elseif($incidencia->estado == 'en_proceso')
-                <span class="px-3 py-1.5 inline-flex text-sm font-semibold rounded-full bg-purple-100 text-purple-800">En Proceso</span>
-            @elseif($incidencia->estado == 'atendido')
-                <span class="px-3 py-1.5 inline-flex text-sm font-semibold rounded-full bg-green-100 text-green-800">Atendido</span>
-            @elseif($incidencia->estado == 'no_procede')
-                <span class="px-3 py-1.5 inline-flex text-sm font-semibold rounded-full bg-red-100 text-red-800">No Procede</span>
-            @elseif($incidencia->estado == 'cerrado')
-                <span class="px-3 py-1.5 inline-flex text-sm font-semibold rounded-full bg-gray-100 text-gray-800">Cerrado</span>
-            @else
-                <span class="px-3 py-1.5 inline-flex text-sm font-semibold rounded-full bg-gray-100 text-gray-800">{{ ucfirst($incidencia->estado) }}</span>
-            @endif
         </div>
         <div class="px-4 py-5 sm:p-6">
-            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-1">
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-1">
 
-                <!-- Fecha y hora -->
+                <!-- Número de DNI -->
+                <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg p-2 border border-blue-200 text-center">
+                    <div class="flex items-center justify-center mb-1">
+                        <svg class="w-3 h-3 text-blue-600 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                        <p class="text-sm font-normal text-blue-700 uppercase tracking-wide">Número de DNI</p>
+                    </div>
+                    <p class="text-sm font-normal text-blue-900">{{ $incidencia->usuario->dni ?? '—' }}</p>
+                </div>
+
+                <!-- Nombres -->
                 <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-lg p-2 border border-green-200 text-center">
                     <div class="flex items-center justify-center mb-1">
                         <svg class="w-3 h-3 text-green-600 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
                         </svg>
-                        <p class="text-sm font-semibold text-green-700 uppercase tracking-wide">Fecha y hora</p>
+                        <p class="text-sm font-normal text-green-700 uppercase tracking-wide">Nombres</p>
                     </div>
-                    <p class="text-sm font-medium text-green-900">{{ $incidencia->fecha_registro ? $incidencia->fecha_registro->format('d/m/Y H:i') : '—' }}</p>
+                    <p class="text-sm font-normal text-green-900">{{ $incidencia->usuario->nombres ?? $incidencia->usuario->name ?? '—' }}</p>
                 </div>
 
-                <!-- Tiempo empleado -->
+                <!-- Apellidos -->
                 <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-lg p-2 border border-purple-200 text-center">
                     <div class="flex items-center justify-center mb-1">
                         <svg class="w-3 h-3 text-purple-600 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
                         </svg>
-                        <p class="text-sm font-semibold text-purple-700 uppercase tracking-wide">Tiempo empleado</p>
+                        <p class="text-sm font-normal text-purple-700 uppercase tracking-wide">Apellidos</p>
                     </div>
-                    <p class="text-sm font-medium text-purple-900">{{ $tiempos['tiempo_empleado'] ?? '—' }}</p>
+                    <p class="text-sm font-normal text-purple-900">{{ $incidencia->usuario->apellidos ?? '—' }}</p>
                 </div>
 
-                <!-- Tipo -->
+                <!-- Domicilio -->
                 <div class="bg-gradient-to-br from-orange-50 to-orange-100 rounded-lg p-2 border border-orange-200 text-center">
                     <div class="flex items-center justify-center mb-1">
                         <svg class="w-3 h-3 text-orange-600 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
                         </svg>
-                        <p class="text-sm font-semibold text-orange-700 uppercase tracking-wide">Tipo</p>
+                        <p class="text-sm font-normal text-orange-700 uppercase tracking-wide">Domicilio</p>
                     </div>
-                    <div class="mt-0.5">
-                        <span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-sm font-medium bg-orange-100 text-orange-800">
-                            {{ $incidencia->tipoIncidencia->nombre ?? 'No registrado' }}
-                        </span>
-                    </div>
+                    <p class="text-sm font-normal text-orange-900">{{ $incidencia->usuario->domicilio ?? '—' }}</p>
                 </div>
             </div>
             <div class="mt-6 pt-4 border-t border-gray-100">
@@ -89,93 +82,13 @@
         </div>
     </div>
 
-    <!-- SECCIÓN 2: INFORMACIÓN DEL INCIDENTE -->
+    <!-- SECCIÓN 3: UBICACIÓN GPS -->
     <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8">
         <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
             <h3 class="text-xl leading-6 font-bold text-gray-900">
-                SECCIÓN 2: INFORMACIÓN DEL INCIDENTE
+                SECCIÓN 2: UBICACIÓN GPS
             </h3>
-            <p class="mt-1 text-sm text-gray-500">Información del ciudadano reportante</p>
-        </div>
-        <div class="px-4 py-5 sm:p-6">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <!-- DNI -->
-                <div>
-                    <label class="block text-sm font-medium text-gray-700">Número de DNI</label>
-                    <div class="mt-1 relative rounded-md shadow-sm">
-                        <input type="text" readonly value="{{ $incidencia->usuario->dni ?? '—' }}" class="block w-full pr-12 border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-sm py-2 px-3 bg-gray-50">
-                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
-                            <svg class="h-5 w-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
-                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
-                            </svg>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Nombres -->
-                <div>
-                    <label class="block text-sm font-medium text-gray-700">Nombres</label>
-                    <div class="mt-1 relative rounded-md shadow-sm">
-                        <input type="text" readonly value="{{ $incidencia->usuario->nombres ?? $incidencia->usuario->name ?? '—' }}" class="block w-full pr-12 border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-sm py-2 px-3 bg-gray-50">
-                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
-                            <svg class="h-5 w-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
-                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
-                            </svg>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Apellidos -->
-                <div>
-                    <label class="block text-sm font-medium text-gray-700">Apellidos</label>
-                    <div class="mt-1 relative rounded-md shadow-sm">
-                        <input type="text" readonly value="{{ $incidencia->usuario->apellidos ?? '—' }}" class="block w-full pr-12 border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-sm py-2 px-3 bg-gray-50">
-                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
-                            <svg class="h-5 w-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
-                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
-                            </svg>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Email -->
-                <div>
-                    <label class="block text-sm font-medium text-gray-700">Correo Electrónico</label>
-                    <div class="mt-1 relative rounded-md shadow-sm">
-                        <input type="text" readonly value="{{ $incidencia->usuario->email ?? '—' }}" class="block w-full pr-12 border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-sm py-2 px-3 bg-gray-50">
-                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
-                            <svg class="h-5 w-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
-                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
-                            </svg>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Domicilio -->
-                <div class="md:col-span-2">
-                    <label class="block text-sm font-medium text-gray-700">Domicilio</label>
-                    <div class="mt-1 relative rounded-md shadow-sm">
-                        <input type="text" readonly value="{{ $incidencia->usuario->domicilio ?? '—' }}" class="block w-full pr-12 border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 text-sm py-2 px-3 bg-gray-50">
-                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
-                            @if($incidencia->usuario->domicilio)
-                                <svg class="h-5 w-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
-                                </svg>
-                            @endif
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- SECCIÓN 3: ESTADO DE SEGUIMIENTO -->
-    <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8">
-        <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
-            <h3 class="text-xl leading-6 font-bold text-gray-900">
-                SECCIÓN 3: ESTADO DE SEGUIMIENTO
-            </h3>
-            <p class="mt-1 text-sm text-gray-500">Detalles del reporte de la incidencia</p>
+            <p class="mt-1 text-sm text-gray-500">Localización geográfica del incidente</p>
         </div>
         <div class="px-4 py-5 sm:p-6">
             {{-- Cronómetro: tiempo transcurrido desde el reporte --}}
@@ -371,7 +284,7 @@
     <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8">
         <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
             <h3 class="text-xl leading-6 font-bold text-gray-900">
-                SECCIÓN 4: UBICACIÓN GPS
+                SECCIÓN 3: UBICACIÓN GPS
             </h3>
             <p class="mt-1 text-sm text-gray-500">Localización geográfica del incidente</p>
         </div>
@@ -428,13 +341,13 @@
     </div>
 
     @if(auth()->user()->rol !== 'ciudadano')
-    <!-- SECCIÓN 5: ASIGNACIÓN -->
+    <!-- SECCIÓN 4: ASIGNACIÓN -->
     <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8">
         <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
             <div class="flex justify-between items-center">
                 <div>
                     <h3 class="text-xl leading-6 font-bold text-gray-900">
-                        SECCIÓN 5: ASIGNACIÓN
+                        SECCIÓN 4: ASIGNACIÓN
                     </h3>
                     <p class="mt-1 text-sm text-gray-500">Gestión de unidades asignadas al incidente</p>
                 </div>
@@ -480,7 +393,7 @@
         <div class="px-4 py-5 sm:px-6 border-b border-gray-200 flex justify-between items-center">
             <div>
                 <h3 class="text-xl leading-6 font-bold text-gray-900">
-                    SECCIÓN 6: EVIDENCIAS
+                    SECCIÓN 5: EVIDENCIAS
                 </h3>
                 <p class="mt-1 text-sm text-gray-500">Archivos multimedia adjuntos al reporte</p>
             </div>
