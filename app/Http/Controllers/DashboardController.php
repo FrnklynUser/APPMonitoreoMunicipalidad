@@ -156,12 +156,18 @@ class DashboardController extends Controller
                 // Filtro: Estado
                 if ($request->filled('estado')) {
                     $estado = $request->estado;
-                    if ($estado === 'pendiente') {
-                        $query->whereIn('estado', ['asignado', 'en_proceso']);
+                    if ($estado === 'asignado') {
+                        $query->whereHas('asignaciones', function ($q) use ($userUnitId) {
+                            $q->where('unidad_id', $userUnitId)->where('estado_actual', 'asignado');
+                        });
                     } elseif ($estado === 'en_proceso') {
-                        $query->where('estado', 'en_proceso');
+                        $query->whereHas('asignaciones', function ($q) use ($userUnitId) {
+                            $q->where('unidad_id', $userUnitId)->where('estado_actual', 'en_proceso');
+                        });
                     } elseif ($estado === 'atendido') {
-                        $query->whereIn('estado', ['atendido', 'cerrado']);
+                        $query->whereHas('asignaciones', function ($q) use ($userUnitId) {
+                            $q->where('unidad_id', $userUnitId)->whereIn('estado_actual', ['finalizado', 'atendido']);
+                        });
                     }
                 }
 
@@ -198,8 +204,14 @@ class DashboardController extends Controller
                     $query->where('tipo_incidencia_id', $request->tipo_incidencia_id);
                 }
 
+                // Filtro: Área de Intervención
+                if ($request->filled('urgencia')) {
+                    $query->where('zona', $request->urgencia);
+                }
+
                 $incidenciasRecientes = $query->latest()->paginate(5)->withQueryString();
 
+                // Calculate total counts for cards (always show overall stats, not filtered)
                 $totalIncidencias = Incidencia::whereHas('asignaciones', function ($q) use ($userUnitId) {
                     $q->where('unidad_id', $userUnitId);
                 })->count();
@@ -210,7 +222,7 @@ class DashboardController extends Controller
                     $q->where('unidad_id', $userUnitId)->where('estado_actual', 'en_proceso');
                 })->count(); // En Intervención
                 $incidenciasCerradas = Incidencia::whereHas('asignaciones', function ($q) use ($userUnitId) {
-                    $q->where('unidad_id', $userUnitId)->where('estado_actual', 'finalizado');
+                    $q->where('unidad_id', $userUnitId)->whereIn('estado_actual', ['finalizado', 'atendido']);
                 })->whereDate('fecha_cierre', today())->count(); // Atendidas Hoy
             }
 

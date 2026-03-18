@@ -174,21 +174,26 @@
                         <label for="estado" class="block text-sm font-medium text-gray-700">Estado Operativo</label>
                         <select name="estado" id="estado" class="custom-select mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md shadow-sm border">
                             <option value="">Todos</option>
-                            <option value="pendiente" {{ request('estado') == 'pendiente' ? 'selected' : '' }}>Pendiente</option>
-                            <option value="en_proceso" {{ request('estado') == 'en_proceso' ? 'selected' : '' }}>En intervención</option>
-                            <option value="atendido" {{ request('estado') == 'atendido' ? 'selected' : '' }}>Atendida</option>
+                            <option value="asignado" {{ request('estado') == 'asignado' ? 'selected' : '' }}>Asignada</option>
+                            <option value="en_proceso" {{ request('estado') == 'en_proceso' ? 'selected' : '' }}>En Intervención</option>
+                            <option value="atendido" {{ request('estado') == 'atendido' ? 'selected' : '' }}>Finalizada</option>
                         </select>
                     </div>
 
-                    {{-- 2. Nivel de Urgencia --}}
+                    {{-- 2. Área de Intervención --}}
                     <div>
-                        <label for="urgencia" class="block text-sm font-medium text-gray-700">Nivel de Urgencia</label>
+                        <label for="urgencia" class="block text-sm font-medium text-gray-700">Área de Intervención</label>
                         <select name="urgencia" id="urgencia" class="custom-select mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md shadow-sm border">
                             <option value="">Todos</option>
-                            <option value="baja" {{ request('urgencia') == 'baja' ? 'selected' : '' }}>Baja</option>
-                            <option value="media" {{ request('urgencia') == 'media' ? 'selected' : '' }}>Media</option>
-                            <option value="alta" {{ request('urgencia') == 'alta' ? 'selected' : '' }}>Alta</option>
-                            <option value="urgente" {{ request('urgencia') == 'urgente' ? 'selected' : '' }}>Crítica</option>
+                            <option value="Plaza de Armas" {{ request('urgencia') == 'Plaza de Armas' ? 'selected' : '' }}>Plaza de Armas</option>
+                            <option value="Centro Histórico" {{ request('urgencia') == 'Centro Histórico' ? 'selected' : '' }}>Centro Histórico</option>
+                            <option value="Villa El Salvador" {{ request('urgencia') == 'Villa El Salvador' ? 'selected' : '' }}>Villa El Salvador</option>
+                            <option value="Villa María del Triunfo" {{ request('urgencia') == 'Villa María del Triunfo' ? 'selected' : '' }}>Villa María del Triunfo</option>
+                            <option value="San Juan de Miraflores" {{ request('urgencia') == 'San Juan de Miraflores' ? 'selected' : '' }}>San Juan de Miraflores</option>
+                            <option value="Surco" {{ request('urgencia') == 'Surco' ? 'selected' : '' }}>Surco</option>
+                            <option value="San Borja" {{ request('urgencia') == 'San Borja' ? 'selected' : '' }}>San Borja</option>
+                            <option value="Miraflores" {{ request('urgencia') == 'Miraflores' ? 'selected' : '' }}>Miraflores</option>
+                            <option value="Barranco" {{ request('urgencia') == 'Barranco' ? 'selected' : '' }}>Barranco</option>
                         </select>
                     </div>
 
