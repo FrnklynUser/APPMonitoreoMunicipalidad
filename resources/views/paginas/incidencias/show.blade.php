@@ -82,11 +82,11 @@
         </div>
     </div>
 
-    <!-- SECCIÓN 3: UBICACIÓN GPS -->
+    <!-- SECCIÓN 2: UBICACIÓN GPS -->
     <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8">
         <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
             <h3 class="text-xl leading-6 font-bold text-gray-900">
-                SECCIÓN 2: UBICACIÓN GPS
+                SECCIÓN 2: ESTADO DE SEGUIMIENTO
             </h3>
             <p class="mt-1 text-sm text-gray-500">Localización geográfica del incidente</p>
         </div>
@@ -99,32 +99,45 @@
                 </span>
             </div>
 
-            {{-- Métricas por rol --}}
-            @if(auth()->user()->rol === 'control_municipal')
-                <div class="mb-6 grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
-                    <div class="p-3 rounded-lg bg-gray-50 border border-gray-100">
-                        <p class="text-gray-500">Tiempo de revisión / derivación</p>
-                        <br>
-                        <p class="font-semibold text-gray-900">{{ $tiempos['tiempo_revision_control'] ?? 'Sin revisar' }}</p>
-                    </div>
-                    <div class="p-3 rounded-lg bg-gray-50 border border-gray-100">
-                        <p class="text-gray-500">Tiempo total hasta cierre</p>
-                        <br>
-                        <p class="font-semibold text-gray-900">{{ $tiempos['tiempo_total_resolucion'] ?? 'Sin cerrar' }}</p>
-                    </div>
+            {{-- Métricas de tiempo --}}
+            <div class="mb-6 grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+                <div class="p-3 rounded-lg bg-gray-50 border border-gray-100">
+                    <p class="text-gray-500">Estado Actual</p>
+                    <p class="font-semibold text-gray-900">
+                        @if($incidencia->estado == 'pendiente')
+                            Pendiente
+                        @elseif($incidencia->estado == 'asignado')
+                            Asignado
+                        @elseif($incidencia->estado == 'en_proceso')
+                            En Proceso
+                        @elseif($incidencia->estado == 'atendido')
+                            Atendido
+                        @elseif($incidencia->estado == 'no_procede')
+                            No Procede
+                        @elseif($incidencia->estado == 'cerrado')
+                            Cerrado
+                        @else
+                            {{ ucfirst($incidencia->estado) }}
+                        @endif
+                    </p>
                 </div>
-            @elseif(auth()->user()->rol === 'serenazgo')
-                <div class="mb-6 grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
-                    <div class="p-3 rounded-lg bg-gray-50 border border-gray-100">
-                        <p class="text-gray-500">Tiempo hasta inicio de intervención</p>
-                        <p class="font-semibold text-gray-900">{{ $tiempos['tiempo_hasta_inicio_intervencion'] ?? 'Sin iniciar' }}</p>
-                    </div>
-                    <div class="p-3 rounded-lg bg-gray-50 border border-gray-100">
-                        <p class="text-gray-500">Tiempo total de resolución</p>
-                        <p class="font-semibold text-gray-900">{{ $tiempos['tiempo_total_resolucion'] ?? 'Sin resolver' }}</p>
-                    </div>
+                <div class="p-3 rounded-lg bg-gray-50 border border-gray-100">
+                    <p class="text-gray-500">Tiempo de revisión / derivación</p>
+                    <p class="font-semibold text-gray-900">
+                        @php
+                            $registro = $incidencia->fecha_registro;
+                            $primeraAsignacion = $incidencia->asignaciones->sortBy('fecha_asignacion')->first();
+                            $fechaAsignacion = $primeraAsignacion && $primeraAsignacion->fecha_asignacion ? \Carbon\Carbon::parse($primeraAsignacion->fecha_asignacion) : null;
+                            $tiempo_revision = ($registro && $fechaAsignacion) ? $registro->diffInMinutes($fechaAsignacion) : null;
+                            echo $tiempo_revision !== null ? \App\Models\Incidencia::formatDuracionLegible($tiempo_revision) : 'Sin asignar';
+                        @endphp
+                    </p>
                 </div>
-            @endif
+                <div class="p-3 rounded-lg bg-gray-50 border border-gray-100">
+                    <p class="text-gray-500">Tiempo total hasta cierre</p>
+                    <p class="font-semibold text-gray-900">{{ $tiempos['tiempo_total_resolucion'] ?? 'Sin cerrar' }}</p>
+                </div>
+            </div>
 
             {{-- Línea de tiempo detallada --}}
             @if(count($timelineEvents ?? []) > 0)
@@ -148,6 +161,7 @@
                 </ul>
             </div>
             @endif
+
 
             {{-- Timeline visual (pasos) --}}
             <div class="relative">
@@ -207,48 +221,6 @@
                         </div>
                         <p class="text-sm font-semibold text-gray-900 uppercase mb-2">Resolución</p>
                         <p class="text-sm text-gray-600">{{ $paso4 ? 'Completado' : 'Sin resolver' }}</p>
-                    </div>
-                </div>
-
-                {{-- Resumen: tiempo de respuesta y estado actual --}}
-                <div class="flex flex-wrap gap-6 py-4 px-4 rounded-lg bg-gray-50 border border-gray-100">
-                    <div>
-                        <p class="text-xs font-medium text-gray-500 uppercase">Tiempo de respuesta</p>
-                        <br>
-                        <p class="mt-0.5 text-base font-semibold text-gray-900">
-                            @if($incidencia->asignaciones->first())
-                                @php
-                                    $registro = $incidencia->fecha_registro;
-                                    $asignacion = $incidencia->asignaciones->first()->fecha_asignacion;
-                                    $diff = $registro->diff($asignacion);
-                                    $hours = $diff->h + ($diff->days * 24);
-                                @endphp
-                                {{ $hours }}h {{ $diff->i }}m
-                            @else
-                                Pendiente
-                            @endif
-                        </p>
-                    </div>
-                    <div>
-                        <p class="text-xs font-medium text-gray-500 uppercase">Estado actual</p>
-                        <br>
-                        <p class="mt-0.5">
-                            @if($incidencia->estado == 'pendiente')
-                                <span class="px-3 py-1 inline-flex text-sm font-semibold rounded-full bg-yellow-100 text-yellow-800">Pendiente</span>
-                            @elseif($incidencia->estado == 'asignado')
-                                <span class="px-3 py-1 inline-flex text-sm font-semibold rounded-full bg-blue-100 text-blue-800">Asignado</span>
-                            @elseif($incidencia->estado == 'en_proceso')
-                                <span class="px-3 py-1 inline-flex text-sm font-semibold rounded-full bg-purple-100 text-purple-800">En Proceso</span>
-                            @elseif($incidencia->estado == 'atendido')
-                                <span class="px-3 py-1 inline-flex text-sm font-semibold rounded-full bg-green-100 text-green-800">Atendido</span>
-                            @elseif($incidencia->estado == 'no_procede')
-                                <span class="px-3 py-1 inline-flex text-sm font-semibold rounded-full bg-red-100 text-red-800">No Procede</span>
-                            @elseif($incidencia->estado == 'cerrado')
-                                <span class="px-3 py-1 inline-flex text-sm font-semibold rounded-full bg-gray-100 text-gray-800">Cerrado</span>
-                            @else
-                                <span class="px-3 py-1 inline-flex text-sm font-semibold rounded-full bg-gray-100 text-gray-800">{{ ucfirst($incidencia->estado) }}</span>
-                            @endif
-                        </p>
                     </div>
                 </div>
             </div>
@@ -374,7 +346,19 @@
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $asignacion->usuario->name ?? $asignacion->usuario->nombres ?? 'No registrado' }}</td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $asignacion->fecha_asignacion->format('d/m/Y H:i') }}</td>
                             <td class="px-6 py-4 whitespace-nowrap">
-                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">{{ $asignacion->estado_actual }}</span>
+                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">
+                                    @if($asignacion->estado_actual == 'asignado')
+                                        Asignado
+                                    @elseif($asignacion->estado_actual == 'en_proceso')
+                                        En Proceso
+                                    @elseif($asignacion->estado_actual == 'atendido')
+                                        Atendido
+                                    @elseif($asignacion->estado_actual == 'cerrado')
+                                        Cerrado
+                                    @else
+                                        {{ ucfirst(str_replace('_', ' ', $asignacion->estado_actual)) }}
+                                    @endif
+                                </span>
                             </td>
                         </tr>
                         @endforeach
