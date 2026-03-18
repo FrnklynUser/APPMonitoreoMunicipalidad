@@ -138,7 +138,9 @@ class DashboardController extends Controller
         } else {
             // Serenazgo - Panel Operativo de Atención
             $query = Incidencia::with(['tipoIncidencia', 'usuario', 'asignaciones.unidad'])
-                ->whereHas('asignaciones');
+                ->whereHas('asignaciones', function ($q) {
+                    $q->where('unidad_id', auth()->user()->unidad_id);
+                });
 
             // Filtro: Estado
             if ($request->filled('estado')) {
