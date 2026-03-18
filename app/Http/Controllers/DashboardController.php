@@ -137,76 +137,82 @@ class DashboardController extends Controller
             $tiposIncidencia = TipoIncidencia::orderBy('nombre')->get();
         } else {
             // Serenazgo - Panel Operativo de Atención
-            $query = Incidencia::with(['tipoIncidencia', 'usuario', 'asignaciones.unidad'])
-                ->whereHas('asignaciones', function ($q) {
-                    $q->where('unidad_id', auth()->user()->unidad_id);
-                });
+            $userUnitId = auth()->user()->unidades()->first()?->id;
 
-            // Filtro: Estado
-            if ($request->filled('estado')) {
-                if ($request->estado === 'pendiente') {
-                    $query->whereIn('estado', ['asignado', 'en_proceso']);
-                } elseif ($request->estado === 'en_proceso') {
-                    $query->where('estado', 'en_proceso');
-                } elseif ($request->estado === 'atendido') {
-                    $query->whereIn('estado', ['atendido', 'cerrado']);
-                } else {
-                    $query->where('estado', $request->estado);
+            if (!$userUnitId) {
+                // If no unit assigned, show empty dashboard
+                $totalIncidencias = 0;
+                $incidenciasActivas = 0;
+                $incidenciasAsignadas = 0;
+                $incidenciasCerradas = 0;
+                $incidenciasRecientes = collect()->paginate(5);
+            } else {
+                // Filter incidents by assigned unit
+                $query = Incidencia::with(['tipoIncidencia', 'asignaciones'])
+                    ->whereHas('asignaciones', function ($q) use ($userUnitId) {
+                        $q->where('unidad_id', $userUnitId);
+                    });
+
+                // Filtro: Estado
+                if ($request->filled('estado')) {
+                    $estado = $request->estado;
+                    if ($estado === 'pendiente') {
+                        $query->whereIn('estado', ['asignado', 'en_proceso']);
+                    } elseif ($estado === 'en_proceso') {
+                        $query->where('estado', 'en_proceso');
+                    } elseif ($estado === 'atendido') {
+                        $query->whereIn('estado', ['atendido', 'cerrado']);
+                    }
                 }
-            }
 
-            // Filtro: Nivel de Urgencia (prioridad)
-            if ($request->filled('urgencia')) {
-                $query->where('prioridad', $request->urgencia);
-            }
-
-            // Filtro: Fecha de Asignación
-            if ($request->filled('fecha_asignacion')) {
-                switch ($request->fecha_asignacion) {
-                    case 'hoy':
-                        $query->whereHas('asignaciones', function ($q) {
-                            $q->whereDate('fecha_asignacion', today());
-                        });
-                        break;
-                    case '3dias':
-                        $query->whereHas('asignaciones', function ($q) {
-                            $q->where('fecha_asignacion', '>=', now()->subDays(3));
-                        });
-                        break;
-                    case 'personalizado':
-                        if ($request->filled('fecha_desde')) {
-                            $query->whereHas('asignaciones', function ($q) use ($request) {
-                                $q->whereDate('fecha_asignacion', '>=', $request->fecha_desde);
+                // Filtro: Fecha de Asignación
+                if ($request->filled('fecha_asignacion')) {
+                    switch ($request->fecha_asignacion) {
+                        case 'hoy':
+                            $query->whereHas('asignaciones', function ($q) {
+                                $q->whereDate('fecha_asignacion', today());
                             });
-                        }
-                        if ($request->filled('fecha_hasta')) {
-                            $query->whereHas('asignaciones', function ($q) use ($request) {
-                                $q->whereDate('fecha_asignacion', '<=', $request->fecha_hasta);
+                            break;
+                        case '3dias':
+                            $query->whereHas('asignaciones', function ($q) {
+                                $q->where('fecha_asignacion', '>=', now()->subDays(3));
                             });
-                        }
-                        break;
+                            break;
+                        case 'personalizado':
+                            if ($request->filled('fecha_desde')) {
+                                $query->whereHas('asignaciones', function ($q) use ($request) {
+                                    $q->whereDate('fecha_asignacion', '>=', $request->fecha_desde);
+                                });
+                            }
+                            if ($request->filled('fecha_hasta')) {
+                                $query->whereHas('asignaciones', function ($q) use ($request) {
+                                    $q->whereDate('fecha_asignacion', '<=', $request->fecha_hasta);
+                                });
+                            }
+                            break;
+                    }
                 }
+
+                // Filtro: Tipo de Incidencia
+                if ($request->filled('tipo_incidencia_id')) {
+                    $query->where('tipo_incidencia_id', $request->tipo_incidencia_id);
+                }
+
+                $incidenciasRecientes = $query->latest()->paginate(5)->withQueryString();
+
+                $totalIncidencias = Incidencia::whereHas('asignaciones', function ($q) use ($userUnitId) {
+                    $q->where('unidad_id', $userUnitId);
+                })->count();
+                $incidenciasActivas = Incidencia::whereHas('asignaciones', function ($q) use ($userUnitId) {
+                    $q->where('unidad_id', $userUnitId)->where('estado_actual', 'asignado');
+                })->count(); // Pendientes
+                $incidenciasAsignadas = Incidencia::whereHas('asignaciones', function ($q) use ($userUnitId) {
+                    $q->where('unidad_id', $userUnitId)->where('estado_actual', 'en_proceso');
+                })->count(); // En Intervención
+                $incidenciasCerradas = Incidencia::whereHas('asignaciones', function ($q) use ($userUnitId) {
+                    $q->where('unidad_id', $userUnitId)->where('estado_actual', 'finalizado');
+                })->whereDate('fecha_cierre', today())->count(); // Atendidas Hoy
             }
-
-            // Filtro: Tipo de Incidencia
-            if ($request->filled('tipo_incidencia_id')) {
-                $query->where('tipo_incidencia_id', $request->tipo_incidencia_id);
-            }
-
-            $incidenciasRecientes = $query->latest()->paginate(5)->withQueryString();
-
-            $totalIncidencias = Incidencia::whereHas('asignaciones', function ($q) {
-                $q->where('unidad_id', auth()->user()->unidad_id);
-            })->count();
-            $incidenciasActivas = Incidencia::whereHas('asignaciones', function ($q) {
-                $q->where('unidad_id', auth()->user()->unidad_id);
-            })->whereIn('estado', ['asignado', 'en_proceso'])->count(); // Pendientes
-            $incidenciasAsignadas = Incidencia::whereHas('asignaciones', function ($q) {
-                $q->where('unidad_id', auth()->user()->unidad_id);
-            })->where('estado', 'en_proceso')->count(); // En Intervención
-            $incidenciasCerradas = Incidencia::whereHas('asignaciones', function ($q) {
-                $q->where('unidad_id', auth()->user()->unidad_id);
-            })->whereIn('estado', ['atendido', 'cerrado'])->count(); // Atendidas Hoy
 
             $unidades = Unidad::where('disponible', true)->get();
             $unidadesDisponibles = $unidades->count();
