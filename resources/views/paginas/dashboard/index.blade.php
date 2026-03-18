@@ -171,14 +171,12 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
                     {{-- 1. Estado Operativo --}}
                     <div>
-                        <label for="estado_op" class="block text-sm font-medium text-gray-700">Estado Operativo</label>
-                        <select name="estado_op" id="estado_op" class="custom-select mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md shadow-sm border">
+                        <label for="estado" class="block text-sm font-medium text-gray-700">Estado Operativo</label>
+                        <select name="estado" id="estado" class="custom-select mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md shadow-sm border">
                             <option value="">Todos</option>
-                            <option value="pendiente_atencion" {{ request('estado_op') == 'pendiente_atencion' ? 'selected' : '' }}>Pendiente</option>
-                            <option value="en_desplazamiento" {{ request('estado_op') == 'en_desplazamiento' ? 'selected' : '' }}>En desplazamiento</option>
-                            <option value="en_intervencion" {{ request('estado_op') == 'en_intervencion' ? 'selected' : '' }}>En intervención</option>
-                            <option value="atendida" {{ request('estado_op') == 'atendida' ? 'selected' : '' }}>Atendida</option>
-                            <option value="cerrada" {{ request('estado_op') == 'cerrada' ? 'selected' : '' }}>Cerrada</option>
+                            <option value="pendiente" {{ request('estado') == 'pendiente' ? 'selected' : '' }}>Pendiente</option>
+                            <option value="en_proceso" {{ request('estado') == 'en_proceso' ? 'selected' : '' }}>En intervención</option>
+                            <option value="atendido" {{ request('estado') == 'atendido' ? 'selected' : '' }}>Atendida</option>
                         </select>
                     </div>
 
@@ -375,13 +373,12 @@
                                 <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Prioridad</th>
                                 <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Área de Intervención</th>
                             @elseif($isSerenazgo)
-                                <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tipo de Incidencia</th>
+                                <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">Tipo de Incidencia</th>
                                 <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">Fecha de Asignación</th>
-                                <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tiempo transcurrido</th>
                                 <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Área de Intervención</th>
                                 <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">Estado Operativo</th>
                             @endif
-                            <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">{{ $isCiudadano ? 'Monitoreo' : ($isSerenazgo ? 'Acciones de Gestión' : 'Monitoreo') }}</th>
+                            <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">{{ $isCiudadano ? 'Monitoreo' : ($isSerenazgo ? 'Acciones de Gestión' : 'Monitoreo') }}</th>
                         </tr>
                     </thead>
                     <tbody class="bg-white divide-y divide-gray-200">
@@ -500,15 +497,6 @@
                             @elseif($isSerenazgo)
                                 <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">{{ $incidencia->tipoIncidencia ? $incidencia->tipoIncidencia->nombre : 'N/A' }}</td>
                                 <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">{{ $incidencia->fecha_asignacion ? $incidencia->fecha_asignacion->setTimezone('America/Lima')->format('d/m/Y h:i A') : 'Pendiente' }}</td>
-                                <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">
-                                    @php
-                                        $inicio = $incidencia->fecha_asignacion ?? $incidencia->fecha_registro ?? $incidencia->created_at;
-                                        $fin = now();
-                                        $minutos = $inicio ? $inicio->diffInMinutes($fin) : 0;
-                                        $tiempoEnCola = \App\Models\Incidencia::formatDuracionLegible($minutos);
-                                    @endphp
-                                    {{ $tiempoEnCola }}
-                                </td>
                                 <td class="px-4 py-4 whitespace-nowrap">
                                     <div class="text-sm text-gray-900 font-medium">
                                         @if($incidencia->latitud && $incidencia->longitud)

@@ -138,19 +138,19 @@ class DashboardController extends Controller
         } else {
             // Serenazgo - Panel Operativo de Atención
             $query = Incidencia::with(['tipoIncidencia', 'usuario', 'asignaciones.unidad'])
-                ->whereIn('estado', ['asignado', 'en_proceso', 'pendiente', 'atendido', 'cerrado']);
+                ->whereHas('asignaciones');
 
-            // Filtro: Estado Operativo
-            if ($request->filled('estado_op')) {
-                $estadoMap = [
-                    'pendiente_atencion' => 'asignado',
-                    'en_desplazamiento'  => 'en_proceso',
-                    'en_intervencion'    => 'en_proceso',
-                    'atendida'           => 'atendido',
-                    'cerrada'            => 'cerrado',
-                ];
-                $estadoDB = $estadoMap[$request->estado_op] ?? $request->estado_op;
-                $query->where('estado', $estadoDB);
+            // Filtro: Estado
+            if ($request->filled('estado')) {
+                if ($request->estado === 'pendiente') {
+                    $query->whereIn('estado', ['asignado', 'en_proceso']);
+                } elseif ($request->estado === 'en_proceso') {
+                    $query->where('estado', 'en_proceso');
+                } elseif ($request->estado === 'atendido') {
+                    $query->whereIn('estado', ['atendido', 'cerrado']);
+                } else {
+                    $query->where('estado', $request->estado);
+                }
             }
 
             // Filtro: Nivel de Urgencia (prioridad)
@@ -193,10 +193,18 @@ class DashboardController extends Controller
 
             $incidenciasRecientes = $query->latest()->paginate(5)->withQueryString();
 
-            $totalIncidencias = Incidencia::whereHas('asignaciones')->count();
-            $incidenciasActivas = Incidencia::whereIn('estado', ['asignado', 'en_proceso'])->count();
-            $incidenciasAsignadas = Incidencia::where('estado', 'asignado')->count();
-            $incidenciasCerradas = Incidencia::whereIn('estado', ['atendido', 'cerrado'])->count();
+            $totalIncidencias = Incidencia::whereHas('asignaciones', function ($q) {
+                $q->where('unidad_id', auth()->user()->unidad_id);
+            })->count();
+            $incidenciasActivas = Incidencia::whereHas('asignaciones', function ($q) {
+                $q->where('unidad_id', auth()->user()->unidad_id);
+            })->whereIn('estado', ['asignado', 'en_proceso'])->count(); // Pendientes
+            $incidenciasAsignadas = Incidencia::whereHas('asignaciones', function ($q) {
+                $q->where('unidad_id', auth()->user()->unidad_id);
+            })->where('estado', 'en_proceso')->count(); // En Intervención
+            $incidenciasCerradas = Incidencia::whereHas('asignaciones', function ($q) {
+                $q->where('unidad_id', auth()->user()->unidad_id);
+            })->whereIn('estado', ['atendido', 'cerrado'])->count(); // Atendidas Hoy
 
             $unidades = Unidad::where('disponible', true)->get();
             $unidadesDisponibles = $unidades->count();
