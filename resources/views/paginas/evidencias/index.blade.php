@@ -5,8 +5,8 @@
     <div class="mb-8">
         <div class="flex justify-between items-center">
             <div>
-                <h1 class="text-3xl font-bold text-gray-900">Gestión de Evidencias</h1>
-                <p class="mt-2 text-gray-600">Gestione todas las evidencias de las intervenciones asignadas a sus unidades</p>
+                <h1 class="text-3xl font-bold text-gray-900">Registro de Evidencias de Intervención</h1>
+                <p class="mt-2 text-gray-600">Documente y gestione las evidencias generadas durante la atención de incidencias asignadas a su unidad.</p>
             </div>
             <a href="{{ route('dashboard') }}" class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
                 <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -19,7 +19,8 @@
 
     <div class="bg-white shadow overflow-hidden sm:rounded-lg">
         <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
-            <h3 class="text-lg leading-6 font-medium text-gray-900">Evidencias de Intervenciones</h3>
+            <h3 class="text-lg leading-6 font-medium text-gray-900">Evidencias de Intervenciones en Campo</h3>
+            <p class="mt-1 text-sm text-gray-500">Listado de incidencias asignadas con su estado operativo y registro de evidencias.</p>
         </div>
         <div class="px-4 py-5 sm:p-6">
             <div class="overflow-x-auto">
