@@ -222,8 +222,8 @@ class DashboardController extends Controller
                     $q->where('unidad_id', $userUnitId)->where('estado_actual', 'en_proceso');
                 })->count(); // En Intervención
                 $incidenciasCerradas = Incidencia::whereHas('asignaciones', function ($q) use ($userUnitId) {
-                    $q->where('unidad_id', $userUnitId)->whereIn('estado_actual', ['finalizado', 'atendido']);
-                })->whereDate('fecha_cierre', today())->count(); // Atendidas Hoy
+                    $q->where('unidad_id', $userUnitId)->whereIn('estado_actual', ['finalizado', 'atendido', 'cerrado']);
+                })->count(); // Atendidas Hoy
             }
 
             $unidades = Unidad::where('disponible', true)->get();
