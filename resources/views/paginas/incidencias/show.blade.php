@@ -322,7 +322,7 @@
                         <tr>
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $asignacion->unidad->nombre ?? 'No registrado' }}</td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $asignacion->usuario->name ?? $asignacion->usuario->nombres ?? 'No registrado' }}</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $asignacion->fecha_asignacion->format('d/m/Y H:i') }}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $asignacion->fecha_asignacion->format('d/m/Y h.i A') }}</td>
                             <td class="px-6 py-4 whitespace-nowrap">
                                 <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">
                                     @if($asignacion->estado_actual == 'asignado')
@@ -391,19 +391,21 @@
             </div>
 
             @if($incidencia->evidencias->count() > 0)
-                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-4">
                     @foreach($incidencia->evidencias as $evidencia)
                     <div class="border rounded-lg overflow-hidden hover:shadow-lg transition-shadow cursor-pointer" onclick="openMediaModal('{{ asset('storage/' . $evidencia->ruta_archivo) }}', '{{ $evidencia->tipo }}', '{{ $evidencia->descripcion }}')">
                         <div class="aspect-w-16 aspect-h-12 bg-gray-100">
                             @if(in_array($evidencia->tipo, ['foto']))
                                 @if($evidencia->ruta_archivo)
-                                    <img src="{{ asset('storage/' . $evidencia->ruta_archivo) }}" alt="{{ $evidencia->descripcion }}" class="w-full h-48 object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                                    <div class="w-full h-48 flex items-center justify-center bg-gray-200 hidden">
-                                        <div class="text-center">
-                                            <svg class="h-12 w-12 text-gray-400 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-                                            </svg>
-                                            <p class="text-xs text-gray-500 mt-1">Archivo no encontrado</p>
+                                    <div class="w-full flex justify-center bg-gray-100">
+                                        <img src="{{ asset('storage/' . $evidencia->ruta_archivo) }}" alt="{{ $evidencia->descripcion }}" class="max-w-full max-h-96 object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                        <div class="w-full h-96 flex items-center justify-center bg-gray-200 hidden">
+                                            <div class="text-center">
+                                                <svg class="h-12 w-12 text-gray-400 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                                                </svg>
+                                                <p class="text-xs text-gray-500 mt-1">Archivo no encontrado</p>
+                                            </div>
                                         </div>
                                     </div>
                                 @else
@@ -462,8 +464,16 @@
                         </div>
                         <div class="p-4">
                             <div class="flex items-center justify-between">
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800 capitalize">
-                                    {{ $evidencia->tipo }}
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                                    @if($evidencia->tipo == 'foto')
+                                        Registro Fotográfico
+                                    @elseif($evidencia->tipo == 'video')
+                                        Evidencia Videográfica
+                                    @elseif($evidencia->tipo == 'audio')
+                                        Grabación de Audio
+                                    @else
+                                        {{ ucfirst($evidencia->tipo) }}
+                                    @endif
                                 </span>
                                 <span class="text-xs text-gray-500">{{ $evidencia->created_at->format('d/m/Y') }}</span>
                             </div>
