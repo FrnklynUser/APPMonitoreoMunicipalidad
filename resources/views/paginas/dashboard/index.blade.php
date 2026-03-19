@@ -704,41 +704,4 @@ function finalizarIntervencion(incidenciaId) {
 
 </script>
 
-
-
-<script>
-// Global toggle for Serenazgo custom date range
-function toggleRangoSerenazgo(value) {
-    const rango = document.getElementById('rangoPersonalizadoSerenazgo');
-    if (rango) rango.classList.toggle('hidden', value !== 'personalizado');
-}
-
-document.addEventListener('DOMContentLoaded', function() {
-    @if($isCiudadano)
-    // Mostrar/ocultar rango de fechas personalizado (ciudadano)
-    var fechaSelect = document.getElementById('fecha');
-    var rangoPersonalizado = document.getElementById('rangoPersonalizado');
-    if (fechaSelect && rangoPersonalizado) {
-        function toggleRangoPersonalizado() {
-            rangoPersonalizado.classList.toggle('hidden', fechaSelect.value !== 'personalizado');
-        }
-        fechaSelect.addEventListener('change', toggleRangoPersonalizado);
-        toggleRangoPersonalizado();
-    }
-    @endif
-
-    @if($isControlMunicipal)
-    // Mostrar/ocultar rango de fechas personalizado (control municipal)
-    var fechaSelectCM = document.getElementById('fecha');
-    var rangoPersonalizadoCM = document.getElementById('rangoPersonalizado');
-    if (fechaSelectCM && rangoPersonalizadoCM) {
-        function toggleRangoPersonalizadoCM() {
-            rangoPersonalizadoCM.classList.toggle('hidden', fechaSelectCM.value !== 'personalizado');
-        }
-        fechaSelectCM.addEventListener('change', toggleRangoPersonalizadoCM);
-        toggleRangoPersonalizadoCM();
-    }
-    @endif
-});
-</script>
 @endsection

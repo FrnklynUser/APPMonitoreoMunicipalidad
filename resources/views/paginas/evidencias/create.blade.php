@@ -7,95 +7,103 @@
         <p class="mt-2 text-gray-600">Adjunte material que respalde la atención realizada en campo.</p>
     </div>
 
-    <div class="bg-white shadow overflow-hidden sm:rounded-lg p-6">
-        <form action="{{ route('serenazgo.evidencias.store') }}" method="POST" enctype="multipart/form-data">
-            @csrf
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                <!-- Incident -->
-                <div>
-                    <label for="incidencia_id" class="block text-sm font-medium text-gray-700">Incidente</label>
-                    <select name="incidencia_id" id="incidencia_id" required class="mt-1 block w-full pl-3 pr-10 py-3 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 rounded-md">
-                        <option value="">Seleccione un incidente...</option>
-                        @forelse($incidencias as $incidencia)
-                            <option value="{{ $incidencia->id }}" {{ (isset($incidenciaIdSeleccionada) && $incidenciaIdSeleccionada == $incidencia->id) ? 'selected' : '' }}>
-                                {{ $incidencia->codigo_incidencia }} - {{ $incidencia->tipoIncidencia->nombre ?? 'N/A' }}
-                            </option>
-                        @empty
-                            <option value="">No hay incidencias disponibles</option>
-                        @endforelse
-                    </select>
-                    @error('incidencia_id')
-                        <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                    @enderror
-                </div>
+    <form action="{{ route('serenazgo.evidencias.store') }}" method="POST" enctype="multipart/form-data">
+        @csrf
 
-                <!-- Type -->
-                <div>
-                    <label for="tipo" class="block text-sm font-medium text-gray-700">Tipo de Evidencia</label>
-                    <select name="tipo" id="tipo" required class="mt-1 block w-full pl-3 pr-10 py-3 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 rounded-md">
-                        <option value="">Seleccione...</option>
-                        <option value="foto">Foto</option>
-                        <option value="video">Video</option>
-                        <option value="audio">Audio</option>
-                        <option value="nota">Nota</option>
-                    </select>
-                    @error('tipo')
-                        <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                    @enderror
-                </div>
-
-                <!-- Description -->
-                <div class="md:col-span-2">
-                    <label for="descripcion" class="block text-sm font-medium text-gray-700">
-                        Descripción 
-                        <span class="text-xs text-gray-500 font-normal">(mínimo 10 caracteres)</span>
-                    </label>
-                    <textarea name="descripcion" id="descripcion" rows="4" required minlength="10" placeholder="Describa brevemente la evidencia, incluya detalles relevantes sobre lo que se observa o escucha en el contenido multimedia" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-3 px-4">{{ old('descripcion') }}</textarea>
-                    <p class="mt-1 text-xs text-gray-500" id="descripcion-contador">0 caracteres (mínimo 10)</p>
-                    @error('descripcion')
-                        <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                    @enderror
-                </div>
-
-                <!-- File Upload Section -->
-                <div class="md:col-span-2 space-y-6">
-                    
-                    <!-- File Preview Section -->
-                    <div id="file-preview-container" class="hidden">
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Vista Previa del Archivo</label>
-                        <div id="file-preview" class="border-2 border-gray-200 rounded-lg p-4 bg-gray-50">
-                            <!-- Preview content will be inserted here -->
-                        </div>
-                    </div>
-
-                    <!-- File Upload (Required except for nota type) -->
-                    <div id="archivo-section">
-                        <label for="archivo" class="block text-sm font-medium text-gray-700">Archivo de Evidencia</label>
-                        <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md">
-                            <div class="space-y-1 text-center">
-                                <svg class="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48">
-                                    <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                                </svg>
-                                <div class="flex text-sm text-gray-600">
-                                    <label for="archivo" class="relative cursor-pointer bg-white rounded-md font-medium text-blue-600 hover:text-blue-500 focus-within:outline-none">
-                                        <span id="archivo-label-text">Seleccionar archivo</span>
-                                        <input id="archivo" name="archivo" type="file" class="sr-only" onchange="handleFileSelect(this)">
-                                    </label>
-                                    <p class="pl-1">o arrastre y suelte aquí</p>
-                                </div>
-                                <p class="text-xs text-gray-500" id="archivo-hint">Seleccione el tipo de evidencia primero</p>
-                            </div>
-                        </div>
-                        @error('archivo')
+        <!-- Section 1: Evidence Registration -->
+        <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-6">
+            <div class="px-6 py-5 sm:px-8 border-b border-gray-200">
+                <h3 class="text-xl leading-6 font-bold text-gray-900">
+                    SECCIÓN 1: REGISTRO DE EVIDENCIA
+                </h3>
+                <p class="mt-1 text-sm text-gray-500">Información y material probatorio de la intervención realizada</p>
+            </div>
+            <div class="px-6 py-6 sm:p-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <!-- Incident -->
+                    <div>
+                        <label for="incidencia_id" class="block text-sm font-medium text-gray-700"><strong>Incidente <span class="text-red-500">*</span></strong></label>
+                        <select name="incidencia_id" id="incidencia_id" required class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 rounded-md">
+                            <option value="">Seleccione un incidente...</option>
+                            @forelse($incidencias as $incidencia)
+                                <option value="{{ $incidencia->id }}" {{ (isset($incidenciaIdSeleccionada) && $incidenciaIdSeleccionada == $incidencia->id) ? 'selected' : '' }}>
+                                    {{ $incidencia->codigo_incidencia }} - {{ $incidencia->tipoIncidencia->nombre ?? 'N/A' }}
+                                </option>
+                            @empty
+                                <option value="">No hay incidencias disponibles</option>
+                            @endforelse
+                        </select>
+                        @error('incidencia_id')
                             <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
                         @enderror
                     </div>
-                </div>
-            </div>
 
-            <!-- Submit Button -->
-            <div class="flex justify-end space-x-3 mb-6">
+                    <!-- Type -->
+                    <div>
+                        <label for="tipo" class="block text-sm font-medium text-gray-700"><strong>Tipo de Evidencia <span class="text-red-500">*</span></strong></label>
+                        <select name="tipo" id="tipo" required class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 rounded-md">
+                            <option value="">Seleccione...</option>
+                            <option value="foto">Foto</option>
+                            <option value="video">Video</option>
+                            <option value="audio">Audio</option>
+                            <option value="nota">Nota</option>
+                        </select>
+                        @error('tipo')
+                            <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <!-- Description -->
+                    <div class="md:col-span-2">
+                        <label for="descripcion" class="block text-sm font-medium text-gray-700">
+                            <strong>Descripción <span class="text-red-500">*</span></strong>
+                            <span class="text-xs text-gray-500 font-normal">(mínimo 10 caracteres)</span>
+                        </label>
+                        <textarea name="descripcion" id="descripcion" rows="4" required minlength="10" placeholder="Describa brevemente la evidencia, incluya detalles relevantes sobre lo que se observa o escucha en el contenido multimedia" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-base py-2 px-3">{{ old('descripcion') }}</textarea>
+                        <p class="mt-1 text-xs text-gray-500" id="descripcion-contador">0 caracteres (mínimo 10)</p>
+                        @error('descripcion')
+                            <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <!-- File Upload Section -->
+                    <div class="md:col-span-2 space-y-6">
+
+                        <!-- File Preview Section -->
+                        <div id="file-preview-container" class="hidden">
+                            <label class="block text-sm font-medium text-gray-700 mb-2"><strong>Vista Previa del Archivo</strong></label>
+                            <div id="file-preview" class="border-2 border-gray-200 rounded-lg p-4 bg-gray-50">
+                                <!-- Preview content will be inserted here -->
+                            </div>
+                        </div>
+
+                        <!-- File Upload (Required except for nota type) -->
+                        <div id="archivo-section">
+                            <label for="archivo" class="block text-sm font-medium text-gray-700"><strong>Archivo de Evidencia</strong></label>
+                            <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md">
+                                <div class="space-y-1 text-center">
+                                    <svg class="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48">
+                                        <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                    <div class="flex text-sm text-gray-600">
+                                        <label for="archivo" class="relative cursor-pointer bg-white rounded-md font-medium text-blue-600 hover:text-blue-500 focus-within:outline-none">
+                                            <span id="archivo-label-text">Seleccionar archivo</span>
+                                            <input id="archivo" name="archivo" type="file" class="sr-only" onchange="handleFileSelect(this)">
+                                        </label>
+                                        <p class="pl-1">o arrastre y suelte aquí</p>
+                                    </div>
+                                    <p class="text-xs text-gray-500" id="archivo-hint">Seleccione el tipo de evidencia primero</p>
+                                </div>
+                            </div>
+                            @error('archivo')
+                                <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                            @enderror
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="flex justify-end space-x-3 mb-6">
                     <a href="{{ route('serenazgo.evidencias.index') }}" class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
                         Cancelar
                     </a>
@@ -104,72 +112,8 @@
                     </button>
                 </div>
             </div>
-        </form>
-
-        <!-- Citizen Data Section - Outside Form, Full Width -->
-        <div id="datos-ciudadano" class="hidden mt-6">
-            <!-- Información del Ciudadano Reportante -->
-            <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-6">
-                <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
-                    <h3 class="text-lg leading-6 font-medium text-gray-900">Información del Ciudadano Reportante</h3>
-                    <p class="mt-1 text-sm text-gray-500">Datos del ciudadano que registró el incidente</p>
-                </div>
-                <div class="px-4 py-5 sm:p-6">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div>
-                            <h4 class="text-sm font-medium text-gray-500">Código de Incidente</h4>
-                            <p id="codigo-incidencia" class="mt-1 text-sm text-gray-900 font-medium">-</p>
-                        </div>
-                        <div>
-                            <h4 class="text-sm font-medium text-gray-500">Fecha de Registro</h4>
-                            <p id="fecha-registro" class="mt-1 text-sm text-gray-900">-</p>
-                        </div>
-                        <div>
-                            <h4 class="text-sm font-medium text-gray-500">Nombre del Ciudadano</h4>
-                            <p id="nombre-ciudadano" class="mt-1 text-sm text-gray-900">-</p>
-                        </div>
-                        <div>
-                            <h4 class="text-sm font-medium text-gray-500">Email del Ciudadano</h4>
-                            <p id="email-ciudadano" class="mt-1 text-sm text-gray-900">-</p>
-                        </div>
-                        <div class="md:col-span-2">
-                            <h4 class="text-sm font-medium text-gray-500">Detalles del incidente reportado</h4>
-                            <p id="descripcion-incidencia" class="mt-1 text-sm text-gray-900">-</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Ubicación GPS del Incidente -->
-            <div class="bg-white shadow overflow-hidden sm:rounded-lg">
-                <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
-                    <h3 class="text-lg leading-6 font-medium text-gray-900">Ubicación GPS del Incidente</h3>
-                </div>
-                <div class="px-4 py-5 sm:p-6">
-                    <!-- GPS Coordinates -->
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-                        <div>
-                            <h4 class="text-sm font-medium text-gray-500">Latitud</h4>
-                            <p id="latitud" class="mt-1 text-sm text-gray-900 font-mono">-</p>
-                        </div>
-                        <div>
-                            <h4 class="text-sm font-medium text-gray-500">Longitud</h4>
-                            <p id="longitud" class="mt-1 text-sm text-gray-900 font-mono">-</p>
-                        </div>
-                        <div>
-                            <h4 class="text-sm font-medium text-gray-500">Precisión GPS</h4>
-                            <p id="precision-gps" class="mt-1 text-sm text-gray-900">-</p>
-                        </div>
-                    </div>
-                    <!-- Map -->
-                    <div id="mapa-container" class="hidden">
-                        <h4 class="text-sm font-medium text-gray-500 mb-3">Visualización en Mapa</h4>
-                        <div id="mapa-incidente" style="height: 300px; width: 100%; border-radius: 0.5rem; border: 1px solid #e5e7eb;"></div>
-                    </div>
-                </div>
-            </div>
         </div>
-    </div>
+    </form>
 </div>
 
 <script>
