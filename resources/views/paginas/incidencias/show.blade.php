@@ -91,7 +91,7 @@
             <h3 class="text-xl leading-6 font-bold text-gray-900">
                 SECCIÓN 2: ESTADO DE SEGUIMIENTO
             </h3>
-            <p class="mt-1 text-sm text-gray-500">Localización geográfica del incidente</p>
+            <p class="mt-1 text-sm text-gray-500">Situación de la Intervención en Tiempo Real</p>
         </div>
         <div class="px-4 py-5 sm:p-6">
             {{-- Cronómetro: tiempo transcurrido desde el reporte --}}
@@ -168,7 +168,7 @@
 
             {{-- Timeline visual (pasos) --}}
             <div class="relative">
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="flex flex-col sm:flex-row gap-4 sm:gap-6">
                     @php
                         $paso1 = true;
                         $paso2 = $incidencia->asignaciones->isNotEmpty();
@@ -184,7 +184,7 @@
                             @endif
                         </div>
                         <p class="text-sm font-semibold text-gray-900 uppercase mb-2">Registro</p>
-                        <p class="text-sm text-gray-600">{{ $incidencia->fecha_registro ? $incidencia->fecha_registro->format('d/m/Y H:i') : '—' }}</p>
+                        <p class="text-sm text-gray-600">{{ $incidencia->fecha_registro ? $incidencia->fecha_registro->format('d/m/Y h.i A') : '—' }}</p>
                     </div>
                     <div class="bg-white border border-gray-200 rounded-lg p-6 text-center shadow-sm hover:shadow-md transition-shadow">
                         <div class="inline-flex items-center justify-center w-16 h-16 rounded-full mb-4 {{ $paso2 ? 'bg-green-100 text-green-700' : ($paso1 ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-400') }}">
@@ -197,7 +197,7 @@
                         <p class="text-sm font-semibold text-gray-900 uppercase mb-2">Asignación</p>
                         <p class="text-sm text-gray-600">
                             @if($incidencia->asignaciones->first())
-                                {{ $incidencia->asignaciones->first()->fecha_asignacion->format('d/m/Y H:i') }}
+                                {{ $incidencia->asignaciones->first()->fecha_asignacion->format('d/m/Y h.i A') }}
                             @else
                                 Sin respuesta
                             @endif
@@ -227,31 +227,6 @@
                     </div>
                 </div>
             </div>
-
-            @if($incidencia->asignaciones->count() > 0)
-            <div class="mt-8 pt-6 border-t border-gray-200">
-                <h4 class="text-sm font-semibold text-gray-900 mb-4">Historial de asignaciones</h4>
-                <ul class="space-y-0">
-                    @foreach($incidencia->asignaciones->sortBy('fecha_asignacion') as $asignacion)
-                    <li class="flex gap-4 pb-4 last:pb-0">
-                        <div class="flex-shrink-0 w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center">
-                            <svg class="w-5 h-5 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
-                            </svg>
-                        </div>
-                        <div class="flex-1 min-w-0">
-                            <p class="font-medium text-gray-900 whitespace-nowrap">{{ $asignacion->unidad->nombre ?? 'Unidad no especificada' }}</p>
-                            <p class="text-sm text-gray-500 mt-0.5 whitespace-nowrap">
-                                {{ $asignacion->fecha_asignacion->format('d/m/Y H:i') }}
-                                · Por {{ $asignacion->usuario->name ?? $asignacion->usuario->nombres ?? 'sistema' }}
-                            </p>
-                            <span class="inline-block mt-2 px-2.5 py-0.5 text-xs font-medium rounded-full bg-blue-100 text-blue-800">{{ $asignacion->estado_actual }}</span>
-                        </div>
-                    </li>
-                    @endforeach
-                </ul>
-            </div>
-            @endif
         </div>
     </div>
 

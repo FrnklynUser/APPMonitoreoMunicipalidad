@@ -20,108 +20,127 @@
     <div class="bg-white shadow overflow-hidden sm:rounded-lg">
         <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
             <h3 class="text-lg leading-6 font-medium text-gray-900">Evidencias de Intervenciones en Campo</h3>
-            <p class="mt-1 text-sm text-gray-500">Listado de incidencias asignadas con su estado operativo y registro de evidencias.</p>
+            <p class="mt-1 text-sm text-gray-500">Registro operativo de evidencias generadas durante la atención de incidencias asignadas.</p>
         </div>
         <div class="px-4 py-5 sm:p-6">
             <div class="overflow-x-auto">
                 <table class="min-w-full divide-y divide-gray-200">
                     <thead class="bg-gray-50">
                         <tr>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Incidente</th>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Estado Operativo</th>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Estado Evidencia</th>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Fecha Asignación</th>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Acciones de Gestión</th>
+                            <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">Nro. Registro</th>
+                            <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">Tipo de Incidencia</th>
+                            <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">Hora de Intervención</th>
+                            <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">Tiempo en Atención</th>
+                            <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">Estado de Evidencia</th>
+                            <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">Acciones de Gestión</th>
                         </tr>
                     </thead>
                     <tbody class="bg-white divide-y divide-gray-200">
                         @forelse($incidencias as $incidencia)
                         <tr>
-                            <td class="px-6 py-4 whitespace-nowrap">
-                                <div class="text-sm font-medium text-gray-900">{{ $incidencia->codigo_incidencia }}</div>
-                                <div class="text-sm text-gray-500">{{ $incidencia->tipoIncidencia->nombre ?? 'N/A' }}</div>
-                            </td>
-                            <td class="px-6 py-4 whitespace-nowrap">
+                            <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500 font-bold">{{ $incidencia->codigo_incidencia }}</td>
+                            <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">{{ $incidencia->tipoIncidencia->nombre ?? 'N/A' }}</td>
+                            <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">
                                 @php
-                                    $assignmentEstado = $incidencia->asignaciones->count() > 0 ? $incidencia->asignaciones->first()->estado_actual : null;
-                                    $estadoLabels = [
-                                        'asignado' => 'Asignada',
-                                        'en_proceso' => 'En Intervención',
-                                        'finalizado' => 'Finalizada',
-                                        'reasignado' => 'Reasignada',
-                                        'cancelado' => 'Cancelada',
-                                    ];
-                                    $estadoColors = [
-                                        'asignado' => 'bg-blue-100 text-blue-800',
-                                        'en_proceso' => 'bg-orange-100 text-orange-800',
-                                        'finalizado' => 'bg-green-100 text-green-800',
-                                        'reasignado' => 'bg-purple-100 text-purple-800',
-                                        'cancelado' => 'bg-red-100 text-red-800',
-                                    ];
-                                    $estadoLabel = $estadoLabels[$assignmentEstado] ?? ucfirst($assignmentEstado);
-                                    $estadoColor = $estadoColors[$assignmentEstado] ?? 'bg-gray-100 text-gray-800';
+                                    $horaIntervencion = $incidencia->fecha_llegada 
+                                        ? $incidencia->fecha_llegada->setTimezone('America/Lima') 
+                                        : ($incidencia->fecha_asignacion 
+                                            ? $incidencia->fecha_asignacion->setTimezone('America/Lima') 
+                                            : null);
+                                    
+                                    if ($horaIntervencion) {
+                                        $hora = $horaIntervencion->format('g.i');
+                                        $periodo = $horaIntervencion->format('A') === 'AM' ? 'de la Mañana' : 'de la Noche';
+                                        $horaFormateada = $hora . ' ' . $periodo;
+                                    } else {
+                                        $horaFormateada = 'Pendiente';
+                                    }
                                 @endphp
-                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full {{ $estadoColor }}">{{ $estadoLabel }}</span>
+                                <div class="flex items-center">
+                                    <svg class="w-4 h-4 mr-1 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <polyline points="12,6 12,12 16,14"></polyline>
+                                    </svg>
+                                    {{ $horaFormateada }}
+                                </div>
                             </td>
-                            <td class="px-6 py-4 whitespace-nowrap">
+                            <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">
+                                @php
+                                    $tiempos = $incidencia->getTiemposResumen();
+                                    $tiempoAtencion = $tiempos['tiempo_empleado'] ?? 'N/A';
+                                @endphp
+                                {{ $tiempoAtencion }}
+                            </td>
+                            <td class="px-4 py-4 whitespace-nowrap">
                                 @if($incidencia->evidencias->count() > 0)
-                                    <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                                        <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
-                                        </svg>
-                                        Registrada
+                                    @php
+                                        $tipoEvidencia = $incidencia->evidencias->first()->tipo;
+                                        $evidenciaIcon = '';
+                                        $evidenciaLabel = '';
+                                        $evidenciaColor = '';
+                                        if (str_contains($tipoEvidencia, 'foto')) {
+                                            $evidenciaIcon = '<svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>';
+                                            $evidenciaLabel = 'Registro Fotográfico';
+                                            $evidenciaColor = 'bg-blue-100 text-blue-800';
+                                        } elseif (str_contains($tipoEvidencia, 'video')) {
+                                            $evidenciaIcon = '<svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>';
+                                            $evidenciaLabel = 'Evidencia Videográfica';
+                                            $evidenciaColor = 'bg-purple-100 text-purple-800';
+                                        } else {
+                                            $evidenciaIcon = '<svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>';
+                                            $evidenciaLabel = 'Grabación de Audio';
+                                            $evidenciaColor = 'bg-green-100 text-green-800';
+                                        }
+                                    @endphp
+                                    <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium {{ $evidenciaColor }}">
+                                        {!! $evidenciaIcon !!} {{ $evidenciaLabel }}
                                     </span>
                                 @else
-                                    <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
-                                        <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+                                    <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+                                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2M4 13h2m8-5v2m0 0v2m0-2h2m-2 0h-2"></path>
                                         </svg>
-                                        Pendiente
+                                        Sin evidencia
                                     </span>
                                 @endif
                             </td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                                {{ $incidencia->fecha_asignacion ? $incidencia->fecha_asignacion->setTimezone('America/Lima')->format('d/m/Y H:i') : 'Pendiente' }}
-                            </td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                            <td class="px-4 py-4 whitespace-nowrap text-sm font-medium">
                                 @php
                                     $hasEvidence = $incidencia->evidencias->count() > 0;
                                     $evidencia = $hasEvidence ? $incidencia->evidencias->first() : null;
                                 @endphp
-                                @if($hasEvidence)
-                                    <a href="{{ route('serenazgo.evidencias.show', $evidencia->id) }}" class="inline-flex items-center px-3 py-1 border border-transparent text-xs font-medium rounded text-white bg-blue-600 hover:bg-blue-700">
-                                        <svg class="w-3 h-3 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.543 7-1.274 4.057-5.064 7-9.543 7-4.477 0-8.268-2.943-9.543-7z"></path>
-                                        </svg>
-                                        Verificar Hallazgos
-                                    </a>
-                                    <button onclick="anularEvidencia({{ $evidencia->id }})" class="inline-flex items-center px-3 py-1 border border-transparent text-xs font-medium rounded text-white bg-red-600 hover:bg-red-700 ml-3">
-                                        <svg class="w-3 h-3 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                                        </svg>
-                                        Anular
-                                    </button>
-                                @else
-                                    <a href="{{ route('serenazgo.evidencias.create', ['incidencia_id' => $incidencia->id]) }}" class="inline-flex items-center px-3 py-1 border border-transparent text-xs font-medium rounded text-white bg-blue-600 hover:bg-blue-700">
-                                        <svg class="w-3 h-3 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                                        </svg>
-                                        Reportar Hallazgo
-                                    </a>
-                                @endif
+                                <div class="flex flex-col sm:flex-row sm:space-x-2 space-y-1 sm:space-y-0">
+                                    @if($hasEvidence)
+                                        <div class="flex flex-col sm:flex-row sm:space-x-2 space-y-1 sm:space-y-0">
+                                            <a href="{{ route('serenazgo.evidencias.show', $evidencia->id) }}" class="inline-flex items-center px-2 py-1 text-xs font-medium text-blue-600 bg-blue-50 border border-blue-200 rounded hover:bg-blue-100 transition-colors">
+                                                <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.543 7-1.274 4.057-5.064 7-9.543 7-4.477 0-8.268-2.943-9.543-7z"></path>
+                                                </svg>
+                                                Visualizar
+                                            </a>
+                                            <button type="button" onclick="anularEvidencia({{ $evidencia->id }})" class="inline-flex items-center px-2 py-1 text-xs font-medium text-red-600 bg-red-50 border border-red-200 rounded hover:bg-red-100 transition-colors">
+                                                <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                                </svg>
+                                                Anular
+                                            </button>
+                                        </div>
+                                    @else
+                                        <a href="{{ route('serenazgo.evidencias.create', ['incidencia_id' => $incidencia->id]) }}" class="inline-flex items-center px-3 py-1 text-xs font-medium text-green-600 bg-green-50 border border-green-200 rounded hover:bg-green-100 transition-colors">
+                                            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                                            </svg>
+                                            Registrar Evidencia
+                                        </a>
+                                    @endif
+                                </div>
                             </td>
                         </tr>
                         @empty
                         <tr>
-                            <td colspan="5" class="px-6 py-4 text-center text-sm text-gray-500">
-                                <div class="flex flex-col items-center">
-                                    <svg class="w-12 h-12 text-gray-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                                    </svg>
-                                    <p class="text-sm font-medium text-gray-500">No hay incidencias asignadas a sus unidades.</p>
-                                </div>
+                            <td colspan="6" class="px-4 py-4 text-center text-sm text-gray-500">
+                                No hay incidencias registradas aún.
                             </td>
                         </tr>
                         @endforelse
