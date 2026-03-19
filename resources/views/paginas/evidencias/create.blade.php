@@ -43,13 +43,12 @@
 
                     <!-- Type -->
                     <div>
-                        <label for="tipo" class="block text-sm font-medium text-gray-700"><strong>Tipo de Evidencia <span class="text-red-500">*</span></strong></label>
+                        <label for="tipo" class="block text-sm font-medium text-gray-700"><strong>Formato del Sustento <span class="text-red-500">*</span></strong></label>
                         <select name="tipo" id="tipo" required class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 rounded-md">
                             <option value="">Seleccione...</option>
-                            <option value="foto">Foto</option>
-                            <option value="video">Video</option>
-                            <option value="audio">Audio</option>
-                            <option value="nota">Nota</option>
+                            <option value="foto">Registro Fotográfico</option>
+                            <option value="video">Evidencia Videográfica</option>
+                            <option value="audio">Grabación de Audio</option>
                         </select>
                         @error('tipo')
                             <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
@@ -135,35 +134,30 @@ document.addEventListener('DOMContentLoaded', function() {
         const archivoLabel = document.getElementById('archivo-label-text');
         const archivoHint = document.getElementById('archivo-hint');
         
-        if (tipo === 'nota') {
-            archivoSection.classList.add('hidden');
-            archivoInput.removeAttribute('required');
-        } else {
-            archivoSection.classList.remove('hidden');
-            archivoInput.setAttribute('required', 'required');
-            
-            // Update label and accept based on type
-            switch(tipo) {
-                case 'foto':
-                    archivoLabel.textContent = 'Seleccionar foto';
-                    archivoHint.textContent = 'PNG, JPG, GIF hasta 10MB';
-                    archivoInput.accept = 'image/*';
-                    break;
-                case 'video':
-                    archivoLabel.textContent = 'Seleccionar video';
-                    archivoHint.textContent = 'MP4, AVI, MOV hasta 50MB';
-                    archivoInput.accept = 'video/*';
-                    break;
-                case 'audio':
-                    archivoLabel.textContent = 'Seleccionar audio';
-                    archivoHint.textContent = 'MP3, WAV, M4A hasta 20MB';
-                    archivoInput.accept = 'audio/*';
-                    break;
-                default:
-                    archivoLabel.textContent = 'Seleccionar archivo';
-                    archivoHint.textContent = 'Seleccione el tipo de evidencia primero';
-                    archivoInput.accept = '';
-            }
+        archivoSection.classList.remove('hidden');
+        archivoInput.setAttribute('required', 'required');
+        
+        // Update label and accept based on type
+        switch(tipo) {
+            case 'foto':
+                archivoLabel.textContent = 'Seleccionar foto';
+                archivoHint.textContent = 'PNG, JPG, GIF hasta 10MB';
+                archivoInput.accept = 'image/*';
+                break;
+            case 'video':
+                archivoLabel.textContent = 'Seleccionar video';
+                archivoHint.textContent = 'MP4, AVI, MOV hasta 50MB';
+                archivoInput.accept = 'video/*';
+                break;
+            case 'audio':
+                archivoLabel.textContent = 'Seleccionar audio';
+                archivoHint.textContent = 'MP3, WAV, M4A hasta 20MB';
+                archivoInput.accept = 'audio/*';
+                break;
+            default:
+                archivoLabel.textContent = 'Seleccionar archivo';
+                archivoHint.textContent = 'Seleccione el tipo de evidencia primero';
+                archivoInput.accept = '';
         }
     });
     

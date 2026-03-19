@@ -44,7 +44,6 @@
                         <option value="foto" {{ $evidencia->tipo == 'foto' ? 'selected' : '' }}>Foto</option>
                         <option value="video" {{ $evidencia->tipo == 'video' ? 'selected' : '' }}>Video</option>
                         <option value="audio" {{ $evidencia->tipo == 'audio' ? 'selected' : '' }}>Audio</option>
-                        <option value="nota" {{ $evidencia->tipo == 'nota' ? 'selected' : '' }}>Nota</option>
                     </select>
                     @error('tipo')
                         <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
