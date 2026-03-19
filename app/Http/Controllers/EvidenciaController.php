@@ -18,17 +18,24 @@ class EvidenciaController extends Controller
     {
         $this->authorize('viewAny', Evidencia::class);
         $user = Auth::user();
-        
+
         // Only serenazgo users can access evidence
         if ($user->rol !== 'serenazgo') {
             abort(403, 'Acceso no autorizado');
         }
-        
+
         $unidadIds = Unidad::where('usuario_id', $user->id)->pluck('id');
-        $evidencias = Evidencia::whereHas('incidencia.asignaciones', function($query) use ($unidadIds) {
-            $query->whereIn('unidad_id', $unidadIds);
-        })->with(['incidencia.tipoIncidencia'])->latest()->paginate(5);
-        return view('paginas.evidencias.index', compact('evidencias'));
+
+        // Show ALL incidents assigned to user's units with evidence status
+        $incidencias = Incidencia::select('incidencias.*')
+            ->whereHas('asignaciones', function($query) use ($unidadIds) {
+                $query->whereIn('unidad_id', $unidadIds);
+            })
+            ->with(['tipoIncidencia', 'asignaciones', 'evidencias'])
+            ->orderBy('fecha_registro', 'desc')
+            ->paginate(10);
+
+        return view('paginas.evidencias.index', compact('incidencias'));
     }
 
     /**
@@ -89,8 +96,13 @@ class EvidenciaController extends Controller
             'archivo' => 'nullable|file|max:10240', // Max 10MB
         ]);
 
-        // Validar que la incidencia esté asignada a una unidad del usuario serenazgo
-        $incidencia = Incidencia::find($request->incidencia_id);
+        // Check if evidence already exists for this incident
+        $existingEvidence = Evidencia::where('incidencia_id', $request->incidencia_id)->exists();
+        if ($existingEvidence) {
+            return redirect()->back()
+                ->withErrors(['incidencia_id' => 'Ya existe evidencia registrada para esta incidencia. No se permiten registros duplicados.'])
+                ->withInput();
+        }
         $user = Auth::user();
         $unidadIds = Unidad::where('usuario_id', $user->id)->pluck('id');
         
