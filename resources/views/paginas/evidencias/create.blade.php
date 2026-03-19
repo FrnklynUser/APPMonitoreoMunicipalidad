@@ -23,7 +23,7 @@
                     <!-- Incident -->
                     <div>
                         <label for="incidencia_id" class="block text-sm font-medium text-gray-700"><strong>Incidente <span class="text-red-500">*</span></strong></label>
-                        <select name="incidencia_id" id="incidencia_id" required class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 rounded-md">
+                        <select name="incidencia_id" id="incidencia_id" required {{ isset($incidenciaIdSeleccionada) ? 'disabled' : '' }} class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 rounded-md {{ isset($incidenciaIdSeleccionada) ? 'bg-gray-50 text-gray-900 cursor-not-allowed' : '' }}">
                             <option value="">Seleccione un incidente...</option>
                             @forelse($incidencias as $incidencia)
                                 <option value="{{ $incidencia->id }}" {{ (isset($incidenciaIdSeleccionada) && $incidenciaIdSeleccionada == $incidencia->id) ? 'selected' : '' }}>
@@ -33,6 +33,9 @@
                                 <option value="">No hay incidencias disponibles</option>
                             @endforelse
                         </select>
+                        @if(isset($incidenciaIdSeleccionada))
+                            <input type="hidden" name="incidencia_id" value="{{ $incidenciaIdSeleccionada }}">
+                        @endif
                         @error('incidencia_id')
                             <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
                         @enderror
