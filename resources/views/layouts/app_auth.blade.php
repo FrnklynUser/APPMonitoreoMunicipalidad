@@ -31,6 +31,7 @@
                                     @can('viewAny', App\Models\Asignacion::class)
                                     <a href="{{ route('control-municipal.asignaciones.index') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Asignaciones</a>
                                     @endcan
+                                    <a href="{{ route('control-municipal.usuarios.index') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Gestión de Usuarios</a>
                                     @endif
                                     
                                     @if(auth()->user()->rol === 'serenazgo')
@@ -76,6 +77,7 @@
                         @can('viewAny', App\Models\Asignacion::class)
                         <a href="{{ route('control-municipal.asignaciones.index') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Asignaciones</a>
                         @endcan
+                        <a href="{{ route('control-municipal.usuarios.index') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Gestión de Usuarios</a>
                         @endif
                         
                         @if(auth()->user()->rol === 'serenazgo')

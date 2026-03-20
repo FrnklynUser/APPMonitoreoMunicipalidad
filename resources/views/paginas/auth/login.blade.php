@@ -123,7 +123,7 @@
                         >
                         <span class="ml-3 text-sm text-gray-600 font-medium group-hover:text-indigo-600 transition-colors">Recordarme</span>
                     </label>
-                    <a href="#" class="text-sm text-indigo-600 hover:text-indigo-800 font-semibold hover:underline transition-all duration-200">
+                    <a href="{{ route('password.request') }}" class="text-sm text-indigo-600 hover:text-indigo-800 font-semibold hover:underline transition-all duration-200">
                         ¿Olvidaste tu contraseña?
                     </a>
                 </div>

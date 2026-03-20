@@ -25,6 +25,12 @@ Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 Route::get('/register', [RegisterController::class, 'showRegistrationForm'])->name('register');
 Route::post('/register', [RegisterController::class, 'register'])->name('register.submit');
 
+// Recuperación de Contraseña
+Route::get('/forgot-password', [App\Http\Controllers\Auth\PasswordResetController::class, 'showLinkRequestForm'])->name('password.request');
+Route::post('/forgot-password', [App\Http\Controllers\Auth\PasswordResetController::class, 'sendResetLinkEmail'])->name('password.email');
+Route::get('/reset-password/{token}', [App\Http\Controllers\Auth\PasswordResetController::class, 'showResetForm'])->name('password.reset');
+Route::post('/reset-password', [App\Http\Controllers\Auth\PasswordResetController::class, 'reset'])->name('password.update');
+
 // Rutas protegidas
 Route::middleware(['auth'])->group(function () {
     Route::get('/dashboard', [App\Http\Controllers\DashboardController::class, 'index'])->name('dashboard');
@@ -51,6 +57,18 @@ Route::middleware(['auth'])->group(function () {
             'update' => 'control-municipal.asignaciones.update',
             'destroy' => 'control-municipal.asignaciones.destroy',
         ])->parameters(['asignaciones' => 'asignacion']);
+        
+        // Rutas de Gestión de Usuarios para Control Municipal
+        Route::resource('usuarios', App\Http\Controllers\UsuarioController::class)->names([
+            'index' => 'control-municipal.usuarios.index',
+            'create' => 'control-municipal.usuarios.create',
+            'store' => 'control-municipal.usuarios.store',
+            'show' => 'control-municipal.usuarios.show',
+            'edit' => 'control-municipal.usuarios.edit',
+            'update' => 'control-municipal.usuarios.update',
+            'destroy' => 'control-municipal.usuarios.destroy',
+        ]);
+        
         Route::get('/incidencias', [App\Http\Controllers\IncidenciaController::class, 'index'])->name('control-municipal.incidencias.index');
         Route::get('/incidencias/{incidencia}', [App\Http\Controllers\IncidenciaController::class, 'show'])->name('control-municipal.incidencias.show');
         Route::get('/incidencias/{incidencia}/edit', [App\Http\Controllers\IncidenciaController::class, 'edit'])->name('control-municipal.incidencias.edit');
