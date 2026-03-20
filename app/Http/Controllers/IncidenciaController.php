@@ -27,7 +27,7 @@ class IncidenciaController extends Controller
             $incidencias = Incidencia::where('usuario_id', $user->id)
                 ->with(['tipoIncidencia', 'usuario', 'asignaciones.unidad'])
                 ->latest()
-                ->paginate(5);
+                ->paginate(10);
             return view('paginas.incidencias.index', compact('incidencias'));
         } elseif ($user->rol === 'control_municipal') {
             // Control municipal can see all incidents with real-time data and management filters
@@ -71,7 +71,7 @@ class IncidenciaController extends Controller
             // For the map, we want more markers than the paginated table (top 50 filtered)
             $incidenciasMapa = (clone $query)->latest()->take(50)->get();
 
-            $incidencias = $query->latest()->paginate(5)->withQueryString();
+            $incidencias = $query->latest()->paginate(10)->withQueryString();
             
             // Get incident counts for statistics cards (ignoring filters for overall status)
             $counts = [
@@ -110,12 +110,12 @@ class IncidenciaController extends Controller
             })
             ->with(['tipoIncidencia', 'usuario', 'asignaciones.unidad'])
             ->latest()
-            ->paginate(5);
+            ->paginate(10);
             return view('paginas.incidencias.index', compact('incidencias'));
         } else {
             $incidencias = Incidencia::with(['tipoIncidencia', 'usuario', 'asignaciones.unidad'])
                 ->latest()
-                ->paginate(5);
+                ->paginate(10);
             return view('paginas.incidencias.index', compact('incidencias'));
         }
     }

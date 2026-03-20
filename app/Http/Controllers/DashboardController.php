@@ -65,7 +65,7 @@ class DashboardController extends Controller
 
             $incidenciasRecientes = $baseQuery->with(['tipoIncidencia', 'asignaciones.unidad'])
                 ->orderBy('created_at', 'desc')
-                ->paginate(5);
+                ->paginate(10);
 
             $tiposIncidencia = TipoIncidencia::orderBy('nombre')->get();
             $unidades = collect();
@@ -122,7 +122,7 @@ class DashboardController extends Controller
             }
 
             // Paginated list for dashboard
-            $incidenciasRecientes = $query->latest()->paginate(5)->withQueryString();
+            $incidenciasRecientes = $query->latest()->paginate(10)->withQueryString();
 
             $totalIncidencias = Incidencia::count();
             $incidenciasActivas = Incidencia::where('estado', 'pendiente')->count(); // Pendientes de Revisión
@@ -145,7 +145,7 @@ class DashboardController extends Controller
                 $incidenciasActivas = 0;
                 $incidenciasAsignadas = 0;
                 $incidenciasCerradas = 0;
-                $incidenciasRecientes = collect()->paginate(5);
+                $incidenciasRecientes = collect()->paginate(10);
             } else {
                 // Filter incidents by assigned unit
                 $query = Incidencia::with(['tipoIncidencia', 'asignaciones'])
@@ -209,7 +209,7 @@ class DashboardController extends Controller
                     $query->where('zona', $request->urgencia);
                 }
 
-                $incidenciasRecientes = $query->latest()->paginate(5)->withQueryString();
+                $incidenciasRecientes = $query->latest()->paginate(10)->withQueryString();
 
                 // Calculate total counts for cards (always show overall stats, not filtered)
                 $totalIncidencias = Incidencia::whereHas('asignaciones', function ($q) use ($userUnitId) {

@@ -171,7 +171,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
                     {{-- 1. Estado Operativo --}}
                     <div>
-                        <label for="estado" class="block text-sm font-medium text-gray-700">Estado Operativo</label>
+                        <label for="estado" class="block text-sm font-medium text-gray-700">Estado Gestión</label>
                         <select name="estado" id="estado" class="custom-select mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md shadow-sm border">
                             <option value="">Todos</option>
                             <option value="asignado" {{ request('estado') == 'asignado' ? 'selected' : '' }}>Asignada</option>
@@ -260,7 +260,7 @@
                     </div>
                     <div class="ml-5 w-0 flex-1">
                         <dl>
-                            <dt class="text-sm font-medium text-gray-500 truncate">{{ $isControlMunicipal ? 'Total Registradas' : ($isSerenazgo ? 'Asignadas' : 'Total Reportadas') }}</dt>
+                            <dt class="text-sm font-medium text-gray-500 truncate">{{ $isControlMunicipal ? 'Total Registradas' : ($isSerenazgo ? 'Total Asignadas' : 'Total Reportadas') }}</dt>
                             <dd class="text-2xl font-semibold text-gray-900">{{ $totalIncidencias }}</dd>
                         </dl>
                     </div>
@@ -381,7 +381,7 @@
                                 <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">Tipo de Incidencia</th>
                                 <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">Fecha de Asignación</th>
                                 <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Área de Intervención</th>
-                                <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">Estado Operativo</th>
+                                <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">Estado de Gestión</th>
                             @endif
                             <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">{{ $isCiudadano ? 'Monitoreo' : ($isSerenazgo ? 'Monitoreo' : 'Monitoreo') }}</th>
                         </tr>
@@ -555,7 +555,7 @@
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.543 7-1.274 4.057-5.064 7-9.543 7-4.477 0-8.268-2.943-9.543-7z"></path>
                                             </svg>
-                                            Seguimiento
+                                            Visualizar
                                         </a>
 
                                         @if(in_array($incidencia->estado, ['pendiente', 'en_evaluacion']))

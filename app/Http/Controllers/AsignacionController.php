@@ -19,7 +19,7 @@ class AsignacionController extends Controller
         $user = Auth::user();
         
         // Get all incidents with their assignments
-        $incidencias = Incidencia::with(['tipoIncidencia', 'asignaciones.unidad', 'asignaciones.usuarioRegistro'])->latest()->paginate(5);
+        $incidencias = Incidencia::with(['tipoIncidencia', 'asignaciones.unidad', 'asignaciones.usuarioRegistro'])->latest()->paginate(10);
         
         return view('paginas.asignaciones.index', compact('incidencias'));
     }
