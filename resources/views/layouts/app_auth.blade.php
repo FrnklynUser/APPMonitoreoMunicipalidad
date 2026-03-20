@@ -18,7 +18,7 @@
                                 <span class="text-white font-bold text-xl">Sistema de Gestión de Incidencias</span>
                             </div>
                             <div class="hidden md:block">
-                                <div class="ml-10 flex items-baseline space-x-4">
+                                <div class="ml-4 flex items-baseline space-x-1 lg:space-x-2">
                                     <!-- Navigation Links -->
                                     <a href="{{ route('dashboard') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Menú Principal</a>
                                     
@@ -31,24 +31,29 @@
                                     @can('viewAny', App\Models\Asignacion::class)
                                     <a href="{{ route('control-municipal.asignaciones.index') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Asignaciones</a>
                                     @endcan
-                                    <a href="{{ route('control-municipal.usuarios.index') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Gestión de Usuarios</a>
+                                    <a href="{{ route('control-municipal.usuarios.index') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Gestión Usuarios</a>
                                     @endif
                                     
                                     @if(auth()->user()->rol === 'serenazgo')
                                     @can('viewAny', App\Models\Evidencia::class)
-                                    <a href="{{ route('serenazgo.evidencias.index') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Evidencias Registradas</a>
+                                    <a href="{{ route('serenazgo.evidencias.index') }}" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Evidencias</a>
                                     @endcan
                                     @endif
                                 </div>
                             </div>
                         </div>
                         <div class="hidden md:block">
-                            <div class="ml-4 flex items-center md:ml-6">
-                                <span class="text-white text-sm mr-4">Rol: {{ Str::title(str_replace('_', ' ', auth()->user()->rol)) }}</span>
-                                <span class="text-white text-sm mr-4">Usuario: {{ Auth::user()->name }}</span>
-                                <form method="POST" action="{{ route('logout') }}" class="ml-3">
+                            <div class="ml-2 flex items-center">
+                                <span class="text-gray-300 text-sm font-medium mr-3 pr-3 border-r border-gray-600">
+                                    {{ Auth::user()->name }} 
+                                    <span class="text-gray-400 text-xs hidden xl:inline">({{ Str::title(str_replace('_', ' ', auth()->user()->rol)) }})</span>
+                                </span>
+                                <form method="POST" action="{{ route('logout') }}" class="m-0 p-0">
                                     @csrf
-                                    <button type="submit" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Cerrar Sesión</button>
+                                    <button type="submit" class="text-gray-300 hover:text-white px-2 py-2 rounded-md text-sm font-medium flex items-center transition-colors">
+                                        <svg class="w-4 h-4 mr-1 hidden lg:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+                                        Salir
+                                    </button>
                                 </form>
                             </div>
                         </div>
