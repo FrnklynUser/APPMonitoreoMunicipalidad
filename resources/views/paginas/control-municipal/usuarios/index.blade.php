@@ -36,13 +36,13 @@
                     <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>
                     </svg>
-                    Acreditar Agente
+                    Añadir Usuario
                 </a>
                 <a href="{{ route('dashboard') }}" class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors">
                     <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
                     </svg>
-                    Retornar
+                    Volver
                 </a>
             </div>
         </div>
@@ -98,7 +98,7 @@
                                 <div class="flex justify-end items-center space-x-2">
                                     <a href="{{ route('control-municipal.usuarios.edit', $user->id) }}" class="inline-flex items-center px-2.5 py-1.5 text-xs font-medium text-blue-700 bg-blue-50 border border-blue-200 rounded-md hover:bg-blue-100 transition-colors">
                                         <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
-                                        Expediente
+                                        Editar
                                     </a>
                                     @if(auth()->id() !== $user->id)
                                     <button type="button" onclick="openDeleteModal({{ $user->id }}, '{{ addslashes($user->name . ' ' . $user->apellidos) }}')" class="inline-flex items-center px-2.5 py-1.5 text-xs font-medium text-red-700 bg-red-50 border border-red-200 rounded-md hover:bg-red-100 transition-colors">
@@ -133,7 +133,7 @@
             <div class="px-6 py-4 border-t border-gray-200 bg-gray-50">
                 <div class="flex flex-col sm:flex-row justify-between items-center text-sm text-gray-600">
                     <div class="mb-3 sm:mb-0">
-                        Mostrando registros del <span class="font-bold">{{ $usuarios->firstItem() ?? 0 }}</span> al <span class="font-bold">{{ $usuarios->lastItem() ?? 0 }}</span> de un total de <span class="font-bold border-b border-gray-400">{{ $usuarios->total() }}</span> agentes
+                        Mostrando <span class="font-medium">{{ $usuarios->lastItem() ?? 0 }}</span> de <span class="font-medium">{{ $usuarios->total() }}</span> usuarios
                     </div>
                     <div>
                         {{ $usuarios->withQueryString()->links('vendor.pagination.tailwind_custom') }}

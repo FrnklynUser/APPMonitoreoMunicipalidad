@@ -35,12 +35,12 @@
             <form action="{{ route('dashboard') }}" method="GET" id="filterForm">
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
                     <div>
-                        <label for="estado" class="block text-sm font-medium text-gray-700">Estado</label>
+                        <label for="estado" class="block text-sm font-medium text-gray-700">Estado de Gestión</label>
                         <select name="estado" id="estado" class="custom-select mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md shadow-sm border">
                             <option value="">Todas</option>
-                            <option value="en_evaluacion" {{ request('estado') === 'en_evaluacion' ? 'selected' : '' }}>En Evaluación</option>
-                            <option value="en_proceso" {{ request('estado') === 'en_proceso' ? 'selected' : '' }}>En Proceso</option>
-                            <option value="resuelto" {{ request('estado') === 'resuelto' ? 'selected' : '' }}>Resueltas</option>
+                            <option value="en_evaluacion" {{ request('estado') === 'en_evaluacion' ? 'selected' : '' }}>Pendiente</option>
+                            <option value="en_proceso" {{ request('estado') === 'en_proceso' ? 'selected' : '' }}>En Intervención</option>
+                            <option value="resuelto" {{ request('estado') === 'resuelto' ? 'selected' : '' }}>Resuelta</option>
                         </select>
                     </div>
 
@@ -92,10 +92,10 @@
                         <label for="estado" class="block text-sm font-medium text-gray-700">Estado de Gestión</label>
                         <select name="estado" id="estado" class="custom-select mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md shadow-sm border">
                             <option value="">Todas</option>
-                            <option value="pendiente" {{ request('estado') == 'pendiente' ? 'selected' : '' }}>Pendiente de revisión</option>
-                            <option value="en_evaluacion" {{ request('estado') == 'en_evaluacion' ? 'selected' : '' }}>En evaluación</option>
-                            <option value="en_proceso" {{ request('estado') == 'en_proceso' ? 'selected' : '' }}>En proceso</option>
-                            <option value="atendido" {{ request('estado') == 'atendido' ? 'selected' : '' }}>Cerrada</option>
+                            <option value="pendiente" {{ request('estado') == 'pendiente' ? 'selected' : '' }}>Pendiente</option>
+                            <option value="en_proceso" {{ request('estado') == 'en_proceso' ? 'selected' : '' }}>En Intervención</option>
+                            <option value="atendido" {{ request('estado') == 'atendido' ? 'selected' : '' }}>Resuelta</option>
+                            <option value="no_procede" {{ request('estado') == 'no_procede' ? 'selected' : '' }}>No Procede</option>
                         </select>
                     </div>
 
@@ -171,12 +171,12 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
                     {{-- 1. Estado Operativo --}}
                     <div>
-                        <label for="estado" class="block text-sm font-medium text-gray-700">Estado Gestión</label>
+                        <label for="estado" class="block text-sm font-medium text-gray-700">Estado de Gestión</label>
                         <select name="estado" id="estado" class="custom-select mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md shadow-sm border">
                             <option value="">Todos</option>
-                            <option value="asignado" {{ request('estado') == 'asignado' ? 'selected' : '' }}>Asignada</option>
+                            <option value="asignado" {{ request('estado') == 'asignado' ? 'selected' : '' }}>Pendiente</option>
                             <option value="en_proceso" {{ request('estado') == 'en_proceso' ? 'selected' : '' }}>En Intervención</option>
-                            <option value="atendido" {{ request('estado') == 'atendido' ? 'selected' : '' }}>Finalizada</option>
+                            <option value="atendido" {{ request('estado') == 'atendido' ? 'selected' : '' }}>Resuelta</option>
                         </select>
                     </div>
 
@@ -253,7 +253,7 @@
         <div class="bg-white overflow-hidden shadow rounded-lg">
             <div class="px-4 py-5 sm:p-6">
                 <div class="flex items-center">
-                    <div class="flex-shrink-0 bg-blue-500 rounded-md p-3">
+                    <div class="flex-shrink-0 bg-gray-800 rounded-md p-3">
                         <svg class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
                         </svg>
@@ -279,7 +279,7 @@
                     </div>
                     <div class="ml-5 w-0 flex-1">
                         <dl>
-                            <dt class="text-sm font-medium text-gray-500 truncate">{{ $isControlMunicipal ? 'Pendientes de Revisión' : ($isSerenazgo ? 'Pendientes' : 'En Proceso') }}</dt>
+                            <dt class="text-sm font-medium text-gray-500 truncate">Pendientes</dt>
                             <dd class="text-2xl font-semibold text-gray-900">{{ $incidenciasActivas }}</dd>
                         </dl>
                     </div>
@@ -291,14 +291,14 @@
         <div class="bg-white overflow-hidden shadow rounded-lg">
             <div class="px-4 py-5 sm:p-6">
                 <div class="flex items-center">
-                    <div class="flex-shrink-0 bg-green-500 rounded-md p-3">
+                    <div class="flex-shrink-0 bg-purple-500 rounded-md p-3">
                         <svg class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
                         </svg>
                     </div>
                     <div class="ml-5 w-0 flex-1">
                         <dl>
-                            <dt class="text-sm font-medium text-gray-500 truncate">{{ $isControlMunicipal ? 'Derivadas a Serenazgo' : ($isSerenazgo ? 'En Intervención' : ($isCiudadano ? 'En Evaluación' : 'En Atención')) }}</dt>
+                            <dt class="text-sm font-medium text-gray-500 truncate">{{ $isControlMunicipal ? 'En Intervención' : 'En Intervención' }}</dt>
                             <dd class="text-2xl font-semibold text-gray-900">{{ $incidenciasAsignadas }}</dd>
                         </dl>
                     </div>
@@ -310,14 +310,14 @@
         <div class="bg-white overflow-hidden shadow rounded-lg">
             <div class="px-4 py-5 sm:p-6">
                 <div class="flex items-center">
-                    <div class="flex-shrink-0 bg-red-500 rounded-md p-3">
+                    <div class="flex-shrink-0 bg-green-500 rounded-md p-3">
                         <svg class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                         </svg>
                     </div>
                     <div class="ml-5 w-0 flex-1">
                         <dl>
-                            <dt class="text-sm font-medium text-gray-500 truncate">{{ $isSerenazgo ? 'Atendidas Hoy' : ($isCiudadano ? 'Resueltas' : 'Cerradas') }}</dt>
+                            <dt class="text-sm font-medium text-gray-500 truncate">Resueltas</dt>
                             <dd class="text-2xl font-semibold text-gray-900">{{ $incidenciasCerradas }}</dd>
                         </dl>
                     </div>
@@ -388,6 +388,27 @@
                     </thead>
                     <tbody class="bg-white divide-y divide-gray-200">
                         @forelse($incidenciasRecientes as $incidencia)
+                        @php
+                            if($incidencia->estado == 'pendiente' || $incidencia->estado == 'en_evaluacion') {
+                                $unifiedEstadoLabel = 'Pendiente';
+                                $unifiedEstadoColor = 'bg-yellow-100 text-yellow-800';
+                            } elseif($incidencia->estado == 'asignado') {
+                                $unifiedEstadoLabel = 'Asignada';
+                                $unifiedEstadoColor = 'bg-blue-100 text-blue-800';
+                            } elseif($incidencia->estado == 'en_proceso') {
+                                $unifiedEstadoLabel = 'En Intervención';
+                                $unifiedEstadoColor = 'bg-purple-100 text-purple-800';
+                            } elseif(in_array($incidencia->estado, ['atendido', 'cerrado', 'finalizado'])) {
+                                $unifiedEstadoLabel = 'Resuelta';
+                                $unifiedEstadoColor = 'bg-green-100 text-green-800';
+                            } elseif($incidencia->estado == 'no_procede') {
+                                $unifiedEstadoLabel = 'No Procede';
+                                $unifiedEstadoColor = 'bg-red-100 text-red-800';
+                            } else {
+                                $unifiedEstadoLabel = ucfirst($incidencia->estado);
+                                $unifiedEstadoColor = 'bg-gray-100 text-gray-800';
+                            }
+                        @endphp
                         <tr>
                             <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500 font-bold">{{ $incidencia->codigo_incidencia }}</td>
                             
@@ -401,19 +422,7 @@
                                 @endphp
                                 <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">{{ $tiempoTranscurrido }}</td>
                                 <td class="px-4 py-4 whitespace-nowrap">
-                                    @if($incidencia->estado == 'pendiente' || $incidencia->estado == 'en_evaluacion')
-                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">En Evaluación</span>
-                                    @elseif($incidencia->estado == 'asignado')
-                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">Asignado</span>
-                                    @elseif($incidencia->estado == 'en_proceso')
-                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-purple-100 text-purple-800">En Proceso</span>
-                                    @elseif($incidencia->estado == 'atendido' || $incidencia->estado == 'cerrado')
-                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Resuelto</span>
-                                    @elseif($incidencia->estado == 'no_procede')
-                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">No Procede</span>
-                                    @else
-                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">{{ ucfirst($incidencia->estado) }}</span>
-                                    @endif
+                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full {{ $unifiedEstadoColor }}">{{ $unifiedEstadoLabel }}</span>
                                 </td>
                                 <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">
                                     @if($incidencia->asignaciones->count() > 0)
@@ -452,21 +461,7 @@
                                     {{ $tiempoTranscurrido }}
                                 </td>
                                 <td class="px-2 py-4 whitespace-nowrap">
-                                    @if($incidencia->estado == 'pendiente')
-                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Pendiente de Revisión</span>
-                                    @elseif($incidencia->estado == 'en_evaluacion')
-                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">En Evaluación</span>
-                                    @elseif($incidencia->estado == 'asignado')
-                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-purple-100 text-purple-800">Derivada</span>
-                                    @elseif($incidencia->estado == 'en_proceso')
-                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-orange-100 text-orange-800">En Intervención</span>
-                                    @elseif($incidencia->estado == 'atendido' || $incidencia->estado == 'cerrado')
-                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Cerrada</span>
-                                    @elseif($incidencia->estado == 'no_procede')
-                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">No Procede</span>
-                                    @else
-                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">{{ ucfirst($incidencia->estado) }}</span>
-                                    @endif
+                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full {{ $unifiedEstadoColor }}">{{ $unifiedEstadoLabel }}</span>
                                 </td>
                                 <td class="px-2 py-4 whitespace-nowrap">
                                     @php
@@ -520,30 +515,7 @@
                                     </div>
                                 </td>
                                 <td class="px-4 py-4 whitespace-nowrap">
-                                    @if($incidencia->asignaciones->count() > 0)
-                                        @php
-                                            $estadoAsignacion = $incidencia->asignaciones->first()->estado_actual;
-                                            $estadoLabels = [
-                                                'asignado' => 'Asignada',
-                                                'en_proceso' => 'En Intervención',
-                                                'finalizado' => 'Finalizada',
-                                                'reasignado' => 'Reasignada',
-                                                'cancelado' => 'Cancelada',
-                                            ];
-                                            $estadoColors = [
-                                                'asignado' => 'bg-blue-100 text-blue-800',
-                                                'en_proceso' => 'bg-orange-100 text-orange-800',
-                                                'finalizado' => 'bg-green-100 text-green-800',
-                                                'reasignado' => 'bg-purple-100 text-purple-800',
-                                                'cancelado' => 'bg-red-100 text-red-800',
-                                            ];
-                                            $estadoLabel = $estadoLabels[$estadoAsignacion] ?? ucfirst($estadoAsignacion);
-                                            $estadoColor = $estadoColors[$estadoAsignacion] ?? 'bg-gray-100 text-gray-800';
-                                        @endphp
-                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full {{ $estadoColor }}">{{ $estadoLabel }}</span>
-                                    @else
-                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">Sin Asignar</span>
-                                    @endif
+                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full {{ $unifiedEstadoColor }}">{{ $unifiedEstadoLabel }}</span>
                                 </td>
                             @endif
 
@@ -608,15 +580,10 @@
                                                 <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
                                                 Atender
                                             </a>
-                                        @elseif(in_array($incidencia->estado, ['asignado', 'en_proceso']))
+                                        @else
                                             <a href="{{ route('control-municipal.incidencias.show', $incidencia->id) }}" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-blue-700 bg-blue-50 border border-blue-200 rounded-md hover:bg-blue-100 transition-colors">
                                                 <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.543 7-1.274 4.057-5.064 7-9.543 7-4.477 0-8.268-2.943-9.543-7z"></path></svg>
                                                 Visualizar
-                                            </a>
-                                        @else
-                                            <a href="{{ route('control-municipal.incidencias.show', $incidencia->id) }}" class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-gray-700 bg-gray-50 border border-gray-200 rounded-md hover:bg-gray-100 transition-colors">
-                                                <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-                                                Expediente
                                             </a>
                                         @endif
                                     </div>
