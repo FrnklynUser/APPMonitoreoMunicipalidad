@@ -148,7 +148,7 @@ class DashboardController extends Controller
                 $incidenciasRecientes = collect()->paginate(10);
             } else {
                 // Filter incidents by assigned unit
-                $query = Incidencia::with(['tipoIncidencia', 'asignaciones'])
+                $query = Incidencia::with(['tipoIncidencia', 'asignaciones', 'evidencias'])
                     ->whereHas('asignaciones', function ($q) use ($userUnitId) {
                         $q->where('unidad_id', $userUnitId);
                     });

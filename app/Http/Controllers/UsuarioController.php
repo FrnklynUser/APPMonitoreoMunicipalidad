@@ -45,7 +45,8 @@ class UsuarioController extends Controller
             abort(403, 'Acceso denegado');
         }
 
-        return view('paginas.control-municipal.usuarios.create');
+        $unidades = \App\Models\Unidad::all();
+        return view('paginas.control-municipal.usuarios.create', compact('unidades'));
     }
 
     /**
@@ -64,6 +65,7 @@ class UsuarioController extends Controller
             'email' => 'required|string|email|max:255|unique:users',
             'password' => 'required|string|min:8|confirmed',
             'rol' => ['required', Rule::in(['control_municipal', 'serenazgo'])],
+            'unidad_id' => 'nullable|exists:unidades,id',
         ]);
 
         $user = User::create([
@@ -74,6 +76,10 @@ class UsuarioController extends Controller
             'password' => Hash::make($validated['password']),
             'rol' => $validated['rol'],
         ]);
+
+        if ($user->rol === 'serenazgo' && !empty($validated['unidad_id'])) {
+            \App\Models\Unidad::where('id', $validated['unidad_id'])->update(['usuario_id' => $user->id]);
+        }
 
         return redirect()->route('control-municipal.usuarios.index')
             ->with('success', 'Usuario creado correctamente.');
@@ -104,7 +110,10 @@ class UsuarioController extends Controller
             abort(403, 'No se pueden editar ciudadanos desde este módulo');
         }
 
-        return view('paginas.control-municipal.usuarios.edit', compact('usuario'));
+        $unidades = \App\Models\Unidad::all();
+        $unidad_actual = $usuario->unidades()->first();
+
+        return view('paginas.control-municipal.usuarios.edit', compact('usuario', 'unidades', 'unidad_actual'));
     }
 
     /**
@@ -129,6 +138,7 @@ class UsuarioController extends Controller
             'email' => ['required', 'string', 'email', 'max:255', Rule::unique('users')->ignore($usuario->id)],
             'password' => 'nullable|string|min:8|confirmed',
             'rol' => ['required', Rule::in(['control_municipal', 'serenazgo'])],
+            'unidad_id' => 'nullable|exists:unidades,id',
         ]);
 
         $usuario->name = $validated['name'];
@@ -142,6 +152,19 @@ class UsuarioController extends Controller
         }
 
         $usuario->save();
+
+        if ($usuario->rol === 'serenazgo') {
+            // Unassign all previous units for this user
+            \App\Models\Unidad::where('usuario_id', $usuario->id)->update(['usuario_id' => null]);
+            
+            if (!empty($validated['unidad_id'])) {
+                // Assign new unit
+                \App\Models\Unidad::where('id', $validated['unidad_id'])->update(['usuario_id' => $usuario->id]);
+            }
+        } else {
+            // Remove any assigned unit if role changed to control_municipal
+            \App\Models\Unidad::where('usuario_id', $usuario->id)->update(['usuario_id' => null]);
+        }
 
         return redirect()->route('control-municipal.usuarios.index')
             ->with('success', 'Usuario actualizado correctamente.');

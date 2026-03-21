@@ -106,6 +106,9 @@ class EvidenciaController extends Controller
         $user = Auth::user();
         $unidadIds = Unidad::where('usuario_id', $user->id)->pluck('id');
         
+        // Cargar la incidencia
+        $incidencia = Incidencia::findOrFail($request->incidencia_id);
+        
         // Verificar que la incidencia esté asignada a una de las unidades del serenazgo (en cualquier estado)
         $asignacion = $incidencia->asignaciones()
             ->whereIn('unidad_id', $unidadIds)
@@ -132,13 +135,14 @@ class EvidenciaController extends Controller
             'fecha_registro' => now(),
         ]);
 
-        // Cambiar estado de la incidencia a "en_proceso" si es la primera evidencia
-        if ($incidencia->estado === 'asignado') {
-            $incidencia->update(['estado' => 'en_proceso']);
-            $asignacion->update(['estado_actual' => 'en_proceso']);
-        }
+        // Al registrar evidencia, marcar la incidencia y la asignación como atendidas
+        $incidencia->update([
+            'estado'       => 'atendido',
+            'fecha_cierre' => now(),
+        ]);
+        $asignacion->update(['estado_actual' => 'atendido']);
 
-        return redirect()->route('serenazgo.evidencias.show', $evidencia->id)->with('success', 'Evidencia registrada correctamente. La incidencia ha cambiado a estado "En Proceso".');
+        return redirect()->route('serenazgo.evidencias.show', $evidencia->id)->with('success', 'Evidencia registrada correctamente. La incidencia ha sido marcada como Atendida.');
     }
 
     /**

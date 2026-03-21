@@ -54,8 +54,15 @@ class IncidenciasSeeder extends Seeder
         $tipoRuido      = $tipoRuido      ?? $tipoRobo;
         $tipoAnimales   = $tipoAnimales   ?? $tipoRobo;
 
-        // ── Unidades disponibles ─────────────────────────────────────────────
-        $unidades = DB::table('unidades')->where('disponible', true)->get();
+        // ── Unidades disponibles (priorizando a las que tienen serenazgo asignado)
+        $unidades = DB::table('unidades')
+            ->where('disponible', true)
+            ->whereNotNull('usuario_id')
+            ->get();
+
+        if ($unidades->isEmpty()) {
+            $unidades = DB::table('unidades')->where('disponible', true)->get();
+        }
 
         if ($unidades->isEmpty()) {
             $this->command->warn('❌ No se encontraron unidades disponibles. Ejecute UnidadesSeeder primero:');

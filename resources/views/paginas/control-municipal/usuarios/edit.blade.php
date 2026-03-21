@@ -79,6 +79,20 @@
                     <p class="text-xs text-gray-500 mb-4">Deja los campos de contraseña en blanco si no deseas cambiarla.</p>
                 </div>
 
+                <!-- Unidad asignada (Solo Serenazgo) -->
+                <div id="unidad_container" class="col-span-1 md:col-span-2 {{ old('rol', $usuario->rol) == 'control_municipal' ? 'hidden' : '' }}">
+                    <label for="unidad_id" class="block text-sm font-medium text-gray-700">Asignar Unidad / Zona (Solo para Serenazgo)</label>
+                    <select name="unidad_id" id="unidad_id" class="mt-1 block w-full pl-3 pr-10 py-2 border border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 rounded-md">
+                        <option value="">-- Seleccionar Unidad (Opcional) --</option>
+                        @foreach($unidades as $u)
+                            <option value="{{ $u->id }}" {{ old('unidad_id', $unidad_actual ? $unidad_actual->id : '') == $u->id ? 'selected' : '' }}>
+                                {{ $u->nombre }} ({{ ucfirst(str_replace('_', ' ', $u->tipo_unidad)) }})
+                            </option>
+                        @endforeach
+                    </select>
+                    <p class="mt-1 text-xs text-blue-600">Las incidencias se despachan a un vehículo/unidad. El serenazgo debe estar asignado a una unidad para integrarse al mapa y dashboard.</p>
+                </div>
+
                 <!-- Password -->
                 <div>
                     <label for="password" class="block text-sm font-medium text-gray-700">Nueva Contraseña</label>
@@ -107,8 +121,9 @@
 
 <script>
     document.addEventListener('DOMContentLoaded', () => {
-        // Simple visual toggle for radio selections
         const radios = document.querySelectorAll('input[name="rol"]');
+        const unidadContainer = document.getElementById('unidad_container');
+
         radios.forEach(radio => {
             radio.addEventListener('change', (e) => {
                 document.querySelectorAll('label:has(input[name="rol"])').forEach(label => {
@@ -120,6 +135,13 @@
                     const label = e.target.closest('label');
                     label.classList.add('border-blue-500', 'bg-blue-50', 'ring-1', 'ring-blue-500');
                     label.classList.remove('border-gray-300');
+                }
+
+                // Toggle Unidad selector
+                if (e.target.value === 'serenazgo') {
+                    unidadContainer.classList.remove('hidden');
+                } else {
+                    unidadContainer.classList.add('hidden');
                 }
             });
         });
