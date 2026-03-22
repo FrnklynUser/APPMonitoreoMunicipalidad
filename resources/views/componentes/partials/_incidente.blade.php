@@ -178,9 +178,9 @@ document.addEventListener('DOMContentLoaded', function() {
                 // Calculate GPS precision based on accuracy
                 const accuracy = position.coords.accuracy;
                 let precision = 'media';
-                if (accuracy <= 10) {
+                if (accuracy <= 20) {
                     precision = 'alta';
-                } else if (accuracy <= 50) {
+                } else if (accuracy <= 60) {
                     precision = 'media';
                 } else {
                     precision = 'baja';
@@ -195,14 +195,14 @@ document.addEventListener('DOMContentLoaded', function() {
                 // Update precision badge
                 const precisionDisplay = document.getElementById('precision-display');
                 if (precision === 'alta') {
-                    precisionDisplay.innerHTML = '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-green-100 text-green-800">✓ Alta (1-10 mts)</span>';
+                    precisionDisplay.innerHTML = '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-green-100 text-green-800">✓ Alta (1-20 mts)</span>';
                 } else if (precision === 'media') {
-                    precisionDisplay.innerHTML = '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-yellow-100 text-yellow-800">~ Media (11-50 mts)</span>';
+                    precisionDisplay.innerHTML = '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-yellow-100 text-yellow-800">~ Media (11-60 mts)</span>';
                 } else {
-                    precisionDisplay.innerHTML = '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-100 text-red-800">⚠ Baja (>50 mts)</span>';
+                    precisionDisplay.innerHTML = '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-100 text-red-800">⚠ Baja (>60 mts)</span>';
                 }
                 
-                showLocationStatus('success', `✅ Ubicación obtenida: ${position.coords.latitude.toFixed(6)}, ${position.coords.longitude.toFixed(6)} | Precisión: ${Math.round(accuracy)}m`);
+                showLocationStatus('success', `Ubicación obtenida: ${position.coords.latitude.toFixed(6)}, ${position.coords.longitude.toFixed(6)} | Precisión: ${Math.round(accuracy)}m`);
                 
                 locationObtained = true;
                 checkFormValidity();
