@@ -42,12 +42,12 @@ class UserSeeder extends Seeder
         // ── CONTROL MUNICIPAL (cuentas creadas por el administrador) ────────
         $controlUsers = [
             [
-                'name'      => 'Jose Angel',
-                'apellidos' => 'Rodriguez Vargas',
-                'email'     => 'admin@municipalidad-chiclayo.gob.pe',
+                'name'      => 'Jorge Luis',
+                'apellidos' => 'Pereda Pereda',
+                'email'     => 'pperedaj@uss.edu.pe',
                 'password'  => Hash::make('control123'),
-                'dni'       => '10203040',
-                'domicilio' => 'Municipalidad de Chiclayo, Plaza de Armas s/n',
+                'dni'       => '75203040',
+                'domicilio' => 'Salaverry 1220, Chiclayo',
             ],
         ];
 
