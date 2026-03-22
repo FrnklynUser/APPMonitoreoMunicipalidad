@@ -79,7 +79,7 @@
                 </div>
             </div>
             <div class="mt-6 pt-4 border-t border-gray-100">
-                <p class="text-xs font-medium text-gray-900 uppercase tracking-wide mb-2">Descripción del incidente</p>
+                <p class="text-sm font-medium text-gray-900 mb-2">Descripción del incidente</p>
                 <p class="text-gray-700 leading-relaxed">{{ $incidencia->descripcion }}</p>
             </div>
         </div>
@@ -183,7 +183,7 @@
                                 <span class="text-lg font-bold">1</span>
                             @endif
                         </div>
-                        <p class="text-sm font-semibold text-gray-900 uppercase mb-2">Registro</p>
+                        <p class="text-sm font-semibold text-gray-900 mb-2">Registro</p>
                         <p class="text-sm text-gray-600">{{ $incidencia->fecha_registro ? $incidencia->fecha_registro->format('d/m/Y h.i A') : '—' }}</p>
                     </div>
                     <div class="bg-white border border-gray-200 rounded-lg p-6 text-center shadow-sm hover:shadow-md transition-shadow">
@@ -194,7 +194,7 @@
                                 <span class="text-lg font-bold">2</span>
                             @endif
                         </div>
-                        <p class="text-sm font-semibold text-gray-900 uppercase mb-2">Asignación</p>
+                        <p class="text-sm font-semibold text-gray-900 mb-2">Asignación</p>
                         <p class="text-sm text-gray-600">
                             @if($incidencia->asignaciones->first())
                                 {{ $incidencia->asignaciones->first()->fecha_asignacion->format('d/m/Y h.i A') }}
@@ -211,7 +211,7 @@
                                 <span class="text-lg font-bold">3</span>
                             @endif
                         </div>
-                        <p class="text-sm font-semibold text-gray-900 uppercase mb-2">En proceso</p>
+                        <p class="text-sm font-semibold text-gray-900 mb-2">En proceso</p>
                         <p class="text-sm text-gray-600">En atención</p>
                     </div>
                     <div class="bg-white border border-gray-200 rounded-lg p-6 text-center shadow-sm hover:shadow-md transition-shadow">
@@ -222,7 +222,7 @@
                                 <span class="text-lg font-bold">4</span>
                             @endif
                         </div>
-                        <p class="text-sm font-semibold text-gray-900 uppercase mb-2">Resolución</p>
+                        <p class="text-sm font-semibold text-gray-900 mb-2">Resolución</p>
                         <p class="text-sm text-gray-600">{{ $paso4 ? 'Completado' : 'Sin resolver' }}</p>
                     </div>
                 </div>
