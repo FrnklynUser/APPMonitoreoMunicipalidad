@@ -138,7 +138,7 @@
             <h3 class="text-xl leading-6 font-bold text-gray-900">
                 SECCIÓN 3: UBICACIÓN DEL INCIDENTE
             </h3>
-            <p class="mt-2 text-sm text-gray-600">En esta sección se muestra la ubicación geográfica donde ocurrió el incidente.</p>
+            <p class="mt-2 text-sm text-gray-600">Localización geográfica del incidente</p>
         </div>
         <div class="px-6 py-6 sm:p-8">
             <!-- Dirección aproximada -->
@@ -148,45 +148,86 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
                     </svg>
-                    Dirección Aproximada (Obtenida por GPS)
+                    <strong>Dirección Aproximada</strong>
                 </h4>
-                <div id="direccion-container" class="bg-blue-50 rounded-lg p-4 border border-blue-200">
-                    <p id="direccion-texto" class="text-sm text-blue-900 font-medium">
-                        <svg class="w-4 h-4 inline mr-2 animate-spin" fill="none" viewBox="0 0 24 24">
-                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                <div id="direccion-container" class="bg-blue-50 rounded-xl p-4 border border-blue-100 shadow-sm transition-all duration-300 flex items-center min-h-[60px]">
+                    <p id="direccion-texto" class="text-sm text-blue-900 font-semibold flex items-center w-full">
+                        <svg class="w-4 h-4 mr-2 text-blue-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
                         </svg>
-                        Obteniendo dirección...
+                        <span>Cargando ubicación registrada...</span>
                     </p>
                 </div>
             </div>
 
+            <div class="flex items-center justify-between mb-4">
+                <h4 class="text-sm font-medium text-gray-500 flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                    <strong>Ubicación GPS</strong>
+                </h4>
+            </div>
+
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
                 <div>
-                    <h4 class="text-sm font-medium text-gray-500">Latitud</h4>
-                    <p class="mt-1 text-sm text-gray-700 font-mono">{{ $incidencia->latitud }}</p>
+                    <h4 class="text-sm font-medium text-gray-700"><strong>Latitud</strong></h4>
+                    <div class="mt-1 relative">
+                        <div class="block w-full border border-gray-300 rounded-md shadow-sm bg-gray-50 text-gray-900 text-sm py-2 px-3">
+                            {{ $incidencia->latitud }}
+                        </div>
+                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                            <svg class="h-4 w-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                    </div>
                 </div>
                 <div>
-                    <h4 class="text-sm font-medium text-gray-500">Longitud</h4>
-                    <p class="mt-1 text-sm text-gray-700 font-mono">{{ $incidencia->longitud }}</p>
+                    <h4 class="text-sm font-medium text-gray-700"><strong>Longitud</strong></h4>
+                    <div class="mt-1 relative">
+                        <div class="block w-full border border-gray-300 rounded-md shadow-sm bg-gray-50 text-gray-900 text-sm py-2 px-3">
+                            {{ $incidencia->longitud }}
+                        </div>
+                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                            <svg class="h-4 w-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                    </div>
                 </div>
                 <div>
-                    <h4 class="text-sm font-medium text-gray-500">Precisión GPS</h4>
-                    <p class="mt-1">
-                        @if($incidencia->precision_gps == 'alta')
-                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-green-100 text-green-800">
-                                ✓ Alta (1-10 mts)
-                            </span>
-                        @elseif($incidencia->precision_gps == 'media')
-                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-yellow-100 text-yellow-800">
-                                ~ Media (11-50 mts)
-                            </span>
-                        @else
-                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-100 text-red-800">
-                                ⚠ Baja (>50 mts)
-                            </span>
-                        @endif
-                    </p>
+                    <h4 class="text-sm font-medium text-gray-700"><strong>Precisión GPS</strong></h4>
+                    <div class="mt-1 relative">
+                        <div class="block w-full border border-gray-300 rounded-md shadow-sm bg-gray-50 text-gray-900 text-sm py-2 px-3">
+                            @if($incidencia->precision_gps == 'alta')
+                                Alta (1-20 mts)
+                            @elseif($incidencia->precision_gps == 'media')
+                                Media (21-60 mts)
+                            @elseif($incidencia->precision_gps == 'baja')
+                                Baja (>60 mts)
+                            @else
+                                {{ ucfirst($incidencia->precision_gps) }}
+                            @endif
+                        </div>
+                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                            @if($incidencia->precision_gps == 'alta')
+                                <svg class="h-4 w-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                                </svg>
+                            @elseif($incidencia->precision_gps == 'media')
+                                <svg class="h-4 w-4 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                                </svg>
+                            @else
+                                <svg class="h-4 w-4 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                                </svg>
+                            @endif
+                        </div>
+                    </div>
                 </div>
             </div>
             
@@ -208,15 +249,15 @@
         </div>
         <div class="px-6 py-6 sm:p-8">
             @if($incidencia->evidencias->count() > 0)
-                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
                     @foreach($incidencia->evidencias as $evidencia)
                     <div class="group border border-gray-200 rounded-xl overflow-hidden hover:shadow-xl transition-all duration-300 cursor-pointer bg-gray-50" onclick="openMediaModal('{{ asset('storage/' . $evidencia->ruta_archivo) }}', '{{ $evidencia->tipo }}', '{{ $evidencia->descripcion }}')">
                         <div class="aspect-w-16 aspect-h-12 bg-gray-200 relative">
                             @if(in_array($evidencia->tipo, ['foto']))
-                                <img src="{{ asset('storage/' . $evidencia->ruta_archivo) }}" alt="{{ $evidencia->descripcion }}" class="w-full h-72 object-cover group-hover:scale-105 transition-transform duration-500">
+                                <img src="{{ asset('storage/' . $evidencia->ruta_archivo) }}" alt="{{ $evidencia->descripcion }}" class="w-full h-80 object-cover group-hover:scale-105 transition-transform duration-500">
                             @elseif($evidencia->tipo == 'video')
-                                <div class="relative w-full h-72 bg-black flex items-center justify-center overflow-hidden">
-                                    <video src="{{ asset('storage/' . $evidencia->ruta_archivo) }}" class="w-full h-72 object-cover opacity-80" preload="metadata" muted></video>
+                                <div class="relative w-full h-80 bg-black flex items-center justify-center overflow-hidden">
+                                    <video src="{{ asset('storage/' . $evidencia->ruta_archivo) }}" class="w-full h-80 object-cover opacity-80" preload="metadata" muted></video>
                                     <div class="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/40 transition-colors">
                                         <div class="bg-white/90 rounded-full p-4 shadow-lg group-hover:scale-110 transition-transform">
                                             <svg class="h-8 w-8 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
@@ -404,11 +445,11 @@
                         direccion = direccion.replace(/,\s*Peru/g, '');
                         
                         direccionElement.innerHTML = `
-                            <svg class="w-4 h-4 inline mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg class="w-4 h-4 mr-2 text-blue-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
                             </svg>
-                            ${direccion}
+                            <span>${direccion}</span>
                         `;
                     } else {
                         throw new Error('No se encontró dirección');
@@ -417,13 +458,12 @@
                 .catch(error => {
                     console.error('Error obteniendo dirección:', error);
                     direccionElement.innerHTML = `
-                        <svg class="w-4 h-4 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
-                        </svg>
-                        Coordenadas: ${lat.toFixed(6)}, ${lng.toFixed(6)}
-                    `;
-                    direccionContainer.classList.remove('bg-blue-50', 'border-blue-200');
-                    direccionContainer.classList.add('bg-gray-50', 'border-gray-200');
+                    <svg class="w-4 h-4 mr-2 text-rose-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                    </svg>
+                    <span>No se pudo obtener la dirección exacta, pero las coordenadas han sido registradas.</span>
+                `;
+                direccionContainer.className = 'bg-rose-50 rounded-xl p-4 border border-rose-100 shadow-sm transition-all flex items-center';
                 });
             }
             

@@ -267,7 +267,23 @@ class EvidenciaController extends Controller
             Storage::disk('public')->delete($evidencia->ruta_archivo);
         }
         
+        $incidencia = $evidencia->incidencia;
         $evidencia->delete();
-        return redirect()->route('serenazgo.evidencias.index')->with('success', 'Evidencia eliminada correctamente.');
+
+        // Si ya no quedan evidencias para esta incidencia, revertir el estado
+        if ($incidencia->evidencias()->count() === 0) {
+            $incidencia->update([
+                'estado' => 'en_proceso',
+                'fecha_cierre' => null
+            ]);
+            
+            // También revertir el estado de la asignación de la unidad
+            $asignacion = $incidencia->asignaciones()->whereIn('unidad_id', $unidadIds)->first();
+            if ($asignacion) {
+                $asignacion->update(['estado_actual' => 'en_proceso']);
+            }
+        }
+
+        return redirect()->route('serenazgo.evidencias.index')->with('success', 'Evidencia eliminada correctamente. La incidencia ha vuelto a estado "En Proceso" por falta de sustento.');
     }
 }

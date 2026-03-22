@@ -41,38 +41,16 @@
         <p class="mt-1 text-sm text-gray-500">Localización geográfica del incidente</p>
     </div>
     <div class="px-6 py-6 sm:p-8">        
-        <!-- GPS Location (Auto-obtained) -->
-        <div>
-            <div class="flex items-center justify-between mb-2">
-                <label class="block text-sm font-medium text-gray-700"><strong>Ubicación GPS <span class="text-red-500">*</span></strong></label>
-                <div class="flex space-x-2">
-                    <button type="button" id="getLocationBtn" class="inline-flex items-center px-2 py-0.5 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
-                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                        </svg>
-                        Obtener Ubicación
-                    </button>
-                    <button type="button" id="updateLocationBtn" class="inline-flex items-center px-2 py-0.5 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 hidden">
-                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
-                        </svg>
-                        Actualizar
-                    </button>
-                </div>
-            </div>
-            
-            <!-- Hidden inputs for form submission -->
-            <input type="hidden" name="latitud" id="latitud" required>
-            <input type="hidden" name="longitud" id="longitud" required>
-            <input type="hidden" name="precision_gps" id="precision_gps" required>
-            
-            <!-- Professional status display -->
-            <div id="locationStatus" class="mt-2 text-sm hidden">
-                <div class="flex items-center p-3 rounded-lg border">
-                    <div id="statusIcon" class="flex-shrink-0 mr-3"></div>
-                    <div id="statusText" class="flex-1"></div>
-                </div>
+        <!-- GPS Location (Hidden Inputs) -->
+        <input type="hidden" name="latitud" id="latitud" required>
+        <input type="hidden" name="longitud" id="longitud" required>
+        <input type="hidden" name="precision_gps" id="precision_gps" required>
+
+        <!-- Professional status display -->
+        <div id="locationStatus" class="mt-2 text-sm hidden">
+            <div class="flex items-center p-3 rounded-lg border">
+                <div id="statusIcon" class="flex-shrink-0 mr-3"></div>
+                <div id="statusText" class="flex-1"></div>
             </div>
         </div>
 
@@ -83,25 +61,50 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
                 </svg>
-                Dirección Aproximada
+                <strong>Dirección Aproximada</strong>
             </h4>
             <div id="direccion-container" class="bg-blue-50 rounded-lg p-4 border border-blue-200">
                 <p id="direccion-texto" class="text-sm text-blue-900 font-medium">
-                    <svg class="w-4 h-4 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class="w-4 h-4 inline mr-2 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
                     </svg>
                     Haga clic en "Obtener Ubicación" para mostrar la dirección aproximada
                 </p>
             </div>
+            <br>
         </div>
+            <div class="flex items-center justify-between mb-4">
+                <h4 class="text-sm font-medium text-gray-500 flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                    <strong>Ubicación GPS</strong>
+                </h4>
+                <div class="flex space-x-2">
+                    <button type="button" id="getLocationBtn" class="inline-flex items-center px-2 py-0.5 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 shadow-sm transition-all duration-300">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                        Obtener Ubicación
+                    </button>
+                    <button type="button" id="updateLocationBtn" class="inline-flex items-center px-2 py-0.5 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 hidden shadow-sm transition-all duration-300">
+                        <svg class="w-4 h-4 mr-2 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                        </svg>
+                        Actualizar
+                    </button>
+                </div>
+            </div>
 
         <!-- Coordenadas y precisión (igual que tracking) -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
             <div>
                 <h4 class="text-sm font-medium text-gray-700"><strong>Latitud <span class="text-red-500">*</span></strong></h4>
                 <div class="mt-1 relative">
-                    <input type="text" readonly id="latitud-display" value="Automático" class="block w-full border-gray-300 rounded-md shadow-sm bg-gray-50 text-gray-900 text-sm py-2 px-3">
+                    <input type="text" readonly id="latitud-display" value="Automático" class="block w-full border border-gray-300 rounded-md shadow-sm bg-gray-50 text-gray-900 text-sm py-2 px-3">
                     <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
                         <svg class="h-4 w-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
                             <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
@@ -112,7 +115,7 @@
             <div>
                 <h4 class="text-sm font-medium text-gray-700"><strong>Longitud <span class="text-red-500">*</span></strong></h4>
                 <div class="mt-1 relative">
-                    <input type="text" readonly id="longitud-display" value="Automático" class="block w-full border-gray-300 rounded-md shadow-sm bg-gray-50 text-gray-900 text-sm py-2 px-3">
+                    <input type="text" readonly id="longitud-display" value="Automático" class="block w-full border border-gray-300 rounded-md shadow-sm bg-gray-50 text-gray-900 text-sm py-2 px-3">
                     <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
                         <svg class="h-4 w-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
                             <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
@@ -123,11 +126,15 @@
             <div>
                 <h4 class="text-sm font-medium text-gray-700"><strong>Precisión GPS <span class="text-red-500">*</span></strong></h4>
                 <div class="mt-1 relative">
-                    <input type="text" readonly id="precision-display" value="Cálculo automático" class="block w-full border-gray-300 rounded-md shadow-sm bg-gray-50 text-gray-900 text-sm py-2 px-3">
+                    <div id="precision-display" class="block w-full border border-gray-300 rounded-md shadow-sm bg-gray-50 text-gray-900 text-sm py-2 px-3">
+                        Cálculo automático
+                    </div>
                     <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
-                        <svg class="h-4 w-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
-                        </svg>
+                        <div id="precision-icon">
+                            <svg class="h-4 w-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -192,14 +199,19 @@ document.addEventListener('DOMContentLoaded', function() {
                 document.getElementById('latitud-display').textContent = position.coords.latitude.toFixed(6);
                 document.getElementById('longitud-display').textContent = position.coords.longitude.toFixed(6);
                 
-                // Update precision badge
+                // Update precision status and icon
                 const precisionDisplay = document.getElementById('precision-display');
+                const precisionIcon = document.getElementById('precision-icon');
+                
                 if (precision === 'alta') {
-                    precisionDisplay.innerHTML = '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-green-100 text-green-800">✓ Alta (1-20 mts)</span>';
+                    precisionDisplay.textContent = 'Alta (1-20 mts)';
+                    precisionIcon.innerHTML = `<svg class="h-4 w-4 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>`;
                 } else if (precision === 'media') {
-                    precisionDisplay.innerHTML = '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-yellow-100 text-yellow-800">~ Media (11-60 mts)</span>';
+                    precisionDisplay.textContent = 'Media (21-60 mts)';
+                    precisionIcon.innerHTML = `<svg class="h-4 w-4 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>`;
                 } else {
-                    precisionDisplay.innerHTML = '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-100 text-red-800">⚠ Baja (>60 mts)</span>';
+                    precisionDisplay.textContent = 'Baja (>60 mts)';
+                    precisionIcon.innerHTML = `<svg class="h-4 w-4 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>`;
                 }
                 
                 showLocationStatus('success', `Ubicación obtenida: ${position.coords.latitude.toFixed(6)}, ${position.coords.longitude.toFixed(6)} | Precisión: ${Math.round(accuracy)}m`);

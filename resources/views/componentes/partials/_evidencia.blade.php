@@ -79,7 +79,7 @@
                 <!-- Photos Preview -->
                 <div class="mb-4">
                     <label class="block text-sm font-medium text-gray-700 mb-2"><strong>Vista previa de fotografías</strong></label>
-                    <div id="fotos-preview" class="grid grid-cols-2 md:grid-cols-4 gap-2 mb-2 min-h-[100px] bg-gray-50 rounded border border-gray-200 p-2">
+                    <div id="fotos-preview" class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-2 min-h-[140px] bg-gray-50 rounded-xl border border-gray-200 p-4 shadow-inner">
                         <p class="text-xs text-gray-400 col-span-full text-center py-8">No hay fotos seleccionadas</p>
                     </div>
                 </div>
@@ -88,13 +88,13 @@
                 <div>
                     <label for="fotos" class="block text-sm font-medium text-gray-700 mb-2">Fotografías</label>
                     <label for="fotos" class="block cursor-pointer">
-                        <div id="fotos-upload-area" class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md bg-white hover:bg-gray-50 transition-colors">
+                        <div id="fotos-upload-area" class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-xl bg-white hover:bg-blue-50/50 hover:border-blue-400 transition-all duration-300 group">
                             <div class="space-y-1 text-center">
-                                <svg class="mx-auto h-10 w-10 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48">
+                                <svg class="mx-auto h-10 w-10 text-gray-400 group-hover:text-blue-500 transition-colors" stroke="currentColor" fill="none" viewBox="0 0 48 48">
                                     <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                                 </svg>
                                 <div class="flex text-sm text-gray-600 justify-center">
-                                    <span class="bg-white rounded-md font-medium text-blue-600 hover:text-blue-500 focus-within:outline-none">
+                                    <span class="bg-white rounded-md font-bold text-blue-600 group-hover:text-blue-700 transition-colors">
                                         <span>Seleccionar fotos</span>
                                     </span>
                                 </div>
@@ -115,7 +115,7 @@
                 <!-- Videos Preview -->
                 <div class="mb-4">
                     <label class="block text-sm font-medium text-gray-700 mb-2"><strong>Vista previa de videos</strong></label>
-                    <div id="videos-preview" class="grid grid-cols-1 md:grid-cols-2 gap-2 mb-2 min-h-[100px] bg-gray-50 rounded border border-gray-200 p-2">
+                    <div id="videos-preview" class="grid grid-cols-1 gap-6 mb-2 min-h-[140px] bg-gray-50 rounded-xl border border-gray-200 p-4 shadow-inner">
                         <p class="text-xs text-gray-400 col-span-full text-center py-8">No hay videos seleccionados</p>
                     </div>
                 </div>
@@ -124,17 +124,17 @@
                 <div>
                     <label for="videos" class="block text-sm font-medium text-gray-700 mb-2">Videos</label>
                     <label for="videos" class="block cursor-pointer">
-                        <div id="videos-upload-area" class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md bg-white hover:bg-gray-50 transition-colors">
+                        <div id="videos-upload-area" class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-xl bg-white hover:bg-blue-50/50 hover:border-blue-400 transition-all duration-300 group">
                             <div class="space-y-1 text-center">
-                                <svg class="mx-auto h-10 w-10 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48">
+                                <svg class="mx-auto h-10 w-10 text-gray-400 group-hover:text-blue-500 transition-colors" stroke="currentColor" fill="none" viewBox="0 0 48 48">
                                     <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                                 </svg>
                                 <div class="flex text-sm text-gray-600 justify-center">
-                                    <span class="bg-white rounded-md font-medium text-blue-600 hover:text-blue-500 focus-within:outline-none">
+                                    <span class="bg-white rounded-md font-bold text-blue-600 group-hover:text-blue-700 transition-colors">
                                         <span>Seleccionar videos</span>
                                     </span>
                                 </div>
-                                <p class="text-xs text-gray-500">MP4, AVI, MOV hasta 50MB cada uno. Grabación real del incidente</p>
+                                <p class="text-xs text-gray-500">MP4, AVI, MOV hasta 50MB. Máximo 1 video con audio original</p>
                                 <p id="videos-count" class="text-xs text-blue-600 mt-1 hidden"></p>
                             </div>
                         </div>
@@ -221,7 +221,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 reader.onload = function(e) {
                     previewItem.innerHTML = `
                         <div class="relative">
-                            <img src="${e.target.result}" alt="Vista previa" class="w-full h-32 object-cover rounded-lg border-2 border-gray-200">
+                            <img src="${e.target.result}" alt="Vista previa" class="w-full h-56 object-cover rounded-lg border-2 border-gray-200 shadow-sm">
                             <button type="button" onclick="removeFile('${type}', ${index})" class="absolute top-2 right-2 bg-red-500 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
@@ -240,7 +240,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 reader.onload = function(e) {
                     previewItem.innerHTML = `
                         <div class="relative">
-                            <video src="${e.target.result}" class="w-full h-32 object-cover rounded-lg border-2 border-gray-200" muted></video>
+                            <video src="${e.target.result}" class="w-full h-56 object-cover rounded-lg border-2 border-gray-200 shadow-sm" muted></video>
                             <button type="button" onclick="removeFile('${type}', ${index})" class="absolute top-2 right-2 bg-red-500 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>

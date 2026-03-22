@@ -95,14 +95,14 @@
             </div>
         </div>
         <div class="px-4 py-5 sm:p-6">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div>
-                    <h4 class="text-sm font-medium text-gray-500">Incidente</h4>
-                    <p class="mt-1 text-sm text-gray-500">{{ $evidencia->incidencia->codigo_incidencia ?? 'N/A' }}</p>
+                    <h4 class="text-sm font-medium text-gray-500 uppercase tracking-wide">Incidente</h4>
+                    <p class="mt-1 text-sm font-semibold text-gray-900 bg-gray-50 p-2 rounded border border-gray-100">{{ $evidencia->incidencia->codigo_incidencia ?? 'N/A' }}</p>
                 </div>
                 <div>
-                    <h4 class="text-sm font-medium text-gray-500">Formato del Sustento</h4>
-                    <p class="mt-1 text-sm text-gray-500">
+                    <h4 class="text-sm font-medium text-gray-500 uppercase tracking-wide">Formato del Sustento</h4>
+                    <p class="mt-1 text-sm font-semibold text-gray-900 bg-gray-50 p-2 rounded border border-gray-100">
                         @if($evidencia->tipo === 'foto')
                             Registro Fotográfico
                         @elseif($evidencia->tipo === 'video')
@@ -114,17 +114,19 @@
                         @endif
                     </p>
                 </div>
-                <div class="md:col-span-2">
-                    <h4 class="text-sm font-medium text-gray-500">Descripción</h4>
-                    <p class="mt-1 text-sm text-gray-500">{{ $evidencia->descripcion ?: 'Sin descripción' }}</p>
+                <div>
+                    <h4 class="text-sm font-medium text-gray-500 uppercase tracking-wide">Fecha de Registro</h4>
+                    <p class="mt-1 text-sm font-semibold text-gray-900 bg-gray-50 p-2 rounded border border-gray-100">{{ $evidencia->fecha_registro ? $evidencia->fecha_registro->format('d/m/Y H:i') : '—' }}</p>
                 </div>
-                <div class="md:col-span-2">
-                    <h4 class="text-sm font-medium text-gray-500">Fecha de Registro</h4>
-                    <p class="mt-1 text-sm text-gray-500">{{ $evidencia->fecha_registro ? $evidencia->fecha_registro->format('d/m/Y H:i') : '—' }}</p>
+                <div class="md:col-span-3">
+                    <h4 class="text-sm font-medium text-gray-500 uppercase tracking-wide mb-1">Descripción</h4>
+                    <div class="bg-blue-50/50 p-4 rounded-lg border border-blue-100">
+                        <p class="text-sm text-gray-700 leading-relaxed italic">"{{ $evidencia->descripcion ?: 'Sin descripción registrada' }}"</p>
+                    </div>
                 </div>
                 @if($evidencia->ruta_archivo)
-                <div class="md:col-span-2">
-                    <h4 class="text-sm font-medium text-gray-500 mb-3">Contenido Multimedia</h4>
+                <div class="md:col-span-3">
+                    <h4 class="text-sm font-medium text-gray-500 uppercase tracking-wide mb-3">Contenido Multimedia</h4>
                     <div class="mt-1 bg-gray-50 rounded-lg border border-gray-200 p-4 flex justify-center">
                         @if($evidencia->tipo === 'foto')
                             <img src="{{ asset('storage/' . $evidencia->ruta_archivo) }}" alt="Evidencia de foto" class="max-h-96 rounded-lg shadow-sm border border-gray-200 object-contain">
