@@ -47,7 +47,9 @@
                                             <option value="">Seleccione una unidad...</option>
                                             @foreach($unidades ?? [] as $unidad)
                                                 @if($unidad->disponible)
-                                                    <option value="{{ $unidad->id }}">{{ $unidad->nombre }} ({{ $unidad->tipo_unidad }})</option>
+                                                    <option value="{{ $unidad->id }}">
+                                                        {{ $unidad->nombre }} ({{ $unidad->tipo_unidad_formatted }})
+                                                    </option>
                                                 @endif
                                             @endforeach
                                         </select>

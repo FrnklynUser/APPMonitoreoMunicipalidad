@@ -66,6 +66,19 @@ class UsuarioController extends Controller
             'password' => 'required|string|min:8|confirmed',
             'rol' => ['required', Rule::in(['control_municipal', 'serenazgo'])],
             'unidad_id' => 'nullable|exists:unidades,id',
+        ], [
+            'name.required' => 'El nombre es obligatorio.',
+            'dni.required' => 'El DNI es obligatorio.',
+            'dni.size' => 'El DNI debe tener exactamente 8 dígitos.',
+            'dni.unique' => 'Este DNI ya está registrado en el sistema.',
+            'email.required' => 'El correo electrónico es obligatorio.',
+            'email.email' => 'Ingrese un formato de correo válido.',
+            'email.unique' => 'Este correo electrónico ya está en uso.',
+            'password.required' => 'La contraseña es obligatoria.',
+            'password.min' => 'La contraseña debe tener al menos 8 caracteres.',
+            'password.confirmed' => 'Las contraseñas no coinciden.',
+            'rol.required' => 'Debe seleccionar un tipo de usuario.',
+            'unidad_id.exists' => 'La unidad seleccionada no es válida.',
         ]);
 
         $user = User::create([
@@ -139,6 +152,17 @@ class UsuarioController extends Controller
             'password' => 'nullable|string|min:8|confirmed',
             'rol' => ['required', Rule::in(['control_municipal', 'serenazgo'])],
             'unidad_id' => 'nullable|exists:unidades,id',
+        ], [
+            'name.required' => 'El nombre es obligatorio.',
+            'dni.required' => 'El DNI es obligatorio.',
+            'dni.size' => 'El DNI debe tener exactamente 8 dígitos.',
+            'dni.unique' => 'Este DNI ya está registrado por otro usuario.',
+            'email.required' => 'El correo electrónico es obligatorio.',
+            'email.email' => 'Ingrese un formato de correo válido.',
+            'email.unique' => 'Este correo electrónico ya está en uso.',
+            'password.min' => 'La nueva contraseña debe tener al menos 8 caracteres.',
+            'password.confirmed' => 'La confirmación de contraseña no coincide.',
+            'rol.required' => 'Debe seleccionar un tipo de usuario.',
         ]);
 
         $usuario->name = $validated['name'];

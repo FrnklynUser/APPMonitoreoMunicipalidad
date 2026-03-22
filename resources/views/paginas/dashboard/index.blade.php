@@ -180,20 +180,18 @@
                         </select>
                     </div>
 
-                    {{-- 2. Área de Intervención --}}
+                    {{-- 2. Unidad de Intervención (Dinamizado) --}}
                     <div>
-                        <label for="urgencia" class="block text-sm font-medium text-gray-700">Área de Intervención</label>
-                        <select name="urgencia" id="urgencia" class="custom-select mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md shadow-sm border">
-                            <option value="">Todos</option>
-                            <option value="Plaza de Armas" {{ request('urgencia') == 'Plaza de Armas' ? 'selected' : '' }}>Plaza de Armas</option>
-                            <option value="Centro Histórico" {{ request('urgencia') == 'Centro Histórico' ? 'selected' : '' }}>Centro Histórico</option>
-                            <option value="Villa El Salvador" {{ request('urgencia') == 'Villa El Salvador' ? 'selected' : '' }}>Villa El Salvador</option>
-                            <option value="Villa María del Triunfo" {{ request('urgencia') == 'Villa María del Triunfo' ? 'selected' : '' }}>Villa María del Triunfo</option>
-                            <option value="San Juan de Miraflores" {{ request('urgencia') == 'San Juan de Miraflores' ? 'selected' : '' }}>San Juan de Miraflores</option>
-                            <option value="Surco" {{ request('urgencia') == 'Surco' ? 'selected' : '' }}>Surco</option>
-                            <option value="San Borja" {{ request('urgencia') == 'San Borja' ? 'selected' : '' }}>San Borja</option>
-                            <option value="Miraflores" {{ request('urgencia') == 'Miraflores' ? 'selected' : '' }}>Miraflores</option>
-                            <option value="Barranco" {{ request('urgencia') == 'Barranco' ? 'selected' : '' }}>Barranco</option>
+                        <label for="unidad_id" class="block text-sm font-medium text-gray-700">Unidad de Intervención</label>
+                        <select name="unidad_id" id="unidad_id" class="custom-select mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md shadow-sm border">
+                            <option value="">Todas mis unidades</option>
+                            @if(isset($userUnidadesFiltro))
+                                @foreach($userUnidadesFiltro as $u)
+                                    <option value="{{ $u->id }}" {{ request('unidad_id') == $u->id ? 'selected' : '' }}>
+                                        {{ $u->nombre }}
+                                    </option>
+                                @endforeach
+                            @endif
                         </select>
                     </div>
 
@@ -373,7 +371,7 @@
                             @endif
                             @if($isControlMunicipal)
                                 <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tipo de Incidencia</th>
-                                <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tiempo transcurrido</th>
+                                <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Fecha de registro</th>
                                 <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">Estado de Gestión</th>
                                 <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Prioridad</th>
                                 <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Área de Intervención</th>
@@ -452,13 +450,7 @@
                             @if($isControlMunicipal)
                                 <td class="px-2 py-4 whitespace-nowrap text-sm text-gray-500">{{ $incidencia->tipoIncidencia->nombre ?? 'N/A' }}</td>
                                 <td class="px-2 py-4 whitespace-nowrap text-sm text-gray-500">
-                                    @php
-                                        $inicio = $incidencia->fecha_registro ?? $incidencia->created_at;
-                                        $fin = $incidencia->fecha_cierre ?? now();
-                                        $minutos = $inicio ? $inicio->diffInMinutes($fin) : 0;
-                                        $tiempoTranscurrido = \App\Models\Incidencia::formatDuracionLegible($minutos);
-                                    @endphp
-                                    {{ $tiempoTranscurrido }}
+                                    {{ $incidencia->fecha_registro ? $incidencia->fecha_registro->format('d/m/Y H:i') : ($incidencia->created_at ? $incidencia->created_at->format('d/m/Y H:i') : 'N/A') }}
                                 </td>
                                 <td class="px-2 py-4 whitespace-nowrap">
                                     <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full {{ $unifiedEstadoColor }}">{{ $unifiedEstadoLabel }}</span>
@@ -542,7 +534,7 @@
                                         @endphp
                                         @if($hasEvidence)
                                             {{-- Ya hay evidencia: mostrar botón Atendido en rojo --}}
-                                            <a href="{{ route('serenazgo.evidencias.show', $evidenciaAtendida->id) }}"
+                                            <a href="{{ route('serenazgo.evidencias.index', $evidenciaAtendida->id) }}"
                                                class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-red-700 bg-red-50 border border-red-200 rounded-md hover:bg-red-100 transition-colors">
                                                 <svg class="w-3 h-3 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>

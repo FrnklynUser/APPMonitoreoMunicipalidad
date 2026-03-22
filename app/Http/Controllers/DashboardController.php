@@ -13,6 +13,7 @@ class DashboardController extends Controller
     public function index(Request $request)
     {
         $user = Auth::user();
+        $userUnidadesFiltro = collect();
 
         // Get role-specific statistics
         if ($user->rol === 'ciudadano') {
@@ -137,9 +138,10 @@ class DashboardController extends Controller
             $tiposIncidencia = TipoIncidencia::orderBy('nombre')->get();
         } else {
             // Serenazgo - Panel Operativo de Atención
-            $userUnitId = auth()->user()->unidades()->first()?->id;
+            $userUnidades = auth()->user()->unidades;
+            $userUnitIds = $userUnidades->pluck('id');
 
-            if (!$userUnitId) {
+            if ($userUnitIds->isEmpty()) {
                 // If no unit assigned, show empty dashboard
                 $totalIncidencias = 0;
                 $incidenciasActivas = 0;
@@ -147,26 +149,26 @@ class DashboardController extends Controller
                 $incidenciasCerradas = 0;
                 $incidenciasRecientes = collect()->paginate(10);
             } else {
-                // Filter incidents by assigned unit
+                // Filter incidents by assigned units
                 $query = Incidencia::with(['tipoIncidencia', 'asignaciones', 'evidencias'])
-                    ->whereHas('asignaciones', function ($q) use ($userUnitId) {
-                        $q->where('unidad_id', $userUnitId);
+                    ->whereHas('asignaciones', function ($q) use ($userUnitIds) {
+                        $q->whereIn('unidad_id', $userUnitIds);
                     });
 
                 // Filtro: Estado
                 if ($request->filled('estado')) {
                     $estado = $request->estado;
                     if ($estado === 'asignado') {
-                        $query->whereHas('asignaciones', function ($q) use ($userUnitId) {
-                            $q->where('unidad_id', $userUnitId)->where('estado_actual', 'asignado');
+                        $query->whereHas('asignaciones', function ($q) use ($userUnitIds) {
+                            $q->whereIn('unidad_id', $userUnitIds)->where('estado_actual', 'asignado');
                         });
                     } elseif ($estado === 'en_proceso') {
-                        $query->whereHas('asignaciones', function ($q) use ($userUnitId) {
-                            $q->where('unidad_id', $userUnitId)->where('estado_actual', 'en_proceso');
+                        $query->whereHas('asignaciones', function ($q) use ($userUnitIds) {
+                            $q->whereIn('unidad_id', $userUnitIds)->where('estado_actual', 'en_proceso');
                         });
                     } elseif ($estado === 'atendido') {
-                        $query->whereHas('asignaciones', function ($q) use ($userUnitId) {
-                            $q->where('unidad_id', $userUnitId)->whereIn('estado_actual', ['finalizado', 'atendido']);
+                        $query->whereHas('asignaciones', function ($q) use ($userUnitIds) {
+                            $q->whereIn('unidad_id', $userUnitIds)->whereIn('estado_actual', ['finalizado', 'atendido']);
                         });
                     }
                 }
@@ -204,25 +206,27 @@ class DashboardController extends Controller
                     $query->where('tipo_incidencia_id', $request->tipo_incidencia_id);
                 }
 
-                // Filtro: Área de Intervención
-                if ($request->filled('urgencia')) {
-                    $query->where('zona', $request->urgencia);
+                // Filtro: Unidad de Intervención (Reemplaza al anterior Área)
+                if ($request->filled('unidad_id')) {
+                    $query->whereHas('asignaciones', function ($q) use ($request) {
+                        $q->where('unidad_id', $request->unidad_id);
+                    });
                 }
 
                 $incidenciasRecientes = $query->latest()->paginate(10)->withQueryString();
 
                 // Calculate total counts for cards (always show overall stats, not filtered)
-                $totalIncidencias = Incidencia::whereHas('asignaciones', function ($q) use ($userUnitId) {
-                    $q->where('unidad_id', $userUnitId);
+                $totalIncidencias = Incidencia::whereHas('asignaciones', function ($q) use ($userUnitIds) {
+                    $q->whereIn('unidad_id', $userUnitIds);
                 })->count();
-                $incidenciasActivas = Incidencia::whereHas('asignaciones', function ($q) use ($userUnitId) {
-                    $q->where('unidad_id', $userUnitId)->where('estado_actual', 'asignado');
+                $incidenciasActivas = Incidencia::whereHas('asignaciones', function ($q) use ($userUnitIds) {
+                    $q->whereIn('unidad_id', $userUnitIds)->where('estado_actual', 'asignado');
                 })->count(); // Pendientes
-                $incidenciasAsignadas = Incidencia::whereHas('asignaciones', function ($q) use ($userUnitId) {
-                    $q->where('unidad_id', $userUnitId)->where('estado_actual', 'en_proceso');
+                $incidenciasAsignadas = Incidencia::whereHas('asignaciones', function ($q) use ($userUnitIds) {
+                    $q->whereIn('unidad_id', $userUnitIds)->where('estado_actual', 'en_proceso');
                 })->count(); // En Intervención
-                $incidenciasCerradas = Incidencia::whereHas('asignaciones', function ($q) use ($userUnitId) {
-                    $q->where('unidad_id', $userUnitId)->whereIn('estado_actual', ['finalizado', 'atendido', 'cerrado']);
+                $incidenciasCerradas = Incidencia::whereHas('asignaciones', function ($q) use ($userUnitIds) {
+                    $q->whereIn('unidad_id', $userUnitIds)->whereIn('estado_actual', ['finalizado', 'atendido', 'cerrado']);
                 })->count(); // Atendidas Hoy
             }
 
@@ -231,6 +235,9 @@ class DashboardController extends Controller
             $unidadesOcupadas = Unidad::where('disponible', false)->count();
             $unidadesFueraServicio = Unidad::where('estado_actual', 'fuera_servicio')->count();
             $tiposIncidencia = TipoIncidencia::orderBy('nombre')->get();
+            
+            // Unidades específicas asignadas al usuario para el filtro operativo
+            $userUnidadesFiltro = $userUnidades;
         }
 
         return view('paginas.dashboard.index', compact(
@@ -243,7 +250,8 @@ class DashboardController extends Controller
             'unidadesDisponibles',
             'unidadesOcupadas',
             'unidadesFueraServicio',
-            'tiposIncidencia'
+            'tiposIncidencia',
+            'userUnidadesFiltro'
         ));
     }
 }

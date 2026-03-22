@@ -252,7 +252,7 @@
                                 <option value="">Seleccione una unidad...</option>
                                 @foreach(App\Models\Unidad::where('disponible', true)->get() as $unidad)
                                     <option value="{{ $unidad->id }}">
-                                        {{ $unidad->nombre }} ({{ $unidad->tipo_unidad }})
+                                        {{ $unidad->nombre }} ({{ ucfirst(str_replace('_', ' ', $unidad->tipo_unidad)) }})
                                     </option>
                                 @endforeach
                             </select>

@@ -32,6 +32,11 @@ class Unidad extends Model
         return $this->hasMany(Asignacion::class, 'unidad_id');
     }
 
+    public function getTipoUnidadFormattedAttribute(): string
+    {
+        return ucfirst(str_replace('_', ' ', $this->tipo_unidad ?? ''));
+    }
+
     public function usuario()
     {
         return $this->belongsTo(User::class, 'usuario_id');
