@@ -182,6 +182,101 @@
     <!-- Toast Notifications Container -->
     <div id="toast-container" class="fixed top-4 right-4 z-50 space-y-2"></div>
     
+    <!-- Modal de Éxito Global -->
+    <div id="globalSuccessModal" class="fixed inset-0 hidden overflow-y-auto" style="z-index: 9999;" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <div class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" aria-hidden="true"></div>
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+            <div class="inline-block align-bottom bg-white rounded-2xl px-4 pt-5 pb-4 text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full sm:p-6 animate-fade-in">
+                <div class="sm:flex sm:items-start">
+                    <div class="mx-auto flex-shrink-0 flex items-center justify-center h-16 w-16 rounded-full bg-green-100 sm:mx-0 sm:h-12 sm:w-12">
+                        <svg class="h-8 w-8 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                        </svg>
+                    </div>
+                    <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left">
+                        <h3 class="text-xl leading-6 font-bold text-gray-900" id="modal-title">¡Acción Exitosa!</h3>
+                        <div class="mt-3 text-balance">
+                            <p id="globalSuccessMessage" class="text-base text-gray-700 font-semibold"></p>
+                            <p class="text-sm text-gray-500 mt-2">Los cambios se han procesado y guardado correctamente en el sistema. Puedes continuar con tu flujo de trabajo.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-8 sm:flex sm:flex-row-reverse">
+                    <button type="button" id="successModalConfirmBtn" class="w-full inline-flex justify-center rounded-xl border border-transparent shadow-sm px-6 py-3 bg-green-600 text-base font-bold text-white hover:bg-green-700 focus:outline-none transition-all duration-200 active:scale-95 sm:ml-3 sm:w-auto sm:text-sm">
+                        Continuar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Error Global -->
+    <div id="globalErrorModal" class="fixed inset-0 hidden overflow-y-auto" style="z-index: 9999;" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <div class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" aria-hidden="true"></div>
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+            <div class="inline-block align-bottom bg-white rounded-2xl px-4 pt-5 pb-4 text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full sm:p-6 animate-fade-in">
+                <div class="sm:flex sm:items-start">
+                    <div class="mx-auto flex-shrink-0 flex items-center justify-center h-16 w-16 rounded-full bg-red-100 sm:mx-0 sm:h-12 sm:w-12">
+                        <svg class="h-8 w-8 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z" />
+                        </svg>
+                    </div>
+                    <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left">
+                        <h3 class="text-xl leading-6 font-bold text-gray-900" id="modal-title">Se presentó un error</h3>
+                        <div class="mt-2 text-balance">
+                            <p id="globalErrorMessage" class="text-sm text-gray-500 font-medium"></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-8 sm:flex sm:flex-row-reverse">
+                    <button type="button" onclick="document.getElementById('globalErrorModal').classList.add('hidden')" class="w-full inline-flex justify-center rounded-xl border border-transparent shadow-sm px-6 py-3 bg-red-600 text-base font-bold text-white hover:bg-red-700 focus:outline-none transition-all duration-200 active:scale-95 sm:ml-3 sm:w-auto sm:text-sm">
+                        Entendido
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            @if(session('success_modal'))
+                const modal = document.getElementById('globalSuccessModal');
+                const message = document.getElementById('globalSuccessMessage');
+                const btn = document.getElementById('successModalConfirmBtn');
+                
+                message.textContent = "{{ session('success_modal') }}";
+                modal.classList.remove('hidden');
+                
+                btn.onclick = function() {
+                    @if(session('success_url'))
+                        window.location.href = "{{ session('success_url') }}";
+                    @else
+                        modal.classList.add('hidden');
+                    @endif
+                };
+            @endif
+
+            @if(session('error_modal'))
+                const errorModal = document.getElementById('globalErrorModal');
+                const errorMessage = document.getElementById('globalErrorMessage');
+                errorMessage.textContent = "{{ session('error_modal') }}";
+                errorModal.classList.remove('hidden');
+            @endif
+        });
+    </script>
+    
+    <style>
+        @keyframes fade-in {
+            from { opacity: 0; transform: scale(0.95) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fade-in 0.3s ease-out forwards;
+        }
+    </style>
+
     @stack('scripts')
 </body>
 </html>

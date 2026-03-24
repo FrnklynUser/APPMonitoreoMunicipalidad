@@ -94,8 +94,10 @@ class UsuarioController extends Controller
             \App\Models\Unidad::where('id', $validated['unidad_id'])->update(['usuario_id' => $user->id]);
         }
 
-        return redirect()->route('control-municipal.usuarios.index')
-            ->with('success', 'Usuario creado correctamente.');
+        return redirect()->back()->with([
+            'success_modal' => 'Usuario creado correctamente.',
+            'success_url' => route('control-municipal.usuarios.index')
+        ]);
     }
 
     /**
@@ -190,8 +192,10 @@ class UsuarioController extends Controller
             \App\Models\Unidad::where('usuario_id', $usuario->id)->update(['usuario_id' => null]);
         }
 
-        return redirect()->route('control-municipal.usuarios.index')
-            ->with('success', 'Usuario actualizado correctamente.');
+        return redirect()->back()->with([
+            'success_modal' => 'Usuario actualizado correctamente.',
+            'success_url' => route('control-municipal.usuarios.index')
+        ]);
     }
 
     /**
@@ -210,13 +214,15 @@ class UsuarioController extends Controller
         }
         
         if ($usuario->id === auth()->id()) {
-            return redirect()->route('control-municipal.usuarios.index')
-                ->with('error', 'No puedes eliminar tu propio usuario.');
+            return redirect()->back()
+                ->with('error_modal', 'No puedes eliminar tu propio usuario.');
         }
 
         $usuario->delete();
 
-        return redirect()->route('control-municipal.usuarios.index')
-            ->with('success', 'Usuario eliminado correctamente.');
+        return redirect()->back()->with([
+            'success_modal' => 'Usuario eliminado correctamente.',
+            'success_url' => route('control-municipal.usuarios.index')
+        ]);
     }
 }

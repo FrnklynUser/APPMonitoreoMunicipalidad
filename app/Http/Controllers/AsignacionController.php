@@ -53,7 +53,7 @@ class AsignacionController extends Controller
         $incidencia = Incidencia::find($request->incidencia_id);
         if ($incidencia->estado !== 'pendiente') {
             return redirect()->back()
-                ->withErrors(['incidencia' => 'Esta incidencia ya ha sido asignada o está en proceso. No se puede asignar nuevamente.'])
+                ->with('error_modal', 'Esta incidencia ya ha sido asignada o está en proceso. No se puede asignar nuevamente.')
                 ->withInput();
         }
 
@@ -61,7 +61,7 @@ class AsignacionController extends Controller
         $unidad = Unidad::find($request->unidad_id);
         if (!$unidad->disponible) {
             return redirect()->back()
-                ->withErrors(['unidad' => 'La unidad seleccionada no está disponible.'])
+                ->with('error_modal', 'La unidad seleccionada no está disponible.')
                 ->withInput();
         }
 
@@ -85,7 +85,10 @@ class AsignacionController extends Controller
         // Mark unit as not available
         $unidad->update(['disponible' => false]);
 
-        return redirect()->route('control-municipal.asignaciones.index')->with('success', 'Asignación creada correctamente.');
+        return redirect()->back()->with([
+            'success_modal' => 'Asignación creada correctamente.',
+            'success_url' => route('control-municipal.asignaciones.index')
+        ]);
     }
 
     /**
@@ -131,7 +134,10 @@ class AsignacionController extends Controller
         // Update the incident status as well
         $asignacion->incidencia->update(['estado' => $request->estado_actual]);
 
-        return redirect()->route('control-municipal.asignaciones.show', $asignacion->id)->with('success', 'Asignación actualizada correctamente.');
+        return redirect()->back()->with([
+            'success_modal' => 'Asignación actualizada correctamente.',
+            'success_url' => route('control-municipal.asignaciones.show', $asignacion->id)
+        ]);
     }
 
     /**
@@ -159,6 +165,9 @@ class AsignacionController extends Controller
             $incidencia->update(['estado' => 'pendiente']);
         }
 
-        return redirect()->route('control-municipal.asignaciones.index')->with('success', 'Asignación anulada correctamente. La unidad ha sido liberada.');
+        return redirect()->back()->with([
+            'success_modal' => 'Asignación anulada correctamente. La unidad ha sido liberada.',
+            'success_url' => route('control-municipal.asignaciones.index')
+        ]);
     }
 }

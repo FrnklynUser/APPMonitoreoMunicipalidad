@@ -100,7 +100,7 @@ class EvidenciaController extends Controller
         $existingEvidence = Evidencia::where('incidencia_id', $request->incidencia_id)->exists();
         if ($existingEvidence) {
             return redirect()->back()
-                ->withErrors(['incidencia_id' => 'Ya existe evidencia registrada para esta incidencia. No se permiten registros duplicados.'])
+                ->with('error_modal', 'Ya existe evidencia registrada para esta incidencia. No se permiten registros duplicados.')
                 ->withInput();
         }
         $user = Auth::user();
@@ -116,7 +116,7 @@ class EvidenciaController extends Controller
             
         if (!$asignacion) {
             return redirect()->back()
-                ->withErrors(['incidencia_id' => 'No puede registrar evidencia para esta incidencia. Solo puede agregar evidencia a incidencias asignadas a su unidad.'])
+                ->with('error_modal', 'No puede registrar evidencia para esta incidencia. Solo puede agregar evidencia a incidencias asignadas a su unidad.')
                 ->withInput();
         }
 
@@ -142,7 +142,10 @@ class EvidenciaController extends Controller
         ]);
         $asignacion->update(['estado_actual' => 'atendido']);
 
-        return redirect()->route('serenazgo.evidencias.show', $evidencia->id)->with('success', 'Evidencia registrada correctamente. La incidencia ha sido marcada como Atendida.');
+        return redirect()->back()->with([
+            'success_modal' => 'Evidencia registrada correctamente. La incidencia ha sido marcada como Atendida.',
+            'success_url' => route('serenazgo.evidencias.show', $evidencia->id)
+        ]);
     }
 
     /**
