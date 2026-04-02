@@ -103,43 +103,71 @@
             </div>
 
             {{-- Métricas de tiempo --}}
-            <div class="mb-6 grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
-                <div class="p-3 rounded-lg bg-gray-50 border border-gray-100">
-                    <p class="text-gray-500">Estado Actual</p>
-                    <p class="font-semibold text-gray-900">
-                        @if($incidencia->estado == 'pendiente')
-                            Pendiente
-                        @elseif($incidencia->estado == 'asignado')
-                            Asignado
-                        @elseif($incidencia->estado == 'en_proceso')
-                            En Proceso
-                        @elseif($incidencia->estado == 'atendido')
-                            Atendido
-                        @elseif($incidencia->estado == 'no_procede')
-                            No Procede
-                        @elseif($incidencia->estado == 'cerrado')
-                            Cerrado
-                        @else
-                            {{ ucfirst($incidencia->estado) }}
-                        @endif
-                    </p>
-                </div>
-                <div class="p-3 rounded-lg bg-gray-50 border border-gray-100">
-                    <p class="text-gray-500">Tiempo de revisión / derivación</p>
-                    <p class="font-semibold text-gray-900">
+            <div class="mb-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                
+                {{-- Card 1: Estado Actual --}}
+                <div class="flex items-start p-4 rounded-xl bg-white border border-gray-200 shadow-sm hover:shadow-md transition-all duration-200">
+                    <div class="flex-shrink-0 mt-0.5">
+                        <div class="w-10 h-10 flex items-center justify-center rounded-full bg-blue-50 text-blue-600 ring-1 ring-blue-100">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                    </div>
+                    <div class="ml-4 flex-1">
+                        <p class="text-sm font-medium text-gray-500 mb-1">Estado Actual</p>
                         @php
-                            $registro = $incidencia->fecha_registro;
-                            $primeraAsignacion = $incidencia->asignaciones->sortBy('fecha_asignacion')->first();
-                            $fechaAsignacion = $primeraAsignacion && $primeraAsignacion->fecha_asignacion ? \Carbon\Carbon::parse($primeraAsignacion->fecha_asignacion) : null;
-                            $tiempo_revision = ($registro && $fechaAsignacion) ? $registro->diffInMinutes($fechaAsignacion) : null;
-                            echo $tiempo_revision !== null ? \App\Models\Incidencia::formatDuracionLegible($tiempo_revision) : 'Sin asignar';
+                            $estadoColors = [
+                                'pendiente' => 'bg-gray-100 text-gray-800 border-gray-200',
+                                'asignado' => 'bg-blue-100 text-blue-800 border-blue-200',
+                                'en_proceso' => 'bg-orange-100 text-orange-800 border-orange-200',
+                                'atendido' => 'bg-emerald-100 text-emerald-800 border-emerald-200',
+                                'no_procede' => 'bg-red-100 text-red-800 border-red-200',
+                                'cerrado' => 'bg-green-100 text-green-800 border-green-200',
+                            ];
+                            $colorClass = $estadoColors[$incidencia->estado] ?? 'bg-gray-100 text-gray-800 border-gray-200';
                         @endphp
-                    </p>
+                        <span class="px-2.5 py-1 inline-flex text-xs leading-4 font-bold rounded-full border shadow-sm {{ $colorClass }}">
+                            @if($incidencia->estado == 'no_procede') No Procede
+                            @elseif($incidencia->estado == 'en_proceso') En Proceso
+                            @else {{ ucfirst($incidencia->estado) }}
+                            @endif
+                        </span>
+                    </div>
                 </div>
-                <div class="p-3 rounded-lg bg-gray-50 border border-gray-100">
-                    <p class="text-gray-500">Tiempo total hasta cierre</p>
-                    <p class="font-semibold text-gray-900">{{ $tiempos['tiempo_total_resolucion'] ?? 'Sin cerrar' }}</p>
+
+                {{-- Card 2: Tiempo Revisión --}}
+                <div class="flex items-start p-4 rounded-xl bg-white border border-gray-200 shadow-sm hover:shadow-md transition-all duration-200">
+                    <div class="flex-shrink-0 mt-0.5">
+                        <div class="w-10 h-10 flex items-center justify-center rounded-full bg-purple-50 text-purple-600 ring-1 ring-purple-100">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                    </div>
+                    <div class="ml-4 flex-1">
+                        <p class="text-sm font-medium text-gray-500 mb-1">Revisión / Derivación</p>
+                        <p class="font-semibold text-gray-900 text-sm">
+                            @php
+                                $registro = $incidencia->fecha_registro;
+                                $primeraAsignacion = $incidencia->asignaciones->sortBy('fecha_asignacion')->first();
+                                $fechaAsignacion = $primeraAsignacion && $primeraAsignacion->fecha_asignacion ? \Carbon\Carbon::parse($primeraAsignacion->fecha_asignacion) : null;
+                                $tiempo_revision = ($registro && $fechaAsignacion) ? $registro->diffInMinutes($fechaAsignacion) : null;
+                                echo $tiempo_revision !== null ? \App\Models\Incidencia::formatDuracionLegible($tiempo_revision) : 'Sin asignar';
+                            @endphp
+                        </p>
+                    </div>
                 </div>
+
+                {{-- Card 3: Tiempo Cierre --}}
+                <div class="flex items-start p-4 rounded-xl bg-white border border-gray-200 shadow-sm hover:shadow-md transition-all duration-200">
+                    <div class="flex-shrink-0 mt-0.5">
+                        <div class="w-10 h-10 flex items-center justify-center rounded-full bg-emerald-50 text-emerald-600 ring-1 ring-emerald-100">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+                        </div>
+                    </div>
+                    <div class="ml-4 flex-1">
+                        <p class="text-sm font-medium text-gray-500 mb-1">Total hasta cierre</p>
+                        <p class="font-semibold text-gray-900 text-sm">{{ $tiempos['tiempo_total_resolucion'] ?? 'Sin cerrar' }}</p>
+                    </div>
+                </div>
+
             </div>
 
             {{-- Línea de tiempo detallada --}}
@@ -372,32 +400,60 @@
             @if($incidencia->asignaciones->count() > 0)
             <div class="overflow-x-auto">
                 <table class="min-w-full divide-y divide-gray-200">
-                    <thead class="bg-gray-50">
+                    <thead class="bg-gray-50 border-b border-gray-200">
                         <tr>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">Unidad Asignada</th>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">Asignado Por</th>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">Fecha Asignación</th>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">Estado Actual</th>
+                            <th scope="col" class="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Unidad Asignada</th>
+                            <th scope="col" class="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Asignado Por</th>
+                            <th scope="col" class="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Fecha Asignación</th>
+                            <th scope="col" class="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Estado Actual</th>
                         </tr>
                     </thead>
-                    <tbody class="bg-white divide-y divide-gray-200">
+                    <tbody class="bg-white divide-y divide-gray-100">
                         @foreach($incidencia->asignaciones as $asignacion)
-                        <tr>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $asignacion->unidad->nombre ?? 'No registrado' }}</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $asignacion->usuario->name ?? $asignacion->usuario->nombres ?? 'No registrado' }}</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $asignacion->fecha_asignacion->format('d/m/Y h.i A') }}</td>
-                            <td class="px-6 py-4 whitespace-nowrap">
-                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">
-                                    @if($asignacion->estado_actual == 'asignado')
-                                        Asignado
-                                    @elseif($asignacion->estado_actual == 'en_proceso')
-                                        En Proceso
-                                    @elseif($asignacion->estado_actual == 'atendido')
-                                        Atendido
-                                    @elseif($asignacion->estado_actual == 'cerrado')
-                                        Cerrado
-                                    @else
-                                        {{ ucfirst(str_replace('_', ' ', $asignacion->estado_actual)) }}
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="px-3 py-3">
+                                <div class="flex items-center">
+                                    <div class="flex-shrink-0 h-8 w-8 flex items-center justify-center rounded-full bg-blue-50 border border-blue-200 text-blue-600 shadow-sm">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
+                                    </div>
+                                    <div class="ml-3">
+                                        <div class="text-sm font-medium text-gray-900">{{ $asignacion->unidad->nombre ?? 'No registrado' }} <span class="text-xs font-normal text-gray-500">({{ $asignacion->unidad->tipo_unidad_formatted ?? '' }})</span></div>
+                                        <div class="text-xs text-gray-500 mt-0.5">Op: {{ $asignacion->unidad->usuario->name ?? 'Sin Asignacion' }} {{ $asignacion->unidad->usuario->apellidos ?? '' }}</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-3 py-3">
+                                <div class="flex items-center">
+                                    <div class="flex-shrink-0 h-7 w-7 rounded-full bg-gray-100 flex items-center justify-center text-gray-700 font-bold text-xs ring-1 ring-gray-200">
+                                        {{ substr($asignacion->usuario->name ?? '?', 0, 1) }}
+                                    </div>
+                                    <div class="ml-3">
+                                        <div class="text-sm font-medium text-gray-900">{{ $asignacion->usuario->name ?? $asignacion->usuario->nombres ?? 'No registrado' }}</div>
+                                        <div class="text-xs text-gray-500">Control</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-3 py-3 whitespace-nowrap">
+                                <div class="text-sm text-gray-900 font-medium">{{ $asignacion->fecha_asignacion->format('d/m/Y') }}</div>
+                                <div class="text-xs text-gray-500">{{ $asignacion->fecha_asignacion->format('h:i A') }}</div>
+                            </td>
+                            <td class="px-3 py-3 whitespace-nowrap">
+                                @php
+                                    $estadoAsig = $asignacion->estado_actual;
+                                    $estadoColors = [
+                                        'asignado' => 'bg-blue-100 text-blue-800 border-blue-200',
+                                        'en_proceso' => 'bg-orange-100 text-orange-800 border-orange-200',
+                                        'atendido' => 'bg-emerald-100 text-emerald-800 border-emerald-200',
+                                        'cerrado' => 'bg-green-100 text-green-800 border-green-200',
+                                    ];
+                                    $colorClass = $estadoColors[$estadoAsig] ?? 'bg-gray-100 text-gray-800 border-gray-200';
+                                @endphp
+                                <span class="px-2 py-0.5 inline-flex text-[11px] leading-5 font-bold rounded-full border shadow-sm {{ $colorClass }}">
+                                    @if($estadoAsig == 'asignado') Asignado
+                                    @elseif($estadoAsig == 'en_proceso') En Proceso
+                                    @elseif($estadoAsig == 'atendido') Atendido
+                                    @elseif($estadoAsig == 'cerrado') Cerrado
+                                    @else {{ ucfirst(str_replace('_', ' ', $estadoAsig)) }}
                                     @endif
                                 </span>
                             </td>
