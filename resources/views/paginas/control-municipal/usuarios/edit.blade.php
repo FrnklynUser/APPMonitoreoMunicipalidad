@@ -150,7 +150,7 @@
                             <option value=""> Seleccionar Unidad </option>
                             @foreach($unidades as $u)
                                 <option value="{{ $u->id }}" {{ old('unidad_id', $unidad_actual ? $unidad_actual->id : '') == $u->id ? 'selected' : '' }}>
-                                    {{ $u->nombre }} ({{ $u->tipo_unidad_formatted }})
+                                    {{ $u->nombre }} ({{ $u->tipo_unidad_formatted }}) - Sereno: {{ $u->usuario ? $u->usuario->name . ' ' . $u->usuario->apellidos : 'Sin Asignacion por el Momento' }}
                                 </option>
                             @endforeach
                         </select>

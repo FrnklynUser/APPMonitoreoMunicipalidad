@@ -175,55 +175,71 @@
                         $paso3 = in_array($incidencia->estado, ['en_proceso', 'atendido', 'cerrado']);
                         $paso4 = in_array($incidencia->estado, ['atendido', 'cerrado']);
                     @endphp
-                    <div class="bg-white border border-gray-200 rounded-lg p-6 text-center shadow-sm hover:shadow-md transition-shadow">
-                        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full mb-4 {{ $paso1 ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-400' }}">
+                    <div class="flex-1 bg-white border border-gray-200 rounded-lg p-6 text-center shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+                        <div>
+                            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full mb-4 {{ $paso1 ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-400' }}">
                             @if($paso1)
                                 <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
                             @else
                                 <span class="text-lg font-bold">1</span>
                             @endif
                         </div>
-                        <p class="text-sm font-semibold text-gray-900 mb-2">Registro</p>
-                        <p class="text-sm text-gray-600">{{ $incidencia->fecha_registro ? $incidencia->fecha_registro->format('d/m/Y h.i A') : '—' }}</p>
+                        </div>
+                        <div>
+                            <p class="text-sm font-semibold text-gray-900 mb-2">Registro</p>
+                            <p class="text-sm text-gray-600">{{ $incidencia->fecha_registro ? $incidencia->fecha_registro->format('d/m/Y h.i A') : '—' }}</p>
+                        </div>
                     </div>
-                    <div class="bg-white border border-gray-200 rounded-lg p-6 text-center shadow-sm hover:shadow-md transition-shadow">
-                        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full mb-4 {{ $paso2 ? 'bg-green-100 text-green-700' : ($paso1 ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-400') }}">
+                    <div class="flex-1 bg-white border border-gray-200 rounded-lg p-6 text-center shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+                        <div>
+                            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full mb-4 {{ $paso2 ? 'bg-green-100 text-green-700' : ($paso1 ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-400') }}">
                             @if($paso2)
                                 <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
                             @else
                                 <span class="text-lg font-bold">2</span>
                             @endif
                         </div>
-                        <p class="text-sm font-semibold text-gray-900 mb-2">Asignación</p>
-                        <p class="text-sm text-gray-600">
-                            @if($incidencia->asignaciones->first())
-                                {{ $incidencia->asignaciones->first()->fecha_asignacion->format('d/m/Y h.i A') }}
-                            @else
-                                Sin respuesta
-                            @endif
-                        </p>
+                        </div>
+                        <div>
+                            <p class="text-sm font-semibold text-gray-900 mb-2">Asignación</p>
+                            <p class="text-sm text-gray-600">
+                                @if($incidencia->asignaciones->first())
+                                    {{ $incidencia->asignaciones->first()->fecha_asignacion->format('d/m/Y h.i A') }}
+                                @else
+                                    Sin respuesta
+                                @endif
+                            </p>
+                        </div>
                     </div>
-                    <div class="bg-white border border-gray-200 rounded-lg p-6 text-center shadow-sm hover:shadow-md transition-shadow">
-                        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full mb-4 {{ $paso3 ? 'bg-green-100 text-green-700' : ($paso2 ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-400') }}">
+                    <div class="flex-1 bg-white border border-gray-200 rounded-lg p-6 text-center shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+                        <div>
+                            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full mb-4 {{ $paso3 ? 'bg-green-100 text-green-700' : ($paso2 ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-400') }}">
                             @if($paso3)
                                 <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
                             @else
                                 <span class="text-lg font-bold">3</span>
                             @endif
                         </div>
-                        <p class="text-sm font-semibold text-gray-900 mb-2">En proceso</p>
-                        <p class="text-sm text-gray-600">En atención</p>
+                        </div>
+                        <div>
+                            <p class="text-sm font-semibold text-gray-900 mb-2">En proceso</p>
+                            <p class="text-sm text-gray-600">En atención</p>
+                        </div>
                     </div>
-                    <div class="bg-white border border-gray-200 rounded-lg p-6 text-center shadow-sm hover:shadow-md transition-shadow">
-                        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full mb-4 {{ $paso4 ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-400' }}">
+                    <div class="flex-1 bg-white border border-gray-200 rounded-lg p-6 text-center shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+                        <div>
+                            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full mb-4 {{ $paso4 ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-400' }}">
                             @if($paso4)
                                 <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
                             @else
                                 <span class="text-lg font-bold">4</span>
                             @endif
                         </div>
-                        <p class="text-sm font-semibold text-gray-900 mb-2">Resolución</p>
-                        <p class="text-sm text-gray-600">{{ $paso4 ? 'Completado' : 'Sin resolver' }}</p>
+                        </div>
+                        <div>
+                            <p class="text-sm font-semibold text-gray-900 mb-2">Resolución</p>
+                            <p class="text-sm text-gray-600">{{ $paso4 ? 'Completado' : 'Sin resolver' }}</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -670,10 +686,13 @@
         // Add marker for the incident location
         const marker = L.marker([lat, lng]).addTo(map);
         
+        // Formatear estado para vista (ej: 'en_proceso' a 'En Proceso')
+        const estadoFormateado = estado ? estado.split('_').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ') : '';
+
         // Add popup with incident information
         marker.bindPopup(`<b>Incidencia:</b> ${codigo}<br>` + 
                       `<b>Tipo:</b> ${tipo}<br>` +
-                      `<b>Estado:</b> ${estado}`).openPopup();
+                      `<b>Estado:</b> ${estadoFormateado}`).openPopup();
 
         // Geocodificación inversa - obtener dirección desde coordenadas
         const direccionElement = document.getElementById('direccion-texto');

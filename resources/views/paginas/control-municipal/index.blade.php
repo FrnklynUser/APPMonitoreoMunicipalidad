@@ -48,7 +48,7 @@
                                             @foreach($unidades ?? [] as $unidad)
                                                 @if($unidad->disponible)
                                                     <option value="{{ $unidad->id }}">
-                                                        {{ $unidad->nombre }} ({{ $unidad->tipo_unidad_formatted }})
+                                                        {{ $unidad->nombre }} ({{ $unidad->tipo_unidad_formatted }}) - Sereno: {{ $unidad->usuario ? $unidad->usuario->name . ' ' . $unidad->usuario->apellidos : 'Sin Asignacion por el Momento' }}
                                                     </option>
                                                 @endif
                                             @endforeach
