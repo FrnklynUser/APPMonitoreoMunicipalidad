@@ -31,56 +31,65 @@
             </div>
         </div>
         <div class="px-4 py-5 sm:p-6">
-            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-1">
-
-                <!-- Número de DNI -->
-                <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg p-2 border border-blue-200 text-center">
-                    <div class="flex items-center justify-center mb-1">
-                        <svg class="w-3 h-3 text-blue-600 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-                        </svg>
-                        <p class="text-sm font-normal text-blue-700 uppercase tracking-wide">Número de DNI</p>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                
+                <!-- Columna Izquierda: Datos del Reportante -->
+                <div class="lg:col-span-1 border border-gray-200 rounded-xl overflow-hidden bg-white shadow-sm flex flex-col hover:shadow-md transition-shadow duration-200">
+                    <div class="bg-gray-50 border-b border-gray-200 px-4 py-3 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                        <h4 class="text-sm font-semibold text-gray-900">Datos del Reportante</h4>
                     </div>
-                    <p class="text-sm font-normal text-blue-900">{{ $incidencia->usuario->dni ?? '—' }}</p>
+                    <div class="p-4 flex-1">
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3">
+                                <div class="flex-shrink-0 mt-0.5 w-8 h-8 flex items-center justify-center rounded-full bg-blue-50 text-blue-600 ring-1 ring-blue-100">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2"></path></svg>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-medium text-gray-500 mb-0.5">Documento de Identidad</p>
+                                    <p class="text-sm font-semibold text-gray-900">{{ $incidencia->usuario->dni ?? '—' }}</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="flex-shrink-0 mt-0.5 w-8 h-8 flex items-center justify-center rounded-full bg-green-50 text-green-600 ring-1 ring-green-100">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-medium text-gray-500 mb-0.5">Nombre Completo</p>
+                                    <p class="text-sm font-semibold text-gray-900">{{ $incidencia->usuario->nombres ?? $incidencia->usuario->name ?? '—' }} {{ $incidencia->usuario->apellidos ?? '' }}</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="flex-shrink-0 mt-0.5 w-8 h-8 flex items-center justify-center rounded-full bg-orange-50 text-orange-600 ring-1 ring-orange-100">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm font-medium text-gray-500 mb-0.5">Domicilio</p>
+                                    <p class="text-sm font-semibold text-gray-900 leading-tight">{{ $incidencia->usuario->domicilio ?? '—' }}</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
 
-                <!-- Nombres -->
-                <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-lg p-2 border border-green-200 text-center">
-                    <div class="flex items-center justify-center mb-1">
-                        <svg class="w-3 h-3 text-green-600 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
-                        </svg>
-                        <p class="text-sm font-normal text-green-700 uppercase tracking-wide">Nombres</p>
+                <!-- Columna Derecha: Descripción -->
+                <div class="lg:col-span-2 border border-gray-200 rounded-xl overflow-hidden bg-white shadow-sm flex flex-col hover:shadow-md transition-shadow duration-200">
+                    <div class="bg-gray-50 border-b border-gray-200 px-4 py-3 flex items-center gap-2 relative overflow-hidden">
+                        <svg class="w-5 h-5 text-gray-500 relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"></path></svg>
+                        <h4 class="text-sm font-semibold text-gray-900 relative z-10">Descripción del incidente</h4>
                     </div>
-                    <p class="text-sm font-normal text-green-900">{{ $incidencia->usuario->nombres ?? $incidencia->usuario->name ?? '—' }}</p>
+                    <div class="p-5 flex-1 bg-gradient-to-b from-white to-gray-50/30">
+                        <div class="relative h-full flex flex-col">
+                            <svg class="absolute -top-1 -left-2 w-8 h-8 text-gray-200 transform -rotate-12" fill="currentColor" viewBox="0 0 32 32" aria-hidden="true">
+                                <path d="M9.352 4C4.456 7.456 1 13.12 1 19.36c0 5.088 3.072 8.064 6.624 8.064 3.36 0 5.856-2.688 5.856-5.856 0-3.168-2.208-5.472-5.088-5.472-.576 0-1.344.096-1.536.192.48-3.264 3.552-7.104 6.624-9.024L9.352 4zm16.512 0c-4.8 3.456-8.256 9.12-8.256 15.36 0 5.088 3.072 8.064 6.624 8.064 3.264 0 5.856-2.688 5.856-5.856 0-3.168-2.304-5.472-5.184-5.472-.576 0-1.248.096-1.44.192.48-3.264 3.456-7.104 6.528-9.024L25.864 4z"></path>
+                            </svg>
+                            <div class="relative z-10 pl-8 border-l-2 border-blue-200 flex-1">
+                                <p class="text-[15px] text-gray-700 leading-relaxed font-normal whitespace-pre-wrap">{{ $incidencia->descripcion }}</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- Apellidos -->
-                <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-lg p-2 border border-purple-200 text-center">
-                    <div class="flex items-center justify-center mb-1">
-                        <svg class="w-3 h-3 text-purple-600 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
-                        </svg>
-                        <p class="text-sm font-normal text-purple-700 uppercase tracking-wide">Apellidos</p>
-                    </div>
-                    <p class="text-sm font-normal text-purple-900">{{ $incidencia->usuario->apellidos ?? '—' }}</p>
-                </div>
-
-                <!-- Domicilio -->
-                <div class="bg-gradient-to-br from-orange-50 to-orange-100 rounded-lg p-2 border border-orange-200 text-center">
-                    <div class="flex items-center justify-center mb-1">
-                        <svg class="w-3 h-3 text-orange-600 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                        </svg>
-                        <p class="text-sm font-normal text-orange-700 uppercase tracking-wide">Domicilio</p>
-                    </div>
-                    <p class="text-sm font-normal text-orange-900">{{ $incidencia->usuario->domicilio ?? '—' }}</p>
-                </div>
-            </div>
-            <div class="mt-6 pt-4 border-t border-gray-100">
-                <p class="text-sm font-medium text-gray-900 mb-2">Descripción del incidente</p>
-                <p class="text-gray-700 leading-relaxed">{{ $incidencia->descripcion }}</p>
             </div>
         </div>
     </div>
