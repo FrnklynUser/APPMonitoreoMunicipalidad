@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ config('app.name') }}</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%232563eb'><path d='M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z'/></svg>">
+    <link rel="icon" type="image/png" href="{{ asset('img/logo_municipal.png?v=' . time()) }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-slate-50 font-sans antialiased text-slate-900">
@@ -15,7 +15,8 @@
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div class="flex items-center justify-between h-16">
                         <div class="flex items-center">
-                            <div class="flex-shrink-0">
+                            <div class="flex-shrink-0 flex items-center gap-3">
+                                <img src="{{ asset('img/logo_municipal.png?v=' . time()) }}" alt="Logo Municipal" class="h-11 w-auto drop-shadow-md">
                                 <span class="text-white font-bold text-sm lg:text-base xl:text-xl flex items-center gap-2 whitespace-nowrap">
                                     <span class="hidden lg:inline">Sistema de Atención de Incidencias</span>
                                 </span>
