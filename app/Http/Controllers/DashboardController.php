@@ -60,8 +60,8 @@ class DashboardController extends Controller
 
             $queryForStats = Incidencia::where('usuario_id', $user->id);
             $totalIncidencias = (clone $queryForStats)->count();
-            $incidenciasActivas = (clone $queryForStats)->whereIn('estado', ['asignado', 'en_proceso'])->count();
-            $incidenciasAsignadas = (clone $queryForStats)->whereIn('estado', ['pendiente', 'en_evaluacion'])->count();
+            $incidenciasActivas = (clone $queryForStats)->whereIn('estado', ['pendiente', 'en_evaluacion'])->count();
+            $incidenciasAsignadas = (clone $queryForStats)->whereIn('estado', ['asignado', 'en_proceso'])->count();
             $incidenciasCerradas = (clone $queryForStats)->whereIn('estado', ['atendido', 'cerrado', 'no_procede'])->count();
 
             $incidenciasRecientes = $baseQuery->with(['tipoIncidencia', 'asignaciones.unidad'])
@@ -126,9 +126,9 @@ class DashboardController extends Controller
             $incidenciasRecientes = $query->latest()->paginate(10)->withQueryString();
 
             $totalIncidencias = Incidencia::count();
-            $incidenciasActivas = Incidencia::where('estado', 'pendiente')->count(); // Pendientes de Revisión
-            $incidenciasAsignadas = Incidencia::where('estado', 'en_proceso')->count(); // Derivadas a Serenazgo
-            $incidenciasCerradas = Incidencia::whereIn('estado', ['atendido', 'no_procede', 'cerrado'])->count();
+            $incidenciasActivas = Incidencia::whereIn('estado', ['pendiente', 'en_evaluacion'])->count(); // Pendientes de Revisión/Evaluación
+            $incidenciasAsignadas = Incidencia::whereIn('estado', ['asignado', 'en_proceso'])->count(); // Derivadas/En Intervención
+            $incidenciasCerradas = Incidencia::whereIn('estado', ['atendido', 'no_procede', 'cerrado', 'finalizado'])->count();
 
             $unidades = Unidad::where('disponible', true)->get();
             $unidadesDisponibles = $unidades->count();

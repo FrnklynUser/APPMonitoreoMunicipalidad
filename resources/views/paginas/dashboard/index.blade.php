@@ -11,8 +11,8 @@
 <div class="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
     <div class="mb-8">
         @if($isCiudadano)
-            <h1 class="text-3xl font-bold text-gray-900">Seguimiento de Mis Incidencias</h1>
-            <p class="mt-2 text-gray-600">Consulta el estado y avance de las incidencias que has registrado.</p>
+            <h1 class="text-3xl font-bold text-gray-900">Bienvenido a tu portal ciudadano</h1>
+            <p class="mt-2 text-gray-600">Aquí puedes seguir tus reportes en tiempo real.</p>
         @elseif($isSerenazgo)
             <h1 class="text-3xl font-bold text-gray-900">Incidencias Asignadas para Intervención</h1>
             <p class="mt-2 text-gray-600">Atienda y registre las acciones realizadas en las incidencias asignadas a su unidad.</p>
@@ -246,83 +246,121 @@
     </div>
     @endif
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
         <!-- Total Incidents Card -->
-        <div class="bg-white overflow-hidden shadow rounded-lg">
-            <div class="px-4 py-5 sm:p-6">
-                <div class="flex items-center">
-                    <div class="flex-shrink-0 bg-gray-800 rounded-md p-3">
-                        <svg class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
-                        </svg>
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 relative overflow-hidden group hover:shadow-md transition-all duration-300">
+            <!-- Decorative Blob -->
+            <div class="absolute -top-10 -right-10 w-40 h-40 bg-indigo-50 rounded-full group-hover:scale-110 transition-transform duration-500"></div>
+            
+            <div class="relative z-10">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-14 h-14 bg-indigo-600 rounded-2xl flex-shrink-0 flex items-center justify-center shadow-lg shadow-indigo-100 group-hover:rotate-3 transition-transform">
+                            <svg class="h-7 w-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                            </svg>
+                        </div>
+                        <p class="text-sm font-medium text-slate-500 leading-tight">
+                            {{ $isControlMunicipal ? 'Total registradas' : ($isSerenazgo ? 'Total asignadas' : 'Total reportadas') }}
+                        </p>
                     </div>
-                    <div class="ml-5 w-0 flex-1">
-                        <dl>
-                            <dt class="text-sm font-medium text-gray-500 truncate">{{ $isControlMunicipal ? 'Total Registradas' : ($isSerenazgo ? 'Total Asignadas' : 'Total Reportadas') }}</dt>
-                            <dd class="text-2xl font-semibold text-gray-900">{{ $totalIncidencias }}</dd>
-                        </dl>
-                    </div>
+                    <h3 class="text-4xl font-bold text-slate-900 leading-none">
+                        {{ $totalIncidencias }}
+                    </h3>
+                </div>
+                <div class="pt-2 flex items-center">
+                    <span class="text-sm font-semibold text-indigo-600">
+                        {{ $isControlMunicipal ? 'Estadística global' : ($isSerenazgo ? 'Mis asignaciones' : 'Resumen de reportes') }}
+                    </span>
                 </div>
             </div>
         </div>
 
         <!-- Active Incidents Card -->
-        <div class="bg-white overflow-hidden shadow rounded-lg">
-            <div class="px-4 py-5 sm:p-6">
-                <div class="flex items-center">
-                    <div class="flex-shrink-0 bg-yellow-500 rounded-md p-3">
-                        <svg class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 relative overflow-hidden group hover:shadow-md transition-all duration-300">
+            <!-- Decorative Blob -->
+            <div class="absolute -top-10 -right-10 w-40 h-40 bg-amber-50 rounded-full group-hover:scale-110 transition-transform duration-500"></div>
+            
+            <div class="relative z-10">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-14 h-14 bg-amber-500 rounded-2xl flex-shrink-0 flex items-center justify-center shadow-lg shadow-amber-100 group-hover:rotate-3 transition-transform">
+                            <svg class="h-7 w-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <p class="text-sm font-medium text-slate-500 leading-tight">Pendientes</p>
                     </div>
-                    <div class="ml-5 w-0 flex-1">
-                        <dl>
-                            <dt class="text-sm font-medium text-gray-500 truncate">Pendientes</dt>
-                            <dd class="text-2xl font-semibold text-gray-900">{{ $incidenciasActivas }}</dd>
-                        </dl>
-                    </div>
+                    <h3 class="text-4xl font-bold text-slate-900 leading-none">
+                        {{ $incidenciasActivas }}
+                    </h3>
+                </div>
+                <div class="pt-2 flex items-center">
+                    <span class="text-sm font-semibold text-amber-600">
+                        {{ $isControlMunicipal ? 'Por derivar' : ($isSerenazgo ? 'Por atender' : 'Requiere atención') }}
+                    </span>
                 </div>
             </div>
         </div>
 
         <!-- Assigned Incidents Card -->
-        <div class="bg-white overflow-hidden shadow rounded-lg">
-            <div class="px-4 py-5 sm:p-6">
-                <div class="flex items-center">
-                    <div class="flex-shrink-0 bg-purple-500 rounded-md p-3">
-                        <svg class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-                        </svg>
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 relative overflow-hidden group hover:shadow-md transition-all duration-300">
+            <!-- Decorative Blob -->
+            <div class="absolute -top-10 -right-10 w-40 h-40 bg-violet-50 rounded-full group-hover:scale-110 transition-transform duration-500"></div>
+            
+            <div class="relative z-10">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-14 h-14 bg-violet-500 rounded-2xl flex-shrink-0 flex items-center justify-center shadow-lg shadow-violet-100 group-hover:rotate-3 transition-transform">
+                            <svg class="h-7 w-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                            </svg>
+                        </div>
+                        <p class="text-sm font-medium text-slate-500 leading-tight">En intervención</p>
                     </div>
-                    <div class="ml-5 w-0 flex-1">
-                        <dl>
-                            <dt class="text-sm font-medium text-gray-500 truncate">{{ $isControlMunicipal ? 'En Intervención' : 'En Intervención' }}</dt>
-                            <dd class="text-2xl font-semibold text-gray-900">{{ $incidenciasAsignadas }}</dd>
-                        </dl>
-                    </div>
+                    <h3 class="text-4xl font-bold text-slate-900 leading-none">
+                        {{ $incidenciasAsignadas }}
+                    </h3>
+                </div>
+                <div class="pt-2 flex items-center">
+                    <span class="text-sm font-semibold text-violet-600">
+                        {{ $isControlMunicipal ? 'Supervisión activa' : ($isSerenazgo ? 'En curso' : 'Personal desplazado') }}
+                    </span>
                 </div>
             </div>
         </div>
 
         <!-- Closed Incidents Card -->
-        <div class="bg-white overflow-hidden shadow rounded-lg">
-            <div class="px-4 py-5 sm:p-6">
-                <div class="flex items-center">
-                    <div class="flex-shrink-0 bg-green-500 rounded-md p-3">
-                        <svg class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                        </svg>
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 relative overflow-hidden group hover:shadow-md transition-all duration-300">
+            <!-- Decorative Blob -->
+            <div class="absolute -top-10 -right-10 w-40 h-40 bg-emerald-50 rounded-full group-hover:scale-110 transition-transform duration-500"></div>
+            
+            <div class="relative z-10">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-14 h-14 bg-emerald-500 rounded-2xl flex-shrink-0 flex items-center justify-center shadow-lg shadow-emerald-100 group-hover:rotate-3 transition-transform">
+                            <svg class="h-7 w-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                            </svg>
+                        </div>
+                        <p class="text-sm font-medium text-slate-500 leading-tight">Resueltas</p>
                     </div>
-                    <div class="ml-5 w-0 flex-1">
-                        <dl>
-                            <dt class="text-sm font-medium text-gray-500 truncate">Resueltas</dt>
-                            <dd class="text-2xl font-semibold text-gray-900">{{ $incidenciasCerradas }}</dd>
-                        </dl>
-                    </div>
+                    <h3 class="text-4xl font-bold text-slate-900 leading-none">
+                        {{ $incidenciasCerradas }}
+                    </h3>
+                </div>
+                <div class="pt-2 flex items-center">
+                    <span class="text-sm font-semibold text-emerald-600">
+                        {{ $isControlMunicipal ? 'Incidencias resueltas' : ($isSerenazgo ? 'Atenciones cerradas' : 'Casos finalizados') }}
+                    </span>
                 </div>
             </div>
         </div>
     </div>
+
+
+
+
 
     <!-- Recent {{ $isCiudadano ? 'Reportes' : ($isSerenazgo ? 'Incidencias Asignadas' : 'Incidencias') }} Table -->
 
