@@ -259,48 +259,69 @@
         <div class="px-6 py-5 sm:px-8 border-b border-gray-200">
             <h3 class="text-xl leading-6 font-bold text-gray-900">
                 SECCIÓN 4: EVIDENCIA DIGITAL
+            </h3>
+            <p class="text-sm text-gray-500">Evidencias digitales de la incidencia</p>
         </div>
         <div class="px-6 py-6 sm:p-8">
             @if($incidencia->evidencias->count() > 0)
-                <div class="space-y-10">
+                <div class="space-y-10 max-w-4xl mx-auto">
                     @foreach($incidencia->evidencias as $evidencia)
                     <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden hover:shadow-md transition-all duration-300 cursor-pointer group" onclick="openMediaModal('{{ asset('storage/' . $evidencia->ruta_archivo) }}', '{{ $evidencia->tipo }}', '{{ $evidencia->descripcion }}')">
                         
-                        <!-- Cabecera -->
-                        <div class="px-6 py-4 border-b border-gray-100 bg-gray-50/50 flex items-center justify-between">
-                            <span class="inline-flex items-center px-3 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase {{ $evidencia->tipo == 'foto' ? 'bg-blue-100 text-blue-800' : ($evidencia->tipo == 'video' ? 'bg-purple-100 text-purple-800' : 'bg-amber-100 text-amber-800') }}">
-                                {{ $evidencia->tipo }}
-                            </span>
-                            <div class="flex items-center text-xs text-gray-400 font-medium">
-                                <svg class="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-                                </svg>
-                                {{ $evidencia->created_at->format('d/m/Y h:i A') }}
-                            </div>
-                        </div>
-
-                        <!-- Imagen/Video -->
-                        <div class="bg-gray-100 flex justify-center">
+                        <!-- Contenido Multimedia (Arriba) -->
+                        <div class="bg-gray-50 py-6 sm:py-8 flex justify-center relative border-b border-gray-100 min-h-[250px]">
                             @if($evidencia->tipo == 'foto')
-                                <img src="{{ asset('storage/' . $evidencia->ruta_archivo) }}" alt="{{ $evidencia->descripcion }}" class="w-full h-auto object-contain bg-white group-hover:scale-[1.01] transition-transform duration-500 shadow-inner">
+                                <div class="absolute top-4 right-4 bg-white/90 px-3 py-1.5 rounded-full shadow-sm text-[10px] font-bold text-gray-600 flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity z-10 border border-gray-200">
+                                    <svg class="w-3.5 h-3.5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
+                                    AMPLIAR IMAGEN
+                                </div>
+                                <img src="{{ asset('storage/' . $evidencia->ruta_archivo) }}" alt="{{ $evidencia->descripcion }}" class="max-w-full h-auto max-h-[450px] object-contain transition-transform duration-500 shadow-sm rounded-xl border border-gray-200/50 group-hover:brightness-95">
                             @elseif($evidencia->tipo == 'video')
-                                <div class="relative w-full aspect-video bg-black flex items-center justify-center">
+                                <div class="relative w-full max-w-3xl aspect-video bg-black flex items-center justify-center rounded-xl shadow-md overflow-hidden mx-6 sm:mx-10 border border-gray-900/20">
                                     <video src="{{ asset('storage/' . $evidencia->ruta_archivo) }}" class="w-full h-full object-contain" preload="metadata"></video>
-                                    <div class="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/10 transition-all">
-                                        <div class="bg-white/90 rounded-full p-4 shadow-xl">
-                                            <svg class="h-8 w-8 text-blue-600" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                    <div class="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/40 transition-all">
+                                        <div class="bg-white/95 rounded-full p-5 shadow-xl transform group-hover:scale-110 transition-transform">
+                                            <svg class="h-10 w-10 text-blue-600 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                                         </div>
                                     </div>
+                                </div>
+                            @elseif($evidencia->tipo == 'audio')
+                                <div class="w-full max-w-lg p-8 mx-6 sm:mx-10 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl flex flex-col items-center gap-4 border border-blue-100 shadow-sm">
+                                    <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-md text-blue-500">
+                                        <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" /></svg>
+                                    </div>
+                                    <audio src="{{ asset('storage/' . $evidencia->ruta_archivo) }}" controls class="w-full"></audio>
                                 </div>
                             @endif
                         </div>
 
-                        <!-- Pie de Evidencia -->
-                        <div class="px-6 py-5 bg-white border-t border-gray-50 mt-auto">
-                            <h4 class="text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em] mb-1">Descripción</h4>
-                            <p class="text-sm text-gray-700 leading-relaxed italic font-medium">
-                                "{{ $evidencia->descripcion ?: 'Sin descripción adicional' }}"
-                            </p>
+                        <!-- Metadatos y Descripción (Abajo) -->
+                        <div class="px-6 py-6 bg-white mt-auto">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-4 pb-4 border-b border-gray-100 gap-3">
+                                <span class="inline-flex w-fit items-center px-3 py-1.5 rounded-lg text-xs font-bold tracking-wide {{ $evidencia->tipo == 'foto' ? 'bg-blue-100 text-blue-800' : ($evidencia->tipo == 'video' ? 'bg-purple-100 text-purple-800' : 'bg-amber-100 text-amber-800') }}">
+                                    @if($evidencia->tipo == 'foto')
+                                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                    @elseif($evidencia->tipo == 'video')
+                                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                                    @else
+                                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path></svg>
+                                    @endif
+                                    {{ $evidencia->tipo == 'foto' ? 'Registro Fotográfico' : ($evidencia->tipo == 'video' ? 'Evidencia Videográfica' : 'Grabación de Audio') }}
+                                </span>
+                                <div class="flex w-fit items-center text-sm text-gray-500 font-medium">
+                                    <svg class="w-4 h-4 mr-1.5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                    </svg>
+                                    {{ $evidencia->created_at->format('d/m/Y h:i A') }}
+                                </div>
+                            </div>
+                            
+                            <div class="flex-1 mt-2">
+                                <h4 class="text-sm font-bold text-gray-900 mb-2">Descripción de la evidencia</h4>
+                                <p class="text-[15px] font-normal text-gray-600 leading-relaxed">
+                                    {{ $evidencia->descripcion ?: 'Sin descripción registrada' }}
+                                </p>
+                            </div>
                         </div>
                     </div>
                     @endforeach
@@ -324,35 +345,43 @@
         <div class="flex items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
             <div class="fixed inset-0 bg-gray-900/90 backdrop-blur-sm transition-opacity" aria-hidden="true" onclick="closeMediaModal()"></div>
             <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
-            <div class="inline-block align-bottom bg-white rounded-2xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-4xl sm:w-full border border-gray-200">
+            <div class="inline-block align-bottom bg-white rounded-2xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-5xl sm:w-full border border-gray-200">
                 <div class="bg-white">
-                    <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100">
-                        <h3 class="text-lg font-bold text-gray-900" id="modal-title">Vista previa de evidencia</h3>
-                        <button onclick="closeMediaModal()" class="text-gray-400 hover:text-gray-500 transition-colors">
+                    <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100 bg-gray-50">
+                        <h3 class="text-lg font-bold text-gray-900 flex items-center gap-2" id="modal-title">
+                            <svg class="w-5 h-5 text-blue-600 inline-block mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                            </svg>
+                            Vista previa de evidencia
+                        </h3>
+                        <button onclick="closeMediaModal()" class="text-gray-400 hover:text-gray-600 hover:bg-gray-200 p-1.5 rounded-full transition-colors focus:outline-none">
                             <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                             </svg>
                         </button>
                     </div>
                     <div class="p-6">
-                        <div id="modalContent" class="w-full flex justify-center bg-gray-50 rounded-xl overflow-hidden min-h-[300px] items-center">
-                            <!-- Content will be inserted here -->
+                        <div class="mb-4 bg-blue-50/50 rounded-xl border border-blue-100 p-4">
+                            <h4 class="text-[14px] font-bold text-blue-900 mb-1">Descripción de la evidencia</h4>
+                            <p id="modalDescription" class="text-[15px] text-blue-900 leading-relaxed"></p>
                         </div>
-                        <div class="mt-6 bg-blue-50 p-4 rounded-xl border border-blue-100">
-                            <h4 class="text-xs font-bold text-blue-800 uppercase tracking-widest mb-1">Descripción de la evidencia</h4>
-                            <p id="modalDescription" class="text-sm text-blue-900 leading-relaxed italic"></p>
+
+                        <div id="modalContent" class="w-full flex justify-center bg-gray-50 rounded-xl overflow-hidden min-h-[300px] items-center border border-gray-200 shadow-inner group transition-all">
+                            <!-- Content will be inserted here -->
                         </div>
                     </div>
                 </div>
-                <div class="bg-gray-50 px-6 py-4 flex flex-col sm:flex-row-reverse gap-3">
+                <!-- Acción Inferior -->
+                <div class="bg-gray-50 px-6 py-4 flex flex-col sm:flex-row-reverse gap-3 border-t border-gray-100">
                     <a id="modalDownload" href="#" target="_blank" class="inline-flex justify-center items-center px-6 py-2.5 border border-transparent text-sm font-bold rounded-xl shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all">
                         <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a2 2 0 002 2h12a2 2 0 002-2v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
                         </svg>
-                        Descargar Archivo
+                        Descargar Archivo Original
                     </a>
-                    <button type="button" onclick="closeMediaModal()" class="inline-flex justify-center items-center px-6 py-2.5 border border-gray-300 text-sm font-bold rounded-xl text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all">
-                        Cerrar
+                    <button type="button" onclick="closeMediaModal()" class="inline-flex justify-center items-center px-6 py-2.5 border border-gray-300 text-sm font-bold rounded-xl text-gray-700 bg-white hover:bg-gray-50 focus:outline-none hover:text-gray-900 transition-all">
+                        Cerrar Vista Previa
                     </button>
                 </div>
             </div>
