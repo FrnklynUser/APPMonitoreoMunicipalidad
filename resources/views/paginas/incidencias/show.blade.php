@@ -106,7 +106,7 @@
             {{-- Cronómetro: tiempo transcurrido desde el reporte --}}
             <div class="mb-6 flex flex-wrap items-center gap-4 p-4 rounded-lg bg-blue-50 border border-blue-100">
                 <span class="text-sm font-medium text-gray-700">Tiempo transcurrido desde el reporte:</span>
-                <span id="cronometro-incidencia" class="text-xl font-bold text-blue-800" data-fecha-registro-iso="{{ $tiempos['fecha_registro_iso'] ?? '' }}" data-cerrada="{{ $incidencia->fecha_cierre ? '1' : '0' }}">
+                <span id="cronometro-incidencia" class="text-xl font-bold text-blue-800" data-fecha-registro-iso="{{ $tiempos['fecha_registro_iso'] ?? '' }}" data-fecha-cierre-iso="{{ $tiempos['fecha_cierre_iso'] ?? '' }}" data-cerrada="{{ $incidencia->fecha_cierre ? '1' : '0' }}">
                     {{ $tiempos['tiempo_transcurrido_formato'] ?? '—' }}
                 </span>
             </div>
@@ -397,7 +397,7 @@
             <div class="flex justify-between items-center">
                 <div>
                     <h3 class="text-xl leading-6 font-bold text-gray-900">
-                        SECCIÓN 4: ASIGNACIÓN
+                        SECCIÓN 4: ASIGNACIÓN DE LA UNIDAD
                     </h3>
                     <p class="mt-1 text-sm text-gray-500">Gestión de unidades asignadas al incidente</p>
                 </div>
@@ -483,7 +483,7 @@
         <div class="px-4 py-5 sm:px-6 border-b border-gray-200 flex justify-between items-center">
             <div>
                 <h3 class="text-xl leading-6 font-bold text-gray-900">
-                    SECCIÓN 5: EVIDENCIAS
+                    SECCIÓN 5: EVIDENCIA DIGITAL
                 </h3>
                 <p class="mt-1 text-sm text-gray-500">Archivos multimedia adjuntos al reporte</p>
             </div>
@@ -706,6 +706,7 @@
         const cronoEl = document.getElementById('cronometro-incidencia');
         if (cronoEl) {
             const iso = cronoEl.getAttribute('data-fecha-registro-iso');
+            const dataCierre = cronoEl.getAttribute('data-fecha-cierre-iso');
             const cerrada = cronoEl.getAttribute('data-cerrada') === '1';
             function formatDuracion(minutos) {
                 var d = Math.floor(minutos / 1440), h = Math.floor((minutos % 1440) / 60), m = minutos % 60;
@@ -720,14 +721,16 @@
             function actualizarCronometro() {
                 if (!iso) return;
                 var inicio = new Date(iso);
-                var fin = cerrada ? inicio : new Date();
+                var fin = cerrada && dataCierre ? new Date(dataCierre) : new Date();
                 var diffMs = fin - inicio;
                 var minutos = Math.max(0, Math.floor(diffMs / 60000));
                 cronoEl.textContent = formatDuracion(minutos);
             }
-            if (!cerrada && iso) {
+            if (iso) {
                 actualizarCronometro();
-                setInterval(actualizarCronometro, 60000);
+                if (!cerrada) {
+                    setInterval(actualizarCronometro, 60000);
+                }
             }
         }
 

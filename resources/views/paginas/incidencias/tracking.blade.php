@@ -19,6 +19,21 @@
             </div>
         </div>
     </div>
+    
+    {{-- Cronómetro: tiempo transcurrido desde el reporte --}}
+    <div class="mb-8 flex flex-wrap items-center gap-4 p-5 rounded-2xl bg-blue-50 border border-blue-100 shadow-sm">
+        <div class="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-100">
+            <svg class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+        </div>
+        <div>
+            <p class="text-sm font-medium text-blue-600">Tiempo transcurrido desde el reporte</p>
+            <span id="cronometro-incidencia" class="text-2xl font-bold text-blue-900" data-fecha-registro-iso="{{ $tiempos['fecha_registro_iso'] ?? '' }}" data-fecha-cierre-iso="{{ $tiempos['fecha_cierre_iso'] ?? '' }}" data-cerrada="{{ $incidencia->fecha_cierre ? '1' : '0' }}">
+                {{ $tiempos['tiempo_transcurrido_formato'] ?? '—' }}
+            </span>
+        </div>
+    </div>
     <!-- SECCIÓN 1: DATOS DEL REPORTANTE -->
     <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8">
         <div class="px-6 py-5 sm:px-8 border-b border-gray-200">
@@ -392,6 +407,7 @@
             const cronoEl = document.getElementById('cronometro-incidencia');
             if (cronoEl) {
                 const iso = cronoEl.getAttribute('data-fecha-registro-iso');
+                const dataCierre = cronoEl.getAttribute('data-fecha-cierre-iso');
                 const cerrada = cronoEl.getAttribute('data-cerrada') === '1';
                 function formatDuracion(minutos) {
                     var d = Math.floor(minutos / 1440), h = Math.floor((minutos % 1440) / 60), m = minutos % 60;
@@ -406,14 +422,16 @@
                 function actualizarCronometro() {
                     if (!iso) return;
                     var inicio = new Date(iso);
-                    var fin = cerrada ? inicio : new Date();
+                    var fin = cerrada && dataCierre ? new Date(dataCierre) : new Date();
                     var diffMs = fin - inicio;
                     var minutos = Math.max(0, Math.floor(diffMs / 60000));
                     cronoEl.textContent = formatDuracion(minutos);
                 }
-                if (!cerrada && iso) {
+                if (iso) {
                     actualizarCronometro();
-                    setInterval(actualizarCronometro, 60000);
+                    if (!cerrada) {
+                        setInterval(actualizarCronometro, 60000);
+                    }
                 }
             }
 
