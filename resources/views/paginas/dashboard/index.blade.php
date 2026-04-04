@@ -386,10 +386,10 @@
         <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
             @if($isCiudadano)
                 <h3 class="text-lg leading-6 font-medium text-gray-900">Mis Incidencias Registradas</h3>
-                <p class="mt-1 max-w-2xl text-sm text-gray-500">Historial completo de tus reportes</p>
+                <p class="mt-1 max-w-2xl text-sm text-gray-500">Historial completo de tus reportes.</p>
             @elseif($isSerenazgo)
                 <h3 class="text-lg leading-6 font-medium text-gray-900">Incidencias Asignadas a Mi Unidad</h3>
-                <p class="mt-1 max-w-2xl text-sm text-gray-500">Listado de incidencias pendientes y en atención operativa</p>
+                <p class="mt-1 max-w-2xl text-sm text-gray-500">Listado de incidencias pendientes y en atención operativa.</p>
             @else
                 <h3 class="text-lg leading-6 font-medium text-gray-900">{{ $isControlMunicipal ? 'Listado General de Incidencias' : ($isCiudadano ? 'Mis Incidencias Registradas' : ($isSerenazgo ? 'Incidencias Asignadas' : 'Estado Operativo')) }}</h3>
                 <p class="mt-1 max-w-2xl text-sm text-gray-500">{{ $isControlMunicipal ? 'Visualización y control de incidencias registradas en el sistema.' : ($isCiudadano ? 'Historial completo de tus reportes' : ($isSerenazgo ? 'Incidencias pendientes de atención por tu unidad' : 'Resumen de todas las incidencias del sistema')) }}</p>

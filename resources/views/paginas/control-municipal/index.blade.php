@@ -6,7 +6,7 @@
         <div class="flex justify-between items-center">
             <div>
                 <h1 class="text-3xl font-bold text-gray-900">Panel de Control Municipal</h1>
-                <p class="mt-2 text-gray-600">Sistema integrado de gestión de incidencias y unidades de serenazgo</p>
+                <p class="mt-2 text-gray-600">Aquí puedes gestionar las incidencias y unidades de serenazgo.</p>
             </div>
         </div>
     </div>
