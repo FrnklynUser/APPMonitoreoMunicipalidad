@@ -130,7 +130,7 @@
                 <div class="md:col-span-3">
                     <h4 class="text-sm font-medium text-gray-500 uppercase tracking-wide mb-1">Descripción</h4>
                     <div class="bg-blue-50/50 p-4 rounded-lg border border-blue-100">
-                        <p class="text-sm text-gray-700 leading-relaxed italic">"{{ $evidencia->descripcion ?: 'Sin descripción registrada' }}"</p>
+                        <p class="text-sm text-gray-700 leading-relaxed">"{{ $evidencia->descripcion ?: 'Sin descripción registrada' }}"</p>
                     </div>
                 </div>
                 @if($evidencia->ruta_archivo)
@@ -153,11 +153,11 @@
                         @endif
                     </div>
                     <div class="mt-3">
-                        <a href="{{ asset('storage/' . $evidencia->ruta_archivo) }}" target="_blank" class="inline-flex items-center text-sm font-medium text-blue-600 hover:text-blue-900">
+                        <a href="{{ asset('storage/' . $evidencia->ruta_archivo) }}" download class="inline-flex items-center text-sm font-medium text-blue-600 hover:text-blue-900">
                             <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                             </svg>
-                            Ver archivo original
+                            Descargar
                         </a>
                     </div>
                 </div>

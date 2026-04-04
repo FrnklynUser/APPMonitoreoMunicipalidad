@@ -264,9 +264,9 @@
         </div>
         <div class="px-6 py-6 sm:p-8">
             @if($incidencia->evidencias->count() > 0)
-                <div class="space-y-10 max-w-4xl mx-auto">
+                <div class="space-y-12">
                     @foreach($incidencia->evidencias as $evidencia)
-                    <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden mb-6 p-6 sm:p-8 hover:shadow-md transition-all duration-300">
+                    <div class="mb-8 last:mb-0 pb-8 last:pb-0 border-b border-gray-100 last:border-0">
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                             <!-- INCIDENTE -->
                             <div>
@@ -299,7 +299,7 @@
                             <!-- CONTENIDO MULTIMEDIA -->
                             <div class="md:col-span-3">
                                 <h4 class="text-sm font-medium text-gray-500 uppercase tracking-wide mb-3 mt-2">Contenido Multimedia</h4>
-                                <div class="bg-gray-50 rounded-lg border border-gray-200 p-4 flex justify-center cursor-pointer hover:bg-gray-100 transition-colors" onclick="openMediaModal('{{ asset('storage/' . $evidencia->ruta_archivo) }}', '{{ $evidencia->tipo }}', '{{ $evidencia->descripcion }}')">
+                                <div class="bg-gray-50 rounded-lg border border-gray-200 p-4 flex justify-center">
                                     @if($evidencia->tipo == 'foto')
                                         <img src="{{ asset('storage/' . $evidencia->ruta_archivo) }}" alt="{{ $evidencia->descripcion }}" class="max-h-96 rounded-lg shadow-sm border border-gray-200 object-contain">
                                     @elseif($evidencia->tipo == 'video')
@@ -309,11 +309,11 @@
                                     @endif
                                 </div>
                                 <div class="mt-3">
-                                    <a href="{{ asset('storage/' . $evidencia->ruta_archivo) }}" target="_blank" class="inline-flex items-center text-sm font-medium text-blue-600 hover:text-blue-900">
+                                    <a href="{{ asset('storage/' . $evidencia->ruta_archivo) }}" download class="inline-flex items-center text-sm font-medium text-blue-600 hover:text-blue-900">
                                         <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                                         </svg>
-                                        Ver archivo original
+                                        Descargar
                                     </a>
                                 </div>
                             </div>
