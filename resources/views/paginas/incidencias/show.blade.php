@@ -519,93 +519,69 @@
             </div>
 
             @if($incidencia->evidencias->count() > 0)
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="space-y-12">
                     @foreach($incidencia->evidencias as $evidencia)
-                    <div class="border rounded-lg overflow-hidden hover:shadow-lg transition-shadow cursor-pointer" onclick="openMediaModal('{{ asset('storage/' . $evidencia->ruta_archivo) }}', '{{ $evidencia->tipo }}', '{{ $evidencia->descripcion }}')">
-                        <div class="aspect-w-16 aspect-h-12 bg-gray-100">
-                            @if(in_array($evidencia->tipo, ['foto']))
-                                @if($evidencia->ruta_archivo)
-                                    <div class="w-full h-96 flex justify-center bg-gray-100">
-                                        <img src="{{ asset('storage/' . $evidencia->ruta_archivo) }}" alt="{{ $evidencia->descripcion }}" class="w-full h-96 object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                                        <div class="w-full h-96 flex items-center justify-center bg-gray-200 hidden">
-                                            <div class="text-center">
-                                                <svg class="h-12 w-12 text-gray-400 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-                                                </svg>
-                                                <p class="text-xs text-gray-500 mt-1">Archivo no encontrado</p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                @else
-                                    <div class="w-full h-48 flex items-center justify-center bg-gray-200">
-                                        <svg class="h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                                        </svg>
-                                    </div>
-                                @endif
+                    <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden hover:shadow-md transition-all duration-300 cursor-pointer group" onclick="openMediaModal('{{ asset('storage/' . $evidencia->ruta_archivo) }}', '{{ $evidencia->tipo }}', '{{ $evidencia->descripcion }}')">
+                        
+                        <!-- Cabecera de la Evidencia (Metadata) -->
+                        <div class="px-6 py-4 border-b border-gray-100 bg-gray-50/50 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold tracking-wide uppercase {{ $evidencia->tipo == 'foto' ? 'bg-blue-100 text-blue-800' : ($evidencia->tipo == 'video' ? 'bg-purple-100 text-purple-800' : 'bg-amber-100 text-amber-800') }}">
+                                    @if($evidencia->tipo == 'foto')
+                                        <svg class="w-3.5 h-3.5 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                        Foto
+                                    @elseif($evidencia->tipo == 'video')
+                                        <svg class="w-3.5 h-3.5 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                                        Video
+                                    @else
+                                        <svg class="w-3.5 h-3.5 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path></svg>
+                                        Audio
+                                    @endif
+                                </span>
+                                <span class="text-xs font-semibold text-gray-500 italic">{{ $evidencia->created_at->format('d/m/Y h:i A') }}</span>
+                            </div>
+                            <div class="text-blue-600 opacity-0 group-hover:opacity-100 transition-opacity">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
+                            </div>
+                        </div>
+
+                        <!-- Contenido Multimedia (Ancho Completo) -->
+                        <div class="bg-gray-50/30 flex justify-center">
+                            @if($evidencia->tipo == 'foto')
+                                <img src="{{ asset('storage/' . $evidencia->ruta_archivo) }}" alt="{{ $evidencia->descripcion }}" class="w-full h-auto rounded-none object-contain bg-white group-hover:scale-[1.01] transition-transform duration-500 shadow-inner">
                             @elseif($evidencia->tipo == 'video')
-                                @if($evidencia->ruta_archivo)
-                                    <div class="relative w-full h-48 bg-black">
-                                        <video src="{{ asset('storage/' . $evidencia->ruta_archivo) }}" class="w-full h-48 object-cover" preload="metadata" muted onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"></video>
-                                        <div class="absolute inset-0 flex items-center justify-center bg-gray-200 hidden">
-                                            <div class="text-center">
-                                                <svg class="h-12 w-12 text-gray-400 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-                                                </svg>
-                                                <p class="text-xs text-gray-500 mt-1">Video no encontrado</p>
-                                            </div>
+                                <div class="relative w-full aspect-video flex justify-center bg-black">
+                                    <video src="{{ asset('storage/' . $evidencia->ruta_archivo) }}" class="w-full h-full object-contain" preload="metadata"></video>
+                                    <div class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-20 group-hover:bg-opacity-10 transition-all">
+                                        <div class="bg-white/90 rounded-full p-4 shadow-xl">
+                                            <svg class="h-8 w-8 text-blue-600" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                                         </div>
-                                        <div class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-30">
-                                            <div class="bg-white bg-opacity-90 rounded-full p-3">
-                                                <svg class="h-8 w-8 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
-                                                    <path d="M8 5v14l11-7z"/>
-                                                </svg>
-                                            </div>
-                                        </div>
-                                    </div>
-                                @else
-                                    <div class="w-full h-48 flex items-center justify-center bg-gray-200">
-                                        <svg class="h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                                        </svg>
-                                    </div>
-                                @endif
-                            @elseif($evidencia->tipo == 'audio')
-                                <div class="w-full h-48 flex items-center justify-center bg-gradient-to-br from-purple-100 to-blue-100">
-                                    <div class="text-center">
-                                        <svg class="h-16 w-16 text-purple-500 mx-auto mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
-                                        </svg>
-                                        <p class="text-sm text-gray-600">Audio</p>
                                     </div>
                                 </div>
-                            @else
-                                <div class="w-full h-48 flex items-center justify-center bg-gradient-to-br from-gray-100 to-gray-200">
-                                    <div class="text-center">
-                                        <svg class="h-16 w-16 text-gray-400 mx-auto mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                                        </svg>
-                                        <p class="text-sm text-gray-600 capitalize">{{ $evidencia->tipo }}</p>
+                            @elseif($evidencia->tipo == 'audio')
+                                <div class="w-full p-8 bg-gradient-to-br from-blue-50 to-indigo-50 flex flex-col items-center gap-4">
+                                    <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-md text-blue-500">
+                                        <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" /></svg>
                                     </div>
+                                    <audio src="{{ asset('storage/' . $evidencia->ruta_archivo) }}" controls class="w-full max-w-2xl"></audio>
                                 </div>
                             @endif
                         </div>
-                        <div class="p-4">
-                            <div class="flex items-center justify-between">
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
-                                    @if($evidencia->tipo == 'foto')
-                                        Registro Fotográfico
-                                    @elseif($evidencia->tipo == 'video')
-                                        Evidencia Videográfica
-                                    @elseif($evidencia->tipo == 'audio')
-                                        Grabación de Audio
-                                    @else
-                                        {{ ucfirst($evidencia->tipo) }}
-                                    @endif
-                                </span>
-                                <span class="text-xs text-gray-500">{{ $evidencia->created_at->format('d/m/Y') }}</span>
+
+                        <!-- Pie de la Evidencia (Descripción) -->
+                        <div class="px-6 py-5 bg-white border-t border-gray-50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div class="flex-1">
+                                <h4 class="text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em] mb-1">Descripción del personal</h4>
+                                <p class="text-sm text-gray-700 leading-relaxed italic font-medium">
+                                    "{{ $evidencia->descripcion ?: 'Sin descripción registrada' }}"
+                                </p>
                             </div>
-                            <p class="mt-2 text-sm text-gray-900 line-clamp-2">{{ $evidencia->descripcion ?: 'Sin descripción' }}</p>
+                            <div class="flex-shrink-0">
+                                <a href="{{ asset('storage/' . $evidencia->ruta_archivo) }}" target="_blank" class="text-xs font-bold text-blue-600 hover:text-blue-800 flex items-center gap-1.5 transition-colors" onclick="event.stopPropagation()">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                                    Ver archivo original
+                                </a>
+                            </div>
                         </div>
                     </div>
                     @endforeach

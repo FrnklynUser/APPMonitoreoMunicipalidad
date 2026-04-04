@@ -259,49 +259,48 @@
         <div class="px-6 py-5 sm:px-8 border-b border-gray-200">
             <h3 class="text-xl leading-6 font-bold text-gray-900">
                 SECCIÓN 4: EVIDENCIA DIGITAL
-            </h3>
-            <p class="mt-2 text-sm text-gray-600">En esta sección se presentan las evidencias digitales adjuntas al reporte.</p>
         </div>
         <div class="px-6 py-6 sm:p-8">
             @if($incidencia->evidencias->count() > 0)
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="space-y-10">
                     @foreach($incidencia->evidencias as $evidencia)
-                    <div class="group border border-gray-200 rounded-xl overflow-hidden hover:shadow-xl transition-all duration-300 cursor-pointer bg-gray-50" onclick="openMediaModal('{{ asset('storage/' . $evidencia->ruta_archivo) }}', '{{ $evidencia->tipo }}', '{{ $evidencia->descripcion }}')">
-                        <div class="aspect-w-16 aspect-h-12 bg-gray-200 relative">
-                            @if(in_array($evidencia->tipo, ['foto']))
-                                <img src="{{ asset('storage/' . $evidencia->ruta_archivo) }}" alt="{{ $evidencia->descripcion }}" class="w-full h-80 object-cover group-hover:scale-105 transition-transform duration-500">
-                            @elseif($evidencia->tipo == 'video')
-                                <div class="relative w-full h-80 bg-black flex items-center justify-center overflow-hidden">
-                                    <video src="{{ asset('storage/' . $evidencia->ruta_archivo) }}" class="w-full h-80 object-cover opacity-80" preload="metadata" muted></video>
-                                    <div class="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/40 transition-colors">
-                                        <div class="bg-white/90 rounded-full p-4 shadow-lg group-hover:scale-110 transition-transform">
-                                            <svg class="h-8 w-8 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
-                                                <path d="M8 5v14l11-7z"/>
-                                            </svg>
-                                        </div>
-                                    </div>
-                                </div>
-                            @else
-                                <div class="w-full h-56 flex items-center justify-center bg-gray-100">
-                                    <svg class="h-16 w-16 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                                    </svg>
-                                </div>
-                            @endif
-                            <div class="absolute top-3 right-3">
-                                <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-black/50 text-white backdrop-blur-md uppercase tracking-wider">
-                                    {{ $evidencia->tipo }}
-                                </span>
-                            </div>
-                        </div>
-                        <div class="p-4 bg-white border-t border-gray-100">
-                            <p class="text-sm text-gray-600 line-clamp-2 italic">"{{ $evidencia->descripcion ?: 'Sin descripción' }}"</p>
-                            <div class="mt-3 flex items-center text-xs text-gray-400">
+                    <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden hover:shadow-md transition-all duration-300 cursor-pointer group" onclick="openMediaModal('{{ asset('storage/' . $evidencia->ruta_archivo) }}', '{{ $evidencia->tipo }}', '{{ $evidencia->descripcion }}')">
+                        
+                        <!-- Cabecera -->
+                        <div class="px-6 py-4 border-b border-gray-100 bg-gray-50/50 flex items-center justify-between">
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase {{ $evidencia->tipo == 'foto' ? 'bg-blue-100 text-blue-800' : ($evidencia->tipo == 'video' ? 'bg-purple-100 text-purple-800' : 'bg-amber-100 text-amber-800') }}">
+                                {{ $evidencia->tipo }}
+                            </span>
+                            <div class="flex items-center text-xs text-gray-400 font-medium">
                                 <svg class="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
                                 </svg>
-                                {{ $evidencia->created_at->format('d/m/Y') }}
+                                {{ $evidencia->created_at->format('d/m/Y h:i A') }}
                             </div>
+                        </div>
+
+                        <!-- Imagen/Video -->
+                        <div class="bg-gray-100 flex justify-center">
+                            @if($evidencia->tipo == 'foto')
+                                <img src="{{ asset('storage/' . $evidencia->ruta_archivo) }}" alt="{{ $evidencia->descripcion }}" class="w-full h-auto object-contain bg-white group-hover:scale-[1.01] transition-transform duration-500 shadow-inner">
+                            @elseif($evidencia->tipo == 'video')
+                                <div class="relative w-full aspect-video bg-black flex items-center justify-center">
+                                    <video src="{{ asset('storage/' . $evidencia->ruta_archivo) }}" class="w-full h-full object-contain" preload="metadata"></video>
+                                    <div class="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/10 transition-all">
+                                        <div class="bg-white/90 rounded-full p-4 shadow-xl">
+                                            <svg class="h-8 w-8 text-blue-600" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            @endif
+                        </div>
+
+                        <!-- Pie de Evidencia -->
+                        <div class="px-6 py-5 bg-white border-t border-gray-50 mt-auto">
+                            <h4 class="text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em] mb-1">Descripción</h4>
+                            <p class="text-sm text-gray-700 leading-relaxed italic font-medium">
+                                "{{ $evidencia->descripcion ?: 'Sin descripción adicional' }}"
+                            </p>
                         </div>
                     </div>
                     @endforeach
