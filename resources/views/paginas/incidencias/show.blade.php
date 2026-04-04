@@ -104,7 +104,7 @@
         </div>
         <div class="px-4 py-5 sm:p-6">
             {{-- Cronómetro: tiempo transcurrido desde el reporte --}}
-            <div class="mb-6 flex flex-wrap items-center gap-4 p-4 rounded-lg bg-blue-50 border border-blue-100">
+            <div class="mb-6 flex flex-wrap items-center justify-center gap-4 p-4 rounded-lg bg-blue-50 border border-blue-100">
                 <span class="text-sm font-medium text-gray-700">Tiempo transcurrido desde el reporte:</span>
                 <span id="cronometro-incidencia" class="text-xl font-bold text-blue-800" data-fecha-registro-iso="{{ $tiempos['fecha_registro_iso'] ?? '' }}" data-fecha-cierre-iso="{{ $tiempos['fecha_cierre_iso'] ?? '' }}" data-cerrada="{{ $incidencia->fecha_cierre ? '1' : '0' }}">
                     {{ $tiempos['tiempo_transcurrido_formato'] ?? '—' }}

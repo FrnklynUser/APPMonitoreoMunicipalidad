@@ -21,18 +21,11 @@
     </div>
     
     {{-- Cronómetro: tiempo transcurrido desde el reporte --}}
-    <div class="mb-8 flex flex-wrap items-center gap-4 p-5 rounded-2xl bg-blue-50 border border-blue-100 shadow-sm">
-        <div class="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-100">
-            <svg class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-        </div>
-        <div>
-            <p class="text-sm font-medium text-blue-600">Tiempo transcurrido desde el reporte</p>
-            <span id="cronometro-incidencia" class="text-2xl font-bold text-blue-900" data-fecha-registro-iso="{{ $tiempos['fecha_registro_iso'] ?? '' }}" data-fecha-cierre-iso="{{ $tiempos['fecha_cierre_iso'] ?? '' }}" data-cerrada="{{ $incidencia->fecha_cierre ? '1' : '0' }}">
-                {{ $tiempos['tiempo_transcurrido_formato'] ?? '—' }}
-            </span>
-        </div>
+    <div class="mb-8 flex flex-wrap items-center justify-center gap-4 p-4 rounded-lg bg-blue-50 border border-blue-100 shadow-sm">
+        <span class="text-sm font-medium text-gray-700">Tiempo transcurrido desde el reporte:</span>
+        <span id="cronometro-incidencia" class="text-xl font-bold text-blue-800" data-fecha-registro-iso="{{ $tiempos['fecha_registro_iso'] ?? '' }}" data-fecha-cierre-iso="{{ $tiempos['fecha_cierre_iso'] ?? '' }}" data-cerrada="{{ $incidencia->fecha_cierre ? '1' : '0' }}">
+            {{ $tiempos['tiempo_transcurrido_formato'] ?? '—' }}
+        </span>
     </div>
     <!-- SECCIÓN 1: DATOS DEL REPORTANTE -->
     <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8">
