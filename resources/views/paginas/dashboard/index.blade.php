@@ -659,7 +659,74 @@
 </div>
 
 
+<!-- Modal de Confirmación para Serenazgo -->
+<div id="serenazgoConfirmModal" class="fixed inset-0 hidden overflow-y-auto" style="z-index: 9999;" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+    <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+        <div class="fixed inset-0 bg-gray-900 bg-opacity-75 transition-opacity" aria-hidden="true" onclick="closeSerenazgoModal()"></div>
+        <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+        <div class="inline-block align-bottom bg-white rounded-xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full border border-gray-100">
+            <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                <div class="sm:flex sm:items-start">
+                    <div id="serenazgoModalIcon" class="mx-auto flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full sm:mx-0 sm:h-10 sm:w-10">
+                        <!-- Icon will be inserted by JS -->
+                    </div>
+                    <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left">
+                        <h3 class="text-lg leading-6 font-bold text-gray-900" id="serenazgoModalTitle">Confirmar Acción</h3>
+                        <div class="mt-2">
+                            <p class="text-sm text-gray-500" id="serenazgoModalMessage"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse border-t border-gray-100">
+                <button type="button" id="serenazgoModalConfirmBtn" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 text-base font-medium text-white sm:ml-3 sm:w-auto sm:text-sm transition-colors">
+                    Confirmar
+                </button>
+                <button type="button" onclick="closeSerenazgoModal()" class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm transition-colors">
+                    Cancelar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <script>
+let serenazgoCallback = null;
+
+function showModal(title, message, callback, type = 'info') {
+    const modal = document.getElementById('serenazgoConfirmModal');
+    const titleEl = document.getElementById('serenazgoModalTitle');
+    const messageEl = document.getElementById('serenazgoModalMessage');
+    const iconEl = document.getElementById('serenazgoModalIcon');
+    const confirmBtn = document.getElementById('serenazgoModalConfirmBtn');
+    
+    titleEl.textContent = title;
+    messageEl.textContent = message;
+    serenazgoCallback = callback;
+    
+    // Set colors based on type
+    if (type === 'warning' || type === 'danger') {
+        iconEl.className = 'mx-auto flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-red-100 sm:mx-0 sm:h-10 sm:w-10';
+        iconEl.innerHTML = '<svg class="h-6 w-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z"></path></svg>';
+        confirmBtn.className = 'w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-red-600 text-base font-medium text-white hover:bg-red-700 sm:ml-3 sm:w-auto sm:text-sm transitions-colors';
+    } else {
+        iconEl.className = 'mx-auto flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-blue-100 sm:mx-0 sm:h-10 sm:w-10';
+        iconEl.innerHTML = '<svg class="h-6 w-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>';
+        confirmBtn.className = 'w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-blue-600 text-base font-medium text-white hover:bg-blue-700 sm:ml-3 sm:w-auto sm:text-sm transitions-colors';
+    }
+    
+    confirmBtn.onclick = function() {
+        if (serenazgoCallback) serenazgoCallback();
+        closeSerenazgoModal();
+    };
+    
+    modal.classList.remove('hidden');
+}
+
+function closeSerenazgoModal() {
+    document.getElementById('serenazgoConfirmModal').classList.add('hidden');
+}
+
 @if($isSerenazgo)
 // Funciones para Serenazgo - Operaciones de Campo
 function iniciarAtencion(incidenciaId) {
