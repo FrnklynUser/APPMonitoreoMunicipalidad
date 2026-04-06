@@ -343,22 +343,38 @@ class IncidenciaController extends Controller
         }
 
         try {
-            // Generate unique incident code
-            $codigoIncidencia = 'INC-' . date('Ymd') . '-' . str_pad(Incidencia::whereDate('created_at', today())->count() + 1, 4, '0', STR_PAD_LEFT);
+            // Generate unique incident code - safe sequential (no breaks if records are deleted)
+            $today = now()->format('Ymd');
+            $prefix = 'INC-' . $today . '-';
+            $lastCode = Incidencia::where('codigo_incidencia', 'like', $prefix . '%')
+                ->max('codigo_incidencia');
+            if ($lastCode) {
+                $lastSeq = (int) substr($lastCode, -4);
+                $nextSeq = $lastSeq + 1;
+            } else {
+                $nextSeq = 1;
+            }
+            $codigoIncidencia = $prefix . str_pad($nextSeq, 4, '0', STR_PAD_LEFT);
+
+            // Determine intervention sector based on GPS coordinates
+            $latitud  = (float) $request->latitud;
+            $longitud = (float) $request->longitud;
+            $areaIntervencion = $this->determinarSector($latitud, $longitud);
 
             // Create incident with automatic user data
             $incidencia = Incidencia::create([
-                'codigo_incidencia' => $codigoIncidencia,
+                'codigo_incidencia'  => $codigoIncidencia,
                 'tipo_incidencia_id' => $request->tipo_incidencia_id,
-                'descripcion' => $request->descripcion,
-                'latitud' => $request->latitud,
-                'longitud' => $request->longitud,
-                'precision_gps' => $request->precision_gps,
-                'tipo_usuario' => 'ciudadano', // Always citizen for this form
-                'codigo_usuario' => Auth::user()->email, // Use email as identifier
-                'estado' => 'pendiente',
-                'fecha_registro' => now(),
-                'usuario_id' => Auth::id(),
+                'descripcion'        => $request->descripcion,
+                'latitud'            => $request->latitud,
+                'longitud'           => $request->longitud,
+                'precision_gps'      => $request->precision_gps,
+                'area_intervencion'  => $areaIntervencion,
+                'tipo_usuario'       => 'ciudadano',
+                'codigo_usuario'     => Auth::user()->email,
+                'estado'             => 'pendiente',
+                'fecha_registro'     => now(),
+                'usuario_id'         => Auth::id(),
             ]);
 
             // Handle photos upload
@@ -397,7 +413,7 @@ class IncidenciaController extends Controller
                 }
             }
 
-            return redirect()->route('ciudadano.incidencias.create')->with('success', '¡Incidencia reportada correctamente! Tu reporte ha sido registrado con código ' . $incidencia->codigo . '. Nos pondremos en contacto pronto.');
+            return redirect()->route('ciudadano.incidencias.create')->with('success_modal', '¡Incidencia reportada correctamente! Tu reporte ha sido registrado con código ' . $codigoIncidencia . '. El equipo de serenazgo fue notificado y se pondrá en contacto pronto.');
             
         } catch (\Exception $e) {
             return redirect()->route('ciudadano.incidencias.create')
@@ -790,5 +806,40 @@ class IncidenciaController extends Controller
         }
 
         return redirect()->back()->with('success', '✅ Intervención finalizada correctamente. La incidencia ha sido atendida.');
+    }
+
+    /**
+     * Determina el sector de intervención basado en coordenadas GPS.
+     * Usa distancia de Haversine al centroide de cada sector predefinido.
+     */
+    private function determinarSector(float $lat, float $lng): string
+    {
+        // Sectores con sus centroides aproximados (ajustar a la geografía real del distrito)
+        $sectores = [
+            'Sector 1 - Norte'          => [-6.7500, -79.8400],
+            'Sector 2 - Sur'            => [-6.8000, -79.8400],
+            'Sector 3 - Este'           => [-6.7700, -79.8200],
+            'Sector 4 - Centro Histórico' => [-6.7700, -79.8400],
+            'Sector 5 - Oeste'          => [-6.7700, -79.8600],
+        ];
+
+        $sectorMasCercano = 'Sector General';
+        $distanciaMinima  = PHP_FLOAT_MAX;
+
+        foreach ($sectores as $nombre => [$sLat, $sLng]) {
+            // Haversine simplificado
+            $dLat = deg2rad($lat - $sLat);
+            $dLng = deg2rad($lng - $sLng);
+            $a = sin($dLat / 2) ** 2 +
+                 cos(deg2rad($sLat)) * cos(deg2rad($lat)) * sin($dLng / 2) ** 2;
+            $distancia = 2 * asin(sqrt($a)) * 6371; // km
+
+            if ($distancia < $distanciaMinima) {
+                $distanciaMinima  = $distancia;
+                $sectorMasCercano = $nombre;
+            }
+        }
+
+        return $sectorMasCercano;
     }
 }
