@@ -217,18 +217,15 @@ class DashboardController extends Controller
                 $incidenciasRecientes = $query->latest()->paginate(10)->withQueryString();
 
                 // Calculate total counts for cards (always show overall stats, not filtered)
-                $totalIncidencias = Incidencia::whereHas('asignaciones', function ($q) use ($userUnitIds) {
+                $baseQuery = Incidencia::whereHas('asignaciones', function ($q) use ($userUnitIds) {
                     $q->whereIn('unidad_id', $userUnitIds);
-                })->count();
-                $incidenciasActivas = Incidencia::whereHas('asignaciones', function ($q) use ($userUnitIds) {
-                    $q->whereIn('unidad_id', $userUnitIds)->where('estado_actual', 'asignado');
-                })->count(); // Pendientes
-                $incidenciasAsignadas = Incidencia::whereHas('asignaciones', function ($q) use ($userUnitIds) {
-                    $q->whereIn('unidad_id', $userUnitIds)->where('estado_actual', 'en_proceso');
-                })->count(); // En Intervención
-                $incidenciasCerradas = Incidencia::whereHas('asignaciones', function ($q) use ($userUnitIds) {
-                    $q->whereIn('unidad_id', $userUnitIds)->whereIn('estado_actual', ['finalizado', 'atendido', 'cerrado']);
-                })->count(); // Atendidas Hoy
+                });
+
+                $totalIncidencias = $baseQuery->count();
+                
+                $incidenciasActivas = (clone $baseQuery)->where('estado', 'asignado')->count(); // Pendientes
+                $incidenciasAsignadas = (clone $baseQuery)->where('estado', 'en_proceso')->count(); // En Intervención
+                $incidenciasCerradas = (clone $baseQuery)->whereIn('estado', ['atendido', 'cerrado', 'finalizado'])->count(); // Atendidas
             }
 
             $unidades = Unidad::where('disponible', true)->get();

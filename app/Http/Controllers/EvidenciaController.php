@@ -97,10 +97,14 @@ class EvidenciaController extends Controller
         ]);
 
         // Check if evidence already exists for this incident
-        $existingEvidence = Evidencia::where('incidencia_id', $request->incidencia_id)->exists();
+        // Validar que no exista ya evidencia OPERATIVA para esta incidencia
+        $existingEvidence = Evidencia::where('incidencia_id', $request->incidencia_id)
+            ->whereNotNull('unidad_id')
+            ->exists();
+            
         if ($existingEvidence) {
             return redirect()->back()
-                ->with('error_modal', 'Ya existe evidencia registrada para esta incidencia. No se permiten registros duplicados.')
+                ->with('error_modal', 'Ya existe evidencia operativa registrada para esta incidencia. No se permiten registros duplicados.')
                 ->withInput();
         }
         $user = Auth::user();
