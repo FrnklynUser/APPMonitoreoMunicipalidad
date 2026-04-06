@@ -580,17 +580,8 @@
                                                 </svg>
                                                 Atendido
                                             </a>
-                                        @elseif($assignmentEstado === 'asignado')
-                                            {{-- Estado Asignado: Debe iniciar atención primero --}}
-                                            <button type="button" onclick="iniciarAtencion({{ $incidencia->id }})"
-                                               class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-blue-600 bg-blue-50 border border-blue-200 rounded-md hover:bg-blue-100 transition-colors">
-                                                <svg class="w-3 h-3 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                                                </svg>
-                                                Iniciar Atención
-                                            </button>
-                                        @elseif($assignmentEstado === 'en_proceso')
-                                            {{-- Estado En Proceso: Ya puede registrar evidencia --}}
+                                        @elseif($assignmentEstado === 'asignado' || $assignmentEstado === 'en_proceso')
+                                            {{-- Estado Asignado o En Proceso: Ir directamente al registro de evidencia --}}
                                             <a href="{{ route('serenazgo.evidencias.create', ['incidencia_id' => $incidencia->id]) }}"
                                                class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-indigo-600 bg-indigo-50 border border-indigo-200 rounded-md hover:bg-indigo-100 transition-colors">
                                                 <svg class="w-3 h-3 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">

@@ -109,7 +109,7 @@
                                     $evidencia = $hasOperativa ? $evidenciasOperativas->first() : null;
                                 @endphp
                                 <div class="flex flex-col sm:flex-row sm:space-x-2 space-y-1 sm:space-y-0">
-                                    @if($hasEvidence)
+                                    @if($hasOperativa)
                                         <div class="flex flex-col sm:flex-row sm:space-x-2 space-y-1 sm:space-y-0">
                                             <a href="{{ route('serenazgo.evidencias.show', $evidencia->id) }}" class="inline-flex items-center px-2.5 py-1.5 text-xs font-medium text-blue-700 bg-blue-50 border border-blue-200 rounded-md hover:bg-blue-100 transition-colors">
                                                 <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
