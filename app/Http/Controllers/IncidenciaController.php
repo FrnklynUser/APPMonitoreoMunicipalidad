@@ -413,7 +413,7 @@ class IncidenciaController extends Controller
                 }
             }
 
-            return redirect()->route('ciudadano.incidencias.create')->with('success_modal', '¡Incidencia reportada correctamente! Tu reporte ha sido registrado con código ' . $codigoIncidencia . '. El equipo de serenazgo fue notificado y se pondrá en contacto pronto.');
+            return redirect()->route('ciudadano.incidencias.create')->with('success', 'Tu reporte ha sido registrado con código ' . $codigoIncidencia . '. El equipo de serenazgo fue notificado y se pondrá en contacto pronto.');
             
         } catch (\Exception $e) {
             return redirect()->route('ciudadano.incidencias.create')

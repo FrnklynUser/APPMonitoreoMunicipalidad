@@ -28,6 +28,7 @@ class Incidencia extends Model
         'fecha_asignacion',
         'fecha_llegada',
         'fecha_cierre',
+        'area_intervencion',
         'usuario_id',
     ];
 
