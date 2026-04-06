@@ -79,8 +79,8 @@ class AsignacionController extends Controller
             ],
         ]);
 
-        // Update incident status to 'en_proceso'
-        $incidencia->update(['estado' => 'en_proceso']);
+        // Update incident status to 'asignado'
+        $incidencia->update(['estado' => 'asignado']);
         
         // Mark unit as not available
         $unidad->update(['disponible' => false]);
