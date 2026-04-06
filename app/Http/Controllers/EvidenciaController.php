@@ -141,6 +141,11 @@ class EvidenciaController extends Controller
             'fecha_cierre' => now(),
         ]);
         $asignacion->update(['estado_actual' => 'atendido']);
+        
+        // Liberar la unidad operacional para nuevas asignaciones
+        if ($asignacion->unidad) {
+            $asignacion->unidad->update(['disponible' => true]);
+        }
 
         return redirect()->back()->with([
             'success_modal' => 'Evidencia registrada correctamente. La incidencia ha sido marcada como Atendida.',
@@ -281,9 +286,13 @@ class EvidenciaController extends Controller
             ]);
             
             // También revertir el estado de la asignación de la unidad
-            $asignacion = $incidencia->asignaciones()->whereIn('unidad_id', $unidadIds)->first();
             if ($asignacion) {
                 $asignacion->update(['estado_actual' => 'en_proceso']);
+                
+                // Si la incidencia vuelve a estar en proceso, la unidad ya no está libre
+                if ($asignacion->unidad) {
+                    $asignacion->unidad->update(['disponible' => false]);
+                }
             }
         }
 
