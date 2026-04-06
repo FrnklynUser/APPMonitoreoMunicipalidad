@@ -654,7 +654,7 @@ class IncidenciaController extends Controller
             
             // Security Rule: Only delete if not assigned or in process
             if (!in_array($incidencia->estado, ['pendiente', 'en_evaluacion'])) {
-                return redirect()->back()->with('error', 'No se puede eliminar una incidencia que ya está siendo procesada o ha sido resuelta.');
+                return redirect()->back()->with('error_modal', 'No se puede eliminar una incidencia que ya está siendo procesada o ha sido resuelta.');
             }
         }
         
@@ -763,7 +763,7 @@ class IncidenciaController extends Controller
         }
         
         if (!$asignacion) {
-            return redirect()->back()->with('error', 'Esta incidencia no tiene ninguna asignación activa.');
+            return redirect()->back()->with('error_modal', 'Esta incidencia no tiene ninguna asignación activa. Verifica que la incidencia haya sido asignada a tu unidad.');
         }
         
         // Actualizar estado de la incidencia y registrar fecha de cierre
