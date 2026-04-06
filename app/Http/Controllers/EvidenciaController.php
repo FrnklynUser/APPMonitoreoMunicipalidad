@@ -282,18 +282,19 @@ class EvidenciaController extends Controller
         $incidencia = $evidencia->incidencia;
         $evidencia->delete();
 
-        // Si ya no quedan evidencias para esta incidencia, revertir el estado
-        if ($incidencia->evidencias()->count() === 0) {
+        // Si ya no quedan evidencias OPERATIVAS para esta incidencia, revertir el estado
+        if ($incidencia->evidencias()->whereNotNull('unidad_id')->count() === 0) {
             $incidencia->update([
-                'estado' => 'en_proceso',
+                'estado' => 'asignado',
                 'fecha_cierre' => null
             ]);
             
-            // También revertir el estado de la asignación de la unidad
+            // Obtener la asignación activa y revertir su estado
+            $asignacion = $incidencia->asignaciones()->whereIn('unidad_id', $unidadIds)->first();
             if ($asignacion) {
-                $asignacion->update(['estado_actual' => 'en_proceso']);
+                $asignacion->update(['estado_actual' => 'asignado']);
                 
-                // Si la incidencia vuelve a estar en proceso, la unidad ya no está libre
+                // La unidad sigue ocupada (asignada) aunque se haya eliminado la evidencia
                 if ($asignacion->unidad) {
                     $asignacion->unidad->update(['disponible' => false]);
                 }
