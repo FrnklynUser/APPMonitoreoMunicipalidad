@@ -41,4 +41,12 @@ class Unidad extends Model
     {
         return $this->belongsTo(User::class, 'usuario_id');
     }
+
+    /**
+     * Get the operational availability status label.
+     */
+    public function getDisponibilidadEstadoAttribute(): string
+    {
+        return $this->disponible ? 'LIBERADO' : 'OCUPADO';
+    }
 }

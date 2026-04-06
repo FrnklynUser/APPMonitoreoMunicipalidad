@@ -130,10 +130,11 @@ class DashboardController extends Controller
             $incidenciasAsignadas = Incidencia::whereIn('estado', ['asignado', 'en_proceso'])->count(); // Derivadas/En Intervención
             $incidenciasCerradas = Incidencia::whereIn('estado', ['atendido', 'no_procede', 'cerrado', 'finalizado'])->count();
 
-            $unidades = Unidad::where('disponible', true)->get();
-            $unidadesDisponibles = $unidades->count();
-            $unidadesOcupadas = Unidad::where('disponible', false)->count();
+            $todasLasUnidades = Unidad::with('usuario')->orderBy('disponible', 'desc')->get();
+            $unidadesDisponibles = $todasLasUnidades->where('disponible', true)->count();
+            $unidadesOcupadas = $todasLasUnidades->where('disponible', false)->count();
             $unidadesFueraServicio = Unidad::where('estado_actual', 'fuera_servicio')->count();
+            $unidades = $todasLasUnidades;
             
             $tiposIncidencia = TipoIncidencia::orderBy('nombre')->get();
         } else {

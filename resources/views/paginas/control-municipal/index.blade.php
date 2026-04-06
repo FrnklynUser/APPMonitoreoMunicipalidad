@@ -46,11 +46,9 @@
                                         <select name="unidad_id" id="unidad_id" required class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md">
                                             <option value="">Seleccione una unidad...</option>
                                             @foreach($unidades ?? [] as $unidad)
-                                                @if($unidad->disponible)
-                                                    <option value="{{ $unidad->id }}">
-                                                        {{ $unidad->nombre }} ({{ $unidad->tipo_unidad_formatted }}) - Sereno: {{ $unidad->usuario ? $unidad->usuario->name . ' ' . $unidad->usuario->apellidos : 'Sin Asignacion por el Momento' }}
-                                                    </option>
-                                                @endif
+                                                <option value="{{ $unidad->id }}" {{ !$unidad->disponible ? 'disabled' : '' }} class="{{ !$unidad->disponible ? 'text-gray-400 bg-gray-50' : 'text-gray-900' }}">
+                                                    [{{ $unidad->disponibilidad_estado }}] {{ $unidad->nombre }} ({{ $unidad->tipo_unidad_formatted }}) - Sereno: {{ $unidad->usuario ? $unidad->usuario->name . ' ' . $unidad->usuario->apellidos : 'Sin Asignación' }}
+                                                </option>
                                             @endforeach
                                         </select>
                                     </div>

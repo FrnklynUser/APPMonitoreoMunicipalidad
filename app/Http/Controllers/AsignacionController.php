@@ -31,7 +31,7 @@ class AsignacionController extends Controller
     {
         $this->authorize('create', Asignacion::class);
         $incidencias = Incidencia::all();
-        $unidades = Unidad::where('disponible', true)->get();
+        $unidades = Unidad::with('usuario')->orderBy('disponible', 'desc')->get();
         return view('paginas.asignaciones.create', compact('incidencias', 'unidades'));
     }
 
