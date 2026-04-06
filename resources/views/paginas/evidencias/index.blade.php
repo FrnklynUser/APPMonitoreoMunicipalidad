@@ -66,9 +66,13 @@
                                 {{ $tiempoAtencion }}
                             </td>
                             <td class="px-4 py-4 whitespace-nowrap">
-                                @if($incidencia->evidencias->count() > 0)
+                                @php
+                                    $evidenciasOperativas = $incidencia->evidencias->whereNotNull('unidad_id');
+                                    $hasOperativa = $evidenciasOperativas->count() > 0;
+                                @endphp
+                                @if($hasOperativa)
                                     @php
-                                        $tipoEvidencia = $incidencia->evidencias->first()->tipo;
+                                        $tipoEvidencia = $evidenciasOperativas->first()->tipo;
                                         $evidenciaIcon = '';
                                         $evidenciaLabel = '';
                                         $evidenciaColor = '';
@@ -100,8 +104,9 @@
                             </td>
                             <td class="px-4 py-4 whitespace-nowrap text-sm font-medium">
                                 @php
-                                    $hasEvidence = $incidencia->evidencias->count() > 0;
-                                    $evidencia = $hasEvidence ? $incidencia->evidencias->first() : null;
+                                    $evidenciasOperativas = $incidencia->evidencias->whereNotNull('unidad_id');
+                                    $hasOperativa = $evidenciasOperativas->count() > 0;
+                                    $evidencia = $hasOperativa ? $evidenciasOperativas->first() : null;
                                 @endphp
                                 <div class="flex flex-col sm:flex-row sm:space-x-2 space-y-1 sm:space-y-0">
                                     @if($hasEvidence)

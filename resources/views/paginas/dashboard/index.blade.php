@@ -567,28 +567,39 @@
                                     <div class="flex items-center space-x-2">
                                         @php
                                             $assignmentEstado = $incidencia->asignaciones->count() > 0 ? $incidencia->asignaciones->first()->estado_actual : null;
-                                            $hasEvidence = $incidencia->evidencias->count() > 0;
-                                            $evidenciaAtendida = $incidencia->evidencias->first();
+                                            // Solo considerar evidencias registradas por la unidad (unidad_id no nulo)
+                                            $hasEvidence = $incidencia->evidencias->whereNotNull('unidad_id')->count() > 0;
+                                            $evidenciaAtendida = $incidencia->evidencias->whereNotNull('unidad_id')->first();
                                         @endphp
                                         @if($hasEvidence)
-                                            {{-- Ya hay evidencia: mostrar botón Atendido en rojo --}}
-                                            <a href="{{ route('serenazgo.evidencias.index', $evidenciaAtendida->id) }}"
+                                            {{-- Ya hay evidencia operativa: mostrar botón Atendido --}}
+                                            <a href="{{ route('serenazgo.evidencias.index') }}"
                                                class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-red-700 bg-red-50 border border-red-200 rounded-md hover:bg-red-100 transition-colors">
                                                 <svg class="w-3 h-3 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                                                 </svg>
                                                 Atendido
                                             </a>
-                                        @elseif($assignmentEstado === 'asignado' || $assignmentEstado === 'en_proceso')
-                                            {{-- Sin evidencia, activa → puede iniciar atención --}}
-                                            <a href="{{ route('serenazgo.evidencias.index') }}"
+                                        @elseif($assignmentEstado === 'asignado')
+                                            {{-- Estado Asignado: Debe iniciar atención primero --}}
+                                            <button type="button" onclick="iniciarAtencion({{ $incidencia->id }})"
                                                class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-blue-600 bg-blue-50 border border-blue-200 rounded-md hover:bg-blue-100 transition-colors">
                                                 <svg class="w-3 h-3 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                                                 </svg>
-                                                Atender
+                                                Iniciar Atención
+                                            </button>
+                                        @elseif($assignmentEstado === 'en_proceso')
+                                            {{-- Estado En Proceso: Ya puede registrar evidencia --}}
+                                            <a href="{{ route('serenazgo.evidencias.create', ['incidencia_id' => $incidencia->id]) }}"
+                                               class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-indigo-600 bg-indigo-50 border border-indigo-200 rounded-md hover:bg-indigo-100 transition-colors">
+                                                <svg class="w-3 h-3 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                                                </svg>
+                                                Registrar Evidencia
                                             </a>
                                         @else
+                                            {{-- Cualquier otro estado, botón genérico --}}
                                             <a href="{{ route('serenazgo.evidencias.index') }}"
                                                class="inline-flex items-center px-3 py-1.5 text-xs font-medium text-blue-600 bg-blue-50 border border-blue-200 rounded-md hover:bg-blue-100 transition-colors">
                                                 <svg class="w-3 h-3 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
