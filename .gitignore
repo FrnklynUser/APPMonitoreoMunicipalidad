@@ -21,5 +21,7 @@ yarn-error.log
 DocumentacionTesis/
 MIGRATION_FIX.md
 SECURITY_ARCHITECTURE.md
+COMANDOS_DB.md
 test_mapa.html
+test_integrity.php
 /.qoder
