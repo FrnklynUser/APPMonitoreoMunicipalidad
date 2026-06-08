@@ -176,80 +176,101 @@ document.addEventListener('DOMContentLoaded', function() {
         
         showLocationStatus('loading', 'Obteniendo ubicación...');
         
+        const successCallback = function(position) {
+            // Set GPS coordinates
+            latInput.value = position.coords.latitude.toFixed(8);
+            lngInput.value = position.coords.longitude.toFixed(8);
+            
+            // Calculate GPS precision based on accuracy
+            const accuracy = position.coords.accuracy;
+            let precision = 'media';
+            if (accuracy <= 20) {
+                precision = 'alta';
+            } else if (accuracy <= 60) {
+                precision = 'media';
+            } else {
+                precision = 'baja';
+            }
+            
+            precisionInput.value = precision;
+            
+            // Update display elements
+            document.getElementById('latitud-display').textContent = position.coords.latitude.toFixed(6);
+            document.getElementById('longitud-display').textContent = position.coords.longitude.toFixed(6);
+            
+            // Update precision status and icon
+            const precisionDisplay = document.getElementById('precision-display');
+            const precisionIcon = document.getElementById('precision-icon');
+            
+            if (precision === 'alta') {
+                precisionDisplay.textContent = 'Alta (1-20 mts)';
+                precisionIcon.innerHTML = `<svg class="h-4 w-4 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>`;
+            } else if (precision === 'media') {
+                precisionDisplay.textContent = 'Media (21-60 mts)';
+                precisionIcon.innerHTML = `<svg class="h-4 w-4 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>`;
+            } else {
+                precisionDisplay.textContent = 'Baja (>60 mts)';
+                precisionIcon.innerHTML = `<svg class="h-4 w-4 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>`;
+            }
+            
+            showLocationStatus('success', `Ubicación obtenida: ${position.coords.latitude.toFixed(6)}, ${position.coords.longitude.toFixed(6)} | Precisión: ${Math.round(accuracy)}m`);
+            
+            locationObtained = true;
+            checkFormValidity();
+            
+            // Show the map with the obtained location
+            showMap(position.coords.latitude, position.coords.longitude, accuracy);
+            
+            // Show approximate address based on coordinates
+            showApproximateAddress(position.coords.latitude, position.coords.longitude);
+            
+            // Show update button
+            showUpdateButton();
+        };
+
+        const errorCallback = function(error) {
+            let errorMessage = '';
+            switch(error.code) {
+                case error.PERMISSION_DENIED:
+                    errorMessage = 'Permiso denegado para acceder a la ubicación. Por favor, habilite la geolocalización en su navegador.';
+                    break;
+                case error.POSITION_UNAVAILABLE:
+                    errorMessage = 'La información de ubicación no está disponible.';
+                    break;
+                case error.TIMEOUT:
+                    errorMessage = 'Tiempo de espera agotado para obtener la ubicación.';
+                    break;
+                default:
+                    errorMessage = 'Error desconocido al obtener la ubicación.';
+                    break;
+            }
+            showLocationStatus('error', errorMessage);
+        };
+
+        // Intentar primero con alta precisión
         navigator.geolocation.getCurrentPosition(
-            function(position) {
-                // Set GPS coordinates
-                latInput.value = position.coords.latitude.toFixed(8);
-                lngInput.value = position.coords.longitude.toFixed(8);
-                
-                // Calculate GPS precision based on accuracy
-                const accuracy = position.coords.accuracy;
-                let precision = 'media';
-                if (accuracy <= 20) {
-                    precision = 'alta';
-                } else if (accuracy <= 60) {
-                    precision = 'media';
-                } else {
-                    precision = 'baja';
-                }
-                
-                precisionInput.value = precision;
-                
-                // Update display elements
-                document.getElementById('latitud-display').textContent = position.coords.latitude.toFixed(6);
-                document.getElementById('longitud-display').textContent = position.coords.longitude.toFixed(6);
-                
-                // Update precision status and icon
-                const precisionDisplay = document.getElementById('precision-display');
-                const precisionIcon = document.getElementById('precision-icon');
-                
-                if (precision === 'alta') {
-                    precisionDisplay.textContent = 'Alta (1-20 mts)';
-                    precisionIcon.innerHTML = `<svg class="h-4 w-4 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>`;
-                } else if (precision === 'media') {
-                    precisionDisplay.textContent = 'Media (21-60 mts)';
-                    precisionIcon.innerHTML = `<svg class="h-4 w-4 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>`;
-                } else {
-                    precisionDisplay.textContent = 'Baja (>60 mts)';
-                    precisionIcon.innerHTML = `<svg class="h-4 w-4 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>`;
-                }
-                
-                showLocationStatus('success', `Ubicación obtenida: ${position.coords.latitude.toFixed(6)}, ${position.coords.longitude.toFixed(6)} | Precisión: ${Math.round(accuracy)}m`);
-                
-                locationObtained = true;
-                checkFormValidity();
-                
-                // Show the map with the obtained location
-                showMap(position.coords.latitude, position.coords.longitude, accuracy);
-                
-                // Show approximate address based on coordinates
-                showApproximateAddress(position.coords.latitude, position.coords.longitude);
-                
-                // Show update button
-                showUpdateButton();
-            },
+            successCallback,
             function(error) {
-                let errorMessage = '';
-                switch(error.code) {
-                    case error.PERMISSION_DENIED:
-                        errorMessage = 'Permiso denegado para acceder a la ubicación. Por favor, habilite la geolocalización en su navegador.';
-                        break;
-                    case error.POSITION_UNAVAILABLE:
-                        errorMessage = 'La información de ubicación no está disponible.';
-                        break;
-                    case error.TIMEOUT:
-                        errorMessage = 'Tiempo de espera agotado para obtener la ubicación.';
-                        break;
-                    default:
-                        errorMessage = 'Error desconocido al obtener la ubicación.';
-                        break;
+                // Si falla por timeout o no está disponible, intentamos con menor precisión
+                if (error.code === error.TIMEOUT || error.code === error.POSITION_UNAVAILABLE) {
+                    showLocationStatus('loading', 'Obteniendo ubicación con precisión estándar...');
+                    navigator.geolocation.getCurrentPosition(
+                        successCallback,
+                        errorCallback,
+                        {
+                            enableHighAccuracy: false,
+                            timeout: 20000,
+                            maximumAge: 0
+                        }
+                    );
+                } else {
+                    errorCallback(error);
                 }
-                showLocationStatus('error', errorMessage);
             },
             {
                 enableHighAccuracy: true,
-                timeout: 15000,
-                maximumAge: 30000
+                timeout: 8000, // Tiempo más corto para alta precisión
+                maximumAge: 0
             }
         );
     });
