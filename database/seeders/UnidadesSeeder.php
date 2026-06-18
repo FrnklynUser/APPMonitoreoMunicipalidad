@@ -14,21 +14,21 @@ class UnidadesSeeder extends Seeder
         $serenazgoUsers = User::where('rol', 'serenazgo')->get();
         
         $unidades = [
-            ['nombre' => 'Patrulla Plaza de Armas', 'tipo' => 'patrulla', 'disponible' => true, 'usuario_id' => null],
-            ['nombre' => 'Patrulla Mercado Modelo', 'tipo' => 'patrulla', 'disponible' => true, 'usuario_id' => null],
-            ['nombre' => 'Patrulla Chiclayo Norte', 'tipo' => 'patrulla', 'disponible' => true, 'usuario_id' => null],
-            ['nombre' => 'Patrulla Chiclayo Sur', 'tipo' => 'patrulla', 'disponible' => true, 'usuario_id' => null],
-            ['nombre' => 'Moto Centro Histórico', 'tipo' => 'moto', 'disponible' => true, 'usuario_id' => null],
-            ['nombre' => 'Moto José Leonardo Ortiz', 'tipo' => 'moto', 'disponible' => true, 'usuario_id' => null],
-            ['nombre' => 'Moto Victor Raúl Haya de la Torre', 'tipo' => 'moto', 'disponible' => true, 'usuario_id' => null],
-            ['nombre' => 'Unidad de Emergencia Chiclayo', 'tipo' => 'unidad_rapida', 'disponible' => true, 'usuario_id' => null],
-            ['nombre' => 'Unidad de Respuesta Inmediata', 'tipo' => 'unidad_rapida', 'disponible' => true, 'usuario_id' => null],
-            ['nombre' => 'Sereno Plaza Mayor', 'tipo' => 'sereno_a_pie', 'disponible' => true, 'usuario_id' => null],
-            ['nombre' => 'Sereno Terminal Terrestre', 'tipo' => 'sereno_a_pie', 'disponible' => true, 'usuario_id' => null],
-            ['nombre' => 'Sereno Hospital Almanzor Aguinaga', 'tipo' => 'sereno_a_pie', 'disponible' => true, 'usuario_id' => null],
-            ['nombre' => 'Sereno Universidad Pedro Ruiz Gallo', 'tipo' => 'sereno_a_pie', 'disponible' => true, 'usuario_id' => null],
-            ['nombre' => 'Cámara Videovigilancia Plaza de Armas', 'tipo' => 'camara', 'disponible' => true, 'usuario_id' => null],
-            ['nombre' => 'Cámara Videovigilancia Mercado Central', 'tipo' => 'camara', 'disponible' => true, 'usuario_id' => null],
+            ['nombre' => 'Patrulla La Victoria Sector A',             'tipo' => 'patrulla',      'disponible' => true, 'usuario_id' => null],
+            ['nombre' => 'Patrulla La Victoria Sector B',             'tipo' => 'patrulla',      'disponible' => true, 'usuario_id' => null],
+            ['nombre' => 'Patrulla Urb. Santa Victoria',              'tipo' => 'patrulla',      'disponible' => true, 'usuario_id' => null],
+            ['nombre' => 'Patrulla Pueblo Joven San Antonio',         'tipo' => 'patrulla',      'disponible' => true, 'usuario_id' => null],
+            ['nombre' => 'Moto La Victoria Centro',                   'tipo' => 'moto',          'disponible' => true, 'usuario_id' => null],
+            ['nombre' => 'Moto Urb. Villarreal',                      'tipo' => 'moto',          'disponible' => true, 'usuario_id' => null],
+            ['nombre' => 'Moto Pasaje Los Incas',                     'tipo' => 'moto',          'disponible' => true, 'usuario_id' => null],
+            ['nombre' => 'Unidad Rápida La Victoria',                 'tipo' => 'unidad_rapida', 'disponible' => true, 'usuario_id' => null],
+            ['nombre' => 'Unidad de Respuesta Inmediata LV',          'tipo' => 'unidad_rapida', 'disponible' => true, 'usuario_id' => null],
+            ['nombre' => 'Sereno Parque La Victoria',                 'tipo' => 'sereno_a_pie',  'disponible' => true, 'usuario_id' => null],
+            ['nombre' => 'Sereno Mercado La Victoria',                'tipo' => 'sereno_a_pie',  'disponible' => true, 'usuario_id' => null],
+            ['nombre' => 'Sereno Hospital Regional Lambayeque',       'tipo' => 'sereno_a_pie',  'disponible' => true, 'usuario_id' => null],
+            ['nombre' => 'Sereno Av. Victor Raúl Haya de la Torre',  'tipo' => 'sereno_a_pie',  'disponible' => true, 'usuario_id' => null],
+            ['nombre' => 'Cámara Vigilancia Parque La Victoria',      'tipo' => 'camara',        'disponible' => true, 'usuario_id' => null],
+            ['nombre' => 'Cámara Vigilancia Mercado La Victoria',     'tipo' => 'camara',        'disponible' => true, 'usuario_id' => null],
         ];
 
         foreach ($unidades as $index => $unidad) {

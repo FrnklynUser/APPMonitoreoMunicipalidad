@@ -203,83 +203,199 @@
             @endif
 
 
-            {{-- Timeline visual (pasos) --}}
-            <div class="relative">
-                <div class="flex flex-col sm:flex-row gap-4 sm:gap-6">
-                    @php
-                        $paso1 = true;
-                        $paso2 = $incidencia->asignaciones->isNotEmpty();
-                        $paso3 = in_array($incidencia->estado, ['en_proceso', 'atendido', 'cerrado']);
-                        $paso4 = in_array($incidencia->estado, ['atendido', 'cerrado']);
-                    @endphp
-                    <div class="flex-1 bg-white border border-gray-200 rounded-lg p-6 text-center shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
-                        <div>
-                            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full mb-4 {{ $paso1 ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-400' }}">
-                            @if($paso1)
-                                <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                            @else
-                                <span class="text-lg font-bold">1</span>
+            {{-- Timeline visual (pasos) con cronómetros de etapa --}}
+            <div class="relative mt-6">
+                @php
+                    $paso1 = true;
+                    $paso2 = $incidencia->asignaciones->isNotEmpty();
+                    $paso3 = in_array($incidencia->estado, ['en_proceso', 'atendido', 'cerrado']);
+                    $paso4 = in_array($incidencia->estado, ['atendido', 'cerrado']);
+
+                    // Timestamps de cada etapa
+                    $t_registro   = $incidencia->fecha_registro;
+                    $t_asignacion = $incidencia->asignaciones->first()?->fecha_asignacion
+                                    ? \Carbon\Carbon::parse($incidencia->asignaciones->first()->fecha_asignacion)
+                                    : null;
+                    $t_llegada    = $incidencia->fecha_llegada
+                                    ? \Carbon\Carbon::parse($incidencia->fecha_llegada)
+                                    : null;
+                    $t_cierre     = $incidencia->fecha_cierre
+                                    ? \Carbon\Carbon::parse($incidencia->fecha_cierre)
+                                    : null;
+
+                    // Duración de cada intervalo
+                    $dur_e1 = ($t_registro && $t_asignacion) ? $t_registro->diffInMinutes($t_asignacion) : null;
+                    $dur_e2 = ($t_asignacion && $t_llegada)  ? $t_asignacion->diffInMinutes($t_llegada)  : null;
+                    $dur_e3 = ($t_llegada && $t_cierre)      ? $t_llegada->diffInMinutes($t_cierre)      : null;
+
+                    // Estado de cada conector (línea entre etapas)
+                    $conector12 = $paso2 ? 'bg-green-400' : 'bg-gray-200';
+                    $conector23 = $paso3 ? 'bg-green-400' : 'bg-gray-200';
+                    $conector34 = $paso4 ? 'bg-green-400' : 'bg-gray-200';
+                @endphp
+
+                {{-- Fila de pasos con conectores --}}
+                <div class="flex items-start gap-0">
+
+                    {{-- ETAPA 1: Registro --}}
+                    <div class="flex-1 flex flex-col items-center">
+                        <div class="w-full bg-white border-2 {{ $paso1 ? 'border-green-400' : 'border-gray-200' }} rounded-xl p-4 text-center shadow-sm">
+                            <div class="inline-flex items-center justify-center w-12 h-12 rounded-full mb-2 {{ $paso1 ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-400' }}">
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                            </div>
+                            <p class="text-xs font-bold text-gray-700 uppercase tracking-wide">① Registro</p>
+                            <p class="text-xs text-gray-500 mt-1">{{ $t_registro ? $t_registro->format('d/m/Y') : '—' }}</p>
+                            <p class="text-xs font-semibold text-gray-800">{{ $t_registro ? $t_registro->format('h:i A') : '—' }}</p>
+                            @if($dur_e1 !== null)
+                                <div class="mt-2 bg-amber-50 border border-amber-200 rounded-lg px-2 py-1">
+                                    <p class="text-[10px] text-amber-600 font-medium uppercase">⏱ Espera hasta asignación</p>
+                                    <p class="text-sm font-bold text-amber-800">{{ \App\Models\Incidencia::formatDuracionLegible($dur_e1) }}</p>
+                                </div>
+                            @elseif(!$paso2)
+                                <div class="mt-2 bg-red-50 border border-red-200 rounded-lg px-2 py-1">
+                                    <p class="text-[10px] text-red-500 font-medium uppercase">Sin asignar aún</p>
+                                    <p id="cronometro-etapa1" class="text-sm font-bold text-red-700"
+                                       data-inicio="{{ $t_registro?->toISOString() }}">—</p>
+                                </div>
                             @endif
-                        </div>
-                        </div>
-                        <div>
-                            <p class="text-sm font-semibold text-gray-900 mb-2">Registro</p>
-                            <p class="text-sm text-gray-600">{{ $incidencia->fecha_registro ? $incidencia->fecha_registro->format('d/m/Y h.i A') : '—' }}</p>
                         </div>
                     </div>
-                    <div class="flex-1 bg-white border border-gray-200 rounded-lg p-6 text-center shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
-                        <div>
-                            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full mb-4 {{ $paso2 ? 'bg-green-100 text-green-700' : ($paso1 ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-400') }}">
-                            @if($paso2)
-                                <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                            @else
-                                <span class="text-lg font-bold">2</span>
-                            @endif
-                        </div>
-                        </div>
-                        <div>
-                            <p class="text-sm font-semibold text-gray-900 mb-2">Asignación</p>
-                            <p class="text-sm text-gray-600">
-                                @if($incidencia->asignaciones->first())
-                                    {{ $incidencia->asignaciones->first()->fecha_asignacion->format('d/m/Y h.i A') }}
+
+                    {{-- Conector 1→2 --}}
+                    <div class="flex items-center justify-center w-8 mt-8">
+                        <div class="h-1 w-full {{ $conector12 }} rounded-full"></div>
+                    </div>
+
+                    {{-- ETAPA 2: Asignación --}}
+                    <div class="flex-1 flex flex-col items-center">
+                        <div class="w-full bg-white border-2 {{ $paso2 ? 'border-green-400' : 'border-gray-200' }} rounded-xl p-4 text-center shadow-sm">
+                            <div class="inline-flex items-center justify-center w-12 h-12 rounded-full mb-2 {{ $paso2 ? 'bg-green-100 text-green-700' : ($paso1 ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-400') }}">
+                                @if($paso2)
+                                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
                                 @else
-                                    Sin respuesta
+                                    <span class="text-base font-bold">2</span>
                                 @endif
-                            </p>
-                        </div>
-                    </div>
-                    <div class="flex-1 bg-white border border-gray-200 rounded-lg p-6 text-center shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
-                        <div>
-                            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full mb-4 {{ $paso3 ? 'bg-green-100 text-green-700' : ($paso2 ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-400') }}">
-                            @if($paso3)
-                                <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                            </div>
+                            <p class="text-xs font-bold text-gray-700 uppercase tracking-wide">② Asignación</p>
+                            @if($t_asignacion)
+                                <p class="text-xs text-gray-500 mt-1">{{ $t_asignacion->format('d/m/Y') }}</p>
+                                <p class="text-xs font-semibold text-gray-800">{{ $t_asignacion->format('h:i A') }}</p>
                             @else
-                                <span class="text-lg font-bold">3</span>
+                                <p class="text-xs text-gray-400 mt-1">Sin respuesta</p>
+                            @endif
+                            @if($dur_e2 !== null)
+                                <div class="mt-2 bg-orange-50 border border-orange-200 rounded-lg px-2 py-1">
+                                    <p class="text-[10px] text-orange-600 font-medium uppercase">⏱ Tiempo al llegar</p>
+                                    <p class="text-sm font-bold text-orange-800">{{ \App\Models\Incidencia::formatDuracionLegible($dur_e2) }}</p>
+                                </div>
+                            @elseif($paso2 && !$paso3)
+                                <div class="mt-2 bg-blue-50 border border-blue-200 rounded-lg px-2 py-1">
+                                    <p class="text-[10px] text-blue-500 font-medium uppercase">Unidad en camino</p>
+                                    <p id="cronometro-etapa2" class="text-sm font-bold text-blue-700"
+                                       data-inicio="{{ $t_asignacion?->toISOString() }}">—</p>
+                                </div>
                             @endif
                         </div>
-                        </div>
-                        <div>
-                            <p class="text-sm font-semibold text-gray-900 mb-2">En proceso</p>
-                            <p class="text-sm text-gray-600">En atención</p>
-                        </div>
                     </div>
-                    <div class="flex-1 bg-white border border-gray-200 rounded-lg p-6 text-center shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
-                        <div>
-                            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full mb-4 {{ $paso4 ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-400' }}">
-                            @if($paso4)
-                                <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+
+                    {{-- Conector 2→3 --}}
+                    <div class="flex items-center justify-center w-8 mt-8">
+                        <div class="h-1 w-full {{ $conector23 }} rounded-full"></div>
+                    </div>
+
+                    {{-- ETAPA 3: En Proceso --}}
+                    <div class="flex-1 flex flex-col items-center">
+                        <div class="w-full bg-white border-2 {{ $paso3 ? 'border-green-400' : 'border-gray-200' }} rounded-xl p-4 text-center shadow-sm">
+                            <div class="inline-flex items-center justify-center w-12 h-12 rounded-full mb-2 {{ $paso3 ? 'bg-green-100 text-green-700' : ($paso2 ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-400') }}">
+                                @if($paso3)
+                                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                @else
+                                    <span class="text-base font-bold">3</span>
+                                @endif
+                            </div>
+                            <p class="text-xs font-bold text-gray-700 uppercase tracking-wide">③ Intervención</p>
+                            @if($t_llegada)
+                                <p class="text-xs text-gray-500 mt-1">{{ $t_llegada->format('d/m/Y') }}</p>
+                                <p class="text-xs font-semibold text-gray-800">{{ $t_llegada->format('h:i A') }}</p>
                             @else
-                                <span class="text-lg font-bold">4</span>
+                                <p class="text-xs text-gray-400 mt-1">En atención</p>
+                            @endif
+                            @if($dur_e3 !== null)
+                                <div class="mt-2 bg-purple-50 border border-purple-200 rounded-lg px-2 py-1">
+                                    <p class="text-[10px] text-purple-600 font-medium uppercase">⏱ Duración intervención</p>
+                                    <p class="text-sm font-bold text-purple-800">{{ \App\Models\Incidencia::formatDuracionLegible($dur_e3) }}</p>
+                                </div>
+                            @elseif($paso3 && !$paso4)
+                                <div class="mt-2 bg-orange-50 border border-orange-200 rounded-lg px-2 py-1">
+                                    <p class="text-[10px] text-orange-500 font-medium uppercase">Interviniendo ahora</p>
+                                    <p id="cronometro-etapa3" class="text-sm font-bold text-orange-700"
+                                       data-inicio="{{ $t_llegada?->toISOString() }}">—</p>
+                                </div>
                             @endif
                         </div>
-                        </div>
-                        <div>
-                            <p class="text-sm font-semibold text-gray-900 mb-2">Resolución</p>
-                            <p class="text-sm text-gray-600">{{ $paso4 ? 'Completado' : 'Sin resolver' }}</p>
+                    </div>
+
+                    {{-- Conector 3→4 --}}
+                    <div class="flex items-center justify-center w-8 mt-8">
+                        <div class="h-1 w-full {{ $conector34 }} rounded-full"></div>
+                    </div>
+
+                    {{-- ETAPA 4: Resolución --}}
+                    <div class="flex-1 flex flex-col items-center">
+                        <div class="w-full bg-white border-2 {{ $paso4 ? 'border-green-400' : 'border-gray-200' }} rounded-xl p-4 text-center shadow-sm">
+                            <div class="inline-flex items-center justify-center w-12 h-12 rounded-full mb-2 {{ $paso4 ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-400' }}">
+                                @if($paso4)
+                                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                @else
+                                    <span class="text-base font-bold">4</span>
+                                @endif
+                            </div>
+                            <p class="text-xs font-bold text-gray-700 uppercase tracking-wide">④ Resolución</p>
+                            @if($t_cierre)
+                                <p class="text-xs text-gray-500 mt-1">{{ $t_cierre->format('d/m/Y') }}</p>
+                                <p class="text-xs font-semibold text-gray-800">{{ $t_cierre->format('h:i A') }}</p>
+                                <div class="mt-2 bg-green-50 border border-green-200 rounded-lg px-2 py-1">
+                                    <p class="text-[10px] text-green-600 font-medium uppercase">✅ Total del proceso</p>
+                                    @php
+                                        $totalMin = $t_registro && $t_cierre ? $t_registro->diffInMinutes($t_cierre) : null;
+                                    @endphp
+                                    <p class="text-sm font-bold text-green-800">{{ $totalMin !== null ? \App\Models\Incidencia::formatDuracionLegible($totalMin) : '—' }}</p>
+                                </div>
+                            @else
+                                <p class="text-xs text-gray-400 mt-1">Sin resolver</p>
+                            @endif
                         </div>
                     </div>
+
                 </div>
             </div>
+
+            {{-- Script de cronómetros en vivo (solo para etapas activas) --}}
+            <script>
+            (function() {
+                function formatCrono(segundos) {
+                    if (segundos < 60) return segundos + ' seg';
+                    if (segundos < 3600) return Math.floor(segundos / 60) + ' min ' + (segundos % 60) + ' seg';
+                    const h = Math.floor(segundos / 3600);
+                    const m = Math.floor((segundos % 3600) / 60);
+                    return h + ' h ' + m + ' min';
+                }
+
+                ['cronometro-etapa1', 'cronometro-etapa2', 'cronometro-etapa3'].forEach(function(id) {
+                    const el = document.getElementById(id);
+                    if (!el) return;
+                    const inicio = new Date(el.dataset.inicio);
+                    if (isNaN(inicio)) return;
+
+                    function tick() {
+                        const diff = Math.floor((Date.now() - inicio.getTime()) / 1000);
+                        el.textContent = formatCrono(diff);
+                    }
+                    tick();
+                    setInterval(tick, 1000);
+                });
+            })();
+            </script>
         </div>
     </div>
 
