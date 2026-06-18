@@ -35,11 +35,12 @@ class IncidenciasSeeder extends Seeder
             return;
         }
 
-        if (Incidencia::where('codigo_incidencia', 'like', 'INC-DEMO-%')->exists()) {
+        if (Incidencia::where('usuario_id', $ciudadano->id)->count() >= 8) {
             $this->command->warn('Las incidencias de demostración ya existen. Omitiendo IncidenciasSeeder.');
             return;
         }
 
+        $secuenciasPorDia = [];
         $otrasUnidades = Unidad::where('id', '!=', $unidadSereno->id)->pluck('id')->toArray();
         $latBase = -6.7865;
         $lonBase = -79.8430;
@@ -47,14 +48,14 @@ class IncidenciasSeeder extends Seeder
         // ── INCIDENCIAS DEL CIUDADANO PRINCIPAL (Juan Carlos) ───────────────
         // Conectadas con la unidad del sereno Jorge Javier para pruebas reales.
         $casosCiudadano = [
-            ['codigo' => 'INC-DEMO-0001', 'tipo' => 'Hurto',               'estado' => 'pendiente',   'prioridad' => 'media',  'desc' => 'Me robaron el celular mientras esperaba el micro en Av. Los Incas. El sujeto huyó hacia el pasaje lateral.', 'horas' => 3],
-            ['codigo' => 'INC-DEMO-0002', 'tipo' => 'Ruido Excesivo',      'estado' => 'pendiente',   'prioridad' => 'baja',   'desc' => 'Vecinos con música a volumen alto desde medianoche en la cuadra 4 de Bolognesi. Ya no podemos dormir.', 'horas' => 5],
-            ['codigo' => 'INC-DEMO-0003', 'tipo' => 'Vandalismo',          'estado' => 'asignado',    'prioridad' => 'alta',   'desc' => 'Jóvenes rompieron tres faroles del parque y pintaron grafitis en las bancas del sector.', 'horas' => 8],
-            ['codigo' => 'INC-DEMO-0004', 'tipo' => 'Robo',                'estado' => 'asignado',    'prioridad' => 'urgente','desc' => 'Asalto a mano armada en la botica de la esquina. Tres sujetos encapuchados se llevaron el dinero del día.', 'horas' => 10],
-            ['codigo' => 'INC-DEMO-0005', 'tipo' => 'Violencia Familiar',  'estado' => 'en_proceso',  'prioridad' => 'urgente','desc' => 'Se escuchan gritos y golpes en el segundo piso de la casa verde. Posible agresión a la pareja.', 'horas' => 14],
-            ['codigo' => 'INC-DEMO-0006', 'tipo' => 'Disturbios',          'estado' => 'en_proceso',  'prioridad' => 'alta',   'desc' => 'Pelea callejera entre vecinos con piedras y palos. Están afectando vehículos estacionados.', 'horas' => 18],
-            ['codigo' => 'INC-DEMO-0007', 'tipo' => 'Accidente de Tránsito','estado' => 'atendido',   'prioridad' => 'alta',   'desc' => 'Choque entre moto y mototaxi en el cruce de Los Incas con Haya de la Torre. Un conductor con heridas leves.', 'horas' => 30],
-            ['codigo' => 'INC-DEMO-0008', 'tipo' => 'Emergencia Médica',   'estado' => 'atendido',    'prioridad' => 'urgente','desc' => 'Adulto mayor se desmayó en la vereda frente al mercado. Necesitaba atención inmediata.', 'horas' => 36],
+            ['tipo' => 'Hurto',               'estado' => 'pendiente',   'prioridad' => 'media',  'desc' => 'Me robaron el celular mientras esperaba el micro en Av. Los Incas. El sujeto huyó hacia el pasaje lateral.', 'horas' => 3],
+            ['tipo' => 'Ruido Excesivo',      'estado' => 'pendiente',   'prioridad' => 'baja',   'desc' => 'Vecinos con música a volumen alto desde medianoche en la cuadra 4 de Bolognesi. Ya no podemos dormir.', 'horas' => 5],
+            ['tipo' => 'Vandalismo',          'estado' => 'asignado',    'prioridad' => 'alta',   'desc' => 'Jóvenes rompieron tres faroles del parque y pintaron grafitis en las bancas del sector.', 'horas' => 8],
+            ['tipo' => 'Robo',                'estado' => 'asignado',    'prioridad' => 'urgente','desc' => 'Asalto a mano armada en la botica de la esquina. Tres sujetos encapuchados se llevaron el dinero del día.', 'horas' => 10],
+            ['tipo' => 'Violencia Familiar',  'estado' => 'en_proceso',  'prioridad' => 'urgente','desc' => 'Se escuchan gritos y golpes en el segundo piso de la casa verde. Posible agresión a la pareja.', 'horas' => 14],
+            ['tipo' => 'Disturbios',          'estado' => 'en_proceso',  'prioridad' => 'alta',   'desc' => 'Pelea callejera entre vecinos con piedras y palos. Están afectando vehículos estacionados.', 'horas' => 18],
+            ['tipo' => 'Accidente de Tránsito','estado' => 'atendido',   'prioridad' => 'alta',   'desc' => 'Choque entre moto y mototaxi en el cruce de Los Incas con Haya de la Torre. Un conductor con heridas leves.', 'horas' => 30],
+            ['tipo' => 'Emergencia Médica',   'estado' => 'atendido',    'prioridad' => 'urgente','desc' => 'Adulto mayor se desmayó en la vereda frente al mercado. Necesitaba atención inmediata.', 'horas' => 36],
         ];
 
         foreach ($casosCiudadano as $caso) {
@@ -64,7 +65,7 @@ class IncidenciasSeeder extends Seeder
                 unidadAsignacionId: $unidadSereno->id,
                 serenoId: $sereno->id,
                 tiposId: $tiposId,
-                codigo: $caso['codigo'],
+                secuenciasPorDia: $secuenciasPorDia,
                 tipoNombre: $caso['tipo'],
                 estado: $caso['estado'],
                 prioridad: $caso['prioridad'],
@@ -136,7 +137,7 @@ class IncidenciasSeeder extends Seeder
                 unidadAsignacionId: $unidadId,
                 serenoId: $unidadId === $unidadSereno->id ? $sereno->id : null,
                 tiposId: $tiposId,
-                codigo: 'INC-' . $fecha->format('Ymd') . '-' . str_pad((string) ($i + 100), 4, '0', STR_PAD_LEFT),
+                secuenciasPorDia: $secuenciasPorDia,
                 tipoNombre: $tipoNombre,
                 estado: $estado,
                 prioridad: ['baja', 'media', 'alta', 'urgente'][array_rand(['baja', 'media', 'alta', 'urgente'])],
@@ -157,13 +158,32 @@ class IncidenciasSeeder extends Seeder
         $this->command->info('   Serenazgo  → oficial1@serenazgo-chiclayo.gob.pe / serenazgo123');
     }
 
+    /**
+     * Mismo formato que el sistema: INC-YYYYMMDD-0001 (secuencial por día).
+     */
+    private function siguienteCodigo(Carbon $fecha, array &$secuenciasPorDia): string
+    {
+        $dia = $fecha->format('Ymd');
+        $prefix = 'INC-' . $dia . '-';
+
+        if (!isset($secuenciasPorDia[$dia])) {
+            $lastCode = Incidencia::where('codigo_incidencia', 'like', $prefix . '%')
+                ->max('codigo_incidencia');
+            $secuenciasPorDia[$dia] = $lastCode ? (int) substr($lastCode, -4) : 0;
+        }
+
+        $secuenciasPorDia[$dia]++;
+
+        return $prefix . str_pad((string) $secuenciasPorDia[$dia], 4, '0', STR_PAD_LEFT);
+    }
+
     private function crearIncidencia(
         User $usuario,
         int $controlMunicipalId,
         int $unidadAsignacionId,
         ?int $serenoId,
         array $tiposId,
-        string $codigo,
+        array &$secuenciasPorDia,
         string $tipoNombre,
         string $estado,
         string $prioridad,
@@ -174,6 +194,7 @@ class IncidenciasSeeder extends Seeder
         bool $conEvidenciaSereno = false,
     ): void {
         $fecha = Carbon::now()->subHours($horasAtras)->subMinutes(rand(0, 59));
+        $codigo = $this->siguienteCodigo($fecha, $secuenciasPorDia);
         $zona = Incidencia::determinarZona($lat, $lon);
 
         $incidencia = [
