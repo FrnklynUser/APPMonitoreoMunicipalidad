@@ -6,6 +6,7 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\DB;
 use App\Models\User;
+use App\Models\Incidencia;
 use Carbon\Carbon;
 
 class IncidenciasSeeder extends Seeder
@@ -115,6 +116,8 @@ class IncidenciasSeeder extends Seeder
             $fechaFormatoYmd = $fecha->format('Ymd');
             $codigo = 'INC-' . $fechaFormatoYmd . '-' . str_pad($i + 1, 4, '0', STR_PAD_LEFT);
             
+            $zona = Incidencia::determinarZona($lat, $lon);
+
             $incidencia = [
                 'codigo_incidencia' => $codigo, 
                 'usuario_id' => $user->id,
@@ -124,6 +127,8 @@ class IncidenciasSeeder extends Seeder
                 'latitud' => $lat,
                 'longitud' => $lon,
                 'precision_gps' => 'alta',
+                'zona' => $zona,
+                'area_intervencion' => $zona,
                 'fecha_registro' => $fecha,
                 'created_at' => $fecha,
                 'updated_at' => $fecha,

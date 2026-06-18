@@ -248,7 +248,7 @@
                             <p class="text-xs font-semibold text-gray-800">{{ $t_registro ? $t_registro->format('h:i A') : '—' }}</p>
                             @if($dur_e1 !== null)
                                 <div class="mt-2 bg-amber-50 border border-amber-200 rounded-lg px-2 py-1">
-                                    <p class="text-[10px] text-amber-600 font-medium uppercase">⏱ Espera hasta asignación</p>
+                                    <p class="text-[10px] text-amber-600 font-medium uppercase">Espera hasta asignación</p>
                                     <p class="text-sm font-bold text-amber-800">{{ \App\Models\Incidencia::formatDuracionLegible($dur_e1) }}</p>
                                 </div>
                             @elseif(!$paso2)
@@ -285,7 +285,7 @@
                             @endif
                             @if($dur_e2 !== null)
                                 <div class="mt-2 bg-orange-50 border border-orange-200 rounded-lg px-2 py-1">
-                                    <p class="text-[10px] text-orange-600 font-medium uppercase">⏱ Tiempo al llegar</p>
+                                    <p class="text-[10px] text-orange-600 font-medium uppercase">Tiempo al llegar</p>
                                     <p class="text-sm font-bold text-orange-800">{{ \App\Models\Incidencia::formatDuracionLegible($dur_e2) }}</p>
                                 </div>
                             @elseif($paso2 && !$paso3)
@@ -322,7 +322,7 @@
                             @endif
                             @if($dur_e3 !== null)
                                 <div class="mt-2 bg-purple-50 border border-purple-200 rounded-lg px-2 py-1">
-                                    <p class="text-[10px] text-purple-600 font-medium uppercase">⏱ Duración intervención</p>
+                                    <p class="text-[10px] text-purple-600 font-medium uppercase">Duración intervención</p>
                                     <p class="text-sm font-bold text-purple-800">{{ \App\Models\Incidencia::formatDuracionLegible($dur_e3) }}</p>
                                 </div>
                             @elseif($paso3 && !$paso4)

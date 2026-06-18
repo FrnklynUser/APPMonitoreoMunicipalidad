@@ -108,9 +108,13 @@
 
         // GRAFICA 2: ZONAS GEOGRAFICAS (Horizontal Bar)
         const ctxZonas = document.getElementById('zonasChart').getContext('2d');
-        const zonasLabels = {!! json_encode($estadisticasZonas->pluck('zona')->toArray()) !!};
+        const zonasCompletas = {!! json_encode($estadisticasZonas->pluck('zona')->toArray()) !!};
+        const zonasLabels = {!! json_encode($estadisticasZonas->map(fn ($z) => \App\Models\Incidencia::etiquetaZonaCorta($z->zona))->values()->toArray()) !!};
         const zonasData = {!! json_encode($estadisticasZonas->pluck('total')->toArray()) !!};
 
+        if (zonasData.length === 0) {
+            ctxZonas.canvas.parentElement.innerHTML = '<p class="flex items-center justify-center h-full text-gray-500 text-sm">No hay datos de zona disponibles. Las incidencias deben tener zona o área de intervención asignada.</p>';
+        } else {
         // Colores: azules a celestes
         const zonasBackgroundColors = zonasData.map((value, index) => {
             const opacity = 1 - (index * 0.15); // Va haciendose mas claro
@@ -144,6 +148,9 @@
                         titleFont: { size: 14, family: 'Inter' },
                         bodyFont: { size: 13, family: 'Inter' },
                         callbacks: {
+                            title: function(context) {
+                                return zonasCompletas[context[0].dataIndex] || context[0].label;
+                            },
                             label: function(context) {
                                 return context.raw + ' reportes en esta zona';
                             }
@@ -163,7 +170,8 @@
                     },
                     y: {
                         ticks: {
-                            font: { family: 'Inter' }
+                            font: { family: 'Inter', size: 12 },
+                            autoSkip: false
                         },
                         grid: {
                             display: false
@@ -176,6 +184,7 @@
                 }
             }
         });
+        }
     });
 </script>
 @endpush

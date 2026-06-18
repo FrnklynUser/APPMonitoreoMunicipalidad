@@ -203,4 +203,108 @@ class Incidencia extends Model
         }
         return $partes[0] . ', ' . $partes[1] . ' y ' . $partes[2];
     }
+
+    /**
+     * Zonas geográficas del distrito La Victoria (Chiclayo) con sus centroides aproximados.
+     */
+    public static function zonasGeograficas(): array
+    {
+        return [
+            'Centro Histórico'            => [-6.7714, -79.8409],
+            'La Victoria Centro'          => [-6.7865, -79.8430],
+            'Urbanización Santa Victoria' => [-6.7780, -79.8350],
+            'Urbanización Villarreal'     => [-6.7840, -79.8480],
+            'Pueblo Joven San Antonio'    => [-6.7920, -79.8380],
+        ];
+    }
+
+    /**
+     * Determina la zona geográfica más cercana según coordenadas GPS (Haversine).
+     */
+    public static function determinarZona(float $lat, float $lng): string
+    {
+        $zonas = self::zonasGeograficas();
+        $zonaMasCercana = 'La Victoria Centro';
+        $distanciaMinima  = PHP_FLOAT_MAX;
+
+        foreach ($zonas as $nombre => [$zLat, $zLng]) {
+            $dLat = deg2rad($lat - $zLat);
+            $dLng = deg2rad($lng - $zLng);
+            $a = sin($dLat / 2) ** 2 +
+                 cos(deg2rad($zLat)) * cos(deg2rad($lat)) * sin($dLng / 2) ** 2;
+            $distancia = 2 * asin(sqrt($a)) * 6371;
+
+            if ($distancia < $distanciaMinima) {
+                $distanciaMinima  = $distancia;
+                $zonaMasCercana = $nombre;
+            }
+        }
+
+        return $zonaMasCercana;
+    }
+
+    /** @deprecated Usar determinarZona() */
+    public static function determinarSector(float $lat, float $lng): string
+    {
+        return self::determinarZona($lat, $lng);
+    }
+
+    /**
+     * Etiquetas cortas para tablas y gráficas (sin perder el nombre real del lugar).
+     */
+    public static function etiquetasZonaCorta(): array
+    {
+        return [
+            'Centro Histórico'            => 'Centro Histórico',
+            'La Victoria Centro'          => 'La Victoria Centro',
+            'Urbanización Santa Victoria' => 'Urb. Santa Victoria',
+            'Urbanización Villarreal'     => 'Urb. Villarreal',
+            'Pueblo Joven San Antonio'    => 'P.J. San Antonio',
+        ];
+    }
+
+    public static function etiquetaZonaCorta(?string $zona): string
+    {
+        if (!$zona) {
+            return 'N/A';
+        }
+
+        return self::etiquetasZonaCorta()[$zona] ?? $zona;
+    }
+
+    /**
+     * Nombre completo de la zona (zona, área o cálculo por GPS).
+     */
+    public function getZonaGeograficaAttribute(): string
+    {
+        $zona = $this->zona ?? $this->area_intervencion;
+
+        if (!$zona && $this->latitud && $this->longitud) {
+            $zona = self::determinarZona((float) $this->latitud, (float) $this->longitud);
+        }
+
+        return $zona ?? 'N/A';
+    }
+
+    /**
+     * Etiqueta legible y compacta para listados (ej. Urb. Santa Victoria).
+     */
+    public function getUbicacionCortaAttribute(): string
+    {
+        return self::etiquetaZonaCorta(
+            $this->zona_geografica !== 'N/A' ? $this->zona_geografica : null
+        );
+    }
+
+    /** @deprecated Usar zona_geografica */
+    public function getSectorIntervencionAttribute(): string
+    {
+        return $this->zona_geografica;
+    }
+
+    /** @deprecated Usar ubicacion_corta */
+    public function getUbicacionAbreviadaAttribute(): string
+    {
+        return $this->ubicacion_corta;
+    }
 }

@@ -516,15 +516,16 @@
                                         @if($incidencia->latitud && $incidencia->longitud)
                                             <a href="https://www.google.com/maps?q={{ $incidencia->latitud }},{{ $incidencia->longitud }}" 
                                                target="_blank" 
+                                               title="{{ $incidencia->zona_geografica }}"
                                                class="text-blue-600 hover:text-blue-900 flex items-center">
                                                 <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
                                                 </svg>
-                                                {{ \Illuminate\Support\Str::limit($incidencia->zona ?? $incidencia->area_intervencion ?? (round($incidencia->latitud, 4) . ', ' . round($incidencia->longitud, 4)), 20) }}
+                                                {{ $incidencia->ubicacion_corta }}
                                             </a>
                                         @else
-                                            {{ \Illuminate\Support\Str::limit($incidencia->zona ?? $incidencia->area_intervencion ?? 'N/A', 20) }}
+                                            <span title="{{ $incidencia->zona_geografica }}">{{ $incidencia->ubicacion_corta }}</span>
                                         @endif
                                     </div>
                                 </td>
@@ -536,15 +537,16 @@
                                         @if($incidencia->latitud && $incidencia->longitud)
                                             <a href="https://www.google.com/maps?q={{ $incidencia->latitud }},{{ $incidencia->longitud }}" 
                                                target="_blank" 
+                                               title="{{ $incidencia->zona_geografica }}"
                                                class="text-blue-600 hover:text-blue-900 flex items-center">
                                                 <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
                                                 </svg>
-                                                {{ \Illuminate\Support\Str::limit($incidencia->zona ?? $incidencia->area_intervencion ?? (round($incidencia->latitud, 4) . ', ' . round($incidencia->longitud, 4)), 20) }}
+                                                {{ $incidencia->ubicacion_corta }}
                                             </a>
                                         @else
-                                            {{ \Illuminate\Support\Str::limit($incidencia->zona ?? $incidencia->area_intervencion ?? 'N/A', 20) }}
+                                            <span title="{{ $incidencia->zona_geografica }}">{{ $incidencia->ubicacion_corta }}</span>
                                         @endif
                                     </div>
                                 </td>

@@ -93,10 +93,10 @@ class IncidenciaController extends Controller
                 ->orderByDesc('total')
                 ->get();
                 
-            // Get statistics by geographic zone
-            $estadisticasZonas = Incidencia::selectRaw('zona, count(*) as total')
-                ->whereNotNull('zona')
-                ->groupBy('zona')
+            // Get statistics by geographic zone (zona o area_intervencion derivada del GPS)
+            $estadisticasZonas = Incidencia::selectRaw('COALESCE(zona, area_intervencion) as zona, count(*) as total')
+                ->whereNotNull(\DB::raw('COALESCE(zona, area_intervencion)'))
+                ->groupByRaw('COALESCE(zona, area_intervencion)')
                 ->orderByDesc('total')
                 ->get();
 
@@ -375,7 +375,7 @@ class IncidenciaController extends Controller
             // Determine intervention sector based on GPS coordinates
             $latitud  = (float) $request->latitud;
             $longitud = (float) $request->longitud;
-            $areaIntervencion = $this->determinarSector($latitud, $longitud);
+            $areaIntervencion = Incidencia::determinarZona($latitud, $longitud);
 
             // Create incident with automatic user data
             $incidencia = Incidencia::create([
@@ -386,6 +386,7 @@ class IncidenciaController extends Controller
                 'longitud'           => $request->longitud,
                 'precision_gps'      => $request->precision_gps,
                 'area_intervencion'  => $areaIntervencion,
+                'zona'               => $areaIntervencion,
                 'tipo_usuario'       => 'ciudadano',
                 'codigo_usuario'     => Auth::user()->email,
                 'estado'             => 'pendiente',
@@ -824,38 +825,4 @@ class IncidenciaController extends Controller
         return redirect()->back()->with('success', '✅ Intervención finalizada correctamente. La incidencia ha sido atendida.');
     }
 
-    /**
-     * Determina el sector de intervención basado en coordenadas GPS.
-     * Usa distancia de Haversine al centroide de cada sector predefinido.
-     */
-    private function determinarSector(float $lat, float $lng): string
-    {
-        // Sectores con sus centroides aproximados (ajustar a la geografía real del distrito)
-        $sectores = [
-            'Sector 1 - Norte'          => [-6.7500, -79.8400],
-            'Sector 2 - Sur'            => [-6.8000, -79.8400],
-            'Sector 3 - Este'           => [-6.7700, -79.8200],
-            'Sector 4 - Centro Histórico' => [-6.7700, -79.8400],
-            'Sector 5 - Oeste'          => [-6.7700, -79.8600],
-        ];
-
-        $sectorMasCercano = 'Sector General';
-        $distanciaMinima  = PHP_FLOAT_MAX;
-
-        foreach ($sectores as $nombre => [$sLat, $sLng]) {
-            // Haversine simplificado
-            $dLat = deg2rad($lat - $sLat);
-            $dLng = deg2rad($lng - $sLng);
-            $a = sin($dLat / 2) ** 2 +
-                 cos(deg2rad($sLat)) * cos(deg2rad($lat)) * sin($dLng / 2) ** 2;
-            $distancia = 2 * asin(sqrt($a)) * 6371; // km
-
-            if ($distancia < $distanciaMinima) {
-                $distanciaMinima  = $distancia;
-                $sectorMasCercano = $nombre;
-            }
-        }
-
-        return $sectorMasCercano;
-    }
 }
