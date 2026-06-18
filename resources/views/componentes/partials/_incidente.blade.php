@@ -232,19 +232,23 @@ document.addEventListener('DOMContentLoaded', function() {
             let errorMessage = '';
             switch(error.code) {
                 case error.PERMISSION_DENIED:
-                    errorMessage = 'Permiso denegado para acceder a la ubicación. Por favor, habilite la geolocalización en su navegador.';
+                    errorMessage = 'Permiso denegado para acceder a la ubicación. Por favor, seleccione su ubicación en el mapa de abajo.';
                     break;
                 case error.POSITION_UNAVAILABLE:
-                    errorMessage = 'La información de ubicación no está disponible.';
+                    errorMessage = 'La información de ubicación no está disponible. Por favor, seleccione su ubicación en el mapa de abajo.';
                     break;
                 case error.TIMEOUT:
-                    errorMessage = 'Tiempo de espera agotado para obtener la ubicación.';
+                    errorMessage = 'Tiempo de espera agotado. Por favor, seleccione su ubicación manualmente en el mapa de abajo.';
                     break;
                 default:
-                    errorMessage = 'Error desconocido al obtener la ubicación.';
+                    errorMessage = 'Error al obtener la ubicación. Por favor, seleccione su ubicación en el mapa de abajo.';
                     break;
             }
             showLocationStatus('error', errorMessage);
+            
+            // Si falla, mostrar el mapa en una ubicación por defecto (Ej: Lima, Perú o centro de tu ciudad)
+            // Esto permite al usuario seleccionar manualmente
+            showMap(-12.046374, -77.042793, 100, true);
         };
 
         // Intentar primero con alta precisión
@@ -315,28 +319,22 @@ document.addEventListener('DOMContentLoaded', function() {
         getBtn.classList.add('hidden');
     }
     
+    let leafletMap = null;
+    let leafletMarker = null;
+    let leafletCircle = null;
+
     // Function to show interactive map
-    function showMap(lat, lng, accuracy) {
+    function showMap(lat, lng, accuracy, isManualSelection = false) {
         const mapContainer = document.getElementById('map-container');
         
         // Create a simple map visualization using Leaflet (if available) or fallback to static map
         if (typeof L !== 'undefined') {
-            // Clear previous map if exists
-            mapContainer.innerHTML = '';
             mapContainer.style.cssText = 'height: 400px; width: 100%; border-radius: 0.75rem; border: 1px solid #e5e7eb; z-index: 1;';
             
             // Small delay to ensure container has proper dimensions
             setTimeout(() => {
                 try {
-                    // Initialize Leaflet map
-                    const map = L.map('map-container').setView([lat, lng], 16);
-                    
-                    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                        attribution: '&copy; OpenStreetMap contributors',
-                        maxZoom: 19,
-                    }).addTo(map);
-                    
-                    // Icono personalizado (igual que tracking)
+                    const colorMarcador = '#DC2626';
                     const createCustomIcon = (color) => {
                         return L.divIcon({
                             className: 'custom-marker',
@@ -346,56 +344,105 @@ document.addEventListener('DOMContentLoaded', function() {
                             popupAnchor: [0, -36]
                         });
                     };
-                    
-                    // Color rojo para nuevas incidencias (igual que tracking)
-                    const colorMarcador = '#DC2626';
-                    
-                    // Radio según precisión GPS (igual que tracking)
-                    const radioPrecision = { 'alta': 20, 'media': 50, 'baja': 100 };
-                    const precisionRadio = radioPrecision[precisionInput.value] || 50;
-                    
-                    // Círculo de precisión (igual que tracking)
-                    L.circle([lat, lng], {
-                        color: colorMarcador,
-                        fillColor: colorMarcador,
-                        fillOpacity: 0.1,
-                        weight: 2,
-                        radius: precisionRadio,
-                        dashArray: '5, 10'
-                    }).addTo(map);
-                    
-                    // Marcador personalizado (igual que tracking)
-                    const marker = L.marker([lat, lng], { icon: createCustomIcon(colorMarcador) }).addTo(map);
-                    
-                    // Información de precisión (igual que tracking)
-                    const precisionInfo = {
-                        'alta': { text: 'Alta precisión', color: '#10B981' },
-                        'media': { text: 'Precisión media', color: '#F59E0B' },
-                        'baja': { text: 'Baja precisión', color: '#EF4444' }
-                    };
-                    const prec = precisionInfo[precisionInput.value] || { text: precisionInput.value, color: '#6B7280' };
-                    
-                    // Popup con información detallada (igual que tracking)
-                    marker.bindPopup(`
-                        <div style="font-family: system-ui, sans-serif; min-width: 200px; padding: 4px;">
-                            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 2px solid ${colorMarcador};">
-                                <div style="width: 10px; height: 10px; background: ${colorMarcador}; border-radius: 50%;"></div>
-                                <h3 style="margin: 0; font-size: 15px; font-weight: 700; color: #111827;">Nueva Incidencia</h3>
+
+                    // Si el mapa ya existe, solo actualizamos la vista y el marcador
+                    if (leafletMap !== null) {
+                        leafletMap.setView([lat, lng], isManualSelection ? 13 : 16);
+                        if (leafletMarker) {
+                            leafletMarker.setLatLng([lat, lng]);
+                        } else {
+                            leafletMarker = L.marker([lat, lng], { icon: createCustomIcon(colorMarcador) }).addTo(leafletMap);
+                        }
+                        if (leafletCircle) {
+                            leafletCircle.setLatLng([lat, lng]);
+                            leafletCircle.setRadius(accuracy);
+                        }
+                    } else {
+                        // Initialize Leaflet map
+                        mapContainer.innerHTML = '';
+                        leafletMap = L.map('map-container').setView([lat, lng], isManualSelection ? 13 : 16);
+                        
+                        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '&copy; OpenStreetMap contributors',
+                            maxZoom: 19,
+                        }).addTo(leafletMap);
+                        
+                        // Círculo de precisión
+                        leafletCircle = L.circle([lat, lng], {
+                            color: colorMarcador,
+                            fillColor: colorMarcador,
+                            fillOpacity: 0.1,
+                            weight: 2,
+                            radius: accuracy,
+                            dashArray: '5, 10'
+                        }).addTo(leafletMap);
+                        
+                        // Marcador personalizado
+                        leafletMarker = L.marker([lat, lng], { icon: createCustomIcon(colorMarcador) }).addTo(leafletMap);
+                        
+                        // Evento click en el mapa para selección manual
+                        leafletMap.on('click', function(e) {
+                            const newLat = e.latlng.lat;
+                            const newLng = e.latlng.lng;
+                            
+                            // Mover marcador y círculo
+                            leafletMarker.setLatLng([newLat, newLng]);
+                            leafletCircle.setLatLng([newLat, newLng]);
+                            leafletCircle.setRadius(50); // Precisión manual asumida
+                            
+                            // Actualizar inputs
+                            document.getElementById('latitud').value = newLat.toFixed(8);
+                            document.getElementById('longitud').value = newLng.toFixed(8);
+                            document.getElementById('precision_gps').value = 'manual';
+                            
+                            document.getElementById('latitud-display').value = newLat.toFixed(6);
+                            document.getElementById('longitud-display').value = newLng.toFixed(6);
+                            
+                            const precisionDisplay = document.getElementById('precision-display');
+                            precisionDisplay.textContent = 'Selección manual';
+                            
+                            showLocationStatus('success', `Ubicación seleccionada manualmente: ${newLat.toFixed(6)}, ${newLng.toFixed(6)}`);
+                            
+                            locationObtained = true;
+                            checkFormValidity();
+                            showApproximateAddress(newLat, newLng);
+                            showUpdateButton();
+                        });
+                    }
+
+                    if (!isManualSelection) {
+                        const precisionInfo = {
+                            'alta': { text: 'Alta precisión', color: '#10B981' },
+                            'media': { text: 'Precisión media', color: '#F59E0B' },
+                            'baja': { text: 'Baja precisión', color: '#EF4444' },
+                            'manual': { text: 'Selección manual', color: '#3B82F6' }
+                        };
+                        const precValue = document.getElementById('precision_gps').value;
+                        const prec = precisionInfo[precValue] || { text: precValue || 'Desconocida', color: '#6B7280' };
+                        
+                        leafletMarker.bindPopup(`
+                            <div style="font-family: system-ui, sans-serif; min-width: 200px; padding: 4px;">
+                                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 2px solid ${colorMarcador};">
+                                    <div style="width: 10px; height: 10px; background: ${colorMarcador}; border-radius: 50%;"></div>
+                                    <h3 style="margin: 0; font-size: 15px; font-weight: 700; color: #111827;">Incidencia</h3>
+                                </div>
+                                <div style="margin-bottom: 6px;">
+                                    <span style="color: #6B7280; font-size: 11px; font-weight: 600;">UBICACIÓN</span>
+                                    <p style="margin: 2px 0 0 0; font-size: 13px; color: #374151;">${lat.toFixed(6)}, ${lng.toFixed(6)}</p>
+                                </div>
+                                <div>
+                                    <span style="color: #6B7280; font-size: 11px; font-weight: 600;">GPS</span>
+                                    <p style="margin: 2px 0 0 0; font-size: 12px; color: ${prec.color}; font-weight: 600;">${prec.text} (~${Math.round(accuracy)}m)</p>
+                                </div>
                             </div>
-                            <div style="margin-bottom: 6px;">
-                                <span style="color: #6B7280; font-size: 11px; font-weight: 600;">UBICACIÓN</span>
-                                <p style="margin: 2px 0 0 0; font-size: 13px; color: #374151;">${lat.toFixed(6)}, ${lng.toFixed(6)}</p>
-                            </div>
-                            <div>
-                                <span style="color: #6B7280; font-size: 11px; font-weight: 600;">GPS</span>
-                                <p style="margin: 2px 0 0 0; font-size: 12px; color: ${prec.color}; font-weight: 600;">${prec.text} (~${Math.round(accuracy)}m)</p>
-                            </div>
-                        </div>
-                    `).openPopup();
+                        `).openPopup();
+                    } else {
+                        leafletMarker.bindPopup("<b>Haga clic en el mapa</b><br>para seleccionar la ubicación exacta.").openPopup();
+                    }
                     
                     // Force map to redraw
                     setTimeout(() => {
-                        map.invalidateSize();
+                        leafletMap.invalidateSize();
                     }, 100);
                 } catch (error) {
                     console.error('Error initializing map:', error);
