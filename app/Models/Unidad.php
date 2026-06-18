@@ -49,4 +49,16 @@ class Unidad extends Model
     {
         return $this->disponible ? 'LIBERADO' : 'OCUPADO';
     }
+
+    /**
+     * Get the abbreviated name if the name is too long.
+     */
+    public function getNombreAbreviadoAttribute(): string
+    {
+        $nombre = $this->nombre ?? '';
+        if (strlen($nombre) > 30) {
+            return substr($nombre, 0, 27) . '...';
+        }
+        return $nombre;
+    }
 }
