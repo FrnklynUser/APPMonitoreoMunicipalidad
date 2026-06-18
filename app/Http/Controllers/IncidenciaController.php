@@ -89,6 +89,13 @@ class IncidenciaController extends Controller
             // Get all incident types for filters
             $tiposIncidencia = TipoIncidencia::all();
             
+            // Get statistics by incident type
+            $estadisticasTipos = Incidencia::selectRaw('tipo_incidencia_id, count(*) as total')
+                ->with('tipoIncidencia')
+                ->groupBy('tipo_incidencia_id')
+                ->orderByDesc('total')
+                ->get();
+            
             // Get all units for assignment and map display
             $unidades = Unidad::all();
             
@@ -100,6 +107,7 @@ class IncidenciaController extends Controller
                 'unidadesOcupadas', 
                 'unidadesFueraServicio',
                 'tiposIncidencia',
+                'estadisticasTipos',
                 'unidades'
             ));
         } elseif ($user->rol === 'serenazgo') {

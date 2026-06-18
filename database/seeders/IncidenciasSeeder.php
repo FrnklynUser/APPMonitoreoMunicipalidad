@@ -71,18 +71,25 @@ class IncidenciasSeeder extends Seeder
 
         $incidenciasAgregadas = 0;
 
+        $controlMunicipalId = DB::table('users')->where('rol', 'control_municipal')->value('id') ?? 1;
+        $unidades_id = DB::table('unidades')->pluck('id')->toArray();
+
         for ($i = 0; $i < 30; $i++) {
             // 1. Crear el usuario ciudadano
-            // Genera emails como maria.gonzales0@ejemplo.com
             $email = strtolower(explode(' ', $nombres[$i])[0] . '.' . explode(' ', $apellidos[$i])[0]) . $i . '@ejemplo.com';
             
+            // DNI aleatorio peruano real-looking (empieza con 4 o 7)
+            $prefijoDni = rand(0, 1) ? '4' : '7';
+            $restoDni = str_pad(rand(0, 9999999), 7, '0', STR_PAD_LEFT);
+            $dni = $prefijoDni . $restoDni;
+
             $user = User::firstOrCreate(
                 ['email' => $email],
                 [
                     'name' => $nombres[$i],
                     'apellidos' => $apellidos[$i],
                     'password' => Hash::make('ciudadano123'),
-                    'dni' => '700' . str_pad($i, 5, '0', STR_PAD_LEFT),
+                    'dni' => $dni,
                     'domicilio' => 'Av. Los Incas ' . rand(100, 900) . ', La Victoria',
                     'rol' => 'ciudadano',
                     'email_verified_at' => now(),
@@ -101,14 +108,14 @@ class IncidenciasSeeder extends Seeder
             $estados = ['pendiente', 'asignado', 'en_proceso', 'atendido'];
             $estado = $estados[array_rand($estados)];
 
-            // Fechas aleatorias en los últimos 30 días
-            $fecha = Carbon::now()->subDays(rand(0, 30))->subHours(rand(0, 24));
+            // Fechas recientes: en las últimas 48 horas (para que salgan en horas y minutos en la tabla)
+            $fecha = Carbon::now()->subHours(rand(1, 48))->subMinutes(rand(0, 59));
             
             // Código único
             $codigo = 'INC-' . date('Ym') . '-' . str_pad(rand(1, 9999), 4, '0', STR_PAD_LEFT) . $i;
             
             $incidencia = [
-                'codigo_incidencia' => $codigo, // <-- Corregido para que coincida con la base de datos real
+                'codigo_incidencia' => $codigo, 
                 'usuario_id' => $user->id,
                 'tipo_incidencia_id' => $tipo_id,
                 'estado' => $estado,
@@ -121,19 +128,55 @@ class IncidenciasSeeder extends Seeder
                 'updated_at' => $fecha,
             ];
 
-            // Simular el ciclo de vida según el estado
+            // Tiempos cortos simulando reacción rápida
             if ($estado != 'pendiente') {
-                $incidencia['fecha_asignacion'] = (clone $fecha)->addMinutes(rand(5, 30));
+                $fechaAsignacion = (clone $fecha)->addMinutes(rand(2, 10));
+                $incidencia['fecha_asignacion'] = $fechaAsignacion;
             }
             if ($estado == 'en_proceso' || $estado == 'atendido') {
-                $incidencia['fecha_llegada'] = (clone $fecha)->addMinutes(rand(10, 45));
+                $fechaLlegada = (clone $fechaAsignacion ?? clone $fecha)->addMinutes(rand(5, 15));
+                $incidencia['fecha_llegada'] = $fechaLlegada;
             }
             if ($estado == 'atendido') {
-                $incidencia['fecha_cierre'] = (clone $fecha)->addMinutes(rand(30, 120));
+                $fechaCierre = (clone $fechaLlegada ?? clone $fecha)->addMinutes(rand(15, 60));
+                $incidencia['fecha_cierre'] = $fechaCierre;
+                $incidencia['updated_at'] = $fechaCierre;
             }
 
-            // Insertar en la base de datos
-            DB::table('incidencias')->insert($incidencia);
+            // Insertar y obtener ID
+            $incidenciaId = DB::table('incidencias')->insertGetId($incidencia);
+            
+            // Crear asignación real si no está pendiente y hay unidades disponibles
+            if ($estado != 'pendiente' && !empty($unidades_id)) {
+                $unidadAleatoria = $unidades_id[array_rand($unidades_id)];
+                
+                // Línea de tiempo
+                $lineaTiempo = [
+                    'asignacion' => $fechaAsignacion->toISOString()
+                ];
+                if ($estado == 'en_proceso' || $estado == 'atendido') {
+                    $lineaTiempo['inicio_atencion'] = $fechaLlegada->toISOString();
+                }
+                if ($estado == 'atendido') {
+                    $lineaTiempo['cierre'] = $fechaCierre->toISOString();
+                }
+
+                DB::table('asignaciones')->insert([
+                    'incidencia_id' => $incidenciaId,
+                    'unidad_id' => $unidadAleatoria,
+                    'usuario_registro_id' => $controlMunicipalId,
+                    'mensaje' => 'Asignación automática desde seeder para pruebas de tesis',
+                    'apoyo_policial' => rand(0, 1),
+                    'apoyo_bomberos' => 0,
+                    'fecha_asignacion' => $fechaAsignacion,
+                    'hora_asignacion' => $fechaAsignacion,
+                    'estado_actual' => $estado,
+                    'linea_tiempo' => json_encode($lineaTiempo),
+                    'created_at' => $fechaAsignacion,
+                    'updated_at' => isset($fechaCierre) ? $fechaCierre : (isset($fechaLlegada) ? $fechaLlegada : $fechaAsignacion),
+                ]);
+            }
+
             $incidenciasAgregadas++;
         }
 
