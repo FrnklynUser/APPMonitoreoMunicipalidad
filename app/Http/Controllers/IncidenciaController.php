@@ -86,19 +86,26 @@ class IncidenciaController extends Controller
             $unidadesOcupadas = Unidad::where('disponible', false)->count();
             $unidadesFueraServicio = Unidad::where('estado_actual', 'fuera_servicio')->count();
             
-            // Get all incident types for filters
-            $tiposIncidencia = TipoIncidencia::all();
-            
             // Get statistics by incident type
             $estadisticasTipos = Incidencia::selectRaw('tipo_incidencia_id, count(*) as total')
                 ->with('tipoIncidencia')
                 ->groupBy('tipo_incidencia_id')
                 ->orderByDesc('total')
                 ->get();
-            
+                
+            // Get statistics by geographic zone
+            $estadisticasZonas = Incidencia::selectRaw('zona, count(*) as total')
+                ->whereNotNull('zona')
+                ->groupBy('zona')
+                ->orderByDesc('total')
+                ->get();
+
             // Get all units for assignment and map display
             $unidades = Unidad::all();
             
+            // Get all incident types for filters
+            $tiposIncidencia = TipoIncidencia::all();
+
             return view('paginas.control-municipal.index', compact(
                 'incidencias', 
                 'incidenciasMapa',
@@ -108,6 +115,7 @@ class IncidenciaController extends Controller
                 'unidadesFueraServicio',
                 'tiposIncidencia',
                 'estadisticasTipos',
+                'estadisticasZonas',
                 'unidades'
             ));
         } elseif ($user->rol === 'serenazgo') {

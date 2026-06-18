@@ -111,8 +111,9 @@ class IncidenciasSeeder extends Seeder
             // Fechas recientes: en las últimas 48 horas (para que salgan en horas y minutos en la tabla)
             $fecha = Carbon::now()->subHours(rand(1, 48))->subMinutes(rand(0, 59));
             
-            // Código único
-            $codigo = 'INC-' . date('Ym') . '-' . str_pad(rand(1, 9999), 4, '0', STR_PAD_LEFT) . $i;
+            // Código en el mismo formato que el sistema real: INC-YYYYMMDD-0001
+            $fechaFormatoYmd = $fecha->format('Ymd');
+            $codigo = 'INC-' . $fechaFormatoYmd . '-' . str_pad($i + 1, 4, '0', STR_PAD_LEFT);
             
             $incidencia = [
                 'codigo_incidencia' => $codigo, 
