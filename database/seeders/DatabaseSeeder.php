@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
             TiposIncidenciasSeeder::class,
             UnidadesSeeder::class,
+            IncidenciasSeeder::class, // <-- Nuevo seeder agregado con 30 incidencias reales
         ]);
 
         $this->command->info('✅ Seeding completado.');
