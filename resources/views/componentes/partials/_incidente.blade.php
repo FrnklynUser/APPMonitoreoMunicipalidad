@@ -253,13 +253,13 @@ document.addEventListener('DOMContentLoaded', function() {
             function(error) {
                 // Si falla por timeout o no está disponible, intentamos con menor precisión
                 if (error.code === error.TIMEOUT || error.code === error.POSITION_UNAVAILABLE) {
-                    showLocationStatus('loading', 'Obteniendo ubicación con precisión estándar...');
+                    showLocationStatus('loading', 'Obteniendo ubicación con precisión estándar (puede demorar un poco más)...');
                     navigator.geolocation.getCurrentPosition(
                         successCallback,
                         errorCallback,
                         {
                             enableHighAccuracy: false,
-                            timeout: 20000,
+                            timeout: 30000, // 30 segundos
                             maximumAge: 0
                         }
                     );
@@ -269,7 +269,7 @@ document.addEventListener('DOMContentLoaded', function() {
             },
             {
                 enableHighAccuracy: true,
-                timeout: 8000, // Tiempo más corto para alta precisión
+                timeout: 15000, // Aumentado a 15 segundos para dar más tiempo al GPS o red
                 maximumAge: 0
             }
         );
