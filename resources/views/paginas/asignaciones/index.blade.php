@@ -71,9 +71,11 @@
 
                                         if ($fechaAsignacion && $horaAsignacion) {
                                             $fechaAsignacionCompleta = \Carbon\Carbon::createFromFormat('Y-m-d H:i:s', $fechaAsignacion->format('Y-m-d') . ' ' . $horaAsignacion->format('H:i:s'));
-                                            $tiempoTranscurrido = $fechaRegistro->diffForHumans($fechaAsignacionCompleta, true);
+                                            $minutos = $fechaRegistro->diffInMinutes($fechaAsignacionCompleta);
+                                            $tiempoTranscurrido = \App\Models\Incidencia::formatDuracionLegible($minutos);
                                         } elseif ($fechaAsignacion) {
-                                            $tiempoTranscurrido = $fechaRegistro->diffForHumans($fechaAsignacion, true);
+                                            $minutos = $fechaRegistro->diffInMinutes($fechaAsignacion);
+                                            $tiempoTranscurrido = \App\Models\Incidencia::formatDuracionLegible($minutos);
                                         } else {
                                             $tiempoTranscurrido = 'N/A';
                                         }
@@ -81,7 +83,8 @@
                                     {{ $tiempoTranscurrido }}
                                 @else
                                     @php
-                                        $tiempoPendiente = $incidencia->fecha_registro->diffForHumans(now(), true);
+                                        $minutosPendiente = $incidencia->fecha_registro->diffInMinutes(now());
+                                        $tiempoPendiente = \App\Models\Incidencia::formatDuracionLegible($minutosPendiente);
                                     @endphp
                                     <span class="text-orange-600">{{ $tiempoPendiente }} (pendiente)</span>
                                 @endif
