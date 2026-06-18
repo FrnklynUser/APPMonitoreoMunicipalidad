@@ -85,9 +85,9 @@ class UserSeeder extends Seeder
 
         $this->command->info('');
         $this->command->info('✅ UserSeeder: Usuarios creados exitosamente');
-        $this->command->info('   Ciudadanos     : 1  (juan.carlos)');
-        $this->command->info('   Control Mun.  : 1  (jose.angel)');
-        $this->command->info('   Serenazgo      : 1 (jorge.javier)');
+        $this->command->info('   Ciudadano      : juan.perez@outlook.com / ciudadano123');
+        $this->command->info('   Control Mun.   : pperedaj@uss.edu.pe / control123');
+        $this->command->info('   Serenazgo      : oficial1@serenazgo-chiclayo.gob.pe / serenazgo123');
         $this->command->info('');
     }
 }
