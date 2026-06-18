@@ -142,7 +142,16 @@
 
         <!-- Interactive Map -->
         <div class="mt-8">
-            <h4 class="text-sm font-medium text-gray-500 mb-3">Visualización en Mapa</h4>
+            <div class="flex flex-col md:flex-row md:items-center justify-between mb-3 gap-2">
+                <h4 class="text-sm font-medium text-gray-500">Visualización en Mapa</h4>
+                <div id="map-search-container" class="hidden flex w-full md:w-2/3">
+                    <input type="text" id="map-search-input" placeholder="Buscar calle, avenida o lugar de referencia..." class="block w-full border border-gray-300 rounded-l-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-sm py-2 px-3">
+                    <button type="button" id="map-search-btn" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-r-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 shadow-sm transition-all duration-300">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        Buscar
+                    </button>
+                </div>
+            </div>
             <div id="map-container" style="height: 400px; width: 100%; border-radius: 0.75rem; border: 1px solid #e5e7eb; z-index: 1;" class="bg-gray-200 flex items-center justify-center">
                 <div class="text-center text-gray-500">
                     <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -408,6 +417,54 @@ document.addEventListener('DOMContentLoaded', function() {
                             showApproximateAddress(newLat, newLng);
                             showUpdateButton();
                         });
+                        
+                        // Habilitar búsqueda
+                        document.getElementById('map-search-btn').addEventListener('click', function() {
+                            const query = document.getElementById('map-search-input').value;
+                            if (!query.trim()) return;
+                            
+                            const btn = this;
+                            const originalHtml = btn.innerHTML;
+                            btn.innerHTML = '<svg class="animate-spin h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Buscando...';
+                            btn.disabled = true;
+
+                            // Buscar en Perú (puedes ajustar el país si es necesario)
+                            fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&limit=1&countrycodes=pe`, {
+                                headers: { 'Accept-Language': 'es' }
+                            })
+                            .then(response => response.json())
+                            .then(data => {
+                                if (data && data.length > 0) {
+                                    const lat = parseFloat(data[0].lat);
+                                    const lon = parseFloat(data[0].lon);
+                                    
+                                    leafletMap.setView([lat, lon], 17);
+                                    leafletMap.fire('click', { latlng: L.latLng(lat, lon) }); // Simular click para poner marcador
+                                } else {
+                                    alert('No se encontró la dirección. Intente ser más específico (ej: Nombre de calle, Distrito).');
+                                }
+                            })
+                            .catch(error => {
+                                console.error('Error buscando dirección:', error);
+                                alert('Error al buscar la dirección.');
+                            })
+                            .finally(() => {
+                                btn.innerHTML = originalHtml;
+                                btn.disabled = false;
+                            });
+                        });
+                        
+                        // Permitir buscar al presionar Enter
+                        document.getElementById('map-search-input').addEventListener('keypress', function(e) {
+                            if (e.key === 'Enter') {
+                                e.preventDefault();
+                                document.getElementById('map-search-btn').click();
+                            }
+                        });
+                    }
+
+                    if (isManualSelection) {
+                        document.getElementById('map-search-container').classList.remove('hidden');
                     }
 
                     if (!isManualSelection) {
