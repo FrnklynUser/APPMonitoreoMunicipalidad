@@ -328,7 +328,18 @@
             let currentAsignacionId = null;
             let pollingInterval = null;
 
+            // Páginas donde el sereno está "ocupado": no mostrar alertas
+            const paginasOcupado = ['/evidencias/create', '/evidencias/edit'];
+
+            function estaOcupado() {
+                const url = window.location.pathname;
+                return paginasOcupado.some(pagina => url.includes(pagina));
+            }
+
             function checkAsignaciones() {
+                // Si el sereno está en una página de registro, no interrumpir
+                if (estaOcupado()) return;
+
                 fetch('{{ route("serenazgo.api.check-asignaciones") }}')
                     .then(response => response.json())
                     .then(data => {
@@ -376,7 +387,7 @@
                         document.getElementById('realtimeAsignacionModal').classList.add('hidden');
                         currentAsignacionId = null;
                         
-                        // Redirigir al sereno a los detalles de la incidencia para registrar evidencias o iniciar atención
+                        // Redirigir al sereno a registrar evidencias de esa incidencia
                         if (data.incidencia_id) {
                             window.location.href = `/serenazgo/evidencias/create?incidencia_id=${data.incidencia_id}`;
                         } else {
@@ -389,7 +400,7 @@
 
             // Iniciar Polling cada 10 segundos
             pollingInterval = setInterval(checkAsignaciones, 10000);
-            // Ejecutar una vez al inicio también
+            // Ejecutar una vez al inicio también (con pequeño retardo)
             setTimeout(checkAsignaciones, 2000);
         });
     </script>
