@@ -225,7 +225,7 @@ document.addEventListener('DOMContentLoaded', function() {
             showLocationStatus('success', `Ubicación obtenida: ${position.coords.latitude.toFixed(6)}, ${position.coords.longitude.toFixed(6)} | Precisión: ${Math.round(accuracy)}m`);
             
             locationObtained = true;
-            checkFormValidity();
+            window.checkFormValidity();
             
             // Show the map with the obtained location
             showMap(position.coords.latitude, position.coords.longitude, accuracy);
@@ -413,7 +413,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             showLocationStatus('success', `Ubicación seleccionada manualmente: ${newLat.toFixed(6)}, ${newLng.toFixed(6)}`);
                             
                             locationObtained = true;
-                            checkFormValidity();
+                            window.checkFormValidity();
                             showApproximateAddress(newLat, newLng);
                             showUpdateButton();
                         });
@@ -581,11 +581,15 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    function checkFormValidity() {
+    window.checkFormValidity = function() {
         const tipoIncidencia = document.getElementById('tipo_incidencia_id').value;
         const descripcion = document.getElementById('descripcion').value;
+        const fotosInput = document.getElementById('fotos');
+        const videosInput = document.getElementById('videos');
+        
+        const hasFiles = (fotosInput && fotosInput.files.length > 0) || (videosInput && videosInput.files.length > 0);
 
-        if (locationObtained && tipoIncidencia && descripcion.trim()) {
+        if (locationObtained && tipoIncidencia && descripcion.trim() && hasFiles) {
             if (submitBtn) {
                 submitBtn.disabled = false;
                 submitBtn.className = 'inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500';
@@ -600,10 +604,10 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Check form validity on input changes
     if (document.getElementById('tipo_incidencia_id')) {
-        document.getElementById('tipo_incidencia_id').addEventListener('change', checkFormValidity);
+        document.getElementById('tipo_incidencia_id').addEventListener('change', window.checkFormValidity);
     }
     if (document.getElementById('descripcion')) {
-        document.getElementById('descripcion').addEventListener('input', checkFormValidity);
+        document.getElementById('descripcion').addEventListener('input', window.checkFormValidity);
     }
     
     // Notification Modal Functions
