@@ -103,49 +103,40 @@ class IncidenciasSeeder extends Seeder
             'Atropello en cruce peatonal, conductor se dio a la fuga.',
         ];
         $estados = ['pendiente', 'asignado', 'en_proceso', 'atendido'];
+        $todosCiudadanos = User::where('rol', 'ciudadano')->get();
+        $todosControles = User::where('rol', 'control_municipal')->get();
+        $todasUnidades = Unidad::all();
 
-        for ($i = 0; $i < 12; $i++) {
-            $email = strtolower($nombres[$i] . '.' . str_replace(' ', '', $apellidos[$i])) . '@ejemplo.com';
-            $user = User::firstOrCreate(
-                ['email' => $email],
-                [
-                    'name'      => $nombres[$i],
-                    'apellidos' => $apellidos[$i],
-                    'password'  => Hash::make('ciudadano123'),
-                    'dni'       => '4' . str_pad((string) rand(1000000, 9999999), 7, '0', STR_PAD_LEFT),
-                    'domicilio' => 'Av. Los Incas ' . rand(100, 900) . ', La Victoria',
-                    'rol'       => 'ciudadano',
-                    'email_verified_at' => now(),
-                ]
-            );
-
+        for ($i = 0; $i < 30; $i++) {
+            $user = $todosCiudadanos->random();
             $estado = $estados[array_rand($estados)];
             $tipoNombre = array_rand($tiposId);
             $lat = $latBase + (rand(-1500, 1500) / 100000);
             $lon = $lonBase + (rand(-1500, 1500) / 100000);
             $fecha = Carbon::now()->subHours(rand(2, 72));
-            $unidadId = !empty($otrasUnidades) ? $otrasUnidades[array_rand($otrasUnidades)] : $unidadSereno->id;
+            $unidadAsignada = $todasUnidades->random();
+            $controlUser = $todosControles->random();
 
-            // 3 casos extra también asignados al sereno para que tenga más historial
+            // 3 casos extra también asignados al sereno principal para que tenga más historial
             if ($i < 3 && $estado !== 'pendiente') {
-                $unidadId = $unidadSereno->id;
+                $unidadAsignada = $unidadSereno;
             }
 
             $this->crearIncidencia(
                 usuario: $user,
-                controlMunicipalId: $controlMunicipal->id,
-                unidadAsignacionId: $unidadId,
-                serenoId: $unidadId === $unidadSereno->id ? $sereno->id : null,
+                controlMunicipalId: $controlUser->id,
+                unidadAsignacionId: $unidadAsignada->id,
+                serenoId: $unidadAsignada->usuario_id,
                 tiposId: $tiposId,
                 secuenciasPorDia: $secuenciasPorDia,
                 tipoNombre: $tipoNombre,
                 estado: $estado,
                 prioridad: ['baja', 'media', 'alta', 'urgente'][array_rand(['baja', 'media', 'alta', 'urgente'])],
-                descripcion: $descripcionesExtra[$i],
+                descripcion: $descripcionesExtra[array_rand($descripcionesExtra)],
                 lat: $lat,
                 lon: $lon,
                 horasAtras: (int) $fecha->diffInHours(now()),
-                conEvidenciaSereno: $estado === 'atendido' && $unidadId === $unidadSereno->id,
+                conEvidenciaSereno: $estado === 'atendido' && $unidadAsignada->usuario_id !== null,
             );
         }
 

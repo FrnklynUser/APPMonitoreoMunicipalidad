@@ -30,8 +30,15 @@ class UnidadesSeeder extends Seeder
             ['nombre' => 'Cámara Vigilancia Mercado La Victoria',     'tipo' => 'camara',        'disponible' => true,  'asignar_sereno' => false],
         ];
 
-        foreach ($unidades as $unidad) {
-            $usuarioId = ($sereno && ($unidad['asignar_sereno'] ?? false)) ? $sereno->id : null;
+        $serenos = User::where('rol', 'serenazgo')->get();
+
+        foreach ($unidades as $index => $unidad) {
+            $usuarioId = null;
+            if (isset($unidad['asignar_sereno']) && $unidad['asignar_sereno']) {
+                $usuarioId = $serenos->first()->id ?? null;
+            } else if ($serenos->count() > 1 && $index > 0 && $index < $serenos->count()) {
+                $usuarioId = $serenos[$index]->id;
+            }
 
             Unidad::updateOrCreate(
                 ['nombre' => $unidad['nombre']],
