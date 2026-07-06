@@ -376,8 +376,10 @@
                         document.getElementById('realtimeAsignacionModal').classList.add('hidden');
                         currentAsignacionId = null;
                         
-                        // Opcional: Recargar página para mostrar la asignación en la lista
-                        if(window.location.href.includes('incidencias')) {
+                        // Redirigir al sereno a los detalles de la incidencia para registrar evidencias o iniciar atención
+                        if (data.incidencia_id) {
+                            window.location.href = `/serenazgo/incidencias/${data.incidencia_id}`;
+                        } else {
                             window.location.reload();
                         }
                     }

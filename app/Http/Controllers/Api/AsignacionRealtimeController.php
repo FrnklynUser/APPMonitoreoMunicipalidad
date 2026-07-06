@@ -57,6 +57,9 @@ class AsignacionRealtimeController extends Controller
         $asignacion->fecha_recepcion = now();
         $asignacion->save();
 
-        return response()->json(['success' => true]);
+        return response()->json([
+            'success' => true,
+            'incidencia_id' => $asignacion->incidencia_id
+        ]);
     }
 }
