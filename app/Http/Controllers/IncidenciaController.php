@@ -433,8 +433,10 @@ class IncidenciaController extends Controller
             return redirect()->route('ciudadano.incidencias.create')->with('success', 'Tu reporte ha sido registrado con código ' . $codigoIncidencia . '. El equipo de serenazgo fue notificado y se pondrá en contacto pronto.');
             
         } catch (\Exception $e) {
+            \Log::error('Error al registrar incidencia: ' . $e->getMessage());
+            \Log::error('Stack trace: ' . $e->getTraceAsString());
             return redirect()->route('ciudadano.incidencias.create')
-                ->withErrors(['general' => 'Ha ocurrido un error al registrar la incidencia. Por favor, inténtelo nuevamente.'])
+                ->withErrors(['general' => 'Ha ocurrido un error al registrar la incidencia: ' . $e->getMessage()])
                 ->withInput();
         }
     }

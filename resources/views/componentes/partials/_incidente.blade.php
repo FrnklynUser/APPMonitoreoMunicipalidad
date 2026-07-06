@@ -44,7 +44,7 @@
         <!-- GPS Location (Hidden Inputs) -->
         <input type="hidden" name="latitud" id="latitud" required>
         <input type="hidden" name="longitud" id="longitud" required>
-        <input type="hidden" name="precision_gps" id="precision_gps" required>
+        <input type="hidden" name="precision_gps" id="precision_gps">
 
         <!-- Professional status display -->
         <div id="locationStatus" class="mt-2 text-sm hidden">
@@ -402,13 +402,13 @@ document.addEventListener('DOMContentLoaded', function() {
                             // Actualizar inputs
                             document.getElementById('latitud').value = newLat.toFixed(8);
                             document.getElementById('longitud').value = newLng.toFixed(8);
-                            document.getElementById('precision_gps').value = 'manual';
+                            document.getElementById('precision_gps').value = 'media';
                             
                             document.getElementById('latitud-display').value = newLat.toFixed(6);
                             document.getElementById('longitud-display').value = newLng.toFixed(6);
                             
                             const precisionDisplay = document.getElementById('precision-display');
-                            precisionDisplay.textContent = 'Selección manual';
+                            precisionDisplay.textContent = 'Selección manual (precisión media)';
                             
                             showLocationStatus('success', `Ubicación seleccionada manualmente: ${newLat.toFixed(6)}, ${newLng.toFixed(6)}`);
                             
