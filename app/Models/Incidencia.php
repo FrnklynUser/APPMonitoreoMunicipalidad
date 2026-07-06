@@ -22,6 +22,7 @@ class Incidencia extends Model
         'precision_gps',
         'tipo_incidencia_id',
         'estado',
+        'notificado_control',
         'prioridad',
         'zona',
         'descripcion',

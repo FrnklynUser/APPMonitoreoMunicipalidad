@@ -74,6 +74,10 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/incidencias/{incidencia}/edit', [App\Http\Controllers\IncidenciaController::class, 'edit'])->name('control-municipal.incidencias.edit');
         Route::put('/incidencias/{incidencia}', [App\Http\Controllers\IncidenciaController::class, 'update'])->name('control-municipal.incidencias.update');
         Route::delete('/incidencias/{incidencia}', [App\Http\Controllers\IncidenciaController::class, 'destroy'])->name('control-municipal.incidencias.destroy');
+        
+        // Rutas en tiempo real (Polling) para incidencias nuevas
+        Route::get('/api/check-incidencias', [App\Http\Controllers\Api\IncidenciaRealtimeController::class, 'checkPending'])->name('control-municipal.api.check-incidencias');
+        Route::post('/api/incidencias/{id}/notificar', [App\Http\Controllers\Api\IncidenciaRealtimeController::class, 'markAsNotified'])->name('control-municipal.api.notificar-incidencia');
     });
     
     // Serenazgo routes - can view assigned incidents and update status

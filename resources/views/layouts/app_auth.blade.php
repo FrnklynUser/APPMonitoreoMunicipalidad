@@ -286,6 +286,115 @@
         }
     </style>
 
+    <!-- Modal de Nueva Incidencia en Tiempo Real (Control Municipal) -->
+    @if(auth()->user()->rol === 'control_municipal')
+    <div id="realtimeIncidenciaModal" class="fixed inset-0 hidden overflow-y-auto" style="z-index: 10000;" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <div class="fixed inset-0 bg-gray-900 bg-opacity-75 transition-opacity" aria-hidden="true"></div>
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+            <div class="inline-block align-bottom bg-white rounded-xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full border-4 border-green-500 animate-pulse">
+                <div class="bg-green-50 px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                    <div class="sm:flex sm:items-start">
+                        <div class="mx-auto flex-shrink-0 flex items-center justify-center h-16 w-16 rounded-full bg-green-200 sm:mx-0 sm:h-12 sm:w-12 animate-bounce">
+                            <svg class="h-8 w-8 text-green-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z" />
+                            </svg>
+                        </div>
+                        <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left">
+                            <h3 class="text-xl leading-6 font-bold text-green-900" id="modal-title">¡NUEVA INCIDENCIA REGISTRADA!</h3>
+                            <div class="mt-3">
+                                <p class="text-base text-gray-800 font-semibold mb-1">Código: <span id="rt-inc-codigo" class="text-green-700"></span></p>
+                                <p class="text-base text-gray-800 font-semibold mb-1">Tipo: <span id="rt-inc-tipo" class="text-gray-600 font-normal"></span></p>
+                                <p class="text-base text-gray-800 font-semibold mb-1">Ubicación: <span id="rt-inc-ubicacion" class="text-gray-600 font-normal"></span></p>
+                                <p class="text-base text-gray-800 font-semibold mb-1">Ciudadano: <span id="rt-inc-ciudadano" class="text-gray-600 font-normal"></span></p>
+                                <p class="text-base text-gray-800 font-semibold mb-1">Fecha: <span id="rt-inc-fecha" class="text-gray-600 font-normal"></span></p>
+                                <div class="mt-3 p-3 bg-white rounded border border-green-200">
+                                    <p class="text-sm font-medium text-gray-700">Descripción:</p>
+                                    <p id="rt-inc-descripcion" class="text-sm text-gray-600 italic"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse border-t border-gray-200">
+                    <button type="button" id="rt-inc-btn-visto" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-3 bg-green-600 text-lg font-bold text-white hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 sm:ml-3 sm:w-auto transition-colors">
+                        VISTO (Ir a incidencias)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            let currentIncidenciaId = null;
+            let pollingInterval = null;
+
+            function checkIncidencias() {
+                fetch('{{ route("control-municipal.api.check-incidencias") }}')
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.hasPending && data.incidencia) {
+                            showRealtimeAlert(data.incidencia);
+                        }
+                    })
+                    .catch(error => console.error('Error checking incidencias:', error));
+            }
+
+            function showRealtimeAlert(incidencia) {
+                if (currentIncidenciaId === incidencia.id) return; // Ya está mostrando
+                currentIncidenciaId = incidencia.id;
+
+                // Llenar datos
+                document.getElementById('rt-inc-codigo').textContent = incidencia.codigo_incidencia;
+                document.getElementById('rt-inc-tipo').textContent = incidencia.tipo;
+                document.getElementById('rt-inc-ubicacion').textContent = incidencia.ubicacion;
+                document.getElementById('rt-inc-ciudadano').textContent = incidencia.ciudadano;
+                document.getElementById('rt-inc-fecha').textContent = incidencia.fecha_registro;
+                document.getElementById('rt-inc-descripcion').textContent = incidencia.descripcion;
+
+                // Mostrar modal
+                document.getElementById('realtimeIncidenciaModal').classList.remove('hidden');
+
+                // Vibración (si el dispositivo lo soporta)
+                if (navigator.vibrate) {
+                    navigator.vibrate([500, 250, 500, 250, 1000]); // Patrón de alerta larga
+                }
+            }
+
+            document.getElementById('rt-inc-btn-visto').addEventListener('click', function() {
+                if (!currentIncidenciaId) return;
+
+                // Enviar confirmación
+                fetch(`/control-municipal/api/incidencias/${currentIncidenciaId}/notificar`, {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json'
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if(data.success) {
+                        document.getElementById('realtimeIncidenciaModal').classList.add('hidden');
+                        currentIncidenciaId = null;
+                        
+                        // Redirigir al control municipal a ver las incidencias
+                        window.location.href = "{{ route('control-municipal.incidencias.index') }}";
+                    }
+                })
+                .catch(error => console.error('Error al confirmar notificación:', error));
+            });
+
+            // Iniciar Polling cada 10 segundos
+            pollingInterval = setInterval(checkIncidencias, 10000);
+            // Ejecutar una vez al inicio también (con pequeño retardo)
+            setTimeout(checkIncidencias, 2000);
+        });
+    </script>
+    @endif
+
     <!-- Modal de Asignación en Tiempo Real (Sereno) -->
     @if(auth()->user()->rol === 'serenazgo')
     <div id="realtimeAsignacionModal" class="fixed inset-0 hidden overflow-y-auto" style="z-index: 10000;" aria-labelledby="modal-title" role="dialog" aria-modal="true">
