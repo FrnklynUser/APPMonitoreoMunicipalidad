@@ -318,7 +318,7 @@
                 </div>
                 <div class="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse border-t border-gray-200">
                     <button type="button" id="rt-inc-btn-visto" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-3 bg-green-600 text-lg font-bold text-white hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 sm:ml-3 sm:w-auto transition-colors">
-                        VISTO (Ir a incidencias)
+                        VISTO (Ir a asignaciones)
                     </button>
                 </div>
             </div>
@@ -330,7 +330,18 @@
             let currentIncidenciaId = null;
             let pollingInterval = null;
 
+            // Páginas donde el control municipal está "ocupado": no mostrar alertas
+            const paginasOcupado = ['/asignaciones'];
+
+            function estaOcupado() {
+                const url = window.location.pathname;
+                return paginasOcupado.some(pagina => url.includes(pagina));
+            }
+
             function checkIncidencias() {
+                // Si el control municipal está en una página de asignaciones, no interrumpir
+                if (estaOcupado()) return;
+
                 fetch('{{ route("control-municipal.api.check-incidencias") }}')
                     .then(response => response.json())
                     .then(data => {
@@ -380,8 +391,8 @@
                         document.getElementById('realtimeIncidenciaModal').classList.add('hidden');
                         currentIncidenciaId = null;
                         
-                        // Redirigir al control municipal a ver las incidencias
-                        window.location.href = "{{ route('control-municipal.incidencias.index') }}";
+                        // Redirigir al control municipal a ver las asignaciones
+                        window.location.href = "{{ route('control-municipal.asignaciones.index') }}";
                     }
                 })
                 .catch(error => console.error('Error al confirmar notificación:', error));
