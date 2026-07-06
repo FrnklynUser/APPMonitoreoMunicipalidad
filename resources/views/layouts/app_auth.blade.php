@@ -378,7 +378,7 @@
                         
                         // Redirigir al sereno a los detalles de la incidencia para registrar evidencias o iniciar atención
                         if (data.incidencia_id) {
-                            window.location.href = `/serenazgo/incidencias/${data.incidencia_id}`;
+                            window.location.href = `/serenazgo/evidencias/create?incidencia_id=${data.incidencia_id}`;
                         } else {
                             window.location.reload();
                         }

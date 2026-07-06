@@ -38,7 +38,7 @@ class AsignacionRealtimeController extends Controller
                     'mensaje' => $asignacion->mensaje ?? 'Nueva incidencia asignada.',
                     'codigo_incidencia' => $asignacion->incidencia->codigo_incidencia,
                     'tipo' => $asignacion->incidencia->tipoIncidencia->nombre ?? 'N/A',
-                    'ubicacion' => $asignacion->incidencia->lugar_incidente ?? 'Ubicación no especificada', // Asumiendo lugar_incidente en incidencia
+                    'ubicacion' => $asignacion->incidencia->zona_geografica ?? 'Ubicación no especificada',
                 ]
             ]);
         }
