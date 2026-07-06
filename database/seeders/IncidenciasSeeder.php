@@ -21,7 +21,7 @@ class IncidenciasSeeder extends Seeder
         }
 
         $ciudadano = User::where('email', 'juan.perez@outlook.com')->first();
-        $sereno = User::where('email', 'oficial1@serenazgo-chiclayo.gob.pe')->first();
+        $sereno = User::where('email', 'oficial1@serenazgo.gob.pe')->first();
         $controlMunicipal = User::where('rol', 'control_municipal')->first();
 
         if (!$ciudadano || !$sereno || !$controlMunicipal) {
@@ -41,21 +41,19 @@ class IncidenciasSeeder extends Seeder
         }
 
         $secuenciasPorDia = [];
-        $otrasUnidades = Unidad::where('id', '!=', $unidadSereno->id)->pluck('id')->toArray();
         $latBase = -6.7865;
         $lonBase = -79.8430;
 
         // ── INCIDENCIAS DEL CIUDADANO PRINCIPAL (Juan Carlos) ───────────────
-        // Conectadas con la unidad del sereno Jorge Javier para pruebas reales.
         $casosCiudadano = [
-            ['tipo' => 'Hurto',               'estado' => 'pendiente',   'prioridad' => 'media',  'desc' => 'Me robaron el celular mientras esperaba el micro en Av. Los Incas. El sujeto huyó hacia el pasaje lateral.', 'horas' => 3],
-            ['tipo' => 'Ruido Excesivo',      'estado' => 'pendiente',   'prioridad' => 'baja',   'desc' => 'Vecinos con música a volumen alto desde medianoche en la cuadra 4 de Bolognesi. Ya no podemos dormir.', 'horas' => 5],
-            ['tipo' => 'Vandalismo',          'estado' => 'asignado',    'prioridad' => 'alta',   'desc' => 'Jóvenes rompieron tres faroles del parque y pintaron grafitis en las bancas del sector.', 'horas' => 8],
-            ['tipo' => 'Robo',                'estado' => 'asignado',    'prioridad' => 'urgente','desc' => 'Asalto a mano armada en la botica de la esquina. Tres sujetos encapuchados se llevaron el dinero del día.', 'horas' => 10],
-            ['tipo' => 'Violencia Familiar',  'estado' => 'en_proceso',  'prioridad' => 'urgente','desc' => 'Se escuchan gritos y golpes en el segundo piso de la casa verde. Posible agresión a la pareja.', 'horas' => 14],
-            ['tipo' => 'Disturbios',          'estado' => 'en_proceso',  'prioridad' => 'alta',   'desc' => 'Pelea callejera entre vecinos con piedras y palos. Están afectando vehículos estacionados.', 'horas' => 18],
-            ['tipo' => 'Accidente de Tránsito','estado' => 'atendido',   'prioridad' => 'alta',   'desc' => 'Choque entre moto y mototaxi en el cruce de Los Incas con Haya de la Torre. Un conductor con heridas leves.', 'horas' => 30],
-            ['tipo' => 'Emergencia Médica',   'estado' => 'atendido',    'prioridad' => 'urgente','desc' => 'Adulto mayor se desmayó en la vereda frente al mercado. Necesitaba atención inmediata.', 'horas' => 36],
+            ['tipo' => 'Hurto',               'estado' => 'pendiente',   'prioridad' => 'media',   'desc' => 'Me robaron el celular mientras esperaba el micro en Av. Los Incas. El sujeto huyó hacia el pasaje lateral.', 'horas' => 3],
+            ['tipo' => 'Ruido Excesivo',      'estado' => 'pendiente',   'prioridad' => 'baja',    'desc' => 'Vecinos con música a volumen alto desde medianoche en la cuadra 4 de Bolognesi. Ya no podemos dormir.', 'horas' => 5],
+            ['tipo' => 'Vandalismo',          'estado' => 'asignado',    'prioridad' => 'alta',    'desc' => 'Jóvenes rompieron tres faroles del parque y pintaron grafitis en las bancas del sector.', 'horas' => 8],
+            ['tipo' => 'Robo',                'estado' => 'asignado',    'prioridad' => 'urgente', 'desc' => 'Asalto a mano armada en la botica de la esquina. Tres sujetos encapuchados se llevaron el dinero del día.', 'horas' => 10],
+            ['tipo' => 'Violencia Familiar',  'estado' => 'en_proceso',  'prioridad' => 'urgente', 'desc' => 'Se escuchan gritos y golpes en el segundo piso de la casa verde. Posible agresión a la pareja.', 'horas' => 14],
+            ['tipo' => 'Disturbios',          'estado' => 'en_proceso',  'prioridad' => 'alta',    'desc' => 'Pelea callejera entre vecinos con piedras y palos. Están afectando vehículos estacionados.', 'horas' => 18],
+            ['tipo' => 'Accidente de Tránsito','estado' => 'atendido',   'prioridad' => 'alta',    'desc' => 'Choque entre moto y mototaxi en el cruce de Los Incas con Haya de la Torre. Un conductor con heridas leves.', 'horas' => 30],
+            ['tipo' => 'Emergencia Médica',   'estado' => 'atendido',    'prioridad' => 'urgente', 'desc' => 'Adulto mayor se desmayó en la vereda frente al mercado. Necesitaba atención inmediata.', 'horas' => 36],
         ];
 
         foreach ($casosCiudadano as $caso) {
@@ -85,68 +83,124 @@ class IncidenciasSeeder extends Seeder
             $unidadSereno->update(['disponible' => false]);
         }
 
-        // ── INCIDENCIAS ADICIONALES DE OTROS CIUDADANOS (volumen del sistema) ─
-        $nombres = ['María', 'Carlos', 'Ana', 'Luis', 'Rosa', 'Carmen', 'Pedro', 'Julia', 'Miguel', 'Lucía', 'José', 'Elena'];
-        $apellidos = ['Gonzales Díaz', 'Pérez Silva', 'Rodríguez Vega', 'García Flores', 'Sánchez Torres', 'Romero Castro', 'Flores Mendoza', 'Fernández Ruiz', 'Díaz Castillo', 'Torres Rojas', 'Vásquez Vargas', 'Rojas Quispe'];
+        // ── DISTRIBUCIÓN BALANCEADA: todos los ciudadanos, controles y serenos ─
         $descripcionesExtra = [
             'Vendedores informales bloquearon el paradero de buses impidiendo el acceso seguro.',
             'Perros callejeros agresivos intentaron morder a escolares en el parque.',
             'Han quemado un contenedor de basura y el humo entra a las viviendas.',
             'Taller mecánico reparando vehículos en vía pública y derramando aceite.',
             'Fiesta clandestina con ruido insoportable después de las 2 AM.',
-            'Ocupación de vereda con materiales de construcción.',
-            'Caballo suelto caminando por la avenida principal.',
-            'Robo de llanta de repuesto en vehículo estacionado.',
+            'Ocupación de vereda con materiales de construcción por semanas.',
+            'Caballo suelto caminando por la avenida principal asustando a los vecinos.',
+            'Robo de llanta de repuesto en vehículo estacionado en la calle.',
             'Choque entre dos motos, uno no puede mover la pierna.',
-            'Discoteca funcionando sin licencia con puertas abiertas.',
-            'Pelea entre ebrios fuera de una bodega.',
+            'Discoteca funcionando sin licencia con puertas abiertas a toda la calle.',
+            'Pelea entre ebrios fuera de una bodega con botellas rotas.',
             'Atropello en cruce peatonal, conductor se dio a la fuga.',
+            'Sujeto en estado de ebriedad insultando y amenazando a transeúntes.',
+            'Robo de celular a escolar a las salida del colegio.',
+            'Persona abandonada en la vía pública con signos de desmayo.',
+            'Incendio de basura acumulada en la esquina del jirón.',
+            'Camión de carga bloqueando el tránsito por más de 2 horas.',
+            'Intento de robo a local comercial, vecinos alertaron a los residentes.',
+            'Niño perdido llorando en el parque sin acompañante.',
+            'Ruido de disparos reportado cerca del mercado central.',
+            'Vecino amenazando con arma blanca a su inquilino en una disputa.',
+            'Maltrato animal: perro atado sin agua ni comida hace días.',
+            'Grupo de jóvenes consumiendo alcohol en la vía pública de madrugada.',
+            'Poste de alumbrado público caído sobre la pista tras el viento.',
+            'Derrame de aceite de cocina en la pista generando peligro de accidente.',
+            'Obra de construcción sin señalización invadiendo la vereda.',
+            'Vehículo abandonado hace semanas bloqueando el garaje del vecino.',
+            'Señora adulta mayor siendo víctima de acoso por parte de vendedores.',
+            'Gritos de auxilio provenientes de una vivienda a las 3 AM.',
+            'Jóvenes rayando con pintura los muros del colegio.',
         ];
-        $estados = ['pendiente', 'asignado', 'en_proceso', 'atendido'];
-        $todosCiudadanos = User::where('rol', 'ciudadano')->get();
-        $todosControles = User::where('rol', 'control_municipal')->get();
-        $todasUnidades = Unidad::all();
 
-        for ($i = 0; $i < 30; $i++) {
-            $user = $todosCiudadanos->random();
-            $estado = $estados[array_rand($estados)];
-            $tipoNombre = array_rand($tiposId);
-            $lat = $latBase + (rand(-1500, 1500) / 100000);
-            $lon = $lonBase + (rand(-1500, 1500) / 100000);
-            $fecha = Carbon::now()->subHours(rand(2, 72));
-            $unidadAsignada = $todasUnidades->random();
-            $controlUser = $todosControles->random();
+        $estados         = ['pendiente', 'asignado', 'en_proceso', 'atendido'];
+        $prioridades     = ['baja', 'media', 'alta', 'urgente'];
+        $tiposNombres    = array_keys($tiposId);
 
-            // 3 casos extra también asignados al sereno principal para que tenga más historial
-            if ($i < 3 && $estado !== 'pendiente') {
-                $unidadAsignada = $unidadSereno;
-            }
+        // Obtener TODOS los ciudadanos (incluyendo Juan Carlos para que también aparezca en el pool)
+        $todosCiudadanos = User::where('rol', 'ciudadano')->get()->values();
+        // Obtener controles y unidades con sereno asignado para distribución balanceada
+        $todosControles  = User::where('rol', 'control_municipal')->get()->values();
+        $todasUnidades   = Unidad::all()->values();
+
+        $totalCiudadanos = $todosCiudadanos->count(); // 30
+        $totalControles  = $todosControles->count();  // 5
+        $totalUnidades   = $todasUnidades->count();   // 15
+
+        // Generar al menos 1 incidencia por ciudadano (30 incidencias base), 
+        // más 20 extras para tener mayor volumen, total ~50 incidencias
+        $incidenciasAdicionales = [];
+
+        // Primera pasada: 1 incidencia garantizada por ciudadano (30)
+        for ($i = 0; $i < $totalCiudadanos; $i++) {
+            $incidenciasAdicionales[] = [
+                'ciudadano_idx' => $i,
+                'control_idx'   => $i % $totalControles,    // Round-robin en controles
+                'unidad_idx'    => $i % $totalUnidades,      // Round-robin en unidades
+                'estado'        => $estados[$i % 4],          // Rotar estados
+                'prioridad'     => $prioridades[$i % 4],      // Rotar prioridades
+            ];
+        }
+
+        // Segunda pasada: 20 incidencias extra distribuidas para tener más volumen
+        for ($i = 0; $i < 20; $i++) {
+            $incidenciasAdicionales[] = [
+                'ciudadano_idx' => $i % $totalCiudadanos,
+                'control_idx'   => ($i + 2) % $totalControles,  // Offset para variar
+                'unidad_idx'    => ($i + 3) % $totalUnidades,
+                'estado'        => $estados[array_rand($estados)],
+                'prioridad'     => $prioridades[array_rand($prioridades)],
+            ];
+        }
+
+        foreach ($incidenciasAdicionales as $idx => $datos) {
+            $user         = $todosCiudadanos[$datos['ciudadano_idx']];
+            $controlUser  = $todosControles[$datos['control_idx']];
+            $unidad       = $todasUnidades[$datos['unidad_idx']];
+            $estado       = $datos['estado'];
+            $prioridad    = $datos['prioridad'];
+            $tipoNombre   = $tiposNombres[$idx % count($tiposNombres)];
+            $descripcion  = $descripcionesExtra[$idx % count($descripcionesExtra)];
+            $horasAtras   = rand(1, 120); // Hasta 5 días atrás
 
             $this->crearIncidencia(
                 usuario: $user,
                 controlMunicipalId: $controlUser->id,
-                unidadAsignacionId: $unidadAsignada->id,
-                serenoId: $unidadAsignada->usuario_id,
+                unidadAsignacionId: $unidad->id,
+                serenoId: $unidad->usuario_id,
                 tiposId: $tiposId,
                 secuenciasPorDia: $secuenciasPorDia,
                 tipoNombre: $tipoNombre,
                 estado: $estado,
-                prioridad: ['baja', 'media', 'alta', 'urgente'][array_rand(['baja', 'media', 'alta', 'urgente'])],
-                descripcion: $descripcionesExtra[array_rand($descripcionesExtra)],
-                lat: $lat,
-                lon: $lon,
-                horasAtras: (int) $fecha->diffInHours(now()),
-                conEvidenciaSereno: $estado === 'atendido' && $unidadAsignada->usuario_id !== null,
+                prioridad: $prioridad,
+                descripcion: $descripcion,
+                lat: $latBase + (rand(-1500, 1500) / 100000),
+                lon: $lonBase + (rand(-1500, 1500) / 100000),
+                horasAtras: $horasAtras,
+                conEvidenciaSereno: $estado === 'atendido' && $unidad->usuario_id !== null,
             );
         }
 
-        $incidenciasJuan = Incidencia::where('usuario_id', $ciudadano->id)->count();
-        $incidenciasSereno = Incidencia::whereHas('asignaciones', fn ($q) => $q->where('unidad_id', $unidadSereno->id))->count();
-
-        $this->command->info("✅ Incidencias de demostración creadas para Juan Carlos: {$incidenciasJuan}");
-        $this->command->info("✅ Incidencias asignadas a la unidad de Jorge Javier: {$incidenciasSereno}");
-        $this->command->info('   Ciudadano  → juan.perez@outlook.com / ciudadano123');
-        $this->command->info('   Serenazgo  → oficial1@serenazgo-chiclayo.gob.pe / serenazgo123');
+        // Resumen por rol
+        $totalIncidencias = Incidencia::count();
+        $this->command->info('');
+        $this->command->info("✅ IncidenciasSeeder completado. Total incidencias: {$totalIncidencias}");
+        $this->command->info('── Distribución ──');
+        foreach ($todosControles as $ctrl) {
+            $count = DB::table('asignaciones')->where('usuario_registro_id', $ctrl->id)->count();
+            $this->command->info("   Control [{$ctrl->name} {$ctrl->apellidos}]: {$count} asignaciones");
+        }
+        foreach ($todasUnidades->whereNotNull('usuario_id') as $u) {
+            $count = DB::table('asignaciones')->where('unidad_id', $u->id)->count();
+            $serUsuario = User::find($u->usuario_id);
+            $nombre = $serUsuario ? "{$serUsuario->name} {$serUsuario->apellidos}" : 'Sin sereno';
+            $this->command->info("   Unidad [{$u->nombre}] → Sereno [{$nombre}]: {$count} asignaciones");
+        }
+        $this->command->info('');
     }
 
     /**

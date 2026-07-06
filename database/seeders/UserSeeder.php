@@ -25,7 +25,7 @@ class UserSeeder extends Seeder
                 'email'     => 'juan.perez@outlook.com',
                 'password'  => Hash::make('ciudadano123'),
                 'dni'       => '45678901',
-                'domicilio' => 'Jr. Bolognesi 245, Chiclayo',
+                'domicilio' => 'Jr. Bolognesi 245, Distrito de La Victoria',
             ],
         ];
 
@@ -72,15 +72,18 @@ class UserSeeder extends Seeder
         $apellidosControl = ['Ramírez López', 'Castañeda Pérez', 'Guzmán Dávila', 'Silva Ríos'];
         $direccionesControl = ['Urb. Patazca 123', 'Av. Santa Victoria 567', 'Calle Manuel Arteaga 234', 'Av. Luis Gonzales 1050'];
 
+        // Dominios personales variados para los 4 extra (solo Jorge Luis usa @uss.edu.pe)
+        $dominiosControl = ['@gmail.com', '@hotmail.com', '@outlook.com', '@gmail.com'];
+
         for ($i = 0; $i < 4; $i++) {
             $emailName = \Illuminate\Support\Str::slug($nombresControl[$i] . ' ' . explode(' ', $apellidosControl[$i])[0], '.');
             $controlUsers[] = [
                 'name'      => $nombresControl[$i],
                 'apellidos' => $apellidosControl[$i],
-                'email'     => $emailName . '@uss.edu.pe',
+                'email'     => $emailName . $dominiosControl[$i],
                 'password'  => Hash::make('control123'),
                 'dni'       => (string) rand(10000000, 99999999),
-                'domicilio' => $direccionesControl[$i] . ', La Victoria',
+                'domicilio' => $direccionesControl[$i] . ', Distrito de La Victoria',
             ];
         }
 
@@ -99,10 +102,10 @@ class UserSeeder extends Seeder
             [
                 'name'      => 'Jorge Javier',
                 'apellidos' => 'Huamán Díaz',
-                'email'     => 'oficial1@serenazgo-chiclayo.gob.pe',
+                'email'     => 'oficial1@serenazgo.gob.pe',
                 'password'  => Hash::make('serenazgo123'),
                 'dni'       => '20304050',
-                'domicilio' => 'Av. Pedro Ruiz 780, Chiclayo',
+                'domicilio' => 'Av. Pedro Ruiz 780, Distrito de La Victoria',
             ],
         ];
 
@@ -116,10 +119,10 @@ class UserSeeder extends Seeder
             $serenazgoUsers[] = [
                 'name'      => $nombresSerenos[$i],
                 'apellidos' => $apellidosSerenos[$i],
-                'email'     => $emailName . '@serenazgo-chiclayo.gob.pe',
+                'email'     => $emailName . '@serenazgo.gob.pe',
                 'password'  => Hash::make('serenazgo123'),
                 'dni'       => (string) rand(10000000, 99999999),
-                'domicilio' => $direccionesSerenos[$i] . ', La Victoria',
+                'domicilio' => $direccionesSerenos[$i] . ', Distrito de La Victoria',
             ];
         }
 
@@ -139,7 +142,7 @@ class UserSeeder extends Seeder
         $this->command->info('── CUENTAS PRINCIPALES ──');
         $this->command->info('   Ciudadano      : juan.perez@outlook.com / ciudadano123');
         $this->command->info('   Control Mun.   : pperedaj@uss.edu.pe / control123');
-        $this->command->info('   Serenazgo      : oficial1@serenazgo-chiclayo.gob.pe / serenazgo123');
+        $this->command->info('   Serenazgo      : oficial1@serenazgo.gob.pe / serenazgo123');
         $this->command->info('');
 
         $this->command->info('── SERENAZGOS EXTRA (serenazgo123) ──');
