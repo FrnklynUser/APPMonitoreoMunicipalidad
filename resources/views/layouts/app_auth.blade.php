@@ -362,7 +362,7 @@
                 if (!currentAsignacionId) return;
 
                 // Enviar confirmación
-                fetch(`/api/asignaciones/${currentAsignacionId}/recibir`, {
+                fetch(`/serenazgo/api/asignaciones/${currentAsignacionId}/recibir`, {
                     method: 'POST',
                     headers: {
                         'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,

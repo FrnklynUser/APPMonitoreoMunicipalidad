@@ -38,7 +38,7 @@ class AsignacionRealtimeController extends Controller
                     'mensaje' => $asignacion->mensaje ?? 'Nueva incidencia asignada.',
                     'codigo_incidencia' => $asignacion->incidencia->codigo_incidencia,
                     'tipo' => $asignacion->incidencia->tipoIncidencia->nombre ?? 'N/A',
-                    'ubicacion' => $asignacion->incidencia->zona_geografica ?? 'Ubicación no especificada',
+                    'ubicacion' => ($asignacion->incidencia->zona_geografica ?? 'Ubicación no especificada') . ($asignacion->incidencia->descripcion ? ' - ' . \Illuminate\Support\Str::limit($asignacion->incidencia->descripcion, 40) : ''),
                 ]
             ]);
         }
