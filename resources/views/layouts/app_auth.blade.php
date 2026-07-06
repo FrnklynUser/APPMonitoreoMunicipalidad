@@ -286,6 +286,113 @@
         }
     </style>
 
+    <!-- Modal de Asignación en Tiempo Real (Sereno) -->
+    @if(auth()->user()->rol === 'serenazgo')
+    <div id="realtimeAsignacionModal" class="fixed inset-0 hidden overflow-y-auto" style="z-index: 10000;" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <div class="fixed inset-0 bg-gray-900 bg-opacity-75 transition-opacity" aria-hidden="true"></div>
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+            <div class="inline-block align-bottom bg-white rounded-xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full border-4 border-blue-500 animate-pulse">
+                <div class="bg-blue-50 px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                    <div class="sm:flex sm:items-start">
+                        <div class="mx-auto flex-shrink-0 flex items-center justify-center h-16 w-16 rounded-full bg-blue-200 sm:mx-0 sm:h-12 sm:w-12 animate-bounce">
+                            <svg class="h-8 w-8 text-blue-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                            </svg>
+                        </div>
+                        <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left">
+                            <h3 class="text-xl leading-6 font-bold text-blue-900" id="modal-title">¡NUEVA ASIGNACIÓN DE INCIDENCIA!</h3>
+                            <div class="mt-3">
+                                <p class="text-base text-gray-800 font-semibold mb-1">Código: <span id="rt-codigo" class="text-blue-700"></span></p>
+                                <p class="text-base text-gray-800 font-semibold mb-1">Tipo: <span id="rt-tipo" class="text-gray-600 font-normal"></span></p>
+                                <p class="text-base text-gray-800 font-semibold mb-1">Ubicación: <span id="rt-ubicacion" class="text-gray-600 font-normal"></span></p>
+                                <div class="mt-3 p-3 bg-white rounded border border-blue-200">
+                                    <p class="text-sm font-medium text-gray-700">Mensaje de Control:</p>
+                                    <p id="rt-mensaje" class="text-sm text-gray-600 italic"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse border-t border-gray-200">
+                    <button type="button" id="rt-btn-recibido" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-3 bg-blue-600 text-lg font-bold text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 sm:ml-3 sm:w-auto transition-colors">
+                        RECIBIDO (Confirmar)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            let currentAsignacionId = null;
+            let pollingInterval = null;
+
+            function checkAsignaciones() {
+                fetch('{{ route("serenazgo.api.check-asignaciones") }}')
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.hasPending && data.asignacion) {
+                            showRealtimeAlert(data.asignacion);
+                        }
+                    })
+                    .catch(error => console.error('Error checking asignaciones:', error));
+            }
+
+            function showRealtimeAlert(asignacion) {
+                if (currentAsignacionId === asignacion.id) return; // Ya está mostrando
+                currentAsignacionId = asignacion.id;
+
+                // Llenar datos
+                document.getElementById('rt-codigo').textContent = asignacion.codigo_incidencia;
+                document.getElementById('rt-tipo').textContent = asignacion.tipo;
+                document.getElementById('rt-ubicacion').textContent = asignacion.ubicacion;
+                document.getElementById('rt-mensaje').textContent = asignacion.mensaje;
+
+                // Mostrar modal
+                document.getElementById('realtimeAsignacionModal').classList.remove('hidden');
+
+                // Vibración (si el dispositivo lo soporta)
+                if (navigator.vibrate) {
+                    navigator.vibrate([500, 250, 500, 250, 1000]); // Patrón de alerta larga
+                }
+            }
+
+            document.getElementById('rt-btn-recibido').addEventListener('click', function() {
+                if (!currentAsignacionId) return;
+
+                // Enviar confirmación
+                fetch(`/api/asignaciones/${currentAsignacionId}/recibir`, {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json'
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if(data.success) {
+                        document.getElementById('realtimeAsignacionModal').classList.add('hidden');
+                        currentAsignacionId = null;
+                        
+                        // Opcional: Recargar página para mostrar la asignación en la lista
+                        if(window.location.href.includes('incidencias')) {
+                            window.location.reload();
+                        }
+                    }
+                })
+                .catch(error => console.error('Error al confirmar asignación:', error));
+            });
+
+            // Iniciar Polling cada 10 segundos
+            pollingInterval = setInterval(checkAsignaciones, 10000);
+            // Ejecutar una vez al inicio también
+            setTimeout(checkAsignaciones, 2000);
+        });
+    </script>
+    @endif
+
     @stack('scripts')
 </body>
 </html>

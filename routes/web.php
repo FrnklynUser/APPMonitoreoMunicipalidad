@@ -95,5 +95,9 @@ Route::middleware(['auth'])->group(function () {
         // Rutas para iniciar y finalizar atención (Operaciones de Campo)
         Route::patch('/incidencias/{incidencia}/iniciar', [App\Http\Controllers\IncidenciaController::class, 'iniciarAtencion'])->name('serenazgo.incidencias.iniciar');
         Route::patch('/incidencias/{incidencia}/finalizar', [App\Http\Controllers\IncidenciaController::class, 'finalizarIntervencion'])->name('serenazgo.incidencias.finalizar');
+        
+        // Rutas en tiempo real (Polling) para asignaciones
+        Route::get('/api/check-asignaciones', [App\Http\Controllers\Api\AsignacionRealtimeController::class, 'checkPending'])->name('serenazgo.api.check-asignaciones');
+        Route::post('/api/asignaciones/{id}/recibir', [App\Http\Controllers\Api\AsignacionRealtimeController::class, 'markAsReceived'])->name('serenazgo.api.recibir-asignacion');
     });
 });

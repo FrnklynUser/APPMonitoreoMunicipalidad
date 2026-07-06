@@ -21,6 +21,8 @@ class Asignacion extends Model
         'ubicacion_gps',
         'estado_actual',
         'linea_tiempo',
+        'recibido',
+        'fecha_recepcion',
     ];
 
     protected $casts = [
@@ -29,6 +31,8 @@ class Asignacion extends Model
         'fecha_asignacion' => 'datetime',
         'hora_asignacion' => 'datetime',
         'linea_tiempo' => 'array',
+        'recibido' => 'boolean',
+        'fecha_recepcion' => 'datetime',
     ];
 
     public function incidencia(): BelongsTo

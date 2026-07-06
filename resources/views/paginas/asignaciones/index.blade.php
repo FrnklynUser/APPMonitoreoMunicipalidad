@@ -99,7 +99,8 @@
                             <td class="px-4 py-4 whitespace-nowrap">
                                 @if($incidencia->asignaciones->count() > 0)
                                     @php
-                                        $estadoAsignacion = $incidencia->asignaciones->first()->estado_actual;
+                                        $asignacion = $incidencia->asignaciones->first();
+                                        $estadoAsignacion = $asignacion->estado_actual;
                                         $estadoLabels = [
                                             'asignado' => 'Asignado',
                                             'en_proceso' => 'En Intervención',
@@ -118,6 +119,18 @@
                                         $estadoColor = $estadoColors[$estadoAsignacion] ?? 'bg-gray-100 text-gray-800';
                                     @endphp
                                     <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full {{ $estadoColor }}">{{ $estadoLabel }}</span>
+                                    
+                                    @if($asignacion->recibido)
+                                        <div class="mt-1 flex items-center text-xs text-green-600 font-medium">
+                                            <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                            Recibido {{ $asignacion->fecha_recepcion ? '('.$asignacion->fecha_recepcion->format('H:i').')' : '' }}
+                                        </div>
+                                    @elseif($estadoAsignacion === 'asignado')
+                                        <div class="mt-1 flex items-center text-xs text-orange-500 animate-pulse font-medium">
+                                            <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                            Esperando confirmación...
+                                        </div>
+                                    @endif
                                 @else
                                     <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">Sin Asignar</span>
                                 @endif
