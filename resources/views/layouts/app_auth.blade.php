@@ -331,7 +331,7 @@
             let pollingInterval = null;
 
             // Páginas donde el control municipal está "ocupado": no mostrar alertas
-            const paginasOcupado = ['/asignaciones'];
+            const paginasOcupado = ['/asignaciones', '/incidencias/'];
 
             function estaOcupado() {
                 const url = window.location.pathname;
