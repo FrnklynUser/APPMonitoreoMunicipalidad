@@ -152,12 +152,16 @@ class Incidencia extends Model
         $fechaAsignacion = $primeraAsignacion && $primeraAsignacion->fecha_asignacion
             ? Carbon::parse($primeraAsignacion->fecha_asignacion)->setTimezone($tz)
             : null;
+        $fechaRecepcion = $primeraAsignacion && $primeraAsignacion->fecha_recepcion
+            ? Carbon::parse($primeraAsignacion->fecha_recepcion)->setTimezone($tz)
+            : null;
         $fechaLlegada = $this->fecha_llegada ? Carbon::parse($this->fecha_llegada)->setTimezone($tz) : null;
         $fechaCierre = $this->fecha_cierre ? Carbon::parse($this->fecha_cierre)->setTimezone($tz) : null;
         $ahora = Carbon::now($tz);
 
         $tiempo_desde_registro = $registro ? $registro->diffInMinutes($fechaCierre ?? $ahora) : 0;
         $tiempo_revision_control = ($registro && $fechaAsignacion) ? $registro->diffInMinutes($fechaAsignacion) : null;
+        $tiempo_respuesta_sereno = ($fechaAsignacion && $fechaRecepcion) ? $fechaAsignacion->diffInMinutes($fechaRecepcion) : null;
         $tiempo_hasta_inicio_intervencion = ($fechaAsignacion && $fechaLlegada) ? $fechaAsignacion->diffInMinutes($fechaLlegada) : null;
         $tiempo_total_resolucion = ($registro && $fechaCierre) ? $registro->diffInMinutes($fechaCierre) : null;
 
@@ -166,6 +170,7 @@ class Incidencia extends Model
             'tiempo_transcurrido_minutos' => $tiempo_desde_registro,
             'tiempo_transcurrido_formato' => $this->formatDuracion($tiempo_desde_registro),
             'tiempo_revision_control' => $tiempo_revision_control !== null ? $this->formatDuracion($tiempo_revision_control) : null,
+            'tiempo_respuesta_sereno' => $tiempo_respuesta_sereno !== null ? $this->formatDuracion($tiempo_respuesta_sereno) : null,
             'tiempo_hasta_inicio_intervencion' => $tiempo_hasta_inicio_intervencion !== null ? $this->formatDuracion($tiempo_hasta_inicio_intervencion) : null,
             'tiempo_total_resolucion' => $tiempo_total_resolucion !== null ? $this->formatDuracion($tiempo_total_resolucion) : null,
             'tiempo_empleado' => $tiempo_revision_control !== null ? $this->formatDuracion($tiempo_revision_control) : $this->formatDuracion($tiempo_desde_registro),

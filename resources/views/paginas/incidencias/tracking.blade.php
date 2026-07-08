@@ -461,6 +461,22 @@
             const estado = mapElement.getAttribute('data-estado');
             const precision = mapElement.getAttribute('data-precision');
             
+            // Verificar que las coordenadas sean válidas
+            if (isNaN(lat) || isNaN(lng)) {
+                console.error('Coordenadas inválidas:', lat, lng);
+                mapElement.innerHTML = '<div class="flex items-center justify-center h-full bg-gray-100 text-gray-500 p-4 text-center">No hay coordenadas GPS válidas para mostrar en el mapa</div>';
+                return;
+            }
+            
+            console.log('Inicializando mapa con coordenadas:', lat, lng);
+            
+            // Verificar que Leaflet esté disponible
+            if (typeof L === 'undefined') {
+                console.error('Leaflet no está disponible');
+                mapElement.innerHTML = '<div class="flex items-center justify-center h-full bg-red-100 text-red-600 p-4 text-center">Error: Leaflet no se pudo cargar. Verifica la conexión a internet.</div>';
+                return;
+            }
+            
             // Geocodificación inversa - obtener dirección desde coordenadas
             const direccionElement = document.getElementById('direccion-texto');
             const direccionContainer = document.getElementById('direccion-container');
@@ -518,12 +534,15 @@
             const radioPrecision = { 'alta': 20, 'media': 50, 'baja': 100 };
             
             // Initialize map
-            const map = L.map('map').setView([lat, lng], 16);
-            
-            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                attribution: '&copy; OpenStreetMap contributors',
-                maxZoom: 19,
-            }).addTo(map);
+            try {
+                const map = L.map('map').setView([lat, lng], 16);
+                
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '&copy; OpenStreetMap contributors',
+                    maxZoom: 19,
+                }).addTo(map);
+                
+                console.log('Mapa inicializado correctamente');
             
             // Icono personalizado
             const createCustomIcon = (color) => {
