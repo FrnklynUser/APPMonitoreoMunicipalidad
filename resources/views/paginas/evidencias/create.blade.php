@@ -19,6 +19,12 @@
                 <p class="mt-1 text-sm text-gray-500">Información y material probatorio de la intervención realizada</p>
             </div>
             <div class="px-6 py-6 sm:p-8">
+                <!-- Mapa de ubicación de la incidencia -->
+                <div id="mapa-container" class="hidden mb-6">
+                    <label class="block text-sm font-medium text-gray-700 mb-2"><strong>Ubicación de la Incidencia</strong></label>
+                    <div id="mapa-incidente" class="h-64 w-full rounded-lg border-2 border-gray-300 shadow-sm"></div>
+                </div>
+
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                     <!-- Incident -->
                     <div>
