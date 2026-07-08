@@ -79,14 +79,15 @@
 <script>
 let incidenciaIdActual = null;
 
-// Función simple para inicializar el mapa
+// Función simple para inicializar el mapa de calor
 function initSimpleMap() {
-    console.log('Iniciando mapa con incidencias...');
+    console.log('Iniciando mapa de calor con incidencias...');
     
-    // Esperar un poco a que Leaflet se cargue completamente
+    // Esperar más tiempo para asegurar que todas las librerías se carguen
     setTimeout(function() {
         console.log('Verificando Leaflet después de timeout...');
         console.log('Leaflet disponible:', typeof L !== 'undefined');
+        console.log('Heatmap disponible:', typeof L.heatLayer !== 'undefined');
         
         if (typeof L !== 'undefined') {
             try {
@@ -95,52 +96,70 @@ function initSimpleMap() {
                     attribution: '© OpenStreetMap contributors'
                 }).addTo(map);
                 
-                // Añadir marcador de prueba
-                L.marker([-6.7714, -79.8409]).addTo(map)
-                    .bindPopup('Centro de Chiclayo - Mapa funcionando')
-                    .openPopup();
+                // Recopilar datos para el heatmap
+                var heatData = [];
                 
-                // Añadir incidencias reales
+                // Añadir incidencias reales al heatmap
                 @foreach($incidenciasMapa as $incidencia)
                     @if($incidencia->latitud && $incidencia->longitud)
-                        console.log('Añadiendo incidencia: {{ $incidencia->codigo_incidencia }}');
+                        console.log('Añadiendo incidencia al heatmap: {{ $incidencia->codigo_incidencia }}');
                         
-                        // Crear marcador con datos de PHP
-                        var markerData = {
-                            lat: {{ $incidencia->latitud }},
-                            lng: {{ $incidencia->longitud }},
-                            codigo: '{{ $incidencia->codigo_incidencia }}',
-                            tipo: '{{ $incidencia->tipoIncidencia->nombre ?? 'N/A' }}',
-                            estado: '{{ $incidencia->estado }}',
-                            fecha: '{{ $incidencia->fecha_registro ? $incidencia->fecha_registro->format('d/m/Y H:i') : 'N/A' }}'
-                        };
-                        
-                        // Definir color según estado
-                        var markerColor = 'red'; // Default para pendiente
-                        @if($incidencia->estado === 'asignado')
-                            markerColor = 'blue';
+                        // Añadir coordenadas al heatmap (lat, lng, intensidad)
+                        // La intensidad puede ser mayor para incidencias pendientes o urgentes
+                        var intensity = 0.5;
+                        @if($incidencia->estado === 'pendiente')
+                            intensity = 1.0; // Mayor intensidad para pendientes
+                        @elseif($incidencia->estado === 'asignado')
+                            intensity = 0.8;
                         @elseif($incidencia->estado === 'en_proceso')
-                            markerColor = 'purple';
+                            intensity = 0.6;
                         @elseif($incidencia->estado === 'atendido')
-                            markerColor = 'green';
+                            intensity = 0.3;
                         @endif
                         
-                        // Crear icono personalizado
-                        var incidentIcon = L.divIcon({
-                            className: 'custom-icon',
-                            html: '<div style="background-color: ' + markerColor + '; width: 24px; height: 24px; border-radius: 50%; border: 2px solid white; display: flex; align-items: center; justify-content: center; color: white; font-size: 12px; font-weight: bold;">!</div>',
-                            iconSize: [24, 24],
-                            iconAnchor: [12, 12]
-                        });
-                        
-                        // Añadir marcador al mapa
-                        L.marker([markerData.lat, markerData.lng], {icon: incidentIcon})
-                            .addTo(map)
-                            .bindPopup('<b>' + markerData.codigo + '</b><br>' + markerData.tipo + '<br>Estado: ' + markerData.estado.replace(/_/g, ' ').charAt(0).toUpperCase() + markerData.estado.replace(/_/g, ' ').slice(1) + '<br>Fecha: ' + markerData.fecha);
+                        heatData.push([{{ $incidencia->latitud }}, {{ $incidencia->longitud }}, intensity]);
                     @endif
                 @endforeach
+                
+                console.log('Total puntos para heatmap:', heatData.length);
+                
+                // Verificar si la librería de heatmap está disponible
+                if (typeof L.heatLayer !== 'undefined' && heatData.length > 0) {
+                    var heat = L.heatLayer(heatData, {
+                        radius: 50,        // Aumentado significativamente para visibilidad a distancia
+                        blur: 25,          // Mayor blur para mejor difusión a zoom alejado
+                        maxZoom: 18,       // Permitir zoom más alto
+                        minOpacity: 0.3,   // Opacidad mínima para visibilidad a distancia
+                        max: 2.0,          // Intensidad máxima aumentada
+                        gradient: {
+                            0.0: 'blue',
+                            0.2: 'cyan',
+                            0.4: 'lime',
+                            0.6: 'yellow',
+                            0.8: 'orange',
+                            1.0: 'red'
+                        }
+                    }).addTo(map);
                     
-                console.log('Mapa con incidencias creado exitosamente');
+                    console.log('Heatmap creado con ' + heatData.length + ' puntos');
+                } else if (heatData.length > 0) {
+                    console.log('Librería heatmap no disponible, usando marcadores individuales');
+                    // Fallback a marcadores individuales si heatmap no está disponible
+                    @foreach($incidenciasMapa as $incidencia)
+                        @if($incidencia->latitud && $incidencia->longitud)
+                            L.marker([{{ $incidencia->latitud }}, {{ $incidencia->longitud }}])
+                                .addTo(map)
+                                .bindPopup('{{ $incidencia->codigo_incidencia }} - {{ $incidencia->tipoIncidencia->nombre ?? "N/A" }}');
+                        @endif
+                    @endforeach
+                } else {
+                    console.log('No hay datos para el mapa');
+                    L.marker([-6.7714, -79.8409]).addTo(map)
+                        .bindPopup('Centro de Chiclayo - No hay incidencias registradas')
+                        .openPopup();
+                }
+                    
+                console.log('Mapa creado exitosamente');
             } catch (error) {
                 console.error('Error creando mapa:', error);
                 document.getElementById('map').innerHTML = '<div class="p-4 bg-red-100 text-red-600">Error: ' + error.message + '</div>';
@@ -149,7 +168,7 @@ function initSimpleMap() {
             console.error('Leaflet no está disponible después de timeout');
             document.getElementById('map').innerHTML = '<div class="p-4 bg-yellow-100 text-yellow-600">Leaflet no se pudo cargar. Verifica la conexión a internet.</div>';
         }
-    }, 1000);
+    }, 2000); // Aumentado a 2 segundos para dar más tiempo de carga
 }
 
 // Iniciar cuando el DOM esté listo
