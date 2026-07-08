@@ -238,6 +238,7 @@ class IncidenciasSeeder extends Seeder
             'usuario_id'         => $usuario->id,
             'tipo_incidencia_id' => $tiposId[$tipoNombre] ?? reset($tiposId),
             'estado'             => $estado,
+            'notificado_control' => $estado !== 'pendiente', // Marcar como notificadas las que no son pendientes
             'prioridad'          => $prioridad,
             'descripcion'        => $descripcion,
             'latitud'            => $lat,
