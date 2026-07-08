@@ -3,7 +3,7 @@
 @section('content')
 <div class="max-w-4xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
     <div class="mb-8">
-        <h1 class="text-3xl font-bold text-gray-900">Registrar Evidencia de Intervención</h1>
+        <h1 class="text-3xl font-bold text-gray-900">Registrar Evidencia de Intervención - Sereno: {{ auth()->user()->name }} {{ auth()->user()->apellidos }}</h1>
         <p class="mt-2 text-gray-600">Adjunte material que respalde la atención realizada en campo.</p>
     </div>
 
@@ -383,4 +383,5 @@ function initIncidentMap(lat, lng, codigo, tipo) {
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 @endsection
+
 

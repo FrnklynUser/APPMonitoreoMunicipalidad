@@ -131,11 +131,11 @@ class IncidenciasSeeder extends Seeder
         $totalControles  = $todosControles->count();  // 5
         $totalUnidades   = $todasUnidades->count();   // 15
 
-        // Generar 22 incidencias adicionales para tener un total de 30 (8 del ciudadano principal + 22 adicionales)
+        // Generar 19 incidencias adicionales para tener un total de 27 (8 del ciudadano principal + 19 adicionales)
         $incidenciasAdicionales = [];
 
-        // Generar 22 incidencias distribuidas para mostrar el flujo completo
-        for ($i = 0; $i < 22; $i++) {
+        // Generar 19 incidencias distribuidas para mostrar el flujo completo
+        for ($i = 0; $i < 19; $i++) {
             $incidenciasAdicionales[] = [
                 'ciudadano_idx' => $i % $totalCiudadanos,
                 'control_idx'   => ($i + 2) % $totalControles,  // Offset para variar
@@ -179,7 +179,7 @@ class IncidenciasSeeder extends Seeder
         $this->command->info('');
         $this->command->info("✅ IncidenciasSeeder completado. Total incidencias: {$totalIncidencias}");
         $this->command->info("   Pendientes: {$pendientes} (para asignar por control municipal)");
-        $this->command->info("   En proceso/atendido: " . ($totalIncidencias - $pendientes) . " (flujo completo entre roles)");
+        $this->command->info("   En proceso/atendido: " . ($totalIncidencias - $pendientes) . " (carga previa con flujo completo)");
         $this->command->info('── Distribución ──');
         foreach ($todosControles as $ctrl) {
             $count = DB::table('asignaciones')->where('usuario_registro_id', $ctrl->id)->count();
