@@ -661,6 +661,7 @@ class IncidenciaController extends Controller
         return response()->json([
             'codigo_incidencia' => $incidencia->codigo_incidencia,
             'tipo_incidencia' => $incidencia->tipoIncidencia->nombre ?? 'N/A',
+            'estado' => $incidencia->estado,
             'descripcion' => $incidencia->descripcion,
             'latitud' => $incidencia->latitud,
             'longitud' => $incidencia->longitud,

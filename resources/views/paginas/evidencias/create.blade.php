@@ -10,23 +10,16 @@
     <form action="{{ route('serenazgo.evidencias.store') }}" method="POST" enctype="multipart/form-data">
         @csrf
 
-        <!-- Section 1: Evidence Registration -->
+        <!-- Section 1: Incident Location -->
         <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-6">
             <div class="px-6 py-5 sm:px-8 border-b border-gray-200">
                 <h3 class="text-xl leading-6 font-bold text-gray-900">
-                    SECCIÓN 1: REGISTRO DE EVIDENCIA
+                    SECCIÓN 1: UBICACIÓN DE LA INCIDENCIA
                 </h3>
-                <p class="mt-1 text-sm text-gray-500">Información y material probatorio de la intervención realizada</p>
+                <p class="mt-1 text-sm text-gray-500">Revise el mapa y los datos de la incidencia antes de registrar la evidencia.</p>
             </div>
             <div class="px-6 py-6 sm:p-8">
-                <!-- Mapa de ubicación de la incidencia -->
-                <div id="mapa-container" class="hidden mb-6">
-                    <label class="block text-sm font-medium text-gray-700 mb-2"><strong>Ubicación de la Incidencia</strong></label>
-                    <div id="mapa-incidente" class="h-64 w-full rounded-lg border-2 border-gray-300 shadow-sm"></div>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                    <!-- Incident -->
+                <div class="space-y-6">
                     <div>
                         <label for="incidencia_id" class="block text-sm font-medium text-gray-700"><strong>Incidente <span class="text-red-500">*</span></strong></label>
                         <select name="incidencia_id" id="incidencia_id" required {{ isset($incidenciaIdSeleccionada) ? 'disabled' : '' }} class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 rounded-md {{ isset($incidenciaIdSeleccionada) ? 'bg-gray-50 text-gray-900 cursor-not-allowed' : '' }}">
@@ -47,6 +40,87 @@
                         @enderror
                     </div>
 
+                    <div class="space-y-6">
+                        <div class="rounded-3xl bg-white shadow-sm p-6">
+                            <div class="flex items-center gap-3 mb-5">
+                                <div class="flex-none rounded-full bg-slate-100 p-2 text-slate-500">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.243-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                </div>
+                                <h4 class="text-sm font-semibold text-slate-900">Dirección Aproximada</h4>
+                            </div>
+                            <div class="bg-blue-50 rounded-xl p-4 border border-blue-100 shadow-sm">
+                                <p id="direccion-texto" class="text-sm text-blue-900 font-semibold flex items-center gap-2">
+                                    <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.243-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                    <span>Cargando ubicación registrada...</span>
+                                </p>
+                            </div>
+
+                            <div class="mt-6">
+                                <div class="flex items-center gap-3 mb-4">
+                                    <div class="flex-none rounded-full bg-slate-100 p-2 text-slate-500">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.243-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                    </div>
+                                    <h4 class="text-sm font-semibold text-slate-900">Ubicación GPS</h4>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                    <div>
+                                        <h4 class="text-sm font-medium text-gray-700"><strong>Latitud</strong></h4>
+                                        <div class="mt-1 relative">
+                                            <div class="block w-full border border-gray-300 rounded-md shadow-sm bg-gray-50 text-gray-900 text-sm py-2 px-3">
+                                                <span id="latitud">-</span>
+                                            </div>
+                                            <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                                                <svg class="h-4 w-4 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-sm font-medium text-gray-700"><strong>Longitud</strong></h4>
+                                        <div class="mt-1 relative">
+                                            <div class="block w-full border border-gray-300 rounded-md shadow-sm bg-gray-50 text-gray-900 text-sm py-2 px-3">
+                                                <span id="longitud">-</span>
+                                            </div>
+                                            <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                                                <svg class="h-4 w-4 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-sm font-medium text-gray-700"><strong>Precisión GPS</strong></h4>
+                                        <div class="mt-1 relative">
+                                            <div class="block w-full border border-gray-300 rounded-md shadow-sm bg-gray-50 text-gray-900 text-sm py-2 px-3">
+                                                <span id="precision-gps">-</span>
+                                            </div>
+                                            <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                                                <svg class="h-4 w-4 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-6">
+                                <h4 class="text-sm font-semibold text-slate-900 mb-4">Visualización en Mapa</h4>
+                                <div id="mapa-container" class="h-96 rounded-xl border border-slate-200 bg-slate-100 shadow-sm">
+                                    <div id="mapa-incidente" class="h-full w-full"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2: Evidence Registration -->
+        <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-6">
+            <div class="px-6 py-5 sm:px-8 border-b border-gray-200">
+                <h3 class="text-xl leading-6 font-bold text-gray-900">
+                    SECCIÓN 2: REGISTRO DE EVIDENCIA
+                </h3>
+                <p class="mt-1 text-sm text-gray-500">Adjunte el material probatorio correspondiente a la atención realizada.</p>
+            </div>
+            <div class="px-6 py-6 sm:p-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                     <!-- Type -->
                     <div>
                         <label for="tipo" class="block text-sm font-medium text-gray-700"><strong>Formato del Sustento <span class="text-red-500">*</span></strong></label>
@@ -76,8 +150,6 @@
 
                     <!-- File Upload Section -->
                     <div class="md:col-span-2 space-y-6">
-
-                        <!-- File Preview Section -->
                         <div id="file-preview-container" class="hidden">
                             <label class="block text-sm font-medium text-gray-700 mb-2"><strong>Vista Previa del Archivo</strong></label>
                             <div id="file-preview" class="border-2 border-gray-200 rounded-lg p-4 bg-gray-50">
@@ -85,7 +157,6 @@
                             </div>
                         </div>
 
-                        <!-- File Upload (Required except for nota type) -->
                         <div id="archivo-section">
                             <label for="archivo" class="block text-sm font-medium text-gray-700 mb-2"><strong>Archivo de Evidencia</strong></label>
                             <label for="archivo" class="block cursor-pointer">
@@ -112,7 +183,6 @@
                     </div>
                 </div>
 
-                <!-- Submit Button -->
                 <div class="flex justify-end space-x-3 mb-6">
                     <a href="{{ route('serenazgo.evidencias.index') }}" class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
                         Cancelar
@@ -129,7 +199,6 @@
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     const incidenciaSelect = document.getElementById('incidencia_id');
-    const datosCiudadanoSection = document.getElementById('datos-ciudadano');
     const tipoSelect = document.getElementById('tipo');
     const archivoSection = document.getElementById('archivo-section');
     const archivoInput = document.getElementById('archivo');
@@ -184,13 +253,12 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
     
-    // Handle incident selection to show citizen data
+    // Handle incident selection to load location data
     incidenciaSelect.addEventListener('change', function() {
         const incidenciaId = this.value;
         
         if (incidenciaId) {
-            datosCiudadanoSection.classList.remove('hidden');
-            resetCitizenData();
+            resetLocationData();
             
             fetch(`/serenazgo/incidencias/${incidenciaId}/datos`)
                 .then(response => {
@@ -200,67 +268,69 @@ document.addEventListener('DOMContentLoaded', function() {
                     return response.json();
                 })
                 .then(data => {
-                    displayCitizenData(data);
+                    displayLocationData(data);
                 })
                 .catch(error => {
                     console.error('Error:', error);
-                    datosCiudadanoSection.classList.add('hidden');
                 });
-        } else {
-            datosCiudadanoSection.classList.add('hidden');
         }
     });
     
-    function resetCitizenData() {
-        document.getElementById('codigo-incidencia').textContent = 'Cargando...';
-        document.getElementById('fecha-registro').textContent = 'Cargando...';
-        document.getElementById('nombre-ciudadano').textContent = 'Cargando...';
-        document.getElementById('email-ciudadano').textContent = 'Cargando...';
-        document.getElementById('descripcion-incidencia').textContent = 'Cargando...';
+    function resetLocationData() {
+        const direccionTexto = document.getElementById('direccion-texto');
+        if (direccionTexto) {
+            direccionTexto.innerHTML = `<svg class="w-4 h-4 mr-2 text-blue-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg><span>Cargando ubicación registrada...</span>`;
+        }
         document.getElementById('latitud').textContent = 'Cargando...';
         document.getElementById('longitud').textContent = 'Cargando...';
         document.getElementById('precision-gps').textContent = 'Cargando...';
     }
     
-    function displayCitizenData(data) {
-        document.getElementById('codigo-incidencia').textContent = data.codigo_incidencia || '-';
-        document.getElementById('fecha-registro').textContent = data.fecha_registro || '-';
-        document.getElementById('nombre-ciudadano').textContent = data.ciudadano?.nombre || '-';
-        document.getElementById('email-ciudadano').textContent = data.ciudadano?.email || '-';
-        document.getElementById('descripcion-incidencia').textContent = data.descripcion || '-';
-        
-        // GPS Coordinates
+    function displayLocationData(data) {
+        const direccionTexto = document.getElementById('direccion-texto');
+        if (direccionTexto) {
+            direccionTexto.innerHTML = `<svg class="w-4 h-4 mr-2 text-blue-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg><span>Obteniendo ubicación registrada...</span>`;
+        }
         document.getElementById('latitud').textContent = data.latitud || '-';
         document.getElementById('longitud').textContent = data.longitud || '-';
         
-        // Precision badge
-        const precisionText = data.precision_gps || 'N/A';
-        let precisionBadge = '';
-        if (data.precision_gps === 'alta') {
-            precisionBadge = '<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-green-100 text-green-800">✓ Alta (1-10 mts)</span>';
-        } else if (data.precision_gps === 'media') {
-            precisionBadge = '<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-yellow-100 text-yellow-800">○ Media (10-50 mts)</span>';
-        } else if (data.precision_gps === 'baja') {
-            precisionBadge = '<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-red-100 text-red-800">✗ Baja (>50 mts)</span>';
-        } else {
-            precisionBadge = precisionText;
+        const precisionElement = document.getElementById('precision-gps');
+        if (precisionElement) {
+            if (data.precision_gps === 'alta') {
+                precisionElement.innerHTML = 'Alta (1-20 mts)';
+            } else if (data.precision_gps === 'media') {
+                precisionElement.innerHTML = 'Media (21-60 mts)';
+            } else if (data.precision_gps === 'baja') {
+                precisionElement.innerHTML = 'Baja (>60 mts)';
+            } else {
+                precisionElement.textContent = data.precision_gps || 'N/A';
+            }
         }
-        document.getElementById('precision-gps').innerHTML = precisionBadge;
         
         if (data.latitud && data.longitud) {
-            // Add Google Maps link
-            const mapContainer = document.getElementById('mapa-container');
-            let googleMapsLink = mapContainer.querySelector('.google-maps-link');
-            if (!googleMapsLink) {
-                googleMapsLink = document.createElement('a');
-                googleMapsLink.className = 'google-maps-link mt-2 inline-flex items-center px-3 py-1 border border-gray-300 shadow-sm text-xs font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50';
-                googleMapsLink.target = '_blank';
-                mapContainer.appendChild(googleMapsLink);
+            initIncidentMap(data.latitud, data.longitud, data.codigo_incidencia, data.tipo_incidencia, data.estado);
+            fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${data.latitud}&lon=${data.longitud}&zoom=18&addressdetails=1`, {
+                headers: {
+                    'Accept-Language': 'es'
+                }
+            })
+            .then(response => response.json())
+            .then(addressData => {
+                const direccion = addressData.display_name || 'Ubicación registrada';
+                if (direccionTexto) {
+                    direccionTexto.innerHTML = `<svg class="w-4 h-4 mr-2 text-blue-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg><span>${direccion}</span>`;
+                }
+            })
+            .catch(error => {
+                console.error('Error geocodificando la dirección:', error);
+                if (direccionTexto) {
+                    direccionTexto.innerHTML = `<svg class="w-6 h-6 mr-3 text-rose-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg><span>No se pudo obtener la dirección exacta, pero las coordenadas han sido registradas.</span>`;
+                }
+            });
+        } else {
+            if (direccionTexto) {
+                direccionTexto.innerHTML = `<svg class="w-6 h-6 mr-3 text-rose-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg><span>Coordenadas no disponibles</span>`;
             }
-            googleMapsLink.href = `https://www.google.com/maps?q=${data.latitud},${data.longitud}`;
-            googleMapsLink.innerHTML = 'Ver en Google Maps';
-            
-            initIncidentMap(data.latitud, data.longitud, data.codigo_incidencia, data.tipo_incidencia);
         }
     }
     
@@ -341,7 +411,7 @@ document.addEventListener('DOMContentLoaded', function() {
 let incidentMap = null;
 let incidentMarker = null;
 
-function initIncidentMap(lat, lng, codigo, tipo) {
+function initIncidentMap(lat, lng, codigo, tipo, estado) {
     const mapContainer = document.getElementById('mapa-container');
     const mapDiv = document.getElementById('mapa-incidente');
     
@@ -368,7 +438,7 @@ function initIncidentMap(lat, lng, codigo, tipo) {
     incidentMarker = L.marker([lat, lng]).addTo(incidentMap);
     
     // Add popup
-    const popupContent = `<b>Código:</b> ${codigo || 'N/A'}<br><b>Tipo:</b> ${tipo || 'N/A'}`;
+    const popupContent = `<b>Incidencia:</b> ${codigo || 'N/A'}<br><b>Tipo:</b> ${tipo || 'N/A'}<br><b>Estado:</b> ${estado || 'N/A'}`;
     incidentMarker.bindPopup(popupContent).openPopup();
     
     // Invalidate size after a short delay to ensure proper rendering
