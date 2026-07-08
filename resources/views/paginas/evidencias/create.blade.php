@@ -260,7 +260,7 @@ document.addEventListener('DOMContentLoaded', function() {
             googleMapsLink.href = `https://www.google.com/maps?q=${data.latitud},${data.longitud}`;
             googleMapsLink.innerHTML = 'Ver en Google Maps';
             
-            initIncidentMap(data.latitud, data.longitud, data.codigo_incidencia, data.tipo);
+            initIncidentMap(data.latitud, data.longitud, data.codigo_incidencia, data.tipo_incidencia);
         }
     }
     
@@ -383,3 +383,4 @@ function initIncidentMap(lat, lng, codigo, tipo) {
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 @endsection
+
