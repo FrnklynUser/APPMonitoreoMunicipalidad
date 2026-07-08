@@ -79,8 +79,11 @@ class AsignacionController extends Controller
             ],
         ]);
 
-        // Update incident status to 'asignado'
-        $incidencia->update(['estado' => 'asignado']);
+        // Update incident status to 'asignado' and mark as notified to control municipal
+        $incidencia->update([
+            'estado' => 'asignado',
+            'notificado_control' => true
+        ]);
         
         // Mark unit as not available
         $unidad->update(['disponible' => false]);
@@ -160,9 +163,12 @@ class AsignacionController extends Controller
             $unidad->update(['disponible' => true]);
         }
 
-        // Change incident status back to 'pendiente' (pending)
+        // Change incident status back to 'pendiente' (pending) and mark as not notified
         if ($incidencia) {
-            $incidencia->update(['estado' => 'pendiente']);
+            $incidencia->update([
+                'estado' => 'pendiente',
+                'notificado_control' => false
+            ]);
         }
 
         return redirect()->back()->with([
