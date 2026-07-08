@@ -26,6 +26,9 @@ class AsignacionRealtimeController extends Controller
 
         $asignacion = Asignacion::where('unidad_id', $unidad->id)
             ->where('recibido', false)
+            ->whereHas('incidencia', function ($query) {
+                $query->whereNotIn('estado', ['atendido', 'cerrado', 'no_procede']);
+            })
             ->with(['incidencia.tipoIncidencia'])
             ->latest('created_at')
             ->first();

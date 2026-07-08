@@ -449,7 +449,13 @@
             let pollingInterval = null;
 
             // Páginas donde el sereno está "ocupado": no mostrar alertas
-            const paginasOcupado = ['/evidencias/create', '/evidencias/edit', '/incidencias', '/incidencias/'];
+            const paginasOcupado = [
+                '/serenazgo/evidencias',
+                '/serenazgo/evidencias/create',
+                '/serenazgo/evidencias/edit',
+                '/serenazgo/incidencias',
+                '/serenazgo/incidencias/'
+            ];
 
             function estaOcupado() {
                 const url = window.location.pathname;
