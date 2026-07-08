@@ -48,10 +48,10 @@ class IncidenciasSeeder extends Seeder
         $casosCiudadano = [
             ['tipo' => 'Hurto',               'estado' => 'pendiente',   'prioridad' => 'media',   'desc' => 'Me robaron el celular mientras esperaba el micro en Av. Los Incas. El sujeto huyó hacia el pasaje lateral.', 'horas' => 3],
             ['tipo' => 'Ruido Excesivo',      'estado' => 'pendiente',   'prioridad' => 'baja',    'desc' => 'Vecinos con música a volumen alto desde medianoche en la cuadra 4 de Bolognesi. Ya no podemos dormir.', 'horas' => 5],
-            ['tipo' => 'Vandalismo',          'estado' => 'asignado',    'prioridad' => 'alta',    'desc' => 'Jóvenes rompieron tres faroles del parque y pintaron grafitis en las bancas del sector.', 'horas' => 8],
-            ['tipo' => 'Robo',                'estado' => 'asignado',    'prioridad' => 'urgente', 'desc' => 'Asalto a mano armada en la botica de la esquina. Tres sujetos encapuchados se llevaron el dinero del día.', 'horas' => 10],
-            ['tipo' => 'Violencia Familiar',  'estado' => 'en_proceso',  'prioridad' => 'urgente', 'desc' => 'Se escuchan gritos y golpes en el segundo piso de la casa verde. Posible agresión a la pareja.', 'horas' => 14],
-            ['tipo' => 'Disturbios',          'estado' => 'en_proceso',  'prioridad' => 'alta',    'desc' => 'Pelea callejera entre vecinos con piedras y palos. Están afectando vehículos estacionados.', 'horas' => 18],
+            ['tipo' => 'Vandalismo',          'estado' => 'pendiente',   'prioridad' => 'alta',    'desc' => 'Jóvenes rompieron tres faroles del parque y pintaron grafitis en las bancas del sector.', 'horas' => 8],
+            ['tipo' => 'Robo',                'estado' => 'pendiente',   'prioridad' => 'urgente', 'desc' => 'Asalto a mano armada en la botica de la esquina. Tres sujetos encapuchados se llevaron el dinero del día.', 'horas' => 10],
+            ['tipo' => 'Violencia Familiar',  'estado' => 'atendido',    'prioridad' => 'urgente', 'desc' => 'Se escuchan gritos y golpes en el segundo piso de la casa verde. Posible agresión a la pareja.', 'horas' => 14],
+            ['tipo' => 'Disturbios',          'estado' => 'atendido',    'prioridad' => 'alta',    'desc' => 'Pelea callejera entre vecinos con piedras y palos. Están afectando vehículos estacionados.', 'horas' => 18],
             ['tipo' => 'Accidente de Tránsito','estado' => 'atendido',   'prioridad' => 'alta',    'desc' => 'Choque entre moto y mototaxi en el cruce de Los Incas con Haya de la Torre. Un conductor con heridas leves.', 'horas' => 30],
             ['tipo' => 'Emergencia Médica',   'estado' => 'atendido',    'prioridad' => 'urgente', 'desc' => 'Adulto mayor se desmayó en la vereda frente al mercado. Necesitaba atención inmediata.', 'horas' => 36],
         ];
@@ -117,7 +117,7 @@ class IncidenciasSeeder extends Seeder
             'Jóvenes rayando con pintura los muros del colegio.',
         ];
 
-        $estados         = ['pendiente', 'asignado', 'en_proceso', 'atendido'];
+        $estados         = ['asignado', 'en_proceso', 'atendido']; // Sin pendiente (solo 4 del ciudadano principal)
         $prioridades     = ['baja', 'media', 'alta', 'urgente'];
         $tiposNombres    = array_keys($tiposId);
 
@@ -131,28 +131,16 @@ class IncidenciasSeeder extends Seeder
         $totalControles  = $todosControles->count();  // 5
         $totalUnidades   = $todasUnidades->count();   // 15
 
-        // Generar al menos 1 incidencia por ciudadano (30 incidencias base), 
-        // más 20 extras para tener mayor volumen, total ~50 incidencias
+        // Generar 22 incidencias adicionales para tener un total de 30 (8 del ciudadano principal + 22 adicionales)
         $incidenciasAdicionales = [];
 
-        // Primera pasada: 1 incidencia garantizada por ciudadano (30)
-        for ($i = 0; $i < $totalCiudadanos; $i++) {
-            $incidenciasAdicionales[] = [
-                'ciudadano_idx' => $i,
-                'control_idx'   => $i % $totalControles,    // Round-robin en controles
-                'unidad_idx'    => $i % $totalUnidades,      // Round-robin en unidades
-                'estado'        => $estados[$i % 4],          // Rotar estados
-                'prioridad'     => $prioridades[$i % 4],      // Rotar prioridades
-            ];
-        }
-
-        // Segunda pasada: 20 incidencias extra distribuidas para tener más volumen
-        for ($i = 0; $i < 20; $i++) {
+        // Generar 22 incidencias distribuidas para mostrar el flujo completo
+        for ($i = 0; $i < 22; $i++) {
             $incidenciasAdicionales[] = [
                 'ciudadano_idx' => $i % $totalCiudadanos,
                 'control_idx'   => ($i + 2) % $totalControles,  // Offset para variar
                 'unidad_idx'    => ($i + 3) % $totalUnidades,
-                'estado'        => $estados[array_rand($estados)],
+                'estado'        => $estados[array_rand($estados)], // Solo asignado, en_proceso o atendido
                 'prioridad'     => $prioridades[array_rand($prioridades)],
             ];
         }
@@ -187,8 +175,11 @@ class IncidenciasSeeder extends Seeder
 
         // Resumen por rol
         $totalIncidencias = Incidencia::count();
+        $pendientes = Incidencia::where('estado', 'pendiente')->count();
         $this->command->info('');
         $this->command->info("✅ IncidenciasSeeder completado. Total incidencias: {$totalIncidencias}");
+        $this->command->info("   Pendientes: {$pendientes} (para asignar por control municipal)");
+        $this->command->info("   En proceso/atendido: " . ($totalIncidencias - $pendientes) . " (flujo completo entre roles)");
         $this->command->info('── Distribución ──');
         foreach ($todosControles as $ctrl) {
             $count = DB::table('asignaciones')->where('usuario_registro_id', $ctrl->id)->count();
