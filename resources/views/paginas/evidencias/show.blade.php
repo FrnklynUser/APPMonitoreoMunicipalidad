@@ -116,8 +116,6 @@
                             Registro Fotográfico
                         @elseif($evidencia->tipo === 'video')
                             Evidencia Videográfica
-                        @elseif($evidencia->tipo === 'audio')
-                            Grabación de Audio
                         @else
                             {{ ucfirst($evidencia->tipo) }}
                         @endif
@@ -141,8 +139,6 @@
                             <img src="{{ asset('storage/' . $evidencia->ruta_archivo) }}" alt="Evidencia de foto" class="max-h-96 rounded-lg shadow-sm border border-gray-200 object-contain">
                         @elseif($evidencia->tipo === 'video')
                             <video src="{{ asset('storage/' . $evidencia->ruta_archivo) }}" controls class="max-h-96 w-full rounded-lg shadow-sm"></video>
-                        @elseif($evidencia->tipo === 'audio')
-                            <audio src="{{ asset('storage/' . $evidencia->ruta_archivo) }}" controls class="w-full"></audio>
                         @else
                             <div class="text-center py-4">
                                 <svg class="h-12 w-12 text-gray-400 mx-auto mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">

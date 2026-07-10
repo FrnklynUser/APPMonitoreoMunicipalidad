@@ -128,7 +128,6 @@
                             <option value="">Seleccione...</option>
                             <option value="foto">Registro Fotográfico</option>
                             <option value="video">Evidencia Videográfica</option>
-                            <option value="audio">Grabación de Audio</option>
                         </select>
                         @error('tipo')
                             <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
@@ -225,11 +224,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 archivoLabel.textContent = 'Seleccionar video';
                 archivoHint.textContent = 'MP4, AVI, MOV hasta 50MB';
                 archivoInput.accept = 'video/*';
-                break;
-            case 'audio':
-                archivoLabel.textContent = 'Seleccionar audio';
-                archivoHint.textContent = 'MP3, WAV, M4A hasta 20MB';
-                archivoInput.accept = 'audio/*';
                 break;
             default:
                 archivoLabel.textContent = 'Seleccionar archivo';
@@ -375,14 +369,6 @@ document.addEventListener('DOMContentLoaded', function() {
             preview.innerHTML = '';
             preview.appendChild(video);
             video.dataset.objectUrl = objectUrl;
-        } else if (tipo === 'audio' || file.type.startsWith('audio/')) {
-            const audio = document.createElement('audio');
-            audio.src = objectUrl;
-            audio.controls = true;
-            audio.className = 'w-full';
-            preview.innerHTML = '<div class="flex items-center justify-center space-x-2">';
-            preview.appendChild(audio);
-            audio.dataset.objectUrl = objectUrl;
         } else {
             preview.innerHTML = `<div class="text-center py-4"><svg class="h-12 w-12 text-gray-400 mx-auto mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg><p class="text-gray-600 font-medium">Archivo seleccionado: ${file.name}</p><p class="text-sm text-gray-500 mt-1">${(file.size / 1024 / 1024).toFixed(2)} MB</p></div>`;
             URL.revokeObjectURL(objectUrl);

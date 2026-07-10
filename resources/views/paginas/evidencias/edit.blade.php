@@ -46,7 +46,6 @@
                         <option value="">Seleccione...</option>
                         <option value="foto" {{ $evidencia->tipo == 'foto' ? 'selected' : '' }}>Foto</option>
                         <option value="video" {{ $evidencia->tipo == 'video' ? 'selected' : '' }}>Video</option>
-                        <option value="audio" {{ $evidencia->tipo == 'audio' ? 'selected' : '' }}>Audio</option>
                     </select>
                     @error('tipo')
                         <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
@@ -77,7 +76,7 @@
                                 </label>
                                 <p class="pl-1">o arrastre y suelte aquí</p>
                             </div>
-                            <p class="text-xs text-gray-500">PNG, JPG, GIF, MP4, MP3, PDF hasta 10MB</p>
+                            <p class="text-xs text-gray-500">PNG, JPG, GIF, MP4, PDF hasta 10MB</p>
                         </div>
                     </div>
                     @if($evidencia->ruta_archivo)

@@ -648,7 +648,7 @@
                             <div>
                                 <h4 class="text-sm font-medium text-gray-500 uppercase tracking-wide">Formato del Sustento</h4>
                                 <p class="mt-1 text-sm font-semibold text-gray-900 bg-gray-50 p-2 rounded border border-gray-100">
-                                    {{ $evidencia->tipo == 'foto' ? 'Registro Fotográfico' : ($evidencia->tipo == 'video' ? 'Evidencia Videográfica' : 'Grabación de Audio') }}
+                                    {{ $evidencia->tipo == 'foto' ? 'Registro Fotográfico' : ($evidencia->tipo == 'video' ? 'Evidencia Videográfica' : ucfirst($evidencia->tipo)) }}
                                 </p>
                             </div>
                             
@@ -674,8 +674,13 @@
                                         <img src="{{ asset('storage/' . $evidencia->ruta_archivo) }}" alt="{{ $evidencia->descripcion }}" class="max-h-96 rounded-lg shadow-sm border border-gray-200 object-contain">
                                     @elseif($evidencia->tipo == 'video')
                                         <video src="{{ asset('storage/' . $evidencia->ruta_archivo) }}" class="max-h-96 w-full rounded-lg shadow-sm" preload="metadata"></video>
-                                    @elseif($evidencia->tipo == 'audio')
-                                        <audio src="{{ asset('storage/' . $evidencia->ruta_archivo) }}" controls class="w-full"></audio>
+                                    @else
+                                        <div class="text-center py-4">
+                                            <svg class="h-12 w-12 text-gray-400 mx-auto mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                            </svg>
+                                            <p class="text-gray-500 font-medium">Documento o archivo adjunto</p>
+                                        </div>
                                     @endif
                                 </div>
                                 <div class="mt-3">

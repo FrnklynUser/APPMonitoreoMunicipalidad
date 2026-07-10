@@ -280,7 +280,7 @@
                             <div>
                                 <h4 class="text-sm font-medium text-gray-500 uppercase tracking-wide">Formato del Sustento</h4>
                                 <p class="mt-1 text-sm font-semibold text-gray-900 bg-gray-50 p-2 rounded border border-gray-100">
-                                    {{ $evidencia->tipo == 'foto' ? 'Registro Fotográfico' : ($evidencia->tipo == 'video' ? 'Evidencia Videográfica' : 'Grabación de Audio') }}
+                                    {{ $evidencia->tipo == 'foto' ? 'Registro Fotográfico' : ($evidencia->tipo == 'video' ? 'Evidencia Videográfica' : ucfirst($evidencia->tipo)) }}
                                 </p>
                             </div>
                             
@@ -300,37 +300,126 @@
                             <div class="md:col-span-3">
                                 <h4 class="text-sm font-medium text-gray-500 uppercase tracking-wide mb-3 mt-2">Contenido Multimedia</h4>
                                 <div class="bg-gray-50 rounded-lg border border-gray-200 p-4 flex justify-center">
-                                    @if($evidencia->tipo == 'foto')
-                                        <img src="{{ asset('storage/' . $evidencia->ruta_archivo) }}" alt="{{ $evidencia->descripcion }}" class="max-h-96 rounded-lg shadow-sm border border-gray-200 object-contain">
-                                    @elseif($evidencia->tipo == 'video')
-                                        <video src="{{ asset('storage/' . $evidencia->ruta_archivo) }}" class="max-h-96 w-full rounded-lg shadow-sm" preload="metadata"></video>
-                                    @elseif($evidencia->tipo == 'audio')
-                                        <audio src="{{ asset('storage/' . $evidencia->ruta_archivo) }}" controls class="w-full"></audio>
+                                    @if($evidencia->ruta_archivo)
+                                        @if($evidencia->tipo == 'foto')
+                                            <img src="{{ asset('storage/' . $evidencia->ruta_archivo) }}" alt="{{ $evidencia->descripcion }}" class="max-h-96 rounded-lg shadow-sm border border-gray-200 object-contain">
+                                        @elseif($evidencia->tipo == 'video')
+                                            <video src="{{ asset('storage/' . $evidencia->ruta_archivo) }}" class="max-h-96 w-full rounded-lg shadow-sm" preload="metadata" controls></video>
+                                        @else
+                                            <div class="text-center py-4">
+                                                <svg class="h-12 w-12 text-gray-400 mx-auto mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                                </svg>
+                                                <p class="text-gray-500 font-medium">Documento o archivo adjunto</p>
+                                            </div>
+                                        @endif
+                                    @else
+                                        <div class="text-center py-12">
+                                            <svg class="h-12 w-12 text-gray-400 mx-auto mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                            </svg>
+                                            <p class="text-gray-500 font-medium">No se registró archivo de evidencia.</p>
+                                        </div>
                                     @endif
                                 </div>
-                                <div class="mt-3">
-                                    <a href="{{ asset('storage/' . $evidencia->ruta_archivo) }}" download class="inline-flex items-center text-sm font-medium text-blue-600 hover:text-blue-900">
-                                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                                        </svg>
-                                        Descargar
-                                    </a>
-                                </div>
+
+                                @if($evidencia->ruta_archivo)
+                                    <div class="mt-3">
+                                        <a href="{{ asset('storage/' . $evidencia->ruta_archivo) }}" download class="inline-flex items-center text-sm font-medium text-blue-600 hover:text-blue-900">
+                                            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                                            </svg>
+                                            Descargar
+                                        </a>
+                                    </div>
+                                @endif
+
+                                @php
+                                    $user = auth()->user();
+                                    $puedeSubirComoCiudadano = $user && $user->rol === 'ciudadano' && $incidencia->usuario_id === $user->id && !$evidencia->ruta_archivo;
+                                @endphp
+
+                                @if($puedeSubirComoCiudadano || auth()->user()->can('update', $evidencia))
+                                    @if(!$evidencia->ruta_archivo)
+                                        <div class="mt-4 rounded-xl border border-dashed border-gray-200 bg-white p-4">
+                                            <p class="text-sm font-semibold text-gray-700 mb-3">Subir evidencia faltante</p>
+                                            <form action="{{ route('serenazgo.evidencias.update', $evidencia->id) }}" method="POST" enctype="multipart/form-data" class="space-y-4">
+                                                @csrf
+                                                @method('PUT')
+                                                <input type="hidden" name="incidencia_id" value="{{ $evidencia->incidencia_id }}">
+                                                <input type="hidden" name="tipo" value="{{ $evidencia->tipo }}">
+                                                <input type="hidden" name="descripcion" value="{{ $evidencia->descripcion }}">
+
+                                                <div>
+                                                    <label for="archivo_{{ $evidencia->id }}" class="block text-sm font-medium text-gray-700">Archivo de evidencia</label>
+                                                    <input type="file" id="archivo_{{ $evidencia->id }}" name="archivo" accept="image/*,video/*,application/pdf" class="mt-2 block w-full text-sm text-gray-700 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500" required>
+                                                    @error('archivo')
+                                                        <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                                                    @enderror
+                                                </div>
+
+                                                <button type="submit" class="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-semibold hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                                    Subir archivo faltante
+                                                </button>
+                                            </form>
+                                        </div>
+                                    @endif
+                                @endif
                             </div>
                         </div>
                     </div>
                     @endforeach
                 </div>
             @else
-                <div class="text-center py-16 bg-gray-50 rounded-2xl border-2 border-dashed border-gray-200">
-                    <div class="bg-gray-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <svg class="h-10 w-10 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                        </svg>
+                @if(auth()->check() && auth()->user()->rol === 'ciudadano' && auth()->id() === $incidencia->usuario_id)
+                    <div class="rounded-2xl border border-dashed border-gray-200 bg-white p-6 space-y-6">
+                        <div class="text-center">
+                            <div class="bg-gray-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <svg class="h-10 w-10 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                                </svg>
+                            </div>
+                            <h4 class="text-lg font-medium text-gray-900">Completa tu evidencia</h4>
+                            <p class="mt-1 text-sm text-gray-500">Esta incidencia no tiene evidencia registrada. Puedes subir una foto o video para completar el reporte.</p>
+                        </div>
+
+                        <form action="{{ route('ciudadano.incidencias.evidencias.store', $incidencia->id) }}" method="POST" enctype="multipart/form-data" class="space-y-4">
+                            @csrf
+                            <div>
+                                <label for="tipo_ciudadano" class="block text-sm font-medium text-gray-700">Tipo de evidencia</label>
+                                <select id="tipo_ciudadano" name="tipo" class="mt-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm">
+                                    <option value="foto">Foto</option>
+                                    <option value="video">Video</option>
+                                </select>
+                                @error('tipo')
+                                    <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                                @enderror
+                            </div>
+
+                            <div>
+                                <label for="archivo_ciudadano" class="block text-sm font-medium text-gray-700">Archivo de evidencia</label>
+                                <input id="archivo_ciudadano" name="archivo" type="file" accept="image/*,video/*" class="mt-2 block w-full text-sm text-gray-700 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500" required>
+                                @error('archivo')
+                                    <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                                @enderror
+                            </div>
+
+                            <button type="submit" class="inline-flex items-center justify-center px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-semibold hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                Subir evidencia
+                            </button>
+                        </form>
                     </div>
-                    <h4 class="text-lg font-medium text-gray-900">Sin evidencias registradas</h4>
-                    <p class="mt-1 text-sm text-gray-500">No se adjuntaron archivos multimedia en el reporte original.</p>
-                </div>
+                @else
+                    <div class="text-center py-16 bg-gray-50 rounded-2xl border-2 border-dashed border-gray-200">
+                        <div class="bg-gray-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="h-10 w-10 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                            </svg>
+                        </div>
+                        <h4 class="text-lg font-medium text-gray-900">Sin evidencias registradas</h4>
+                        <p class="mt-1 text-sm text-gray-500">No se adjuntaron archivos multimedia en el reporte original.</p>
+                    </div>
+                @endif
             @endif
         </div>
     </div>

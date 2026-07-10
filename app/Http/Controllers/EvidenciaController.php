@@ -91,7 +91,7 @@ class EvidenciaController extends Controller
         
         $request->validate([
             'incidencia_id' => 'required|exists:incidencias,id',
-            'tipo' => 'required|in:foto,video,audio,nota',
+            'tipo' => 'required|in:foto,video,nota',
             'descripcion' => 'required|string|min:10',
             'archivo' => 'nullable|file|max:10240', // Max 10MB
         ]);
@@ -157,6 +157,35 @@ class EvidenciaController extends Controller
         ]);
     }
 
+    public function storeCiudadano(Request $request, Incidencia $incidencia)
+    {
+        $user = Auth::user();
+        if (!$user || $user->rol !== 'ciudadano' || $incidencia->usuario_id !== $user->id) {
+            abort(403, 'Acceso no autorizado');
+        }
+
+        $request->validate([
+            'tipo' => 'required|in:foto,video',
+            'descripcion' => 'nullable|string|max:500',
+            'archivo' => 'required|file|max:10240', // Max 10MB
+        ]);
+
+        $rutaArchivo = $request->file('archivo')->store('evidencias', 'public');
+
+        Evidencia::create([
+            'incidencia_id' => $incidencia->id,
+            'usuario_id' => $user->id,
+            'unidad_id' => null,
+            'tipo' => $request->tipo,
+            'ruta_archivo' => $rutaArchivo,
+            'descripcion' => $request->descripcion,
+            'fecha_registro' => now(),
+        ]);
+
+        return redirect()->route('ciudadano.incidencias.show', $incidencia->id)
+            ->with('success', 'Evidencia cargada correctamente.');
+    }
+
     /**
      * Display the specified resource.
      */
@@ -215,32 +244,44 @@ class EvidenciaController extends Controller
         $this->authorize('update', $evidencia);
         $user = Auth::user();
         
-        // Only serenazgo users can access evidence
-        if ($user->rol !== 'serenazgo') {
+        if (!in_array($user->rol, ['serenazgo', 'ciudadano'], true)) {
             abort(403, 'Acceso no autorizado');
         }
-        
-        // Ensure the evidence is related to an incident assigned to the user's unit
-        $unidadIds = Unidad::where('usuario_id', $user->id)->pluck('id');
-        $isRelatedToUserUnit = $evidencia->incidencia->asignaciones()->whereIn('unidad_id', $unidadIds)->exists();
-        
-        if (!$isRelatedToUserUnit) {
-            abort(403, 'Esta evidencia no está relacionada con incidentes asignados a sus unidades');
+
+        if ($user->rol === 'serenazgo') {
+            $unidadIds = Unidad::where('usuario_id', $user->id)->pluck('id');
+            $isRelatedToUserUnit = $evidencia->incidencia->asignaciones()->whereIn('unidad_id', $unidadIds)->exists();
+            if (!$isRelatedToUserUnit) {
+                abort(403, 'Esta evidencia no está relacionada con incidentes asignados a sus unidades');
+            }
+        }
+
+        if ($user->rol === 'ciudadano') {
+            if ($evidencia->incidencia->usuario_id !== $user->id) {
+                abort(403, 'No puede modificar la evidencia de otra incidencia');
+            }
+            if ($evidencia->ruta_archivo) {
+                abort(403, 'La evidencia ya tiene un archivo registrado y no puede modificarse desde esta vista');
+            }
         }
         
         $request->validate([
             'incidencia_id' => 'required|exists:incidencias,id',
-            'tipo' => 'required|in:foto,video,audio,nota',
+            'tipo' => 'required|in:foto,video,nota',
             'descripcion' => 'nullable|string',
+            'archivo' => 'nullable|file|max:10240',
         ]);
 
         $rutaArchivo = $evidencia->ruta_archivo;
         if ($request->hasFile('archivo')) {
-            // Delete old file if exists
             if ($evidencia->ruta_archivo) {
                 Storage::disk('public')->delete($evidencia->ruta_archivo);
             }
             $rutaArchivo = $request->file('archivo')->store('evidencias', 'public');
+        }
+
+        if (!$rutaArchivo) {
+            return redirect()->back()->withErrors(['archivo' => 'Debe seleccionar un archivo para cargar la evidencia.']);
         }
 
         $evidencia->update([
@@ -250,7 +291,11 @@ class EvidenciaController extends Controller
             'descripcion' => $request->descripcion,
         ]);
 
-        return redirect()->route('serenazgo.evidencias.show', $evidencia->id)->with('success', 'Evidencia actualizada correctamente.');
+        $redirectRoute = $user->rol === 'serenazgo'
+            ? route('serenazgo.evidencias.show', $evidencia->id)
+            : route('ciudadano.incidencias.show', $evidencia->incidencia_id);
+
+        return redirect($redirectRoute)->with('success', 'Evidencia cargada correctamente.');
     }
 
     /**

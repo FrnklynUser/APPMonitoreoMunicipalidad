@@ -41,6 +41,7 @@ Route::middleware(['auth'])->group(function () {
         Route::post('/incidencias', [App\Http\Controllers\IncidenciaController::class, 'store'])->name('ciudadano.incidencias.store');
         Route::get('/incidencias', [App\Http\Controllers\IncidenciaController::class, 'misIncidencias'])->name('ciudadano.incidencias.index');
         Route::get('/incidencias/{incidencia}', [App\Http\Controllers\IncidenciaController::class, 'show'])->name('ciudadano.incidencias.show');
+        Route::post('/incidencias/{incidencia}/evidencias', [App\Http\Controllers\EvidenciaController::class, 'storeCiudadano'])->name('ciudadano.incidencias.evidencias.store');
         Route::get('/incidencias/{incidencia}/edit', [App\Http\Controllers\IncidenciaController::class, 'edit'])->name('ciudadano.incidencias.edit');
         Route::put('/incidencias/{incidencia}', [App\Http\Controllers\IncidenciaController::class, 'update'])->name('ciudadano.incidencias.update');
         Route::delete('/incidencias/{incidencia}', [App\Http\Controllers\IncidenciaController::class, 'destroy'])->name('ciudadano.incidencias.destroy');

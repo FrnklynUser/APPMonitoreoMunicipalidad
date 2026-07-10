@@ -45,10 +45,14 @@ class EvidenciaPolicy
      */
     public function update(User $user, Evidencia $evidencia): bool
     {
-        // Only Serenazgo can update evidence related to their units
         if ($user->rol === 'serenazgo') {
             $unidadIds = $user->unidades()->pluck('id');
             return $evidencia->incidencia->asignaciones()->whereIn('unidad_id', $unidadIds)->exists();
+        }
+
+        if ($user->rol === 'ciudadano') {
+            return $evidencia->incidencia->usuario_id === $user->id
+                && $evidencia->ruta_archivo === null;
         }
         
         return false;
