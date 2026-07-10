@@ -497,19 +497,8 @@
                                 <td class="px-2 py-4 whitespace-nowrap">
                                     <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full {{ $unifiedEstadoColor }}">{{ $unifiedEstadoLabel }}</span>
                                 </td>
-                                <td class="px-2 py-4 whitespace-nowrap">
-                                    @php
-                                        $prioridadColors = [
-                                            'baja' => 'text-blue-600 bg-blue-50',
-                                            'media' => 'text-yellow-600 bg-yellow-50',
-                                            'alta' => 'text-orange-600 bg-orange-50',
-                                            'urgente' => 'text-red-600 bg-red-50',
-                                        ];
-                                        $pColor = $prioridadColors[$incidencia->prioridad] ?? 'text-gray-600 bg-gray-50';
-                                    @endphp
-                                    <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium {{ $pColor }}">
-                                        {{ ucfirst($incidencia->prioridad ?? 'No asignada') }}
-                                    </span>
+                                <td class="px-2 py-4 whitespace-nowrap text-sm text-gray-500">
+                                    {{ ucfirst($incidencia->prioridad ?? 'No asignada') }}
                                 </td>
                                 <td class="px-2 py-4 whitespace-nowrap">
                                     <div class="text-sm text-gray-900 font-medium">
