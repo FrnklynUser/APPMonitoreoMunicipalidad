@@ -400,8 +400,15 @@
             @endif
         </div>
         <div class="px-4 py-5 sm:p-6">
+            <style>
+                /* Alinear verticalmente cabeceras y celdas en la tabla de listado */
+                .dashboard-table th, .dashboard-table td { vertical-align: middle; }
+                /* Ajustar padding vertical para que encabezados y celdas estén a la misma altura */
+                .dashboard-table thead th,
+                .dashboard-table tbody td { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+            </style>
             <div class="overflow-x-auto">
-                <table class="min-w-full divide-y divide-gray-200">
+                <table class="min-w-full divide-y divide-gray-200 dashboard-table">
                     <thead class="bg-gray-50">
                         <tr>
                             <th scope="col" class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nro. Registro</th>
@@ -450,21 +457,21 @@
                             }
                         @endphp
                         <tr>
-                            <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500 font-bold">{{ $incidencia->codigo_incidencia }}</td>
+                            <td class="px-4 py-4 whitespace-nowrap align-middle text-sm text-gray-500 font-bold">{{ $incidencia->codigo_incidencia }}</td>
                             
                             @if($isCiudadano)
-                                <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">{{ $incidencia->tipoIncidencia->nombre ?? 'N/A' }}</td>
+                                <td class="px-4 py-4 whitespace-nowrap align-middle text-sm text-gray-500">{{ $incidencia->tipoIncidencia->nombre ?? 'N/A' }}</td>
                                 @php
                                     $inicio = $incidencia->fecha_registro ?? $incidencia->created_at;
                                     $fin = $incidencia->fecha_cierre ?? now();
                                     $minutos = $inicio ? $inicio->diffInMinutes($fin) : 0;
                                     $tiempoTranscurrido = \App\Models\Incidencia::formatDuracionLegible($minutos);
                                 @endphp
-                                <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">{{ $tiempoTranscurrido }}</td>
-                                <td class="px-4 py-4 whitespace-nowrap">
+                                <td class="px-4 py-4 whitespace-nowrap align-middle text-sm text-gray-500">{{ $tiempoTranscurrido }}</td>
+                                <td class="px-4 py-4 whitespace-nowrap align-middle">
                                     <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full {{ $unifiedEstadoColor }}">{{ $unifiedEstadoLabel }}</span>
                                 </td>
-                                <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">
+                                <td class="px-4 py-4 whitespace-nowrap align-middle text-sm text-gray-500">
                                     @if($incidencia->asignaciones->count() > 0)
                                         @php
                                             $fechaRegistro = $incidencia->fecha_registro ?? $incidencia->created_at;
@@ -490,17 +497,17 @@
                             @endif
                             
                             @if($isControlMunicipal)
-                                <td class="px-2 py-4 whitespace-nowrap text-sm text-gray-500">{{ $incidencia->tipoIncidencia->nombre ?? 'N/A' }}</td>
-                                <td class="px-2 py-4 whitespace-nowrap text-sm text-gray-500">
+                                <td class="px-4 py-4 whitespace-nowrap align-middle text-sm text-gray-500">{{ $incidencia->tipoIncidencia->nombre ?? 'N/A' }}</td>
+                                <td class="px-4 py-4 whitespace-nowrap align-middle text-sm text-gray-500">
                                     {{ $incidencia->fecha_registro ? $incidencia->fecha_registro->format('d/m/Y H:i') : ($incidencia->created_at ? $incidencia->created_at->format('d/m/Y H:i') : 'N/A') }}
                                 </td>
-                                <td class="px-2 py-4 whitespace-nowrap">
+                                <td class="px-4 py-4 whitespace-nowrap align-middle">
                                     <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full {{ $unifiedEstadoColor }}">{{ $unifiedEstadoLabel }}</span>
                                 </td>
-                                <td class="px-2 py-4 whitespace-nowrap text-sm text-gray-500">
+                                <td class="px-4 py-4 whitespace-nowrap align-middle text-sm text-gray-500">
                                     {{ ucfirst($incidencia->prioridad ?? 'No asignada') }}
                                 </td>
-                                <td class="px-2 py-4 whitespace-nowrap">
+                                <td class="px-4 py-4 whitespace-nowrap align-middle">
                                     <div class="text-sm text-gray-900 font-medium">
                                         @if($incidencia->latitud && $incidencia->longitud)
                                             <a href="https://www.google.com/maps?q={{ $incidencia->latitud }},{{ $incidencia->longitud }}" 
@@ -519,9 +526,9 @@
                                     </div>
                                 </td>
                             @elseif($isSerenazgo)
-                                <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">{{ $incidencia->tipoIncidencia ? $incidencia->tipoIncidencia->nombre : 'N/A' }}</td>
-                                <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">{{ $incidencia->fecha_asignacion ? $incidencia->fecha_asignacion->setTimezone('America/Lima')->format('d/m/Y h:i A') : 'Pendiente' }}</td>
-                                <td class="px-4 py-4 whitespace-nowrap">
+                                <td class="px-4 py-4 whitespace-nowrap align-middle text-sm text-gray-500">{{ $incidencia->tipoIncidencia ? $incidencia->tipoIncidencia->nombre : 'N/A' }}</td>
+                                <td class="px-4 py-4 whitespace-nowrap align-middle text-sm text-gray-500">{{ $incidencia->fecha_asignacion ? $incidencia->fecha_asignacion->setTimezone('America/Lima')->format('d/m/Y h:i A') : 'Pendiente' }}</td>
+                                <td class="px-4 py-4 whitespace-nowrap align-middle">
                                     <div class="text-sm text-gray-900 font-medium">
                                         @if($incidencia->latitud && $incidencia->longitud)
                                             <a href="https://www.google.com/maps?q={{ $incidencia->latitud }},{{ $incidencia->longitud }}" 
@@ -539,12 +546,12 @@
                                         @endif
                                     </div>
                                 </td>
-                                <td class="px-4 py-4 whitespace-nowrap">
+                                <td class="px-4 py-4 whitespace-nowrap align-middle">
                                     <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full {{ $unifiedEstadoColor }}">{{ $unifiedEstadoLabel }}</span>
                                 </td>
                             @endif
 
-                            <td class="px-4 py-4 whitespace-nowrap text-sm font-medium">
+                            <td class="px-4 py-4 whitespace-nowrap align-middle text-sm">
                                 @if($isCiudadano)
                                     <div class="flex items-center space-x-4">
                                         <a href="{{ route('ciudadano.incidencias.show', $incidencia->id) }}" class="inline-flex items-center px-2 py-1 text-xs font-medium text-blue-600 bg-blue-50 border border-blue-200 rounded hover:bg-blue-100 transition-colors">
