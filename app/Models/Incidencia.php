@@ -113,6 +113,21 @@ class Incidencia extends Model
             $prev = $fechaAsignacion;
         }
 
+        $fechaRecepcion = $primeraAsignacion && $primeraAsignacion->fecha_recepcion
+            ? Carbon::parse($primeraAsignacion->fecha_recepcion)->setTimezone($tz)
+            : null;
+        if ($fechaRecepcion) {
+            $duracion = $prev ? $this->formatDuracion($prev->diffInMinutes($fechaRecepcion)) : null;
+            $events[] = [
+                'label' => 'Revisada por Serenazgo / Derivada a Unidad',
+                'fecha' => $fechaRecepcion->format('d/m/Y h:i:s A'),
+                'fecha_iso' => $fechaRecepcion->toIso8601String(),
+                'duracion_anterior' => $duracion,
+                'completado' => true,
+            ];
+            $prev = $fechaRecepcion;
+        }
+
         $fechaLlegada = $this->fecha_llegada ? Carbon::parse($this->fecha_llegada)->setTimezone($tz) : null;
         if ($fechaLlegada) {
             $duracion = $prev ? $this->formatDuracion($prev->diffInMinutes($fechaLlegada)) : null;

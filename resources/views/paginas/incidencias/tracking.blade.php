@@ -125,16 +125,25 @@
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                    <h4 class="text-sm font-medium text-gray-500">Tipo de Incidencia</h4>
-                    <p class="mt-1">
-                        <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold bg-blue-100 text-blue-800">
+                    <h4 class="text-sm font-medium text-gray-500 mb-2">Tipo de Incidencia</h4>
+                    <div class="rounded-xl bg-gray-50 border border-gray-200 p-2">
+                        <span class="inline-flex items-center gap-2 px-2 py-1 rounded-full text-sm font-semibold bg-blue-100 text-blue-800">
                             {{ $incidencia->tipoIncidencia->nombre ?? 'N/A' }}
                         </span>
-                    </p>
+                    </div>
                 </div>
                 <div>
-                    <h4 class="text-sm font-medium text-gray-500">Fecha de Registro</h4>
-                    <p class="mt-1 text-base text-gray-900">{{ $incidencia->fecha_registro ? $incidencia->fecha_registro->format('d/m/Y h:i:s A') : $incidencia->created_at->format('d/m/Y h:i:s A') }}</p>
+                    <h4 class="text-sm font-medium text-gray-500 mb-2">Fecha de Registro</h4>
+                    <div class="rounded-xl bg-gray-50 border border-gray-200 p-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <div class="flex items-center justify-start gap-2">
+                            <p class="text-sm text-gray-500 whitespace-nowrap">Fecha:</p>
+                            <p class="text-sm font-semibold text-gray-900">{{ $incidencia->fecha_registro ? $incidencia->fecha_registro->format('d/m/Y') : $incidencia->created_at->format('d/m/Y') }}</p>
+                        </div>
+                        <div class="flex items-center justify-start gap-2">
+                            <p class="text-sm text-gray-500 whitespace-nowrap">Hora:</p>
+                            <p class="text-sm font-semibold text-gray-900">{{ $incidencia->fecha_registro ? $incidencia->fecha_registro->format('h:i:s A') : $incidencia->created_at->format('h:i:s A') }}</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -260,7 +269,7 @@
                 <div class="space-y-12">
                     @foreach($incidencia->evidencias as $evidencia)
                     <div class="mb-8 last:mb-0 pb-8 last:pb-0 border-b border-gray-100 last:border-0">
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <!-- INCIDENTE -->
                             <div>
                                 <h4 class="text-sm font-medium text-gray-500 uppercase tracking-wide">Incidente</h4>
@@ -275,19 +284,17 @@
                                 </p>
                             </div>
                             
-                            <!-- FECHA DE REGISTRO -->
-                            <div>
-                                <h4 class="text-sm font-medium text-gray-500 uppercase tracking-wide">Fecha de Registro</h4>
-                                <p class="mt-1 text-sm font-semibold text-gray-900 bg-gray-50 p-2 rounded border border-gray-100">{{ $evidencia->created_at->format('d/m/Y H:i') }}</p>
-                            </div>
-                            
-                            <!-- DESCRIPCIÓN -->
-                            <div class="md:col-span-3">
-                                <h4 class="text-sm font-medium text-gray-500 uppercase tracking-wide mb-1">Descripción</h4>
-                                <div class="bg-blue-50/50 p-4 rounded-lg border border-blue-100">
-                                    <p class="text-sm text-gray-700 leading-relaxed">"{{ $evidencia->descripcion ?: 'Sin descripción registrada' }}"</p>
+                            @php
+                                $descripcionEvidencia = trim($evidencia->descripcion ?? '');
+                                $esDescripcionGenerica = preg_match('/^(Foto|Video) de evidencia #\d+$/i', $descripcionEvidencia);
+                            @endphp
+                            @if($descripcionEvidencia && ! $esDescripcionGenerica)
+                                <div class="md:col-span-2">
+                                    <div class="bg-blue-50/50 p-4 rounded-lg border border-blue-100">
+                                        <p class="text-sm text-gray-700 leading-relaxed">{{ $descripcionEvidencia }}</p>
+                                    </div>
                                 </div>
-                            </div>
+                            @endif
                             
                             <!-- CONTENIDO MULTIMEDIA -->
                             <div class="md:col-span-3">
@@ -376,11 +383,7 @@
         </div>
     </div>
 
-    <!-- Leaflet CSS and JS for maps -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
-    <script>
+     <script>
         // Media Modal functions
         function openMediaModal(src, type, description) {
             const modal = document.getElementById('mediaModal');
@@ -481,40 +484,51 @@
             const direccionElement = document.getElementById('direccion-texto');
             const direccionContainer = document.getElementById('direccion-container');
             
-            if (direccionElement && !isNaN(lat) && !isNaN(lng)) {
-                fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=18&addressdetails=1`, {
-                    headers: {
-                        'Accept-Language': 'es'
-                    }
-                })
-                .then(response => response.json())
-                .then(data => {
-                    if (data && data.display_name) {
-                        let direccion = data.display_name;
-                        direccion = direccion.replace(/,\s*\d{5,}\s*,/g, ',');
-                        direccion = direccion.replace(/,\s*Peru/g, '');
-                        
-                        direccionElement.innerHTML = `
-                            <svg class="w-4 h-4 mr-2 text-blue-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                            </svg>
-                            <span>${direccion}</span>
-                        `;
-                    } else {
-                        throw new Error('No se encontró dirección');
-                    }
-                })
-                .catch(error => {
-                    console.error('Error obteniendo dirección:', error);
+            if (direccionElement) {
+                if (isNaN(lat) || isNaN(lng)) {
                     direccionElement.innerHTML = `
-                    <svg class="w-4 h-4 mr-2 text-rose-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
-                    </svg>
-                    <span>No se pudo obtener la dirección exacta, pero las coordenadas han sido registradas.</span>
-                `;
-                direccionContainer.className = 'bg-rose-50 rounded-xl p-4 border border-rose-100 shadow-sm transition-all flex items-center';
-                });
+                        <svg class="w-4 h-4 mr-2 text-rose-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                        </svg>
+                        <span>Coordenadas no disponibles para esta incidencia.</span>
+                    `;
+                    direccionContainer.className = 'bg-rose-50 rounded-xl p-4 border border-rose-100 shadow-sm transition-all flex items-center';
+                } else {
+                    const coordenadasTexto = `${lat.toFixed(6)}, ${lng.toFixed(6)}`;
+                    fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=18&addressdetails=1`, {
+                        headers: {
+                            'Accept-Language': 'es'
+                        }
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data && data.display_name) {
+                            let direccion = data.display_name;
+                            direccion = direccion.replace(/,\s*\d{5,}\s*,/g, ',');
+                            direccion = direccion.replace(/,\s*Peru/g, '');
+                            
+                            direccionElement.innerHTML = `
+                                <svg class="w-4 h-4 mr-2 text-blue-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                                <span>${direccion}</span>
+                            `;
+                        } else {
+                            throw new Error('No se encontró dirección');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error obteniendo dirección:', error);
+                        direccionElement.innerHTML = `
+                        <svg class="w-4 h-4 mr-2 text-rose-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                        </svg>
+                        <span>Dirección no disponible. Coordenadas: ${coordenadasTexto}</span>
+                    `;
+                        direccionContainer.className = 'bg-rose-50 rounded-xl p-4 border border-rose-100 shadow-sm transition-all flex items-center';
+                    });
+                }
             }
             
             // Colores según tipo de incidencia
@@ -606,7 +620,11 @@
                     </div>
                 </div>
             `).openPopup();
-        });
+        } catch (error) {
+            console.error('Error al inicializar el mapa:', error);
+            mapElement.innerHTML = '<div class="flex items-center justify-center h-full bg-red-100 text-red-600 p-4 text-center">Error al cargar el mapa. Por favor, recargue la página.</div>';
+        }
+    });
     </script>
 
-@endsection
+    @endsection

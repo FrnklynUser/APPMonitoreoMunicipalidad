@@ -7,6 +7,10 @@
     <title>{{ config('app.name') }}</title>
     <link rel="icon" type="image/png" href="{{ asset('img/logo_municipal.png?v=' . time()) }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 </head>
 <body class="bg-slate-50 font-sans antialiased text-slate-900">
     <div class="min-h-screen flex flex-col">
@@ -153,26 +157,22 @@
                         </form>
                     </div>
                 </div>
-            </nav>
-        </header>
+    </nav>
+</header>
 
-        <main class="flex-grow bg-gray-50">
-            @yield('content')
-        </main>
+<main class="flex-grow bg-gray-50">
+    @yield('content')
+</main>
 
-        <footer class="bg-white border-t border-slate-200 py-8">
-            <div class="max-w-7xl mx-auto px-4 text-center text-slate-500 text-sm">
-                &copy; {{ date('Y') }} Serenazgo Distrital. Todos los derechos reservados.
-            </div>
-        </footer>
+<footer class="bg-white border-t border-slate-200 py-8">
+    <div class="max-w-7xl mx-auto px-4 text-center text-slate-500 text-sm">
+        &copy; {{ date('Y') }} Serenazgo Distrital. Todos los derechos reservados.
     </div>
-    
-    <!-- AlpineJS for mobile menu -->
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-    <!-- Leaflet CSS -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
-    <!-- Leaflet JS -->
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+</footer>
+</div>
+
+<!-- AlpineJS for mobile menu -->
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     
     <!-- Loading Overlay -->
     <div id="loading-overlay" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">

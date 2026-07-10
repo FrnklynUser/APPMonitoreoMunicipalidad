@@ -714,7 +714,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <div id="notificationModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
     <div class="bg-white rounded-2xl p-8 max-w-lg w-full mx-4 transform transition-all duration-300 scale-95 opacity-0" id="modalContent">
         <div class="text-center">
-            <div id="modalIcon" class="mx-auto mb-4"></div>
+            <div id="modalIcon" class="mx-auto mb-4 flex items-center justify-center"></div>
             <h3 id="modalTitle" class="text-2xl font-bold mb-2"></h3>
             <p id="modalMessage" class="text-gray-600 mb-4"></p>
             <div id="countdownContainer" class="mb-4 hidden">

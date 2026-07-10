@@ -35,8 +35,10 @@ class IncidenciasSeeder extends Seeder
             return;
         }
 
+        // Siempre poblar/actualizar asignaciones para garantizar fecha_recepcion
         if (Incidencia::where('usuario_id', $ciudadano->id)->count() >= 8) {
-            $this->command->warn('Las incidencias de demostración ya existen. Omitiendo IncidenciasSeeder.');
+            $this->actualizarAsignacionesConRecepcion();
+            $this->command->warn('Las incidencias de demostración ya existen. Actualizando recepciones de Serenazgo.');
             return;
         }
 
@@ -291,6 +293,8 @@ class IncidenciasSeeder extends Seeder
                 'apoyo_bomberos'       => $tipoNombre === 'Emergencia Médica' ? 1 : 0,
                 'fecha_asignacion'     => $fechaAsignacion,
                 'hora_asignacion'      => $fechaAsignacion,
+                'recibido'             => true,
+                'fecha_recepcion'      => (clone $fechaAsignacion)->addMinutes(rand(1, 4)),
                 'estado_actual'        => $estado === 'atendido' ? 'atendido' : $estado,
                 'linea_tiempo'         => json_encode($lineaTiempo),
                 'created_at'           => $fechaAsignacion,
@@ -310,6 +314,29 @@ class IncidenciasSeeder extends Seeder
                 'created_at'      => $fechaCierre,
                 'updated_at'      => $fechaCierre,
             ]);
+        }
+    }
+
+    private function actualizarAsignacionesConRecepcion(): void
+    {
+        $asignaciones = DB::table('asignaciones')
+            ->join('incidencias', 'asignaciones.incidencia_id', '=', 'incidencias.id')
+            ->whereNull('asignaciones.fecha_recepcion')
+            ->select('asignaciones.*', 'incidencias.fecha_asignacion as inc_fecha_asignacion')
+            ->get();
+
+        foreach ($asignaciones as $asignacion) {
+            $fechaRecepcion = null;
+            if ($asignacion->fecha_asignacion) {
+                $fechaRecepcion = Carbon::parse($asignacion->fecha_asignacion)->addMinutes(rand(1, 4));
+            }
+
+            DB::table('asignaciones')
+                ->where('id', $asignacion->id)
+                ->update([
+                    'recibido'        => true,
+                    'fecha_recepcion' => $fechaRecepcion,
+                ]);
         }
     }
 }
