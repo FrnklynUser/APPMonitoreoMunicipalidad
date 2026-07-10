@@ -307,7 +307,7 @@ class IncidenciasSeeder extends Seeder
                 'incidencia_id'   => $incidenciaId,
                 'usuario_id'      => $serenoId,
                 'unidad_id'       => $unidadAsignacionId,
-                'tipo'            => 'nota',
+                'tipo'            => 'foto',
                 'ruta_archivo'    => null,
                 'descripcion'     => 'Intervención registrada por Serenazgo. Se atendió la incidencia, se tomaron declaraciones y se restableció el orden en la zona.',
                 'fecha_registro'  => $fechaCierre,

@@ -19,7 +19,7 @@
                 <p class="mt-1 text-sm text-gray-500">Revise el mapa y los datos de la incidencia antes de registrar la evidencia.</p>
             </div>
             <div class="px-6 py-6 sm:p-8">
-                <div class="space-y-6">
+                <div class="space-y-0">
                     <div>
                         <label for="incidencia_id" class="block text-sm font-medium text-gray-700"><strong>Incidente <span class="text-red-500">*</span></strong></label>
                         <select name="incidencia_id" id="incidencia_id" required {{ isset($incidenciaIdSeleccionada) ? 'disabled' : '' }} class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 rounded-md {{ isset($incidenciaIdSeleccionada) ? 'bg-gray-50 text-gray-900 cursor-not-allowed' : '' }}">
@@ -39,13 +39,9 @@
                             <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
                         @enderror
                     </div>
-
                     <div class="space-y-6">
                         <div class="rounded-3xl bg-white shadow-sm p-6">
                             <div class="flex items-center gap-3 mb-5">
-                                <div class="flex-none rounded-full bg-slate-100 p-2 text-slate-500">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.243-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                                </div>
                                 <h4 class="text-sm font-semibold text-slate-900">Dirección Aproximada</h4>
                             </div>
                             <div class="bg-blue-50 rounded-xl p-4 border border-blue-100 shadow-sm">
@@ -57,9 +53,6 @@
 
                             <div class="mt-6">
                                 <div class="flex items-center gap-3 mb-4">
-                                    <div class="flex-none rounded-full bg-slate-100 p-2 text-slate-500">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.243-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                                    </div>
                                     <h4 class="text-sm font-semibold text-slate-900">Ubicación GPS</h4>
                                 </div>
                                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">

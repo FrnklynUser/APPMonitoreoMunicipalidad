@@ -91,7 +91,7 @@ class EvidenciaController extends Controller
         
         $request->validate([
             'incidencia_id' => 'required|exists:incidencias,id',
-            'tipo' => 'required|in:foto,video,nota',
+            'tipo' => 'required|in:foto,video',
             'descripcion' => 'required|string|min:10',
             'archivo' => 'nullable|file|max:10240', // Max 10MB
         ]);
@@ -267,7 +267,7 @@ class EvidenciaController extends Controller
         
         $request->validate([
             'incidencia_id' => 'required|exists:incidencias,id',
-            'tipo' => 'required|in:foto,video,nota',
+            'tipo' => 'required|in:foto,video',
             'descripcion' => 'nullable|string',
             'archivo' => 'nullable|file|max:10240',
         ]);

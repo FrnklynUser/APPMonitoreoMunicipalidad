@@ -177,7 +177,7 @@
                         <h3 class="text-lg leading-6 font-bold text-gray-900" id="modal-title">Anular Evidencia</h3>
                         <div class="mt-2">
                             <p class="text-sm text-gray-500" id="modalMessage">¿Está seguro que desea anular esta evidencia?</p>
-                            <p class="text-sm text-red-600 font-medium mt-2">Esta acción administrativa no se puede deshacer.</p>
+                            <p class="text-sm text-red-600 font-medium mt-2">Una vez aplicado no se puede recuperar.</p>
                         </div>
                     </div>
                 </div>

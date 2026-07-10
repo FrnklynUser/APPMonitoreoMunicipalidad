@@ -162,7 +162,7 @@
                         <h3 class="text-lg leading-6 font-bold text-gray-900" id="modal-title">Desvincular Agente</h3>
                         <div class="mt-2">
                             <p class="text-sm text-gray-500">Al desvincular a <strong id="deleteUserName" class="text-gray-900"></strong>, se revocarán inmediatamente todos sus accesos remotos y credenciales del sistema central.</p>
-                            <p class="text-sm text-red-600 font-medium mt-2">Esta acción administrativa no se puede deshacer.</p>
+                            <p class="text-sm text-red-600 font-medium mt-2">Una vez aplicado no se puede restablecer.</p>
                         </div>
                     </div>
                 </div>
