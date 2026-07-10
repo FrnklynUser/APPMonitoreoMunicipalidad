@@ -256,7 +256,7 @@
                             <div class="inline-flex items-center justify-center w-12 h-12 rounded-full mb-2 {{ $paso1 ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-400' }}">
                                 <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
                             </div>
-                            <p class="text-xs font-bold text-gray-700 uppercase tracking-wide">① Registro</p>
+                            <p class="text-xs font-bold text-gray-700 uppercase tracking-wide">1. Registro</p>
                             <p class="text-xs text-gray-500 mt-1">{{ $t_registro ? $t_registro->format('d/m/Y') : '—' }}</p>
                             <p class="text-xs font-semibold text-gray-800">{{ $t_registro ? $t_registro->format('h:i A') : '—' }}</p>
                             @if($dur_e1 !== null)
@@ -289,7 +289,7 @@
                                     <span class="text-base font-bold">2</span>
                                 @endif
                             </div>
-                            <p class="text-xs font-bold text-gray-700 uppercase tracking-wide">② Asignación</p>
+                            <p class="text-xs font-bold text-gray-700 uppercase tracking-wide">2. Asignación</p>
                             @if($t_asignacion)
                                 <p class="text-xs text-gray-500 mt-1">{{ $t_asignacion->format('d/m/Y') }}</p>
                                 <p class="text-xs font-semibold text-gray-800">{{ $t_asignacion->format('h:i A') }}</p>
@@ -326,7 +326,7 @@
                                     <span class="text-base font-bold">3</span>
                                 @endif
                             </div>
-                            <p class="text-xs font-bold text-gray-700 uppercase tracking-wide">③ Intervención</p>
+                            <p class="text-xs font-bold text-gray-700 uppercase tracking-wide">3. Intervención</p>
                             @if($t_llegada)
                                 <p class="text-xs text-gray-500 mt-1">{{ $t_llegada->format('d/m/Y') }}</p>
                                 <p class="text-xs font-semibold text-gray-800">{{ $t_llegada->format('h:i A') }}</p>
@@ -363,12 +363,12 @@
                                     <span class="text-base font-bold">4</span>
                                 @endif
                             </div>
-                            <p class="text-xs font-bold text-gray-700 uppercase tracking-wide">④ Resolución</p>
+                            <p class="text-xs font-bold text-gray-700 uppercase tracking-wide">4. Resolución</p>
                             @if($t_cierre)
                                 <p class="text-xs text-gray-500 mt-1">{{ $t_cierre->format('d/m/Y') }}</p>
                                 <p class="text-xs font-semibold text-gray-800">{{ $t_cierre->format('h:i A') }}</p>
                                 <div class="mt-2 bg-green-50 border border-green-200 rounded-lg px-2 py-1">
-                                    <p class="text-[10px] text-green-600 font-medium uppercase">✅ Total del proceso</p>
+                                    <p class="text-[10px] text-green-600 font-medium uppercase">Total del proceso</p>
                                     @php
                                         $totalMin = $t_registro && $t_cierre ? $t_registro->diffInMinutes($t_cierre) : null;
                                     @endphp
