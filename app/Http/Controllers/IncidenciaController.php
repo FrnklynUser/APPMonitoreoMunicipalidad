@@ -469,11 +469,19 @@ class IncidenciaController extends Controller
         $timelineEvents = $incidencia->getTimelineEvents();
         $tiempos = $incidencia->getTiemposResumen();
 
+        $evidencias = $incidencia->evidencias()->get();
+        $evidenciasCiudadano = $evidencias->filter(function ($ev) use ($incidencia) {
+            return $ev->usuario_id === $incidencia->usuario_id && is_null($ev->unidad_id);
+        });
+        $evidenciasSereno = $evidencias->filter(function ($ev) {
+            return !is_null($ev->unidad_id);
+        });
+
         // Use tracking view for citizens, detailed view for other roles
         if ($user->rol === 'ciudadano') {
             return view('paginas.incidencias.tracking', compact('incidencia', 'timelineEvents', 'tiempos'));
         }
-        return view('paginas.incidencias.show', compact('incidencia', 'timelineEvents', 'tiempos'));
+        return view('paginas.incidencias.show', compact('incidencia', 'timelineEvents', 'tiempos', 'evidenciasCiudadano', 'evidenciasSereno'));
     }
 
     /**

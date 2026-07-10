@@ -540,42 +540,32 @@
                 <table class="min-w-full divide-y divide-gray-200">
                     <thead class="bg-gray-50 border-b border-gray-200">
                         <tr>
-                            <th scope="col" class="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Unidad Asignada</th>
-                            <th scope="col" class="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Asignado Por</th>
-                            <th scope="col" class="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Fecha Asignación</th>
-                            <th scope="col" class="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Estado Actual</th>
+                            <th scope="col" class="px-4 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">Unidad Asignada</th>
+                            <th scope="col" class="px-4 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">Asignado Por</th>
+                            <th scope="col" class="px-4 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">Fecha Asignación</th>
+                            <th scope="col" class="px-4 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">Estado Actual</th>
                         </tr>
                     </thead>
                     <tbody class="bg-white divide-y divide-gray-100">
                         @foreach($incidencia->asignaciones as $asignacion)
                         <tr class="hover:bg-gray-50 transition-colors">
-                            <td class="px-3 py-3">
-                                <div class="flex items-center">
-                                    <div class="flex-shrink-0 h-8 w-8 flex items-center justify-center rounded-full bg-blue-50 border border-blue-200 text-blue-600 shadow-sm">
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
-                                    </div>
-                                    <div class="ml-3">
-                                        <div class="text-sm font-medium text-gray-900">{{ $asignacion->unidad->nombre ?? 'No registrado' }} <span class="text-xs font-normal text-gray-500">({{ $asignacion->unidad->tipo_unidad_formatted ?? '' }})</span></div>
-                                        <div class="text-xs text-gray-500 mt-0.5">Op: {{ $asignacion->unidad->usuario->name ?? 'Sin Asignacion' }} {{ $asignacion->unidad->usuario->apellidos ?? '' }}</div>
-                                    </div>
+                            <td class="px-4 py-4 align-middle">
+                                <div>
+                                    <div class="text-sm text-gray-900">{{ $asignacion->unidad->nombre ?? 'No registrado' }} <span class="text-xs text-gray-500">({{ $asignacion->unidad->tipo_unidad_formatted ?? '' }})</span></div>
+                                    <div class="text-xs text-gray-500 mt-1">Op: {{ $asignacion->unidad->usuario->name ?? 'Sin Asignacion' }} {{ $asignacion->unidad->usuario->apellidos ?? '' }}</div>
                                 </div>
                             </td>
-                            <td class="px-3 py-3">
-                                <div class="flex items-center">
-                                    <div class="flex-shrink-0 h-7 w-7 rounded-full bg-gray-100 flex items-center justify-center text-gray-700 font-bold text-xs ring-1 ring-gray-200">
-                                        {{ substr($asignacion->usuario->name ?? '?', 0, 1) }}
-                                    </div>
-                                    <div class="ml-3">
-                                        <div class="text-sm font-medium text-gray-900">{{ $asignacion->usuario->name ?? $asignacion->usuario->nombres ?? 'No registrado' }}</div>
-                                        <div class="text-xs text-gray-500">Control</div>
-                                    </div>
+                            <td class="px-4 py-4 align-middle">
+                                <div>
+                                    <div class="text-sm text-gray-900">{{ $asignacion->usuario->name ?? $asignacion->usuario->nombres ?? 'No registrado' }}</div>
+                                    <div class="text-xs text-gray-500">Control</div>
                                 </div>
                             </td>
-                            <td class="px-3 py-3 whitespace-nowrap">
-                                <div class="text-sm text-gray-900 font-medium">{{ $asignacion->fecha_asignacion->format('d/m/Y') }}</div>
+                            <td class="px-4 py-4 align-middle whitespace-nowrap">
+                                <div class="text-sm text-gray-900">{{ $asignacion->fecha_asignacion->format('d/m/Y') }}</div>
                                 <div class="text-xs text-gray-500">{{ $asignacion->fecha_asignacion->format('h:i A') }}</div>
                             </td>
-                            <td class="px-3 py-3 whitespace-nowrap">
+                            <td class="px-4 py-4 align-middle whitespace-nowrap">
                                 @php
                                     $estadoAsig = $asignacion->estado_actual;
                                     $estadoColors = [
@@ -607,44 +597,45 @@
     </div>
     @endif
 
-    <!-- SECCIÓN 6: EVIDENCIAS -->
-    <div class="bg-white shadow overflow-hidden sm:rounded-lg">
+    @php
+        $evidenciasCiudadano = $evidenciasCiudadano ?? collect();
+        $evidenciasSereno = $evidenciasSereno ?? collect();
+    @endphp
+
+    <!-- SECCIÓN 5: EVIDENCIA DIGITAL DEL CIUDADANO -->
+    <div class="bg-white shadow overflow-hidden sm:rounded-lg mb-8">
         <div class="px-4 py-5 sm:px-6 border-b border-gray-200 flex justify-between items-center">
             <div>
                 <h3 class="text-xl leading-6 font-bold text-gray-900">
-                    SECCIÓN 5: EVIDENCIA DIGITAL
+                    SECCIÓN 5: EVIDENCIA DIGITAL DEL CIUDADANO
                 </h3>
-                <p class="mt-1 text-sm text-gray-500">Archivos multimedia adjuntos al reporte</p>
+                <p class="mt-1 text-sm text-gray-500">Archivos multimedia adjuntos por el ciudadano al reporte</p>
             </div>
             <div class="flex items-center space-x-2">
-                @if($incidencia->evidencias->count() > 0)
+                @if($evidenciasCiudadano->count() > 0)
                     <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-green-100 text-green-800">
-                        <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                        <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
                         Evidencia Verificada
                     </span>
                 @else
                     <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-red-100 text-red-800">
-                        <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg>
+                        <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293-1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg>
                         Sin Evidencia
                     </span>
                 @endif
             </div>
         </div>
         <div class="px-4 py-5 sm:p-6">
-
-
-            @if($incidencia->evidencias->count() > 0)
+            @if($evidenciasCiudadano->count() > 0)
                 <div class="space-y-12">
-                    @foreach($incidencia->evidencias as $evidencia)
+                    @foreach($evidenciasCiudadano as $evidencia)
                     <div class="mb-8 last:mb-0 pb-8 last:pb-0 border-b border-gray-100 last:border-0">
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                            <!-- INCIDENTE -->
                             <div>
                                 <h4 class="text-sm font-medium text-gray-500 uppercase tracking-wide">Incidente</h4>
                                 <p class="mt-1 text-sm font-semibold text-gray-900 bg-gray-50 p-2 rounded border border-gray-100">{{ $incidencia->codigo_incidencia ?? 'INC-' . str_pad($incidencia->id, 6, '0', STR_PAD_LEFT) }}</p>
                             </div>
                             
-                            <!-- FORMATO DEL SUSTENTO -->
                             <div>
                                 <h4 class="text-sm font-medium text-gray-500 uppercase tracking-wide">Formato del Sustento</h4>
                                 <p class="mt-1 text-sm font-semibold text-gray-900 bg-gray-50 p-2 rounded border border-gray-100">
@@ -652,21 +643,11 @@
                                 </p>
                             </div>
                             
-                            <!-- FECHA DE REGISTRO -->
                             <div>
                                 <h4 class="text-sm font-medium text-gray-500 uppercase tracking-wide">Fecha de Registro</h4>
                                 <p class="mt-1 text-sm font-semibold text-gray-900 bg-gray-50 p-2 rounded border border-gray-100">{{ $evidencia->created_at->format('d/m/Y H:i') }}</p>
                             </div>
                             
-                            <!-- DESCRIPCIÓN -->
-                            <div class="md:col-span-3">
-                                <h4 class="text-sm font-medium text-gray-500 uppercase tracking-wide mb-1">Descripción</h4>
-                                <div class="bg-blue-50/50 p-4 rounded-lg border border-blue-100">
-                                    <p class="text-sm text-gray-700 leading-relaxed">"{{ $evidencia->descripcion ?: 'Sin descripción registrada' }}"</p>
-                                </div>
-                            </div>
-                            
-                            <!-- CONTENIDO MULTIMEDIA -->
                             <div class="md:col-span-3">
                                 <h4 class="text-sm font-medium text-gray-500 uppercase tracking-wide mb-3 mt-2">Contenido Multimedia</h4>
                                 <div class="bg-gray-50 rounded-lg border border-gray-200 p-4 flex justify-center">
@@ -697,7 +678,95 @@
                     @endforeach
                 </div>
             @else
-                <p class="text-gray-500">No hay evidencias registradas para este incidente.</p>
+                <p class="text-gray-500">No hay evidencias registradas por el ciudadano para este incidente.</p>
+            @endif
+        </div>
+    </div>
+
+    <!-- SECCIÓN 6: EVIDENCIA DIGITAL DEL SERENO -->
+    <div class="bg-white shadow overflow-hidden sm:rounded-lg">
+        <div class="px-4 py-5 sm:px-6 border-b border-gray-200 flex justify-between items-center">
+            <div>
+                <h3 class="text-xl leading-6 font-bold text-gray-900">
+                    SECCIÓN 6: EVIDENCIA DIGITAL DEL SERENO
+                </h3>
+                <p class="mt-1 text-sm text-gray-500">Archivos multimedia registrados por Serenazgo durante la intervención</p>
+            </div>
+            <div class="flex items-center space-x-2">
+                @if($evidenciasSereno->count() > 0)
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-green-100 text-green-800">
+                        <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                        Evidencia Verificada
+                    </span>
+                @else
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-red-100 text-red-800">
+                        <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293-1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg>
+                        Sin Evidencia
+                    </span>
+                @endif
+            </div>
+        </div>
+        <div class="px-4 py-5 sm:p-6">
+            @if($evidenciasSereno->count() > 0)
+                <div class="space-y-12">
+                    @foreach($evidenciasSereno as $evidencia)
+                    <div class="mb-8 last:mb-0 pb-8 last:pb-0 border-b border-gray-100 last:border-0">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div>
+                                <h4 class="text-sm font-medium text-gray-500 uppercase tracking-wide">Incidente</h4>
+                                <p class="mt-1 text-sm font-semibold text-gray-900 bg-gray-50 p-2 rounded border border-gray-100">{{ $incidencia->codigo_incidencia ?? 'INC-' . str_pad($incidencia->id, 6, '0', STR_PAD_LEFT) }}</p>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-sm font-medium text-gray-500 uppercase tracking-wide">Formato del Sustento</h4>
+                                <p class="mt-1 text-sm font-semibold text-gray-900 bg-gray-50 p-2 rounded border border-gray-100">
+                                    {{ $evidencia->tipo == 'foto' ? 'Registro Fotográfico' : ($evidencia->tipo == 'video' ? 'Evidencia Videográfica' : ($evidencia->tipo == 'nota' ? 'Registro Operativo' : ucfirst($evidencia->tipo))) }}
+                                </p>
+                            </div>
+                            
+                            <div>
+                                <h4 class="text-sm font-medium text-gray-500 uppercase tracking-wide">Fecha de Registro</h4>
+                                <p class="mt-1 text-sm font-semibold text-gray-900 bg-gray-50 p-2 rounded border border-gray-100">{{ $evidencia->created_at->format('d/m/Y H:i') }}</p>
+                            </div>
+                            
+                            <div class="md:col-span-3">
+                                <h4 class="text-sm font-medium text-gray-500 uppercase tracking-wide mb-1">Descripción</h4>
+                                <div class="bg-blue-50/50 p-4 rounded-lg border border-blue-100">
+                                    <p class="text-sm text-gray-700 leading-relaxed">"{{ $evidencia->descripcion ?: 'Sin descripción registrada' }}"</p>
+                                </div>
+                            </div>
+                            
+                            <div class="md:col-span-3">
+                                <h4 class="text-sm font-medium text-gray-500 uppercase tracking-wide mb-3 mt-2">Contenido Multimedia</h4>
+                                <div class="bg-gray-50 rounded-lg border border-gray-200 p-4 flex justify-center">
+                                    @if($evidencia->tipo == 'foto')
+                                        <img src="{{ asset('storage/' . $evidencia->ruta_archivo) }}" alt="{{ $evidencia->descripcion }}" class="max-h-96 rounded-lg shadow-sm border border-gray-200 object-contain">
+                                    @elseif($evidencia->tipo == 'video')
+                                        <video src="{{ asset('storage/' . $evidencia->ruta_archivo) }}" class="max-h-96 w-full rounded-lg shadow-sm" preload="metadata"></video>
+                                    @else
+                                        <div class="text-center py-4">
+                                            <svg class="h-12 w-12 text-gray-400 mx-auto mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                            </svg>
+                                            <p class="text-gray-500 font-medium">Documento o archivo adjunto</p>
+                                        </div>
+                                    @endif
+                                </div>
+                                <div class="mt-3">
+                                    <a href="{{ asset('storage/' . $evidencia->ruta_archivo) }}" download class="inline-flex items-center text-sm font-medium text-blue-600 hover:text-blue-900">
+                                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                                        </svg>
+                                        Descargar
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    @endforeach
+                </div>
+            @else
+                <p class="text-gray-500">No hay evidencias registradas por Serenazgo para este incidente.</p>
             @endif
         </div>
     </div>

@@ -119,7 +119,7 @@ class Incidencia extends Model
         if ($fechaRecepcion) {
             $duracion = $prev ? $this->formatDuracion($prev->diffInMinutes($fechaRecepcion)) : null;
             $events[] = [
-                'label' => 'Revisada por Serenazgo / Derivada a Unidad',
+                'label' => 'Revisada por Serenazgo',
                 'fecha' => $fechaRecepcion->format('d/m/Y h:i:s A'),
                 'fecha_iso' => $fechaRecepcion->toIso8601String(),
                 'duracion_anterior' => $duracion,
