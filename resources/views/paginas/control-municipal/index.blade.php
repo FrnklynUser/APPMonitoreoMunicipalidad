@@ -13,8 +13,8 @@
 
     <!-- Include Section Partials -->
     @include('componentes.partials._control_mapa')
-    @include('componentes.partials._control_unidades')
     @include('componentes.partials._control_estadisticas')
+    @include('componentes.partials._control_unidades')
 
     <!-- Modal de Asignación (z-index alto para quedar por encima del mapa Leaflet) -->
     <div id="modalAsignacion" class="fixed inset-0 overflow-y-auto hidden" style="z-index: 1100;" aria-labelledby="modal-title" role="dialog" aria-modal="true">
